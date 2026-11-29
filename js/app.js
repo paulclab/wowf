@@ -237,7 +237,7 @@ function updateCalc() {
   const stacks = parseInt(document.getElementById('calcStacks').value, 10) || 0;
   const intel = parseInt(document.getElementById('calcInt').value, 10) || 0;
 
-  const baseSp = 158 + (oil ? 8 : 0);
+  const baseSp = 161 + (oil ? 8 : 0);
   const stackBonus = Math.round(intel * 0.12 * stacks);
   const totalSp = baseSp + stackBonus;
   const nextMana = 92 * (1 + stacks);
@@ -1090,21 +1090,21 @@ function renderTalentImpactSummary() {
   if (!grid || !tags) return;
 
   const m = getActiveTalentMods();
-  const baseInt = Number(document.getElementById('stInt')?.value) || 142;
-  const baseSpi = Number(document.getElementById('stSpi')?.value) || 102;
-  const baseGenSp = Number(document.getElementById('stGenSp')?.value) || 108;
-  const baseArcSp = Number(document.getElementById('stArcSp')?.value) || 50;
-  const baseCrit = Number(document.getElementById('stCrit')?.value) || 5.57;
+  const baseInt = Number(document.getElementById('stInt')?.value) || 152;
+  const baseSpi = Number(document.getElementById('stSpi')?.value) || 104;
+  const baseGenSp = Number(document.getElementById('stGenSp')?.value) || 121;
+  const baseArcSp = Number(document.getElementById('stArcSp')?.value) || 40;
+  const baseCrit = Number(document.getElementById('stCrit')?.value) || 5.72;
   const mageArmor = document.getElementById('stMageArmor')?.checked ? 0.50 : 0;
 
-  // Baseline Lv.36 (11/28 00:16 실측 확정: 기본 HP 878 / MP 2,604 · 체 54 · 지 142 · 정 102 · 방어 464 · 일반 108 / 비전 158 · 26/0/1)
-  const rawIntBase = baseInt / 1.08;
+  // Baseline Lv.37 (11/30 02:25 실측 역산 확정: 기본 HP 837 / MP 2,790 · 체 47 · 지 152 · 정 104 · 방어 448 · 일반 121 / 비전 161 · 27/0/1)
+  const rawIntBase = baseInt / 1.10;
   const effInt = Math.round(rawIntBase * (1 + m.intPct));
   const intDelta = effInt - baseInt;
-  const effMp = 2604 + (effInt - 142) * 15;
-  const baseMp = 2604 + (baseInt - 142) * 15;
+  const effMp = 2790 + (effInt - 152) * 15;
+  const baseMp = 2790 + (baseInt - 152) * 15;
   const armorBonus = Math.round(effInt * m.armorFromIntPct);
-  const effArmor = 464 + armorBonus;
+  const effArmor = 448 + armorBonus;
 
   const outCastMp5 = Math.round(((13 + baseSpi / 4) * 2.5) * 10) / 10;
   const combatKeep = Math.min(1, m.meditation + mageArmor);
@@ -1115,25 +1115,25 @@ function renderTalentImpactSummary() {
   const critFromInt = intDelta * 0.03;
   const effAllCrit = baseCrit + m.allCritPct + critFromInt;
   const effAbCrit = effAllCrit + m.abFblExtraCrit;
-  const effArcCritMult = 1 + m.arcaneCritBonus; // 1.50 ~ 2.00 (실제 Lv.36 기준 1.90)
+  const effArcCritMult = 1 + m.arcaneCritBonus; // 1.50 ~ 2.00 (실제 Lv.37 기준 2.00 마스터!)
 
   const totalArcSp = baseGenSp + baseArcSp;
-  const deltaArc = totalArcSp - 158;
-  const deltaGen = baseGenSp - 108;
+  const deltaArc = totalArcSp - 161;
+  const deltaGen = baseGenSp - 121;
   const allMul = 1 + m.allDmgPct;
   const abStep = effInt * 0.12;
-  const ab0 = (152.2 + deltaArc * 0.4286) * allMul;
-  const ab0Base = 152.2 + deltaArc * 0.4286;
+  const ab0 = (153.5 + deltaArc * 0.4286) * allMul;
+  const ab0Base = 153.5 + deltaArc * 0.4286;
   const ab0Exp = ab0 * (1 + (effAbCrit / 100) * m.arcaneCritBonus);
-  const ab0BaseExp = ab0Base * (1 + (baseCrit / 100) * 0.90);
+  const ab0BaseExp = ab0Base * (1 + (baseCrit / 100) * 1.00);
 
-  const awDmg = ((345.0 + deltaArc) + effMp * 0.05) * allMul;
-  const awBase = (345.0 + deltaArc) + baseMp * 0.05;
+  const awDmg = ((348.0 + deltaArc) + effMp * 0.05) * allMul;
+  const awBase = (348.0 + deltaArc) + baseMp * 0.05;
   const awCast = Math.max(1.0, 3.5 - m.wrathCastReduce);
 
   const wandAvg = 33.5 * (1 + m.wandPct / 100);
-  const fblDmg = (209.3 + deltaGen * 0.4286) * allMul * (1 + m.fireDmgPct);
-  const fblBase = 209.3 + deltaGen * 0.4286;
+  const fblDmg = (214.9 + deltaGen * 0.4286) * allMul * (1 + m.fireDmgPct);
+  const fblBase = 214.9 + deltaGen * 0.4286;
 
   const dBadge = (diff, unit, digits = 0) => {
     if (Math.abs(diff) < 0.05) return '';
@@ -1143,7 +1143,7 @@ function renderTalentImpactSummary() {
 
   if (badge) {
     if (!TALENT_SIM_STATE.simMode) {
-      badge.textContent = '실제 Lv.36 기준 (26/0/1)';
+      badge.textContent = '실제 Lv.37 기준 (27/0/1)';
       badge.className = 'badge verified';
     } else if (TALENT_SIM_STATE.unlimited) {
       badge.textContent = '🔓 무제한 시뮬레이션 반영 중';
@@ -1172,9 +1172,9 @@ function renderTalentImpactSummary() {
     {
       lbl: '비전 치명타율 & 배율',
       val: `${effAbCrit.toFixed(2)}% · ×${Math.round(effArcCritMult*100)}%`,
-      delta: dBadge(effArcCritMult*100 - 190, '%배율'),
+      delta: dBadge(effArcCritMult*100 - 200, '%배율'),
       sub: `공용 ${effAllCrit.toFixed(2)}% · 비작 +${m.abFblExtraCrit}% · 충돌 +${m.arcaneExtraCrit}%`,
-      changed: Math.abs(effAbCrit - baseCrit) >= 0.05 || Math.abs(effArcCritMult - 1.9) >= 0.01
+      changed: Math.abs(effAbCrit - baseCrit) >= 0.05 || Math.abs(effArcCritMult - 2.0) >= 0.01
     },
     {
       lbl: '비전 작렬 (0중 기대값)',
@@ -1248,7 +1248,7 @@ function updateTalentChromeUI() {
   }
   if (modeBadge) {
     if (!TALENT_SIM_STATE.simMode) {
-      modeBadge.textContent = '✅ Lv.36 (27pt 투자 완료)';
+      modeBadge.textContent = '✅ Lv.37 (28pt 투자 완료)';
       modeBadge.className = 'badge verified';
     } else if (TALENT_SIM_STATE.unlimited) {
       modeBadge.textContent = '🔓 무제한 시뮬레이션';
@@ -1261,7 +1261,7 @@ function updateTalentChromeUI() {
   if (ptsTxt) {
     ptsTxt.innerHTML = TALENT_SIM_STATE.unlimited
       ? `무제한 투자: <strong>${total}pt</strong> <small>(트리 순서·포인트 한도 해제됨)</small>`
-      : `투자: <strong>${total}</strong> / ${TALENT_SIM_STATE.maxTotal}pt <small>(Lv.36 실측 · 26/0/1)</small>`;
+      : `투자: <strong>${total}</strong> / ${TALENT_SIM_STATE.maxTotal}pt <small>(Lv.37 실측 · 27/0/1)</small>`;
   }
   if (legendTip) {
     legendTip.textContent = TALENT_SIM_STATE.simMode
@@ -1552,7 +1552,7 @@ let customComboCounter = 5;
 function getSimEnv() {
   const haste = document.getElementById('rotHasteCb')?.checked ? 1.15 : 1.0;
   const oil = document.getElementById('rotOilCb')?.checked ? 8 : 0;
-  return { haste, oil, wrathMpExtra: 0, abStepSp: 17.04 };
+  return { haste, oil, wrathMpExtra: 0, abStepSp: 18.24 };
 }
 
 function calcComboMetrics(combo, env) {
@@ -1626,7 +1626,7 @@ function renderSingleSpellTable() {
   if (pill) {
     const hStr = env.haste > 1 ? '가속 +15% · ' : '';
     const oStr = env.oil > 0 ? ' (오일 +8)' : '';
-    pill.textContent = `${hStr}비전 SP +${158 + env.oil}${oStr} · 일반 +${108 + env.oil} (비작 +17.0/중)`;
+    pill.textContent = `${hStr}비전 SP +${161 + env.oil}${oStr} · 일반 +${121 + env.oil} (비작 +18.2/중)`;
   }
 
   const mkToggle = (key) => {
@@ -1643,13 +1643,13 @@ function renderSingleSpellTable() {
   const stFb1 = ROW_AB_STACKS.fb1 || 0;
 
   const abMana = 92 * (1 + stAb);
-  const abDmg = Math.round(152.2 + (env.oil + stAb * env.abStepSp) * 0.4286);
-  const awDmg = Math.round(475.2 + env.oil + stAw * env.abStepSp);
-  const amDmg = 573.0 + env.oil + stAm * env.abStepSp;
-  const ambDmg = 573.0 + env.oil + stAmb * env.abStepSp;
-  const fblDmg = Math.round(209.3 + (env.oil + stFbl * env.abStepSp) * 0.4286);
-  const aeDmg = Math.round(123.6 + (env.oil + stAe * env.abStepSp) * 0.1429);
-  const fb1Dmg = Math.round(55.5 + (env.oil + stFb1 * env.abStepSp) * 0.33);
+  const abDmg = Math.round(153.5 + (env.oil + stAb * env.abStepSp) * 0.4286);
+  const awDmg = Math.round(487.5 + env.oil + stAw * env.abStepSp);
+  const amDmg = 576.0 + env.oil + stAm * env.abStepSp;
+  const ambDmg = 576.0 + env.oil + stAmb * env.abStepSp;
+  const fblDmg = Math.round(214.9 + (env.oil + stFbl * env.abStepSp) * 0.4286);
+  const aeDmg = Math.round(124.0 + (env.oil + stAe * env.abStepSp) * 0.1429);
+  const fb1Dmg = Math.round(59.8 + (env.oil + stFb1 * env.abStepSp) * 0.33);
 
   // Exact order: 비작 -> 비격 -> 신화 -> 신화(탄막) -> 화작 -> 법봉 (+ 신폭3 · 얼화1)
   const rows = [
@@ -1657,7 +1657,7 @@ function renderSingleSpellTable() {
       name: `<code>비전 작렬</code> <em>(2 레벨)</em> ${mkToggle('ab')}`,
       mana: `<strong>~${abMana}</strong>` + (stAb > 0 ? ` <em>(${stAb}중 &times;${1+stAb})</em>` : ' <em>(기본마나 15%)</em>'),
       time: (1.5 / env.haste).toFixed(2) + '초',
-      coeff: '<span class="coeff-pill">42.9%</span> <em style="font-size:11px;">전학파 +17.0 SP/중</em>',
+      coeff: '<span class="coeff-pill">42.9%</span> <em style="font-size:11px;">전학파 +18.2 SP/중</em>',
       dmg: `<strong>~${abDmg}</strong>` + (stAb > 0 ? ` <em>(+${Math.round(stAb * env.abStepSp * 0.4286)})</em>` : ' <em>(시전 시 중첩 +1)</em>'),
       dps: `<strong>${(abDmg / (1.5 / env.haste)).toFixed(1)} DPS</strong>`
     },
@@ -1666,7 +1666,7 @@ function renderSingleSpellTable() {
       mana: '220',
       time: (3.5 / env.haste).toFixed(2) + '초',
       coeff: '<span class="coeff-pill">100%</span> <em style="font-size:11px;">비전+일반 (+10/10SP)</em>',
-      dmg: `<strong>~${awDmg}</strong> <em>(기본 187 + 비전 158 + 마나5% 130${stAw > 0 ? ' +중첩' + Math.round(stAw * env.abStepSp) : ''})</em>`,
+      dmg: `<strong>~${awDmg}</strong> <em>(기본 187 + 비전 161 + 마나5% 140${stAw > 0 ? ' +중첩' + Math.round(stAw * env.abStepSp) : ''})</em>`,
       dps: `<strong>${(awDmg / (3.5 / env.haste)).toFixed(1)} DPS</strong>`
     },
     {
@@ -2088,18 +2088,20 @@ function cycleRowAbStack(rowKey) {
 
 function applyCharPreset(mode) {
   const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
-  setVal('stSta', 54); setVal('stInt', 142); setVal('stSpi', 102);
-  setVal('stGenSp', 108); setVal('stArcSp', 50); setVal('stCrit', 5.57); setVal('stHaste', 0);
+  setVal('stSta', 47); setVal('stInt', 152); setVal('stSpi', 104);
+  setVal('stGenSp', 121); setVal('stArcSp', 40); setVal('stCrit', 5.72); setVal('stHaste', 0);
   const medDefault = (typeof getActiveTalentMods === 'function') ? getActiveTalentMods().meditation : 0.50;
   setVal('stMed', medDefault === 0 ? '0' : medDefault.toFixed(2));
   const ma = document.getElementById('stMageArmor'); if (ma) ma.checked = true;
 
-  if (mode === 'snap0016' || mode === 'snap1245' || mode === 'snap0026') { setVal('stHaste', 15); } // 11/28 00:16 실측 (스톰윈드의 힘: 1,178 HP / 2,604 MP · 15% 가속)
+  if (mode === 'snap0225' || mode === 'snap0016' || mode === 'snap1245' || mode === 'snap0026') {
+    setVal('stSta', 97); setVal('stInt', 178); setVal('stSpi', 138); setVal('stCrit', 6.50); setVal('stHaste', 15);
+  } // 11/30 02:25 풀버프 실측 (1,637 HP / 3,180 MP · 지능3·야생·천정·인내·지축·스톰힘)
   else if (mode === 'haste') { setVal('stHaste', 15); }
-  else if (mode === 'intbuff') { setVal('stInt', 158); setVal('stCrit', 6.08); } // 신비한 지능 3레벨 (+15 원지능 × 1.08 → +16 반영)
-  else if (mode === 'fullbuff') { setVal('stSta', 59); setVal('stInt', 174); setVal('stSpi', 112); setVal('stCrit', 6.60); setVal('stHaste', 15); } // 지능3 + 왕축 + 스톰힘 예상
-  else if (mode === 'oil') { setVal('stGenSp', 116); } // 최하급 마술사 오일 +8 SP
-  else if (mode === 'sp20') { setVal('stGenSp', 128); }
+  else if (mode === 'intbuff') { setVal('stInt', 169); setVal('stCrit', 6.23); } // 신비한 지능 3레벨 (+15 원지능 × 1.10 → +17 반영)
+  else if (mode === 'fullbuff') { setVal('stSta', 97); setVal('stInt', 178); setVal('stSpi', 138); setVal('stCrit', 6.50); setVal('stHaste', 15); }
+  else if (mode === 'oil') { setVal('stGenSp', 129); } // 최하급 마술사 오일 +8 SP
+  else if (mode === 'sp20') { setVal('stGenSp', 141); }
   updateCharStatLab();
 }
 
@@ -2114,25 +2116,25 @@ function updateCharStatLab() {
   const med = Number(document.getElementById('stMed')?.value) || 0;
   const mageArmor = document.getElementById('stMageArmor')?.checked ? 0.50 : 0;
 
-  // Apply live talent modifiers from Talent Simulator (baseline Lv.36 already includes 신비한 정신 4/5 = +8% Int)
+  // Apply live talent modifiers from Talent Simulator (baseline Lv.37 already includes 신비한 정신 5/5 = +10% Int)
   const tm = (typeof getActiveTalentMods === 'function') ? getActiveTalentMods() : {
-    intPct: 0.08, arcaneCritBonus: 0.90, frostCritBonus: 0.50, wandPct: 25,
+    intPct: 0.10, arcaneCritBonus: 1.00, frostCritBonus: 0.50, wandPct: 25,
     allDmgPct: 0, allCritPct: 0, arcaneExtraCrit: 0, abFblExtraCrit: 0,
     fireExtraCrit: 0, fireDmgPct: 0, wrathCastReduce: 0, frostCastReduce: 0, frostDmgPct: 0, rWand: 2
   };
-  const rawIntel = baseIntel / 1.08;
+  const rawIntel = baseIntel / 1.10;
   const intel = Math.round(rawIntel * (1 + tm.intPct));
   const intDeltaFromTalent = intel - baseIntel;
   const critPct = baseCritPct + tm.allCritPct + (intDeltaFromTalent * 0.03);
 
   const totalArcSp = genSp + arcOnlySp;
-  const deltaArc = totalArcSp - 158;
-  const deltaGen = genSp - 108;
-  const deltaSta = sta - 54;
-  const deltaInt = intel - 142;
+  const deltaArc = totalArcSp - 161;
+  const deltaGen = genSp - 121;
+  const deltaSta = sta - 47;
+  const deltaInt = intel - 152;
   const swMightHp = hastePct >= 15 ? 300 : 0; // 스톰윈드의 힘 (+300 HP · 15% 가속)
-  const estMaxHp = 878 + deltaSta * 10 + swMightHp;
-  const estMaxMp = 2604 + deltaInt * 15;
+  const estMaxHp = 837 + deltaSta * 10 + swMightHp;
+  const estMaxMp = 2790 + deltaInt * 15;
   const wrathMpBonus = estMaxMp * 0.05;
   const abStep = intel * 0.12;
   const hasteMul = 1 + hastePct / 100;
@@ -2165,17 +2167,17 @@ function updateCharStatLab() {
   // Representative skill live damage & DPS table
   const tbody = document.getElementById('charSkillDpsBody');
   if (tbody) {
-    const ab0 = (152.2 + deltaArc * 0.4286) * allMul;
-    const ab1 = (152.2 + deltaArc * 0.4286 + abStep * 0.4286) * allMul;
-    const awDmg = ((345.0 + deltaArc) + wrathMpBonus) * allMul;
-    const amDmg = (573.0 + deltaArc) * allMul;
+    const ab0 = (153.5 + deltaArc * 0.4286) * allMul;
+    const ab1 = (153.5 + deltaArc * 0.4286 + abStep * 0.4286) * allMul;
+    const awDmg = ((348.0 + deltaArc) + wrathMpBonus) * allMul;
+    const amDmg = (576.0 + deltaArc) * allMul;
     const amPer = amDmg / 5;
-    const fblDmg = (209.3 + deltaGen * 0.4286) * allMul * (1 + tm.fireDmgPct);
-    const aeDmg = (123.6 + deltaArc * 0.1429) * allMul;
+    const fblDmg = (214.9 + deltaGen * 0.4286) * allMul * (1 + tm.fireDmgPct);
+    const aeDmg = (124.0 + deltaArc * 0.1429) * allMul;
     const wandDmg = 33.5 * (1 + tm.wandPct / 100);
     const wandMin = Math.round(23 * (1 + tm.wandPct / 100));
     const wandMax = Math.round(44 * (1 + tm.wandPct / 100));
-    const fb1Dmg = (55.5 + deltaGen * 0.33) * allMul * (1 + tm.frostDmgPct);
+    const fb1Dmg = (59.8 + deltaGen * 0.33) * allMul * (1 + tm.frostDmgPct);
 
     const skills = [
       { name: '비전 작렬 (2 레벨 · 0→1중)', cast: 1.5 / hasteMul, dmg: ab0, mul: arcCritMul(tm.abFblExtraCrit), dmgText: `<strong>~${Math.round(ab0)}</strong> → ~${Math.round(ab1)}` },
