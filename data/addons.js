@@ -77,8 +77,8 @@ const ADDON_DB = {
     quality: 'uncommon',
     icon: 'inv_misc_map02',
     rows: [['다운로드: CurseForge 호스팅 (오픈소스)', '인기도: 포에버 지도 인기 애드온'], ['구성: OpenMap + NoDungeonMap', '명령어: /openmap']],
-    desc: '바닐라 아트 스타일을 유지한 채 모든 대륙·지역 지도를 끊김 없이 이어붙여 줌인/줌아웃 및 드래그 탐색을 제공합니다.',
-    note: '🗺️ OpenMap_NoDungeonMap 패치로 ForeverDungeonJournal과 충돌 없이 연동'
+    desc: '모든 대륙·지역·전장 지도를 끊김 없이 이어붙이고, 상단 검색창(Find a place)·미니맵 디테일·TomTom 연동 토글 및 드래그 탐색을 제공합니다.',
+    note: '🗺️ OpenMap_NoDungeonMap 패치로 FDJ와 연동 · 퀘스트 클릭 Taint 수정'
   },
   'addon:SquareMinimap': {
     title: 'Square Minimap by Foofi',
@@ -136,9 +136,9 @@ const ADDON_DB = {
     kind: '성장 · 장비 BiS',
     quality: 'rare',
     icon: 'inv_chest_cloth_17',
-    rows: [['다운로드: ~95.6만+ (CurseForge)', '인기도: 포에버 레벨링 필수'], ['기능: Edit Mode · 간략 툴팁 · 다중 위시', '명령어: /bis']],
-    desc: '현재 캐릭터의 종족·직업·특성·레벨에 맞는 장비를 추천하며, Edit Mode에서 레벨 구간별 능력치 가중치 편집과 전문화별 한 줄 간략 툴팁을 지원합니다.',
-    note: '⚠️ 월드 드랍 BoE는 출처 텍스트가 생략되므로 경매장(Auctionator)에서 직접 확인 필요'
+    rows: [['다운로드: ~95.6만+ (CurseForge)', '인기도: 포에버 레벨링 필수'], ['기능: 경매장 BoE 검색 · 상위 장비 · 무기 유형', '명령어: /bis']],
+    desc: '레벨·특성별 BiS 추천, Edit Mode 가중치, 간략 툴팁, 경매장 착귀 우클릭/위시리스트 검색, 상위 레벨 장비 상승치 및 공유 가중치를 지원합니다.',
+    note: '💡 경매장 창에서 BoE 아이템 우클릭으로 바로 시세 검색 가능'
   },
   'addon:CharExport': {
     title: 'CharExport (로컬 커스텀)',
@@ -206,9 +206,9 @@ const ADDON_DB = {
     kind: '유틸 · 위상 전환',
     quality: 'uncommon',
     icon: 'spell_arcane_portaldalaran',
-    rows: [['다운로드: CurseForge 호스팅 (인기)', '인기도: 포에버/클래식 위상 필수'], ['명령어: /ls · /ls watch', '기능: Auto leave · 패널 위치 저장']],
-    desc: '현재 캐릭터가 속한 위상(Layer)을 표시하고 자동 파티 매칭 전환, Auto leave 토글, 패널 위치 저장 및 시간당 Who.CAP 합류 제한 추적을 제공합니다.',
-    note: '🌐 동일 샤드 이동 예외·단일 위상 감지 및 전투/유령 중 초대 자동 거절 지원'
+    rows: [['다운로드: CurseForge 호스팅 (인기)', '인기도: 포에버/클래식 위상 필수'], ['명령어: /ls · /ls watch', '기능: 4분 자동 Host · 패널 위치 저장']],
+    desc: '위상 표시·자동 파티 전환, 전환 후 4분간 자동 Host 켜짐, Auto leave 토글, 응답 분류 및 시간당 Who.CAP 합류 제한 추적을 제공합니다.',
+    note: '🌐 동일 샤드 예외·단일 위상 감지 및 전투/유령 중 초대 자동 거절 지원'
   },
   'addon:FindParty': {
     title: 'FindParty Forever',

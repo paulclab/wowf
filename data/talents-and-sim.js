@@ -282,8 +282,8 @@ const RECENTLY_UPDATED_TABS = {
     text: '11/28 경험치 계산기 Lv.36(회색 Lv.28 이하 · 동렙 225 XP) 및 5SR 전투 MP5 97.0 최신화'
   },
   'tab-addons': {
-    v: '2026-11-27-v1',
-    text: '11/27 12:36 11종 업데이트 (FDJ 2.1.7 다크모드·BRD 루트 · LayerSwap 1.14.59 Auto leave/패널 위치 · BiS v1.6.2 · Baganator 870 · Details/Range/EzWoW 패치 유지 ✅)'
+    v: '2026-11-29-v1',
+    text: '11/29 20:52 12종 업데이트 (BiS v1.7.2 경매장검색/상위장비 · OpenMap 0.8.14 검색창/Taint수정 · Questie 12.16 · LayerSwap 1.14.63 4분Host · Attune 16001-47)'
   },
   'tab-agy': {
     v: '2026-11-25-v1',
