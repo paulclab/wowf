@@ -290,8 +290,8 @@ const RECENTLY_UPDATED_TABS = {
     text: '11/30 대륙 지도 던전 핀 추가: 가라앉은 도시(/way 21.4 27.9) · 가시덩굴 우리(/way 42.9 90.2) · 붉십 [반납 기한 초과] 연동'
   },
   'tab-addons': {
-    v: '2026-11-29-v1',
-    text: '11/29 20:52 12종 업데이트 (BiS v1.7.2 경매장검색/상위장비 · OpenMap 0.8.14 검색창/Taint수정 · Questie 12.16 · LayerSwap 1.14.63 4분Host · Attune 16001-47)'
+    v: '2026-12-01-v1',
+    text: '12/01 08:44 9종 업데이트 (Mastercraft 2.3.1 가이드/전문기술 복귀 · OpenMap 0.8.15 전투Taint/검색창 수정 · FCT 0.19.0 · BiS 1.8.0 · LayerSwap 1.14.66)'
   },
   'tab-agy': {
     v: '2026-11-25-v1',

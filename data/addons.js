@@ -16,8 +16,8 @@ const ADDON_DB = {
     kind: '전투 · 프록 알림',
     quality: 'spell',
     icon: 'spell_arcane_arcane04',
-    rows: [['다운로드: ~5.88만+ (CurseForge)', '인기도: 와우 포에버 특화 인기'], ['지원: 1.60.1 네이티브', '조작: 중앙 핸들 드래그·휠']],
-    desc: '와우 포에버 전용 직업 프록(화살 탄막, 신비한 정신 집중 등)을 별도 쿨다운 매니저 없이 기본 UI 감성으로 즉시 표시합니다.',
+    rows: [['다운로드: ~5.88만+ (CurseForge)', '인기도: 와우 포에버 특화 인기'], ['기능: 93종 사운드 · TTS · 최대중첩', '조작: 중앙 핸들 드래그·휠']],
+    desc: '와우 포에버 전용 직업 프록(화살 탄막, 신비한 정신 집중 등)을 별도 쿨다운 매니저 없이 표시하며 93종 분류 사운드와 TTS 음성 알림을 지원합니다.',
     note: '⚡ 비전 마법사의 화살 탄막/정신 집중 타이밍 포착 및 휠 크기 조절 핵심 애드온'
   },
   'addon:ForeverCombatText': {
@@ -26,9 +26,9 @@ const ADDON_DB = {
     kind: '전투 · 피해 텍스트',
     quality: 'spell',
     icon: 'spell_fire_fireball02',
-    rows: [['다운로드: CurseForge 호스팅 (신규)', '인기도: 와우 포에버 전용'], ['특징: 이름표 학파 색상 · Questie 제목', '유형: 경량 전투 텍스트']],
-    desc: '와우 포에버 클라이언트용 경량 전투 텍스트로, 적 이름표 위 학파별 피해 수치와 아군 NPC 이름표 Questie 퀘스트 제목(선택형)을 지원합니다.',
-    note: '✨ 비전·화염·냉기 주문 학파 색 구분에 최적화 (Questie NPC 제목은 기본 꺼짐)'
+    rows: [['다운로드: CurseForge 호스팅 (신규)', '인기도: 와우 포에버 전용'], ['기능: 학파 색 · 치명타 색 · 파티 시 끄기', '유형: 경량 전투 텍스트']],
+    desc: '적 이름표 위 학파별 피해 수치, 치명타 커스텀 색상, 파티/공격대 진입 시 자동 끄기(블리자드 기본 폴백), 선택형 Questie NPC 제목을 지원합니다.',
+    note: '✨ 비전·화염·냉기 주문 학파 색 구분에 최적화 (Questie NPC 제목·파티 숨김은 기본 꺼짐)'
   },
   'addon:RangeDisplay': {
     title: 'RangeDisplay',
@@ -77,8 +77,8 @@ const ADDON_DB = {
     quality: 'uncommon',
     icon: 'inv_misc_map02',
     rows: [['다운로드: CurseForge 호스팅 (오픈소스)', '인기도: 포에버 지도 인기 애드온'], ['구성: OpenMap + NoDungeonMap', '명령어: /openmap']],
-    desc: '모든 대륙·지역·전장 지도를 끊김 없이 이어붙이고, 상단 검색창(Find a place)·미니맵 디테일·TomTom 연동 토글 및 드래그 탐색을 제공합니다.',
-    note: '🗺️ OpenMap_NoDungeonMap 패치로 FDJ와 연동 · 퀘스트 클릭 Taint 수정'
+    desc: '대륙·지역·전장 지도를 이어붙이고 상단 검색창(Find a place)·미니맵 디테일·TomTom 연동 토글·전투 중 지연 아이콘 처리를 제공합니다.',
+    note: '🗺️ OpenMap_NoDungeonMap 패치로 FDJ와 연동 · 전투 중 오류 및 검색창 위치 수정'
   },
   'addon:SquareMinimap': {
     title: 'Square Minimap by Foofi',
@@ -86,9 +86,9 @@ const ADDON_DB = {
     kind: 'UI · 사각 미니맵',
     quality: 'uncommon',
     icon: 'inv_misc_spyglass_02',
-    rows: [['다운로드: CurseForge 호스팅 (포에버 전용)', '인기도: 포에버 UI 커스텀'], ['상태: 단독 구성 (충돌 0)', '명령어: /sqm']],
+    rows: [['다운로드: CurseForge 호스팅 (포에버 전용)', '인기도: 포에버 UI 커스텀'], ['상태: 단독 구성 (FoofiSettings)', '명령어: /sqm']],
     desc: '와우 포에버의 원형 미니맵을 클래식 브론즈 프레임 사각 미니맵으로 변환하고 애드온 아이콘을 테두리에 정리해 줍니다.',
-    note: '✅ 기존 충돌 원인이던 Forever Minimap 제거 후 안정 동작 중'
+    note: '✅ 기존 충돌 원인이던 Forever Minimap 제거 후 FoofiSettings 기반으로 안정 동작 중'
   },
   'addon:TomTom': {
     title: 'TomTom',
@@ -136,8 +136,8 @@ const ADDON_DB = {
     kind: '성장 · 장비 BiS',
     quality: 'rare',
     icon: 'inv_chest_cloth_17',
-    rows: [['다운로드: ~95.6만+ (CurseForge)', '인기도: 포에버 레벨링 필수'], ['기능: 경매장 BoE 검색 · 상위 장비 · 무기 유형', '명령어: /bis']],
-    desc: '레벨·특성별 BiS 추천, Edit Mode 가중치, 간략 툴팁, 경매장 착귀 우클릭/위시리스트 검색, 상위 레벨 장비 상승치 및 공유 가중치를 지원합니다.',
+    rows: [['다운로드: ~95.6만+ (CurseForge)', '인기도: 포에버 레벨링 필수'], ['기능: 60세트 BiS · 경매장 검색 · 무기 유형', '명령어: /bis']],
+    desc: '레벨·특성별 BiS 추천, 60레벨 세트 단위(적중/세트효과) BiS, Edit Mode 가중치, 경매장 착귀 검색, 상위 장비 상승치 및 공유 가중치를 지원합니다.',
     note: '💡 경매장 창에서 BoE 아이템 우클릭으로 바로 시세 검색 가능'
   },
   'addon:CharExport': {
@@ -166,8 +166,8 @@ const ADDON_DB = {
     kind: '전문기술 · 수익 분석',
     quality: 'rare',
     icon: 'trade_engraving',
-    rows: [['다운로드: ~120만+ (CurseForge)', '인기도: 포에버 전문기술 종합 1순위'], ['기능: 모듈 토글 · 낚싯대 스왑 · 마추 판정', '명령어: /mc']],
-    desc: '1~300 전문기술 육성 가이드, 제작법별 손익, 마력 추출 vs 상점가 판정, 모듈별 On/Off, 원버튼 낚싯대↔무기 교체 단축키를 통합 제공합니다.',
+    rows: [['다운로드: ~120만+ (CurseForge)', '인기도: 포에버 전문기술 종합 1순위'], ['기능: 1~300 가이드 · 최저가 · 마추 시세', '명령어: /mc']],
+    desc: '1~300 육성 가이드(Cheapest right now), 전문기술·전문화·낚시 도우미, 다국어 경매장 검색, 마력 추출 재료 시세 및 낚싯대 교체를 통합 제공합니다.',
     note: '💡 툴팁의 Auctionator 1d 표시를 숨기려면 /mc → 설정 → 툴팁 → 경매장 가격 끄기'
   },
   'addon:Baganator': {
@@ -206,8 +206,8 @@ const ADDON_DB = {
     kind: '유틸 · 위상 전환',
     quality: 'uncommon',
     icon: 'spell_arcane_portaldalaran',
-    rows: [['다운로드: CurseForge 호스팅 (인기)', '인기도: 포에버/클래식 위상 필수'], ['명령어: /ls · /ls watch', '기능: 4분 자동 Host · 패널 위치 저장']],
-    desc: '위상 표시·자동 파티 전환, 전환 후 4분간 자동 Host 켜짐, Auto leave 토글, 응답 분류 및 시간당 Who.CAP 합류 제한 추적을 제공합니다.',
+    rows: [['다운로드: CurseForge 호스팅 (인기)', '인기도: 포에버/클래식 위상 필수'], ['명령어: /ls · /ls watch', '기능: 지역별 10회 Cap · 침낭 대기 · 정예 Host정지']],
+    desc: '위상 표시·전환, 포에버 지역별 10회 Who.CAP 추적, Cozy Sleeping Bag 4분 대기, 정예/보스전 기준 Host 일시정지 및 4분 자동 Host를 제공합니다.',
     note: '🌐 동일 샤드 예외·단일 위상 감지 및 전투/유령 중 초대 자동 거절 지원'
   },
   'addon:FindParty': {
