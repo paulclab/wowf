@@ -1,4 +1,4 @@
-/* WoW Forever Tooltip DB — Installed AddOns (28 entries) */
+/* WoW Forever Tooltip DB — Installed AddOns (29 entries) */
 const ADDON_DB = {
   'addon:Details!': {
     title: 'Details! Damage Meter',
@@ -249,6 +249,16 @@ const ADDON_DB = {
     rows: [['다운로드: ~1.08만+ (CurseForge)', '인기도: 포에버 전용 유틸'], ['기능: 커서 앵커 · ID 표시', '지원: 1.60.1 네이티브']],
     desc: '화면 우하단 구석에 고정된 게임 툴팁을 마우스 커서 주변에 띄워 시선 이동을 줄이고, 아이템·NPC·주문 ID 표시를 지원합니다.',
     note: '🖱️ 사냥·가방 정리 시 툴팁 가독성 최적화'
+  },
+  'addon:ShortTooltip': {
+    title: 'ShortTooltip (로컬 커스텀)',
+    en: 'Local Workspace Addon · Not on CurseForge',
+    kind: '로컬 커스텀 · 툴팁 축약',
+    quality: 'talent',
+    icon: 'inv_scroll_03',
+    rows: [['배포 상태: 로컬 전용 (미등록)', '지원: 1.60.1 네이티브'], ['명령어: /st · /st test', '단축키: Alt 원문 보기']],
+    desc: '아이템 툴팁의 착용 효과 문구를 제거하고 서술형 스탯을 주문력 +N, 주문치유 +N, 비전공격력 +N 등으로 줄바꿈해 축약 표시합니다.',
+    note: '🛠️ 마우스를 올린 상태에서 Alt 키를 누르면 즉시 원문으로 전환 (비교창 지원)'
   },
   'addon:BetterBlizzFrames': {
     title: 'BetterBlizzFrames',
