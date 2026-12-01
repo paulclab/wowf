@@ -1,7 +1,7 @@
 /* WoW Forever Character Progression — 3-Tree Talents, Spell Sim, Combo Presets & Update Badges */
 const IG_TALENT_TREES = {
   arcane: {
-    name: '비전 (Arcane)', pts: 27, icon: 'spell_arcane_blast', bg: 'bg-arcane',
+    name: '비전 (Arcane)', pts: 29, icon: 'spell_arcane_blast', bg: 'bg-arcane',
     arrows: [
       { r1: 2, c1: 3, r2: 4, c2: 3 },  // 신비한 정신 집중 -> 신비한 명상
       { r1: 3, c1: 4, r2: 4, c2: 4 },  // 비전 작렬 -> 비전 격노
@@ -58,7 +58,7 @@ const IG_TALENT_TREES = {
       { r:5, c:3, base:5, cur:5, max:5, key:'신비한 정신', icon:'spell_shadow_charm', en:'Arcane Mind',
         steps:['지능 +2% · 비전 치명피해 +20%','+4% · +40%','+6% · +60%','+8% · +80%','+10% · +100%'],
         fmt: r => `총 지능이 ${r*2}% 증가하고, 비전 주문의 치명타 피해 보너스가 ${r*20}% 증가(치명 배율 ${150 + r*10}%)합니다.` },
-      { r:6, c:3, base:0, cur:0, max:3, key:'신비한 불안정성', icon:'spell_shadow_teleport', en:'Arcane Instability',
+      { r:6, c:3, base:2, cur:2, max:3, key:'신비한 불안정성', icon:'spell_shadow_teleport', en:'Arcane Instability',
         steps:['피해 +1% · 치명 +1%','+2% · +2%','+3% · +3%'],
         fmt: r => `모든 주문의 공격력이 ${r}% 증가하고 모든 주문의 극대화 적중률이 ${r}% 증가합니다.` },
       { r:7, c:2, base:0, cur:0, max:1, key:'신비의 마법 강화', icon:'spell_nature_lightning', en:'Arcane Power',
@@ -199,28 +199,28 @@ const IG_TALENT_TREES = {
 const SIM_SPELLS = {
   aw: {
     id: 'aw', short: '비격2', name: '비전 격노(2 레벨)', wowKey: '비전 격노', icon: 'ability_mage_arcanebarrage',
-    mana: 220, cast: 3.5, baseDmg: 487.5, coeff: 1.0, school: 'arcane',
-    note: 'Lv.37 2레벨 (WOWF.IO 기본 187 + 비전 161 + 마나5% 139.5 = ~488 · 마나 220 · 치명 200%!)'
+    mana: 220, cast: 3.5, baseDmg: 501.2, coeff: 1.02, school: 'arcane',
+    note: 'Lv.39 2레벨 (기본 187 + 비전 159 + 마나5% 145.4 × 불안정 1.02 = ~501! 노버프 500 돌파 🔥)'
   },
   ab: {
     id: 'ab', short: '비작2', name: '비전 작렬(2 레벨)', wowKey: '비전 작렬', icon: 'spell_arcane_blast',
-    mana: 92, cast: 1.5, baseDmg: 153.5, coeff: 0.4286, school: 'arcane', stacksAB: true,
-    note: '2레벨 (비전 +161 반영 ~154) · 기본 마나 15%(~92) · 중첩당 지능 12%(+18.2 SP) 전 학파 적용'
+    mana: 92, cast: 1.5, baseDmg: 155.7, coeff: 0.4372, school: 'arcane', stacksAB: true,
+    note: '2레벨 (비전 +159 · 불안정 2% 반영 ~156) · 기본 마나 15%(~92) · 중첩당 지능 12%(+18.8 SP) 전 학파 적용'
   },
   am: {
     id: 'am', short: '신화4', name: '신비한 화살(4 레벨)', wowKey: '신비한 화살(4 레벨)', icon: 'spell_nature_starfall',
-    mana: 320, cast: 5.0, baseDmg: 576.0, coeff: 1.0, school: 'arcane', isMissiles: true,
-    note: 'Lv.37 4레벨 총 576 (발당 ~115.2 × 5) · 화살 탄막 프록 시 2.5초 & 마나 0 (230.4 DPS!)'
+    mana: 320, cast: 5.0, baseDmg: 585.5, coeff: 1.02, school: 'arcane', isMissiles: true,
+    note: 'Lv.39 4레벨 총 585 (발당 ~117.1 × 5) · 화살 탄막 프록 시 2.5초 & 마나 0 (234.2 DPS!)'
   },
   fb1: {
     id: 'fb1', short: '얼화1', name: '얼음 화살(1 레벨)', wowKey: '얼음 화살(1 레벨)', icon: 'spell_frost_frostshock',
-    mana: 25, cast: 1.5, baseDmg: 59.8, coeff: 0.33, school: 'frost',
-    note: '마나 25 · 1.5초 감속(-40%, 5초) · 일반+121 및 비작 전학파 버프(+18.2/중) 적용!'
+    mana: 25, cast: 1.5, baseDmg: 63.4, coeff: 0.3366, school: 'frost',
+    note: '마나 25 · 1.5초 감속(-40%, 5초) · 일반+128 및 비작 전학파 버프(+18.8/중) 적용!'
   },
   fbl: {
-    id: 'fbl', short: '화작4', name: '화염 작렬(4 레벨)', wowKey: '화염 작렬', icon: 'spell_fire_fireball',
-    mana: 165, cast: 1.5, baseDmg: 214.9, coeff: 0.4286, school: 'fire',
-    note: '4레벨 (마나 165 · 기본 148~178 + 일반 121 = ~215) · 즉시(On-GCD 1.5초) · 8초 쿨'
+    id: 'fbl', short: '화작5', name: '화염 작렬(5 레벨)', wowKey: '화염 작렬', icon: 'spell_fire_fireball',
+    mana: 220, cast: 1.5, baseDmg: 307.9, coeff: 0.4372, school: 'fire',
+    note: '5레벨 신규 ✅ (마나 220 · 기본 226~268 + 일반 128 × 1.02 = ~308!) · 즉시(On-GCD 1.5초) · 8초 쿨'
   },
   wd: {
     id: 'wd', short: '법봉', name: '땅거미 마법봉', wowKey: '땅거미 마법봉', icon: 'inv_wand_07',
@@ -232,54 +232,54 @@ const SIM_SPELLS = {
 const DEFAULT_COMBOS = [
   {
     id: 'c_aw', label: '① 비격 선공',
-    tipTitle: '① 비전 격노(2) 선공 + 화작(4) 마무리 (필드 정석 ⭐)',
-    tipBody: '풀링 전 3.5초 선타로 <strong>~488</strong>(기본 187 + 비전 161 + 마나5% 140)을 꽂고, 비전 작렬(2레벨) → 신비한 화살(4레벨) → <strong>화염 작렬(4레벨, 비작 1중첩 반영!)</strong>로 마무리해 <strong>단일 1,458</strong>! 탄막 시 <strong>9.0초 (162.0 DPS)</strong>.',
+    tipTitle: '① 비전 격노(2) 선공 + 화작(5) 마무리 (필드 정석 ⭐)',
+    tipBody: '풀링 전 3.5초 선타로 <strong>~501</strong>(노버프 500 돌파!)을 꽂고, 비전 작렬(2레벨) → 신비한 화살(4레벨) → <strong>화염 작렬(5레벨, 비작 1중첩 ~316!)</strong>로 마무리해 <strong>단일 1,578</strong>! 탄막 시 <strong>9.0초 (175.3 DPS)</strong>.',
     seq: ['aw', 'ab', 'am', 'fbl'], barrage: false, clearcast: false, startStack: 0
   },
   {
     id: 'c_ab', label: '② 비작2 선공',
-    tipTitle: '② 비전 작렬(2) 2연타 + 화작(4) 마무리 (던전 · 속공)',
-    tipBody: '탱커 풀링/빠른 몹에 적합합니다. 비작(2레벨) 2중첩(+36.5 SP!) 후 신비한 화살(4레벨 612) + <strong>화염 작렬(4레벨, 2중첩 ~231!)</strong>로 즉각 마무리! <strong>누적 1,158 · 탄막 7.0초 (165.4 DPS)</strong>.',
+    tipTitle: '② 비전 작렬(2) 2연타 + 화작(5) 마무리 (던전 · 속공)',
+    tipBody: '탱커 풀링/빠른 몹에 적합합니다. 비작(2레벨) 2중첩(+37.7 SP!) 후 신비한 화살(4레벨 624) + <strong>화염 작렬(5레벨, 2중첩 ~324!)</strong>로 즉각 마무리! <strong>누적 1,268 · 탄막 7.0초 (181.1 DPS)</strong>.',
     seq: ['ab', 'ab', 'am', 'fbl'], barrage: false, clearcast: false, startStack: 0
   },
   {
     id: 'c_fb1', label: '③ 얼화1 카이팅',
-    tipTitle: '③ 얼음 화살(1) 선감속 + 화작(4) 마무리',
-    tipBody: '1레벨(1.5초·25마나)로 5초간 -40% 감속 후 비전 작렬(2레벨) 2타 → 신비한 화살(4레벨) → <strong>화염 작렬(4레벨, 2중첩 ~231)</strong> 마무리. <strong>누적 1,218 (탄막 8.5초 · 143.2 DPS)</strong>.',
+    tipTitle: '③ 얼음 화살(1) 선감속 + 화작(5) 마무리',
+    tipBody: '1레벨(1.5초·25마나)로 5초간 -40% 감속 후 비전 작렬(2레벨) 2타 → 신비한 화살(4레벨) → <strong>화염 작렬(5레벨, 2중첩 ~324)</strong> 마무리. <strong>누적 1,331 (탄막 8.5초 · 156.6 DPS)</strong>.',
     seq: ['fb1', 'ab', 'ab', 'am', 'fbl'], barrage: false, clearcast: false, startStack: 0
   },
   {
     id: 'c_boss', label: '④ 보스 폭딜',
-    tipTitle: '④ 던전 보스 프록 폭발 + 화작(4) 마무리',
-    tipBody: '비작(2레벨) 2중첩(+36.5 SP) 후 화살 탄막(2.5초 신화 612) → 2중첩 비전 격노(2레벨 <strong>524</strong>!) → 2중첩 <strong>화염 작렬(4레벨 ~231)</strong>까지 연계해 <strong>누적 1,682 (10.5초 · 160.2 DPS)</strong> 폭딜!',
+    tipTitle: '④ 던전 보스 프록 폭발 + 화작(5) 마무리',
+    tipBody: '비작(2레벨) 2중첩(+37.7 SP) 후 화살 탄막(2.5초 신화 624) → 2중첩 비전 격노(2레벨 <strong>540</strong>!) → 2중첩 <strong>화염 작렬(5레벨 ~324)</strong>까지 연계해 <strong>누적 1,808 (10.5초 · 172.2 DPS)</strong> 폭딜!',
     seq: ['ab', 'ab', 'am', 'aw', 'fbl'], barrage: true, clearcast: false, startStack: 0
   }
 ];
 
 const RECENTLY_UPDATED_TABS = {
   'tab-talent': {
-    v: '2026-11-30-v2',
-    text: '11/30 02:25 Lv.37 (27/0/1 · 신비한 정신 5/5 마스터! 치명 200%) 실측 반영 — 노버프 837/2,790 · 풀버프 1,637/3,180 · 일반 SP 121(75%!) · 비전 161'
+    v: '2026-12-02-v1',
+    text: '12/02 01:24 Lv.39 (29/0/1 · 신비한 불안정성 2/3!) 실측 반영 — 노버프 968/2,907 · 치명 7.60%(버프 8.08%) · 일반 SP 128(80.5% 돌파!) · 비전 159'
   },
   'tab-gear': {
-    v: '2026-11-30-v2',
-    text: '11/30 02:25 망토(마법의 순찰자 망토 +11) & 반지2(뱀고리 지5/주6) 2부위 교체! 일반 SP 121(75.2%) 달성 & 반지 비교 교정'
+    v: '2026-12-02-v1',
+    text: '12/02 01:24 손목 [반란의 소매장식](체+7·모든 주문+7·방24·체3 마부) 교체! 일반 SP 128(전체의 80.5%!) 달성 & 손목 비교 교정'
   },
   'tab-skills': {
-    v: '2026-11-30-v1',
-    text: '11/30 Lv.37 눈보라(3 레벨) 습득 · 일반 121 / 비전 161 / 지능 152 / 치명배율 200% 시뮬 전면 동기화 (비격2 ~488 · 보스 1,682)'
+    v: '2026-12-02-v1',
+    text: '12/02 Lv.39 화염 작렬(5 레벨 ~308!) · 신비한 폭발(4 레벨 ~171!) 습득 반영 · 비전 격노 ~501 노버프 500 돌파 & 보스 콤보 1,808 동기화'
   },
   'tab-prof': {
-    v: '2026-12-01-v1',
-    text: '12/01 무두질 20종(가죽 6·통가죽 5·포에버 신규 5·특수 비늘 4) 11/20~11/30 경매가 그래프 & 툴팁 추가'
+    v: '2026-12-02-v1',
+    text: '12/02 무두질 225/225 상한 계속 도달 경보 🚨 (대가 300 승급 4.5G 최우선!) + 12/01 무두질 20종 경매가 그래프 반영'
   },
   'tab-quests': {
     v: '2026-11-30-v2',
     text: '11/30 가라앉은 도시 3퀘 완료 ✅ · 가시덩굴 우리 [윌릭스] 호위(뱀고리) 완료 ✅ · 다음: 붉은십자군 수도원 ⭐ & 가시덩굴 우리 2퀘'
   },
   'tab-rules': {
-    v: '2026-11-30-v1',
-    text: '11/30 경험치 계산기 Lv.37(회색 Lv.29 이하 · 동렙 230 XP) 및 5SR 전투 MP5 97.5 최신화'
+    v: '2026-12-02-v1',
+    text: '12/02 경험치 계산기 Lv.39(회색 Lv.31 이하 · 동렙 240 XP) 및 5SR 전투 MP5 99.4 최신화'
   },
   'tab-zones': {
     v: '2026-11-30-v1',
