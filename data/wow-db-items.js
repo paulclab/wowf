@@ -3675,5 +3675,125 @@ const WOW_DB_ITEMS = {
     source: '동부왕국 > 티리스팔 숲 붉은십자군 무기고(/way 84.8 32.9) [헤로드] 드랍',
     enchantable: '반지 마부 불가'
   },
-  'Band of Crimson Light': { alias: '붉은 빛의 고리' }
+  'Band of Crimson Light': { alias: '붉은 빛의 고리' },
+  '손상된 가죽 조각': {
+    en: 'Ruined Leather Scraps', kind: '무두질 기초 재료 · 시세 50c', quality: 'common', icon: 'inv_misc_leatherscrap_01',
+    rows: [['현재 시세 (11/30 15:39)', '50c'], ['활용', '가죽세공 3:1로 얇은 가죽 변환']],
+    note: 'Lv.1~10 야수 무두질 / 3장 모아 얇은 가죽 제작 가능',
+    bind: '비귀속 (거래·경매 가능)',
+    source: 'Lv.1~12 야수 무두질 / 경매장 (ID: 2934)',
+    ahPrice: '50c (11/30 15:39 실측)'
+  },
+  '얇은 가죽': {
+    en: 'Light Leather', kind: '무두질 초급 가죽 · 시세 1.3s', quality: 'common', icon: 'inv_misc_leatherscrap_03',
+    rows: [['현재 시세 (11/30 15:39)', '1.3s'], ['활용', '초급 직물 상자(20) · 야영지 물품']],
+    note: 'Lv.5~20 야수 무두질 기본 재료',
+    bind: '비귀속 (거래·경매 가능)',
+    source: 'Lv.5~20 야수 무두질 / 경매장 (ID: 2318)',
+    ahPrice: '1.3s (11/30 15:39 실측)'
+  },
+  '얇은 통가죽': {
+    en: 'Light Hide', kind: '무두질 초급 통가죽 · 시세 2s', quality: 'common', icon: 'inv_misc_pelt_wolf_ruin_02',
+    rows: [['현재 시세 (11/30 15:39)', '2s'], ['활용', '소금 가공 시 경화된 얇은 가죽']],
+    note: '저레벨 야수 무두질 시 희귀 확률 드랍',
+    bind: '비귀속 (거래·경매 가능)',
+    source: 'Lv.10~20 야수 무두질 / 경매장 (ID: 783)',
+    ahPrice: '2s (11/30 15:39 실측)'
+  },
+  '일반 통가죽': {
+    en: 'Medium Hide', kind: '무두질 중급 통가죽 · 시세 3s', quality: 'common', icon: 'inv_misc_pelt_boar_ruin_02',
+    rows: [['현재 시세 (11/30 15:39)', '3s'], ['활용', '경화된 일반 가죽(수습 원단 상자)']],
+    note: '소금 1개와 조합해 경화된 일반 가죽으로 가공 가능',
+    bind: '비귀속 (거래·경매 가능)',
+    source: 'Lv.18~30 야수 무두질 / 경매장 (ID: 4232)',
+    ahPrice: '3s (11/30 15:39 실측)'
+  },
+  '질긴 통가죽': {
+    en: 'Heavy Hide', kind: '무두질 중상급 통가죽 · 시세 28.3s', quality: 'common', icon: 'inv_misc_pelt_wolf_ruin_03',
+    rows: [['현재 시세 (11/30 15:39)', '28.3s'], ['활용', '경화된 질긴 가죽(전문 원단 상자)']],
+    note: '가시덤불·아라시 Lv.30~40 야수 무두질 고수익 품목',
+    bind: '비귀속 (거래·경매 가능)',
+    source: 'Lv.30~40 야수 무두질 / 경매장 (ID: 4235)',
+    ahPrice: '28.3s (11/30 15:39 실측)'
+  },
+  '두꺼운 통가죽': {
+    en: 'Thick Hide', kind: '무두질 상급 통가죽 · 시세 4.9s', quality: 'common', icon: 'inv_misc_pelt_bear_ruin_01',
+    rows: [['현재 시세 (11/30 15:39)', '4.9s'], ['활용', '경화된 두꺼운 가죽(대가 원단 상자)']],
+    note: 'Lv.41~50 야수 무두질 (대가 승급 후 수급 가능)',
+    bind: '비귀속 (거래·경매 가능)',
+    source: 'Lv.41~50 야수 무두질 / 경매장 (ID: 8169)',
+    ahPrice: '4.9s (11/30 15:39 실측)'
+  },
+  '거친 통가죽': {
+    en: 'Rugged Hide', kind: '무두질 만렙 통가죽 · 시세 5.2s', quality: 'common', icon: 'inv_misc_pelt_bear_ruin_02',
+    rows: [['현재 시세 (11/30 15:39)', '5.2s'], ['활용', '경화된 튼튼한 가죽']],
+    note: 'Lv.51~60 야수 무두질 통가죽',
+    bind: '비귀속 (거래·경매 가능)',
+    source: 'Lv.51~60 야수 무두질 / 경매장 (ID: 8171)',
+    ahPrice: '5.2s (11/30 15:39 실측)'
+  },
+  '온전한 생가죽': {
+    en: 'Pristine Hide', kind: '포에버 무두질 재료 · 시세 2.4s', quality: 'common', icon: 'inv_misc_pelt_wolf_02',
+    rows: [['현재 시세 (11/30 15:39)', '2.4s'], ['활용', '포에버 신규 가죽세공/장비 제작']],
+    note: '와우 포에버 야수 무두질 시 추가 드랍되는 포에버 고유 생가죽',
+    bind: '비귀속 (거래·경매 가능)',
+    source: '아제로스 전역 야수 무두질 / 경매장 (ID: 249428)',
+    ahPrice: '2.4s (11/30 15:39 실측)'
+  },
+  '온전한 비늘': {
+    en: 'Pristine Scale', kind: '포에버 무두질 비늘 · 시세 10.4s', quality: 'common', icon: 'inv_misc_monsterscales_15',
+    rows: [['현재 시세 (11/30 15:39)', '10.4s'], ['활용', '신비한 튼튼한 방어구 키트(1) · 비늘 도안']],
+    note: '⭐ Lv.50 종결 방어구 키트 및 포에버 비늘 장비 핵심 재료',
+    bind: '비귀속 (거래·경매 가능)',
+    source: '파충류·용족·악어 무두질 / 경매장 (ID: 249429)',
+    ahPrice: '10.4s (11/30 15:39 실측)'
+  },
+  '지옥 가죽': {
+    en: 'Fel Leather', kind: '포에버 후반 무두질 · 시세 8.5s', quality: 'uncommon', icon: 'inv_misc_leatherscrap_08',
+    rows: [['현재 시세 (11/30 15:39)', '8.5s'], ['활용', '만렙·하이잘 포에버 신규 제작품']],
+    note: '와우 포에버 악마 오염 야수·만렙 구간 무두질 재료',
+    bind: '비귀속 (거래·경매 가능)',
+    source: '후반 오염 야수 무두질 / 경매장 (ID: 248825)',
+    ahPrice: '8.5s (11/30 15:39 실측)'
+  },
+  '지옥 통가죽': {
+    en: 'Fel Hide', kind: '포에버 핵심 고급 통가죽 · 시세 2.3G', quality: 'uncommon', icon: 'inv_misc_pelt_04',
+    rows: [['현재 시세 (11/30 15:39)', '2.3G (고가 수익원!)'], ['활용', '신비한 튼튼한 방어구 키트(1) · 만렙 장비']],
+    note: '💰 고가 수익원 — 무두 300 달성 후 오염 야수(악령숲/역병/하이잘)에서 파밍!',
+    bind: '비귀속 (거래·경매 가능)',
+    source: '악령숲·역병지대·하이잘 오염 야수 무두질 / 경매장 (ID: 248824)',
+    ahPrice: '2.3G (11/30 15:39 실측)'
+  },
+  '거북 등딱지': {
+    en: 'Turtle Scale', kind: '특수 무두질 비늘 · 시세 9s', quality: 'common', icon: 'inv_misc_monsterscales_02',
+    rows: [['현재 시세 (11/30 15:39)', '9s'], ['활용', '거북 껍질 세트 · 가죽세공 숙련']],
+    note: '타나리스·동부 내륙지·먼지진흙 거북이 무두질 (숙련 200+ 추천)',
+    bind: '비귀속 (거래·경매 가능)',
+    source: '거북이류 야수 무두질 / 경매장 (ID: 8167)',
+    ahPrice: '9s (11/30 15:39 실측)'
+  },
+  '전갈 딱지': {
+    en: 'Scorpid Scale', kind: '특수 무두질 비늘 · 시세 18.1s', quality: 'common', icon: 'inv_misc_monsterscales_03',
+    rows: [['현재 시세 (11/30 15:39)', '18.1s'], ['활용', '포에버 온전한 전갈 세트 · 고급 가죽 도안']],
+    note: '타나리스·실리더스·소금 평원 전갈 무두질 (안정적 고가)',
+    bind: '비귀속 (거래·경매 가능)',
+    source: '전갈류 야수 무두질 / 경매장 (ID: 8154)',
+    ahPrice: '18.1s (11/30 15:39 실측)'
+  },
+  '데빌사우루스 가죽': {
+    en: 'Devilsaur Leather', kind: '운고로 희귀 무두질 · 시세 1.5G', quality: 'uncommon', icon: 'inv_misc_leatherscrap_06',
+    rows: [['현재 시세 (11/30 15:39)', '1.5G (▼/▲ 급등!)'], ['활용', '데빌사우루스 장갑·다리보호구 (밀리 BiS)']],
+    note: '💰 운고로 분화구 정예 데빌사우루스(Lv.54~55 · 무두 275+) 전용 파밍',
+    bind: '비귀속 (거래·경매 가능)',
+    source: '칼림도어 > 운고로 분화구 데빌사우루스 무두질 / 경매장 (ID: 15417)',
+    ahPrice: '1.5G (11/30 15:39 실측)'
+  },
+  '검은용 비늘': {
+    en: 'Black Dragonscale', kind: '만렙 용족 무두질 · 시세 1.1G', quality: 'uncommon', icon: 'inv_misc_monsterscales_07',
+    rows: [['현재 시세 (11/30 15:39)', '1.1G'], ['활용', '검은용비늘 3셋 · 화염 저항 세팅']],
+    note: '불타는 평원·검은바위 첨탑 검은용족 무두질 (무두 290~300+)',
+    bind: '비귀속 (거래·경매 가능)',
+    source: '불타는 평원·검은바위 첨탑 검은용족 무두질 / 경매장 (ID: 15416)',
+    ahPrice: '1.1G (11/30 15:39 실측)'
+  }
 };
