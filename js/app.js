@@ -2342,6 +2342,7 @@ function renderMatPriceCharts() {
   renderPriceChartsInto('tailoringPriceChartGrid', TAILORING_PRICE_HISTORY);
   if (typeof SKINNING_PRICE_HISTORY !== 'undefined') renderPriceChartsInto('skinningPriceChartGrid', SKINNING_PRICE_HISTORY);
   if (typeof FAVOR_MAT_PRICE_HISTORY !== 'undefined') renderPriceChartsInto('favorMatPriceChartGrid', FAVOR_MAT_PRICE_HISTORY);
+  if (typeof CONSUMABLE_PRICE_HISTORY !== 'undefined') renderPriceChartsInto('consumablePriceChartGrid', CONSUMABLE_PRICE_HISTORY);
 }
 
 /* ===== DISMISSIBLE INSTANCE Q&A / MEMO TOGGLES (v4.1) ===== */
