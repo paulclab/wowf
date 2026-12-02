@@ -1639,6 +1639,7 @@ function renderSingleSpellTable() {
   const stAm = ROW_AB_STACKS.am || 0;
   const stAmb = ROW_AB_STACKS.amb || 0;
   const stFbl = ROW_AB_STACKS.fbl || 0;
+  const stFfb = ROW_AB_STACKS.ffb || 0;
   const stAe = ROW_AB_STACKS.ae || 0;
   const stFb1 = ROW_AB_STACKS.fb1 || 0;
 
@@ -1648,6 +1649,7 @@ function renderSingleSpellTable() {
   const amDmg = 775.6 + (env.oil + stAm * env.abStepSp) * 1.03;
   const ambDmg = 775.6 + (env.oil + stAmb * env.abStepSp) * 1.03;
   const fblDmg = Math.round(311.0 + (env.oil + stFbl * env.abStepSp) * 0.4415);
+  const ffbDmg = Math.round(243.8 + (env.oil + stFfb * env.abStepSp) * 0.8827);
   const aeDmg = Math.round(174.1 + (env.oil + stAe * env.abStepSp) * 0.1472);
   const fb1Dmg = Math.round(64.0 + (env.oil + stFb1 * env.abStepSp) * 0.3399);
 
@@ -1710,11 +1712,19 @@ function renderSingleSpellTable() {
       dps: `${(aeDmg / (1.5 / env.haste)).toFixed(1)} DPS (단일)`
     },
     {
+      name: `<code>냉기화염 화살</code> <em>(1 레벨 · 35m 신규 ✅)</em> ${mkToggle('ffb')}`,
+      mana: '205',
+      time: (3.0 / env.haste).toFixed(2) + '초',
+      coeff: '<span class="coeff-pill gen-only">85.7%</span> <em style="font-size:11px;">냉기·화염 이중 학파</em>',
+      dmg: `<strong>~${ffbDmg}</strong>` + (stFfb > 0 ? ` <em>(+${Math.round(stFfb * env.abStepSp * 0.8827)})</em>` : ' <em>(즉발+9초 DoT · 40% 감속)</em>'),
+      dps: `${(ffbDmg / (3.0 / env.haste)).toFixed(1)} DPS`
+    },
+    {
       name: `<code>얼음 화살(1 레벨)</code> <em>(5초 감속 -40%)</em> ${mkToggle('fb1')}`,
       mana: '<strong>25</strong>',
       time: (1.5 / env.haste).toFixed(2) + '초',
       coeff: '<span class="coeff-pill gen-only">~33%</span> <em style="font-size:11px;">일반+비작 버프 적용 ✅</em>',
-      dmg: `<strong>~${fb1Dmg}</strong>` + (stFb1 > 0 ? ` <em>(+${Math.round(stFb1 * env.abStepSp * 0.33)})</em>` : ' <em>(초저마나 카이팅 유틸)</em>'),
+      dmg: `<strong>~${fb1Dmg}</strong>` + (stFb1 > 0 ? ` <em>(+${Math.round(stFb1 * env.abStepSp * 0.3399)})</em>` : ' <em>(초저마나 카이팅 유틸)</em>'),
       dps: `${(fb1Dmg / (1.5 / env.haste)).toFixed(1)} DPS`
     }
   ];
@@ -2079,7 +2089,7 @@ function renderXpRulesSim() {
 
 
 /* ===== UPGRADE v3.0: CHARACTER STAT LAB, PER-ROW AB STACK TOGGLE & SPELL COEFFICIENTS ===== */
-const ROW_AB_STACKS = { ab: 0, aw: 0, am: 0, amb: 0, fbl: 0, ae: 0, fb1: 0 };
+const ROW_AB_STACKS = { ab: 0, aw: 0, am: 0, amb: 0, fbl: 0, ffb: 0, ae: 0, fb1: 0 };
 
 function cycleRowAbStack(rowKey) {
   ROW_AB_STACKS[rowKey] = ((ROW_AB_STACKS[rowKey] || 0) + 1) % 5; // 0 -> 1 -> 2 -> 3 -> 4 -> 0

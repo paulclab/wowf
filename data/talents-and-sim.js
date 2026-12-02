@@ -222,6 +222,11 @@ const SIM_SPELLS = {
     mana: 220, cast: 1.5, baseDmg: 311.0, coeff: 0.4415, school: 'fire',
     note: '5레벨 (마나 220 · 기본 226~268 + 일반 128 × 1.03 = ~311!) · 즉시(On-GCD 1.5초) · 8초 쿨'
   },
+  ffb: {
+    id: 'ffb', short: '냉화1', name: '냉기화염 화살(1 레벨)', wowKey: '냉기화염 화살', icon: 'ability_mage_frostfirebolt',
+    mana: 205, cast: 3.0, baseDmg: 243.8, coeff: 0.8827, school: 'frostfire',
+    note: 'Lv.40 신규 ✅ (마나 205 · 3초 · 35m · 즉발 92~108 + 9초 DoT 27 + 일반 128 × 85.7% × 1.03 = ~244 · 40% 감속)'
+  },
   wd: {
     id: 'wd', short: '법봉', name: '황천의 마법봉', wowKey: '황천의 마법봉', icon: 'inv_wand_07',
     mana: 0, cast: 1.5, baseDmg: 70.0, coeff: 0, school: 'wand',
@@ -266,8 +271,8 @@ const RECENTLY_UPDATED_TABS = {
     text: '12/02 23:08 3부위 대격변 교체! [혈기가시 지팡이](+46·체12) · [황천의 마법봉](46.7 DPS) · [마술사의 흙점쟁이 바지] (키트 추가 추천!)'
   },
   'tab-skills': {
-    v: '2026-12-02-v3',
-    text: '12/02 Lv.40 신비한 화살(5 레벨 ~776!) · 비전 작렬(3 레벨) · 냉기화염 화살(1 레벨) 습득! 보스 콤보 2,066 돌파 & 2번 매크로 교체 필수'
+    v: '2026-12-03-v1',
+    text: '12/03 스킬 탭 전면 개편 — Lv.40 신화5·비작3·냉기화염 화살 시뮬 확장 · 전체 스킬북 현황(마나 비취 미습득 체크!) · Lv.41~60 로드맵 반영'
   },
   'tab-prof': {
     v: '2026-12-02-v2',
