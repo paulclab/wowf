@@ -2279,31 +2279,37 @@ function formatChartSilver(val, compact) {
 function renderPriceChartsInto(mountId, historyArr) {
   const mount = document.getElementById(mountId);
   if (!mount) return;
-  const W = 284, H = 118, padL = 44, padR = 16, padT = 20, padB = 24;
+  const W = 296, H = 128, padL = 44, padR = 14, padT = 22, padB = 22;
   const plotW = W - padL - padR, plotH = H - padT - padB;
+
+  const estMonoW = (txt) => Math.max(16, String(txt).length * 7.0 + 4);
+  const boxesOverlap = (a, b, padX = 0, padY = 0) =>
+    a.l < b.r + padX && a.r + padX > b.l && a.t < b.b + padY && a.b + padY > b.t;
 
   mount.innerHTML = historyArr.map(m => {
     const pts = m.points;
+    const n = pts.length;
     const vals = pts.map(p => p.v);
-    const cur = vals[vals.length - 1];
-    const prev = vals.length > 1 ? vals[vals.length - 2] : cur;
+    const cur = vals[n - 1];
+    const prev = n > 1 ? vals[n - 2] : cur;
     const diff = cur - prev;
     const pct = prev > 0 ? (diff / prev) * 100 : 0;
     const dCls = diff < -0.005 ? 'down' : (diff > 0.005 ? 'up' : 'flat');
-    const dTxt = pts.length === 1 ? '11/22 기준' : (Math.abs(diff) < 0.005 ? '보합' : `${diff > 0 ? '▲' : '▼'}${Math.abs(pct).toFixed(0)}%`);
+    const dTxt = n === 1 ? '11/22 기준' : (Math.abs(diff) < 0.005 ? '보합' : `${diff > 0 ? '▲' : '▼'}${Math.abs(pct).toFixed(0)}%`);
 
     let minV = Math.min(...vals), maxV = Math.max(...vals);
     if (maxV - minV < 0.2) { minV = Math.max(0, minV - 0.5); maxV = maxV + 0.5; }
     else {
-      const margin = (maxV - minV) * 0.24;
+      const margin = (maxV - minV) * 0.28;
       minV = Math.max(0, minV - margin);
       maxV = maxV + margin;
     }
 
+    const dotR = n >= 10 ? 3.2 : (n >= 7 ? 3.6 : 4.2);
     const coords = pts.map((p, i) => {
-      const x = pts.length === 1 ? padL + plotW / 2 : padL + (i / (pts.length - 1)) * plotW;
+      const x = n === 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
       const y = padT + plotH - ((p.v - minV) / (maxV - minV)) * plotH;
-      return { x, y, d: p.d, v: p.v };
+      return { x, y, d: p.d, v: p.v, idx: i };
     });
 
     const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
@@ -2313,13 +2319,117 @@ function renderPriceChartsInto(mountId, historyArr) {
       return `<line class="pchart-gridline" x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}"/><text class="pchart-axis-lbl" x="${padL - 5}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end">${formatChartSilver(val, true)}</text>`;
     }).join('');
 
-    const dotsAndLabels = coords.map((c, idx) => {
-      const anchor = pts.length === 1 ? 'middle' : (idx === 0 ? 'start' : (idx === coords.length - 1 ? 'end' : 'middle'));
-      const vFmt = formatChartSilver(c.v, c.v >= 100);
-      return `<circle class="pchart-dot" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.2" fill="${m.color}"><title>${m.name} (${c.d}): ${formatChartSilver(c.v, false)}</title></circle>` +
-        `<text class="pchart-val-lbl" x="${c.x.toFixed(1)}" y="${(c.y - 8).toFixed(1)}" text-anchor="${anchor}">${vFmt}</text>` +
-        `<text class="pchart-axis-lbl" x="${c.x.toFixed(1)}" y="${H - 5}" text-anchor="${anchor}">${c.d}</text>`;
+    // 1. Sparse X-axis date labels (zero-overlap guarantee)
+    const xLabelIdxSet = new Set();
+    const placedXBoxes = [];
+    const getXBox = (idx) => {
+      const c = coords[idx];
+      const w = estMonoW(c.d);
+      const anchor = n === 1 ? 'middle' : (idx === 0 ? 'start' : (idx === n - 1 ? 'end' : 'middle'));
+      let l = anchor === 'start' ? c.x : (anchor === 'end' ? c.x - w : c.x - w / 2);
+      let r = l + w;
+      if (l < padL - 2) { r += (padL - 2 - l); l = padL - 2; }
+      if (r > W - 2) { l -= (r - (W - 2)); r = W - 2; }
+      return { l, r, t: H - 15, b: H - 2, anchor, x: anchor === 'start' ? l : (anchor === 'end' ? r : (l + r) / 2) };
+    };
+    const tryAddX = (idx) => {
+      if (idx < 0 || idx >= n || xLabelIdxSet.has(idx)) return false;
+      const box = getXBox(idx);
+      if (placedXBoxes.some(b => boxesOverlap(box, b, 10, 0))) return false;
+      xLabelIdxSet.add(idx);
+      placedXBoxes.push(box);
+      return true;
+    };
+    if (n === 1) {
+      tryAddX(0);
+    } else {
+      tryAddX(0);
+      tryAddX(n - 1);
+      const targetTicks = n <= 4 ? n : 4;
+      for (let t = 1; t < targetTicks - 1; t++) {
+        const idx = Math.round((t * (n - 1)) / (targetTicks - 1));
+        tryAddX(idx);
+      }
+    }
+
+    const xAxisLabels = Array.from(xLabelIdxSet).sort((a, b) => a - b).map(idx => {
+      const c = coords[idx];
+      const box = getXBox(idx);
+      return `<line class="pchart-xtick" x1="${c.x.toFixed(1)}" y1="${(padT + plotH).toFixed(1)}" x2="${c.x.toFixed(1)}" y2="${(padT + plotH + 3.5).toFixed(1)}"/>` +
+        `<text class="pchart-axis-lbl" x="${box.x.toFixed(1)}" y="${H - 4}" text-anchor="${box.anchor}">${c.d}</text>`;
     }).join('');
+
+    // 2. Sparse point value labels (priority: latest -> first -> max -> min -> well-spaced interior)
+    let maxIdx = 0, minIdx = 0;
+    for (let i = 1; i < n; i++) {
+      if (vals[i] > vals[maxIdx]) maxIdx = i;
+      if (vals[i] < vals[minIdx]) minIdx = i;
+    }
+    const keySet = new Set([0, n - 1, maxIdx, minIdx]);
+    const valOrder = [];
+    const pushUnique = (i) => { if (i >= 0 && i < n && !valOrder.includes(i)) valOrder.push(i); };
+    pushUnique(n - 1);
+    pushUnique(0);
+    pushUnique(maxIdx);
+    pushUnique(minIdx);
+    if (n > 4) {
+      pushUnique(Math.round((n - 1) / 2));
+      pushUnique(Math.round((n - 1) / 3));
+      pushUnique(Math.round((2 * (n - 1)) / 3));
+    }
+
+    const maxValLabels = n <= 4 ? n : 4;
+    const placedValBoxes = [];
+    const valLabelItems = [];
+    for (const idx of valOrder) {
+      if (valLabelItems.length >= maxValLabels) break;
+      const c = coords[idx];
+      const isKey = keySet.has(idx);
+      // Keep labels nicely spaced ("띄엄띄엄"): avoid bunching adjacent points horizontally
+      const tooCloseHoriz = placedValBoxes.some(b => {
+        const dx = Math.abs(c.x - b.cx);
+        const dy = Math.abs(c.y - b.cy);
+        return isKey ? (dx < 26 && dy < 18) : (dx < 46);
+      });
+      if (tooCloseHoriz) continue;
+
+      const vFmt = formatChartSilver(c.v, c.v >= 100);
+      const w = estMonoW(vFmt);
+      const anchor = n === 1 ? 'middle' : (idx === 0 ? 'start' : (idx === n - 1 ? 'end' : 'middle'));
+      let l = anchor === 'start' ? c.x : (anchor === 'end' ? c.x - w : c.x - w / 2);
+      let r = l + w;
+      if (l < padL) { r += (padL - l); l = padL; }
+      if (r > W - 2) { l -= (r - (W - 2)); r = W - 2; }
+      const xTxt = anchor === 'start' ? l : (anchor === 'end' ? r : (l + r) / 2);
+
+      // Prefer below for local valleys, above for peaks/normal
+      const prevY = idx > 0 ? coords[idx - 1].y : c.y;
+      const nextY = idx < n - 1 ? coords[idx + 1].y : c.y;
+      const isValley = (idx > 0 && idx < n - 1 && c.y > (prevY + nextY) / 2 + 2);
+      const yAbove = c.y - (dotR + 5);
+      const yAboveHigh = c.y - (dotR + 9);
+      const yBelow = c.y + (dotR + 12.5);
+      const yCandidates = isValley ? [yBelow, yAbove, yAboveHigh] : [yAbove, yBelow, yAboveHigh];
+
+      for (const yTxt of yCandidates) {
+        const box = { l, r, t: yTxt - 10, b: yTxt + 2, cx: c.x, cy: c.y };
+        if (box.t < 2 || box.b > padT + plotH + 1) continue;
+        if (placedValBoxes.some(b => boxesOverlap(box, b, 10, 5))) continue;
+        const hitsOtherDot = coords.some(o =>
+          o.idx !== idx &&
+          o.x + dotR + 2 > box.l && o.x - dotR - 2 < box.r &&
+          o.y + dotR + 2 > box.t && o.y - dotR - 2 < box.b
+        );
+        if (hitsOtherDot) continue;
+        placedValBoxes.push(box);
+        valLabelItems.push(`<text class="pchart-val-lbl" x="${xTxt.toFixed(1)}" y="${yTxt.toFixed(1)}" text-anchor="${anchor}">${vFmt}</text>`);
+        break;
+      }
+    }
+
+    const dots = coords.map(c =>
+      `<circle class="pchart-dot" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${dotR}" fill="${m.color}"><title>${m.name} (${c.d}): ${formatChartSilver(c.v, false)}</title></circle>`
+    ).join('');
 
     return `<div class="pchart-card">
       <div class="pchart-head">
@@ -2328,8 +2438,10 @@ function renderPriceChartsInto(mountId, historyArr) {
       </div>
       <svg class="pchart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-label="${m.name} 시세 추이">
         ${yTicks}
+        ${xAxisLabels}
         <polyline class="pchart-line" stroke="${m.color}" points="${poly}"/>
-        ${dotsAndLabels}
+        ${dots}
+        ${valLabelItems.join('')}
       </svg>
     </div>`;
   }).join('');
