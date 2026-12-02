@@ -95,7 +95,7 @@
           <span>애드온</span><span class="pill">24종·49</span>
         </button>
         <button class="nav-btn" data-tab="tab-patches" data-group="시스템" data-title="패치노트 &amp; 핫픽스 (KST)" onclick="openTab('tab-patches', this)">
-          <span>패치노트 &amp; 핫픽스</span><span class="pill">11/20</span>
+          <span>패치노트 &amp; 핫픽스</span><span class="pill">12/02</span>
         </button>
         <button class="nav-btn" data-tab="tab-agy" data-group="시스템" data-title="로컬 파일 &amp; 출처 레지스트리" onclick="openTab('tab-agy', this)">
           <span>워크스페이스 &amp; 출처</span><span class="pill">docs/</span>
@@ -3730,9 +3730,9 @@
       <!-- TAB: PATCH NOTES & HOTFIXES (KST — ALWAYS PIN CHARACTER IMPACT AT TOP) -->
       <section id="tab-patches" class="tab">
         <div class="card patch-impact-card">
-          <h2><span>⚡ <span class="mark">내 캐릭터 직·간접 영향 핵심 요약</span> (최상단 고정)</span> <span class="badge gold">2026-11-21 KST 기준</span></h2>
+          <h2><span>⚡ <span class="mark">내 캐릭터 직·간접 영향 핵심 요약</span> (최상단 고정)</span> <span class="badge verified">2026-12-02 KST 최신화</span></h2>
           <div class="callout warn" style="margin-top:0;">
-            <strong>대상 캐릭터:</strong> Lv.39 휴먼 비전 (노버프 확정 HP 968 / MP 2,907 · 01:24 버프 1,688 / 3,147 · 비전 +159[일반 128(80.5%)+비전 31] · 29/0/1[신비한 불안정성 2/3 · 신비한 정신 5/5 배율 200% · 정밀함 1/3] · 마법사 갑옷 100% 재생 완성 · 마부 128 / 무두 225 🚨 / 요리 150 / 응급 91 / 낚시 22)
+            <strong>대상 캐릭터:</strong> Lv.39~40 휴먼 비전 (29/0/1 · 비전 +159[일반 128 · 80.5%] · 체력 55[인내 97] · 지능 157 · 마법사 갑옷 100% 재생 완성 · 마부 128 / 무두 225 🚨 / 요리 150 / 응급 91 / 낚시 22)
           </div>
 
           <h3>🔴 직접 영향 (지금 플레이·전문기술·스킬 운용에 즉시 반영)</h3>
@@ -3740,39 +3740,85 @@
             <table>
               <thead><tr><th>구분 · 일시 (KST)</th><th>변경 내용</th><th>내 캐릭터 실전 대응 포인트</th></tr></thead>
               <tbody>
-                <tr><td><strong>소금 평원 몹 &amp; 마력의 티끌</strong><br><em>2026-11-20 KST (신규 ✅)</em></td><td><code>버섯구름 봉우리</code> 실리시드 지형 끼임 수정 / <code>불안정한 마력의 티끌</code> 획득 시 귀속 변경 / 캠핑 씨앗 교배기 재개</td><td><strong>Lv.30~33 소금 평원 사냥·무두질 200 쾌적화!</strong> 마법사 직업 스킬 직접 너프/버프 없음</td></tr>
-                <tr><td><strong>마법부여 제작 마술봉</strong><br><em>런칭 초반 핫픽스</em></td><td>일반·고급 제작 마술봉(<code>하급/상급 마술봉</code> 등) 상점 판매가 <strong>일괄 <code>1코퍼</code>로 하향</strong></td><td>기존 <code>상급 마술봉</code> 2실버 회수 불가! <strong>숙련 99&rarr;130 구간은 <code>망토 - 최하급 보호</code>(가루 2개)</strong>로 직행</td></tr>
-                <tr><td><strong>마법사 <code>얼음 회오리</code></strong><br><em>2026-11-18 KST</em></td><td>프록 피해 및 <strong><code>눈보라</code> 피해가 <code>얼음 회오리</code> 속박을 정상 해제</strong>하도록 수정</td><td>다수 애드 시 얼회 직후 <code>눈보라</code> 틱에 속박이 일찍 풀릴 수 있으므로 이격 거리 여유 있게 확보</td></tr>
-                <tr><td><strong><code>비전 작렬</code> &amp; <code>연구</code></strong><br><em>공식 핫픽스</em></td><td><code>비전 작렬</code> 지속시간 <strong>18초</strong> 정상화 / 도서관 책 반납 시 <code>Research</code> 오습득 버그 수정</td><td>인게임 스샷(18초)과 완전 일치. 도서관 첫 반납 시 정상적으로 <code>연구(Study)</code> 습득 가능</td></tr>
-                <tr><td><strong>경매장 최소 보증금</strong><br><em>2026-11-19 KST</em></td><td>경매장 최소 등록 보증금 <strong><code>1실버 &rarr; 1코퍼</code></strong> 인하 (주간 점검 반영)</td><td>무두질 가죽·마부 가루·녹템을 소량 반복 등록해도 유찰 보증금 부담 최소화</td></tr>
-                <tr><td><strong>인던 XP +50% &amp; 12Lv 차</strong><br><em>11-09 / 11-14~15 KST</em></td><td>던전 몹 처치 경험치 <strong>+50% 상향</strong> / 파티원 <strong>12레벨 이상 차(또는 회색 몹)</strong>일 때만 XP 차단</td><td>Lv.26 현재 <strong>지하감옥·BFD·놈리건</strong> 적정 레벨 5인 파티 효율 매우 높음</td></tr>
-                <tr><td><strong><code>아늑한 침낭</code> 개편</strong><br><em>2026-11-18 KST</em></td><td>지면 지정 설치 + 범위 내 <strong>휴식(Resting) 오라 표시</strong> 추가 / <strong>탈것 탄 채 취침 불가</strong></td><td>탈것에서 내린 뒤 지면 지정 설치 후 사용 <em>(※ 일부 커뮤니티 '탑승 취침 가능' 표기는 오역)</em></td></tr>
+                <tr>
+                  <td><strong>🔥 체력 20+당 HP +15 상향</strong><br><em>2026-12-02 KST (신규 ⭐)</em></td>
+                  <td>체력 20 초과 구간에서 <strong>체력 1당 생명력 +10 &rarr; +15 (+50% 상향!)</strong><br>레벨업 구간 약 <strong>+25%</strong> · 60레벨 약 <strong>+35%</strong> HP 증가</td>
+                  <td>폴 노버프 체력 55 기준 <strong>+175 HP</strong>, 인내 버프(체 97) 시 <strong>+385 HP 급증!</strong> <code>반란의 소매장식</code>(체+7·마부+3 = +150 HP) 가치 대폭 상승</td>
+                </tr>
+                <tr>
+                  <td><strong>🔥 음료·붕대·음식·물약 +25%</strong><br><em>2026-12-02 KST (신규 ⭐)</em></td>
+                  <td><strong>음료 마나 회복량 +25%</strong> 및 <strong>붕대·음식·치유 물약</strong>(변색 물약 포함) 생명력 회복량 일괄 <strong>+25% 상향</strong></td>
+                  <td>마법사 <strong>음료/음식 창조</strong> 및 <strong>응급치료(91) 붕대</strong> 효율 25% 즉시 버프 &rarr; 사냥 간 물빵 다운타임 크게 단축!</td>
+                </tr>
+                <tr>
+                  <td><strong>⚠️ 필드 몹 공격력 +20%</strong><br><em>2026-12-02 KST (신규 ⭐)</em></td>
+                  <td>야외 필드 모든 몬스터 공격력 <strong>+20%</strong> · Lv.50+ 던전 공격력 <strong>+10%</strong> 상향 <em>(※ Lv.50 미만 던전은 미적용!)</em></td>
+                  <td>필드 솔플 시 <code>방어의 비약</code>(+250 방어)·<code>얼음 갑옷</code>·<code>얼음 화살(1 레벨)</code> 카이팅 필수! 반대로 <strong>붉십 수도원·우리·울다만은 체력만 +25% 늘어 대호재!</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>⚡ 마법사 스킬 버그 수정</strong><br><em>2026-12-02 KST (신규)</em></td>
+                  <td>저등급 <code>눈보라</code> 번뜩임 발동 및 최고등급 2회 판정 수정 / 냉기화염 화살 비작 2배 버그 수정 / <code>서리의 손가락</code> 파동당 1회 판정</td>
+                  <td>비전 단일 딜 사이클 영향 없음(정상 유지). 향후 냉법 광역 전환 시 <code>눈보라</code> 서손 프록 기대치 감소 참고 · PvP 혹한의 힘 해제 가능</td>
+                </tr>
+                <tr>
+                  <td><strong>🏰 달라란 레버 &amp; 월드 버프</strong><br><em>12-02 / 11-24~25 KST</em></td>
+                  <td><code>달라란 도시</code> 하수구 입구 레버 먹통 버그 수정 / <code>스톰윈드의 힘</code> 등 월드 버프 <strong>지역 이동 시 소멸 방지</strong></td>
+                  <td>달라란 잔여 퀘스트(<code>비전에 굶주린 자들</code>) 재진입 쾌적화 · 대륙/던전 이동 시 월드 버프 안정 유지</td>
+                </tr>
+                <tr>
+                  <td><strong><code>아늑한 침낭</code> &amp; 경매 보증금</strong><br><em>11-18 ~ 11-19 KST</em></td>
+                  <td>경매장 최소 보증금 <strong>1s &rarr; 10c 미만(1c)</strong> 인하 / <code>아늑한 침낭</code> <strong>탈것 탄 채 취침 불가</strong>(지정 설치 · 휴식 오라 추가)</td>
+                  <td>무두·마부 재료 부담 없이 반복 출품 / 40레벨 말 탑승 후 캠핑 시 반드시 <strong>하마 후 침낭 설치</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>마부 마술봉 · <code>얼음 회오리</code></strong><br><em>11-18 / 런칭 초반 KST</em></td>
+                  <td>제작 마술봉 상점가 <strong>1c</strong> 하향 / 프록·<code>눈보라</code> 피해가 <code>얼음 회오리</code> 속박을 정상 해제 / <code>비전 작렬</code> 18초 &amp; <code>연구(Study)</code> 정상화</td>
+                  <td>마부 숙련은 <code>망토 - 최하급 보호</code> 등 활용 · 얼회 직후 눈보라 시전 시 이격 거리 여유 있게 확보</td>
+                </tr>
               </tbody>
             </table>
           </div>
 
-          <h3>🟡 간접 영향 (향후 Lv.29~60 육성 · 파밍 참고)</h3>
+          <h3>🟡 간접 영향 (향후 Lv.40~60 육성 · 던전 · 경제 참고)</h3>
           <ul>
-            <li><strong>캠핑 <code>낚시 선반</code> 상향 (11-17 KST):</strong> 모든 유저에게 미끼 제공 &amp; <code>불어오른 물고기</code> 드랍 조정 &rarr; 낚시(현재 5) 육성 및 캠핑 연계 유리.</li>
-            <li><strong>마법부여 <code>비전 분해자</code> 저숙련 정상화:</strong> 저레벨 마법부여사에게도 마력 추출 보너스 정상 적용.</li>
-            <li><strong><code>버섯구름 봉우리</code> 지형 끼임 수정 (11-18 KST):</strong> Lv.29~33 소금 평원 사냥 쾌적화.</li>
-            <li><strong>48레벨+ 퀘스트 골드 보상 추가 (11-18 KST):</strong> 만렙 XP&rarr;골드 변환 삭제 대신 Lv.48+ 퀘스트에 직접 골드 보상 추가.</li>
-            <li><strong>성기사 탱커 <code>영혼의 방어구</code> 주문력 전환 (11-18 KST):</strong> 후반(50~60) 던전에서 범용 주문력 반지·목걸이·장신구 경쟁 소폭 증가 가능.</li>
+            <li><strong>인던 시간당 5회 리셋 상한 (11-20~21 KST):</strong> 붉은십자군 수도원 등 반복 고속 파밍 시 시간당 5회 제한 참고.</li>
+            <li><strong>Lv.50+ 고레벨 던전 공격력 +10% &amp; 스트라솔룸·혈투의 전장 수정 (12-02 KST):</strong> 50레벨 이상 던전 난이도 소폭 상향 · 스트라솔룸 <code>자에렌과 소토스</code> 전리품 파티 공유 정상화.</li>
+            <li><strong>만렙 캐스터 반지 개편 (12-02 KST):</strong> <code>돈 로드리고의 고리</code> 직업 제한 삭제(단 <code>돈 훌리오의 고리</code>와 동시 장착 불가) · <code>마술사의 허리끈</code> 사제/흑마 허용.</li>
+            <li><strong>조화 드루이드 대개편 &amp; 펫 치명타 0% 버그 수정 (11-26 KST):</strong> <code>달빛야수</code> 비전·자연 피해 +10% 및 <code>꿈결</code> 신설, 냥꾼/흑마 소환수 치명타 정상화로 파티 화력 상승.</li>
+            <li><strong>요리 보정 &amp; 알터랙 계곡 장기전 개편 (11-24~26 KST):</strong> 조개류 요리 체력 음식 보정 · <code>멀록 지느러미 수프</code> 상향 / 알터랙 보스 직진 메타 완화(거점 보상 강화).</li>
+            <li><strong>48레벨+ 퀘스트 골드 보상 추가 &amp; 성기사 탱커 주문력 전환 (11-18 KST):</strong> Lv.48+ 필드 퀘스트 골드 수익 증가 / 후반 주문력 장신구·반지 경쟁 소폭 증가 가능.</li>
           </ul>
         </div>
 
         <div class="card">
-          <h2>최근 와우 포에버 (<code>1.60.1</code>) 공식 핫픽스 타임라인 (KST) <span class="badge db">공식 포럼 · 인벤 교차 검증</span></h2>
+          <h2>최근 와우 포에버 (<code>1.60.1</code>) 공식 핫픽스 타임라인 (KST) <span class="badge db">WOWF.IO · 공식 포럼 · 인벤 교차 검증</span></h2>
           <div class="table-wrap">
             <table>
               <thead><tr><th>일시 (KST)</th><th>분야</th><th>상세 변경 내역</th><th>출처</th></tr></thead>
               <tbody>
-                <tr><td><strong>2026-11-20</strong><br><em>(미국 11/19 핫픽스)</em></td><td>사냥터 · 캠핑 · 아이템</td><td>&bull; <code>버섯구름 봉우리(소금 평원)</code> 실리시드 벌집 일벌레 지형 끼임 수정<br>&bull; <code>불안정한 마력의 티끌</code> 획득 시 귀속(Soulbound) 변경<br>&bull; 캠핑 <code>씨앗 교배기</code> 재활성화 / <code>고블린 낚시용 폭탄</code> 가구 파괴 버그 수정</td><td><a href="https://us.forums.blizzard.com/en/wow/" target="_blank">Blizzard 포럼</a></td></tr>
-                <tr><td><strong>2026-11-19</strong><br><em>(미국 11/18 점검)</em></td><td>경제 · 경매장</td><td>경매장 최소 등록 보증금 <strong>1실버 &rarr; 1코퍼</strong> 인하 적용</td><td><a href="https://us.forums.blizzard.com/en/wow/" target="_blank">Blizzard 포럼</a> · <a href="https://www.inven.co.kr/board/wow/1896" target="_blank">인벤 1896</a></td></tr>
-                <tr><td><strong>2026-11-18</strong><br><em>(미국 11/17)</em></td><td>캠핑 · 직업 · 던전 · 퀘스트</td><td>&bull; <code>아늑한 침낭</code>: 탈것 탑승 취침 불가, 지정 설치 및 휴식 오라 표시 추가<br>&bull; 마법사: 프록/<code>눈보라</code> 피해 시 <code>얼음 회오리</code> 정상 해제<br>&bull; 48레벨+ 대부분 퀘스트에 골드 보상 추가 / 월드 버프 사망 시 정상 해제<br>&bull; 검은바위 첨탑 상층(UBRS) 저난이도 버그 수정(정상 복구)<br>&bull; 성기사 <code>Soulforge Armor</code> 힘&rarr;주문력 전환 / <code>Whiteout·Crackling Staff</code> 체25·지25·주문74 통일<br>&bull; 버섯구름 봉우리 바위 몹 끼임 수정 / 알터랙 퀘스트 Lv.58 조정</td><td><a href="https://us.forums.blizzard.com/en/wow/" target="_blank">Blizzard 포럼</a> · <a href="https://www.inven.co.kr/board/wow/1896" target="_blank">인벤 1896</a></td></tr>
-                <tr><td><strong>2026-11-17</strong><br><em>(미국 11/16)</em></td><td>캠핑 · 직업 밸런스</td><td>&bull; <code>낚시 선반</code> 전원 미끼 제공 및 <code>불어오른 물고기</code> 테이블 조정<br>&bull; 사제 <code>흡혈의 선물</code> 암흑 피해 10% 치유 + 시전자 본인 +100%(솔플 동일)<br>&bull; 드루이드 <code>급속 성장</code>·<code>창세기</code> / 도적·전사·주술사 <code>질풍의 토템</code> 버그 수정</td><td><a href="https://us.forums.blizzard.com/en/wow/" target="_blank">Blizzard 포럼</a></td></tr>
-                <tr><td><strong>2026-11-14~15</strong><br><em>(미국 11/13~14)</em></td><td>던전 XP · PvE 규칙</td><td>&bull; 던전 XP 제한 완화: <strong>12레벨 이상 차이</strong>(또는 회색 몹)일 때만 경험치 차단<br>&bull; 몬스터 대상/피격 <strong>기절 점감(DR)</strong> 재활성화<br>&bull; 드루이드 <code>급속 성장</code> 이동 시전 삭제 대신 치유 계수 2배(6.6%)</td><td><a href="https://us.forums.blizzard.com/en/wow/" target="_blank">Blizzard 포럼</a></td></tr>
-                <tr><td><strong>2026-11-05~13</strong><br><em>(런칭 직후)</em></td><td>인던 · 마부 · 마법사</td><td>&bull; <strong>11-09 KST:</strong> 인던 몬스터 처치 경험치 <strong>+50%</strong> 상향<br>&bull; 제작 마술봉(일반/고급) 상점가 <strong>1코퍼</strong> 너프<br>&bull; 마법사 <code>비전 작렬</code> 18초 및 <code>연구(Study)</code> 습득 버그 수정 / 사냥꾼 야수 HP 150%&rarr;115%</td><td><a href="https://us.forums.blizzard.com/en/wow/" target="_blank">Blizzard 포럼</a> · <a href="https://wowf.io/ko" target="_blank">WOWF.IO</a></td></tr>
+                <tr>
+                  <td><strong>2026-12-02</strong><br><em>(미국 12/01 핫픽스)</em></td>
+                  <td>생명력 · 소모품 · 마법사 · 던전 · 아이템</td>
+                  <td>&bull; <strong>체력 20 초과 시 체력 1당 생명력 +10 &rarr; +15 상향</strong> (육성 +25% · 60레벨 +35% HP)<br>&bull; <strong>붕대·음식·치유 물약 생명력 회복 +25%</strong> / <strong>음료 마나 회복 +25%</strong> 일괄 상향<br>&bull; <strong>야외 필드 몹 공격력 +20%</strong> · <strong>Lv.50+ 던전 몹 공격력 +10%</strong> (50 미만 던전 미적용)<br>&bull; <strong>마법사:</strong> 냉기화염 화살 비작 2배 수정 · 저등급 <code>눈보라</code> 번뜩임/최고등급 2중 판정 수정 · 불덩이 작렬 열기 중첩 수정 · <code>서리의 손가락</code> 파동당 1회 판정 · PvP 혹한의 힘 해제 가능<br>&bull; <strong>던전·아이템:</strong> <code>달라란 도시</code> 하수구 레버 먹통 수정 · 스트라솔룸/혈투의 전장 보스·전리품 수정 · <code>돈 로드리고의 고리</code> 직업 제한 삭제(돈 훌리오와 고유 장착 공유) · 사제/도적/흑마/드루/주술 버그 수정</td>
+                  <td><a href="https://wowf.io/ko" target="_blank">WOWF.IO</a> · <a href="https://us.forums.blizzard.com/en/wow/" target="_blank">Blizzard 포럼</a> · <a href="https://www.inven.co.kr/board/wow/1896" target="_blank">인벤 1896</a></td>
+                </tr>
+                <tr>
+                  <td><strong>2026-11-26</strong><br><em>(미국 11/25 핫픽스)</em></td>
+                  <td>조화 드루 · 알터랙 · 펫 · 탈것</td>
+                  <td>&bull; <strong>조화 드루이드 대개편:</strong> <code>별빛 천벌</code>·<code>달과 별</code>·신규 <code>꿈결(Dreamstate)</code> 추가 · 달빛야수 비전/자연 피해 +10% (3pt+ 투자자 특성 초기화)<br>&bull; <strong>알터랙 계곡 개편:</strong> 거점(탑·무덤·광산) 보상 상향·장군 강화 중첩·전장 퀘스트 아이템 우편 발송 중단<br>&bull; <strong>직업·기타:</strong> 사냥꾼/흑마 펫 근접 치명타 0% 버그 수정 · 성기사 <code>빛의 서약</code> 60분 상향 · Lv.60 직업 탈것 퀘스트 시 <code>숙련 타기</code> 자동 습득 · 먼지진흙 제이나 퀘스트 수정</td>
+                  <td><a href="https://wowf.io/ko" target="_blank">WOWF.IO</a> · <a href="https://us.forums.blizzard.com/en/wow/" target="_blank">Blizzard 포럼</a> · <a href="https://www.inven.co.kr/board/wow/6567" target="_blank">인벤 6567</a></td>
+                </tr>
+                <tr>
+                  <td><strong>2026-11-24~25</strong><br><em>(미국 11/23~24 핫픽스)</em></td>
+                  <td>월드 버프 · 요리 · 직업 버그</td>
+                  <td>&bull; <strong>월드 버프:</strong> 지역 이동 시 소멸 버그 수정 · 다크문/펭구스 등 버프 중첩 정리<br>&bull; <strong>전문기술:</strong> 조개류 요리 체력 음식 포만감 보정 · <code>멀록 지느러미 수프</code> 상향 · 기계공학 아이콘 오류 수정<br>&bull; <strong>직업:</strong> 드루 야성심장 4셋(초당 기력 4)·전사 <code>죽음의 일격</code> 미투자 시전 버그·사제 <code>마음의 눈</code> 프록·흑마 <code>강렬함</code> 소각 미적용 수정</td>
+                  <td><a href="https://us.forums.blizzard.com/en/wow/" target="_blank">Blizzard 포럼</a></td>
+                </tr>
+                <tr><td><strong>2026-11-20</strong><br><em>(미국 11/19 핫픽스)</em></td><td>인던 리셋 · 사냥터 · 캠핑</td><td>&bull; 시간당 던전 초기화 상한(5회) 적용 / <code>버섯구름 봉우리(소금 평원)</code> 실리시드 지형 끼임 수정<br>&bull; <code>불안정한 마력의 티끌</code> 획득 시 귀속 변경 / 캠핑 <code>씨앗 교배기</code> 재활성화</td><td><a href="https://us.forums.blizzard.com/en/wow/" target="_blank">Blizzard 포럼</a></td></tr>
+                <tr><td><strong>2026-11-19</strong><br><em>(미국 11/18 점검)</em></td><td>경제 · 경매장</td><td>경매장 최소 등록 보증금 <strong>1s &rarr; 1c</strong> 인하 적용</td><td><a href="https://us.forums.blizzard.com/en/wow/" target="_blank">Blizzard 포럼</a> · <a href="https://www.inven.co.kr/board/wow/1896" target="_blank">인벤 1896</a></td></tr>
+                <tr><td><strong>2026-11-18</strong><br><em>(미국 11/17)</em></td><td>캠핑 · 직업 · 던전 · 퀘스트</td><td>&bull; <code>아늑한 침낭</code>: 탈것 탑승 취침 불가, 지정 설치 및 휴식 오라 표시 추가<br>&bull; 마법사: 프록/<code>눈보라</code> 피해 시 <code>얼음 회오리</code> 정상 해제<br>&bull; 48레벨+ 대부분 퀘스트에 골드 보상 추가 / 월드 버프 사망 시 정상 해제 / UBRS 난이도 정상 복구</td><td><a href="https://us.forums.blizzard.com/en/wow/" target="_blank">Blizzard 포럼</a> · <a href="https://www.inven.co.kr/board/wow/1896" target="_blank">인벤 1896</a></td></tr>
+                <tr><td><strong>2026-11-14~17</strong><br><em>(미국 11/13~16)</em></td><td>던전 XP · 캠핑 · 직업</td><td>&bull; 던전 XP 제한 완화(12레벨 이상 차/회색 몹만 차단) · 몬스터 기절 점감(DR) 재활성화<br>&bull; 캠핑 <code>낚시 선반</code> 전원 미끼 제공 / 사제 <code>흡혈의 선물</code>·주술사 <code>질풍의 토템</code> 조정</td><td><a href="https://us.forums.blizzard.com/en/wow/" target="_blank">Blizzard 포럼</a></td></tr>
+                <tr><td><strong>2026-11-05~13</strong><br><em>(런칭 직후)</em></td><td>인던 · 마부 · 마법사</td><td>&bull; <strong>11-09 KST:</strong> 인던 몬스터 처치 경험치 <strong>+50%</strong> 상향 / 제작 마술봉 상점가 <strong>1c</strong> 너프<br>&bull; 마법사 <code>비전 작렬</code> 18초 및 <code>연구(Study)</code> 습득 버그 수정 / 사냥꾼 야수 HP 150%&rarr;115%</td><td><a href="https://us.forums.blizzard.com/en/wow/" target="_blank">Blizzard 포럼</a> · <a href="https://wowf.io/ko" target="_blank">WOWF.IO</a></td></tr>
               </tbody>
             </table>
           </div>
