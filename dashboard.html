@@ -181,8 +181,8 @@
             </div>
             <div class="hero-actions">
               <button class="action-chip" onclick="openTab('tab-skills')"><strong>일반 128(80.5%) · 치명 8.08%</strong> 비격 501 · 화작5 308! 🔥</button>
-              <button class="action-chip" onclick="openTab('tab-quests')"><strong>다음: 붉십 수도원 ⭐</strong> Lv.40 탈것·신화5 코앞!</button>
-              <button class="action-chip" onclick="openTab('tab-gear')"><strong>손목 교체 ✅</strong> 반란의 소매장식(체7/주+7/방24)</button>
+              <button class="action-chip" onclick="jumpToTabAnchor('tab-zones','sec-lv40-mount')"><strong>🐎 Lv.40 말 타기 가이드</strong> 동부 벌목지 90G · 첫 말 무료!</button>
+              <button class="action-chip" onclick="openTab('tab-quests')"><strong>다음: 붉십 수도원 ⭐</strong> Lv.40 신화5 코앞!</button>
             </div>
           </div>
           <div class="kpi-grid" style="margin-bottom:0;">
@@ -704,6 +704,70 @@
             </table>
           </div>
         </div>
+
+        <details class="fold-card" id="sec-lv40-mount" open style="margin-top:14px;">
+          <summary>
+            <span>🐎 <strong>40레벨 탈것 (말 타기) 획득 가이드</strong> <span class="badge verified">📘 포에버 검증 · 첫 말 무료!</span></span>
+          </summary>
+          <div class="fold-body">
+            <div class="callout warn" style="margin-top:0; margin-bottom:14px;">
+              <strong>🚨 최대 주의 함정 (20G 절약!):</strong> 와우 포에버에서는 <code>수습 타기</code>를 배우면 바로 옆 <strong>케이티 헌터</strong>의 느낌표(<strong>!</strong>) 무료 퀘스트로 <strong>첫 종족 말 1종이 0G에 지급</strong>됩니다. 절대 상점 창에서 20G(우호 18G) 주고 먼저 구매하지 마세요! (<a href="https://conquestcapped.com/guides/wow-forever/" target="_blank">ConquestCapped</a> · <a href="https://wowf.io/ko" target="_blank">WOWF.IO</a>)
+            </div>
+
+            <h3>01. 비용 &amp; 평판 할인 요약 (스톰윈드 우호 10% 상한)</h3>
+            <div class="table-wrap" style="margin-bottom:14px;">
+              <table>
+                <thead>
+                  <tr><th>구분 · 기술</th><th>요구 조건</th><th>기본가</th><th>스톰윈드 우호 (10% 상한)</th><th>핵심 메모</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong><code>수습 타기</code> (+60%)</strong></td>
+                    <td>Lv.40</td>
+                    <td>100G</td>
+                    <td><strong>90G</strong></td>
+                    <td>학습 시 <strong>첫 종족 말 무료 퀘스트(0G)</strong> 해금 ✅</td>
+                  </tr>
+                  <tr>
+                    <td><strong>추가 색상 말 구매</strong></td>
+                    <td>수습 타기</td>
+                    <td>20G</td>
+                    <td>18G</td>
+                    <td>다른 색(밤색·얼룩·갈색 등) 수집 시에만 선택 구매</td>
+                  </tr>
+                  <tr>
+                    <td><strong>참고 · <code>이중 특성</code></strong></td>
+                    <td>Lv.40</td>
+                    <td>50G</td>
+                    <td>50G</td>
+                    <td>스톰윈드 마법사 성소(<code>38.6, 79.4</code>) · 탈것 합산 140G</td>
+                  </tr>
+                  <tr>
+                    <td><strong>참고 · <code>숙련 타기</code> (+100%)</strong></td>
+                    <td>Lv.60</td>
+                    <td>1,000G</td>
+                    <td><strong>900G</strong></td>
+                    <td>천골마 (매우 우호·확고 추가 할인 없음 · <a href="https://www.method.gg/wow-forever" target="_blank">Method</a>)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>02. 인간 40레벨 말 획득 3단계 동선</h3>
+            <ol style="margin-top:0; margin-bottom:14px;">
+              <li><strong>출발 전 체크:</strong> Lv.40 달성 + <strong>90G</strong> 준비 + 평판 창(<strong>U</strong>)에서 <strong>스톰윈드 우호적</strong> 여부 확인(중립이면 100G).</li>
+              <li><strong>동부 벌목지 이동:</strong> <strong>동부왕국 &gt; 엘윈 숲 동쪽 동부 벌목지</strong> — 스톰윈드 정문 동쪽 도로 직진 또는 <strong>레이크샤이어</strong> 비행 후 서쪽 다리 건너 도보 진입. <button class="map-jump-btn macro" onclick="jumpToMacroNode('npc_eastvale')">🌍 동부 벌목지 대륙 맵</button></li>
+              <li><strong>훈련 &rarr; 무료 수령:</strong> 타기 교관 <strong>랜들 헌터</strong>(<code>/way 엘윈 숲 84.3 64.9</code>)에게 <code>수습 타기</code> 학습(90G) &rarr; 바로 옆 말 상인 <strong>케이티 헌터</strong>(<code>/way 엘윈 숲 84.1 65.4</code>) 무료 퀘스트로 첫 말 수령 &rarr; <code>Shift+P</code> 수집품에서 단축바 등록!</li>
+            </ol>
+
+            <h3>03. 와우 포에버 탈것 핵심 규칙 &amp; 향후 이속 강화</h3>
+            <ul style="margin:0;">
+              <li><strong>계정 공유 수집품 (<code>Shift+P</code>):</strong> 가방 칸을 차지하지 않으며 계정 내 부캐와 탈것 외형이 공유됩니다. 단, 승마술 훈련비는 캐릭터별 개별 결제입니다.</li>
+              <li><strong><code>아늑한 침낭</code> 탑승 취침 불가 (11/18 핫픽스):</strong> 탈것에 탄 상태에서는 취침이 막혀 있으므로 반드시 하마 후 지면 지정 설치로 사용하세요.</li>
+              <li><strong>향후 탈것 이속 강화:</strong> <code>당근이 달린 지팡이</code>(Lv.44+ 줄파락 장신구 +3%) · <code>미스릴 박차</code>(스왑 장화 +4%) · 장갑 승마술(+2%). <em>(검은색 종마 등 추가 색상은 동부왕국 &gt; 저습지 메네실 항구 웅거 스탯포스에서도 판매)</em></li>
+            </ul>
+          </div>
+        </details>
 
         <details class="fold-card" open style="margin-top:14px;">
           <summary>
@@ -2844,6 +2908,7 @@
                 <tr><td><strong>가리온 웬델 / 제니아 캐논</strong></td><td>동부왕국 &gt; 스톰윈드 마법사 성소 (<code>38.0, 81.0</code> / <code>38.6, 79.4</code>)</td><td>도서관 책 반납 사서 / 마법사 상급자 &amp; 직업 퀘스트</td></tr>
                 <tr><td><strong>마리스 그레인저</strong></td><td>동부왕국 &gt; 스톰윈드 구시가지 (<code>72.2, 62.0</code>)</td><td>무두질 교관 (숙련 200 시 대가 300 승급)</td></tr>
                 <tr><td><strong>키타 파이어윈드</strong></td><td>동부왕국 &gt; 엘윈 숲 아조라의 탑 (<code>64.8, 70.4</code>)</td><td><strong>마법부여 125 전문(225) 승급</strong> (50s) + 도서관 책 동시 회수</td></tr>
+                <tr><td><strong>랜들 헌터 / 케이티 헌터</strong></td><td>동부왕국 &gt; 엘윈 숲 동부 벌목지 (<code>84.3, 64.9</code> / <code>84.1, 65.4</code>)</td><td><strong>Lv.40 인간 말 타기</strong> — <code>수습 타기</code>(우호 90G) 학습 + <strong>무료 퀘스트로 첫 말 수령</strong> (상점 20G 구매 금지!)</td></tr>
                 <tr><td><strong>산드리나</strong></td><td>칼림도어 &gt; 잿빛골짜기 실바람 산장 (<code>49.5, 67.1</code>)</td><td>요리 125 <code>고급 요리책</code> (1G) 판매</td></tr>
                 <tr><td><strong>데네브 워커</strong></td><td>동부왕국 &gt; 아라시 고원 스트롬가드 요새 (<code>27.0, 58.8</code>)</td><td>응급치료 125 <code>고급 응급치료서</code> (1G) 판매</td></tr>
                 <tr><td><strong>노인 헤밍</strong></td><td>동부왕국 &gt; 가시덤불 골짜기 무법항 (<code>27.4, 77.0</code>)</td><td>낚시 125 <code>고급 낚시정보: 농어와 당신</code> (1G) 판매</td></tr>
