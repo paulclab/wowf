@@ -2133,7 +2133,8 @@ function updateCharStatLab() {
   const deltaSta = sta - 55;
   const deltaInt = intel - 157;
   const swMightHp = hastePct >= 15 ? 300 : 0; // 스톰윈드의 힘 (+300 HP · 15% 가속)
-  const estMaxHp = 968 + deltaSta * 10 + swMightHp;
+  const staHp = (s) => s <= 20 ? s : 20 + (s - 20) * 15; // 12/02 KST 실측 공식: 20+(총체력-20)*15
+  const estMaxHp = 598 + staHp(sta) + swMightHp; // Lv.39 순수 기본 HP 598 + 체력 HP + 스톰힘
   const estMaxMp = 2907 + deltaInt * 15;
   const wrathMpBonus = estMaxMp * 0.05;
   const abStep = intel * 0.12;
