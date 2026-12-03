@@ -1615,7 +1615,14 @@ function calcComboMetrics(combo, env) {
   }).filter(Boolean);
 
   const dps = totalTime > 0 ? totalDmg / totalTime : 0;
-  return { steps, totalMana, totalDmg: Math.round(totalDmg), totalTime, dps, endStacks: stacks };
+  const dpm = totalMana > 0 ? totalDmg / totalMana : (totalDmg > 0 ? Infinity : 0);
+  return { steps, totalMana, totalDmg: Math.round(totalDmg), totalTime, dps, dpm, endStacks: stacks };
+}
+
+function formatSpellDpm(dmg, mana, suffix = '') {
+  if (mana <= 0) return dmg > 0 ? '<strong style="color:var(--verified);">∞ (무료)</strong>' : '—';
+  const val = (dmg / mana).toFixed(2);
+  return suffix ? `${val} DPM ${suffix}` : `<strong>${val} DPM</strong>`;
 }
 
 function renderSingleSpellTable() {
@@ -1661,7 +1668,8 @@ function renderSingleSpellTable() {
       time: (1.5 / env.haste).toFixed(2) + '초',
       coeff: '<span class="coeff-pill">42.9%</span> <em style="font-size:11px;">전학파 +19.2 SP/중</em>',
       dmg: `<strong>~${abDmg}</strong>` + (stAb > 0 ? ` <em>(+${Math.round(stAb * env.abStepSp * 0.4415)})</em>` : ' <em>(시전 시 중첩 +1)</em>'),
-      dps: `<strong>${(abDmg / (1.5 / env.haste)).toFixed(1)} DPS</strong>`
+      dps: `<strong>${(abDmg / (1.5 / env.haste)).toFixed(1)} DPS</strong>`,
+      dpm: formatSpellDpm(abDmg, abMana)
     },
     {
       name: `<code>비전 격노</code> <em>(2 레벨 · 6초 쿨)</em> ${mkToggle('aw')}`,
@@ -1669,7 +1677,8 @@ function renderSingleSpellTable() {
       time: (3.5 / env.haste).toFixed(2) + '초',
       coeff: '<span class="coeff-pill">100%</span> <em style="font-size:11px;">비전+일반 (+10/10SP)</em>',
       dmg: `<strong>~${awDmg}</strong> <em>(기본 187 + 비전 168 + 마나5% 149 × 1.03${stAw > 0 ? ' +중첩' + Math.round(stAw * env.abStepSp * 1.03) : ''})</em>`,
-      dps: `<strong>${(awDmg / (3.5 / env.haste)).toFixed(1)} DPS</strong>`
+      dps: `<strong>${(awDmg / (3.5 / env.haste)).toFixed(1)} DPS</strong>`,
+      dpm: formatSpellDpm(awDmg, 220)
     },
     {
       name: `<code>신비한 화살(5 레벨)</code> ${mkToggle('am')}`,
@@ -1677,7 +1686,8 @@ function renderSingleSpellTable() {
       time: (5.0 / env.haste).toFixed(2) + '초',
       coeff: '<span class="coeff-pill">100%</span> <em style="font-size:11px;">비전+일반 (발당 20%)</em>',
       dmg: `<strong>${Math.round(amDmg)}</strong> <em>(발당 ~${(amDmg/5).toFixed(1)} &times; 5${stAm > 0 ? ' · +' + Math.round(stAm * env.abStepSp * 1.03) : ''})</em>`,
-      dps: `<strong>${(amDmg / (5.0 / env.haste)).toFixed(1)} DPS</strong>`
+      dps: `<strong>${(amDmg / (5.0 / env.haste)).toFixed(1)} DPS</strong>`,
+      dpm: formatSpellDpm(amDmg, 410)
     },
     {
       name: `<code>신비한 화살(5 레벨)</code> <em>(<code>화살 탄막</code>)</em> ${mkToggle('amb')}`,
@@ -1685,7 +1695,8 @@ function renderSingleSpellTable() {
       time: `<strong>${(2.5 / env.haste).toFixed(2)}초</strong>`,
       coeff: '<span class="coeff-pill">100%</span> <em style="font-size:11px;">비전+일반 (발당 20%)</em>',
       dmg: `<strong>${Math.round(ambDmg)}</strong> <em>(발당 ~${(ambDmg/5).toFixed(1)} &times; 5 · 시간 절반!)</em>`,
-      dps: `<strong style="color:var(--arcane);">${(ambDmg / (2.5 / env.haste)).toFixed(1)} DPS 🔥</strong>`
+      dps: `<strong style="color:var(--arcane);">${(ambDmg / (2.5 / env.haste)).toFixed(1)} DPS 🔥</strong>`,
+      dpm: formatSpellDpm(ambDmg, 0)
     },
     {
       name: `<code>화염 작렬</code> <em>(5 레벨 · 8초 쿨)</em> ${mkToggle('fbl')}`,
@@ -1693,7 +1704,8 @@ function renderSingleSpellTable() {
       time: '즉시 (' + (1.5 / env.haste).toFixed(2) + 's GCD)',
       coeff: '<span class="coeff-pill gen-only">42.9%</span> <em style="font-size:11px;">일반+비작 버프 적용 ✅</em>',
       dmg: `<strong>~${fblDmg}</strong>` + (stFbl > 0 ? ` <em>(+${Math.round(stFbl * env.abStepSp * 0.4415)})</em>` : ' <em>(5레벨 마무리 즉발)</em>'),
-      dps: `<strong>${(fblDmg / (1.5 / env.haste)).toFixed(1)} DPS</strong>`
+      dps: `<strong>${(fblDmg / (1.5 / env.haste)).toFixed(1)} DPS</strong>`,
+      dpm: formatSpellDpm(fblDmg, 220)
     },
     {
       name: '<code>황천의 마법봉</code> <em>(전문화 2/2 ✅)</em>',
@@ -1701,7 +1713,8 @@ function renderSingleSpellTable() {
       time: (1.5 / env.haste).toFixed(2) + '초',
       coeff: '<span class="coeff-pill gen-only">0%</span> <em style="font-size:11px;">기본 39-73 &times; 1.25 = 49-91</em>',
       dmg: '<strong>~70.0 / 발</strong> <em>(지+3 · 비전+9 포함)</em>',
-      dps: `<strong>${(70.0 / (1.5 / env.haste)).toFixed(1)} DPS 🔥</strong>`
+      dps: `<strong>${(70.0 / (1.5 / env.haste)).toFixed(1)} DPS 🔥</strong>`,
+      dpm: formatSpellDpm(70.0, 0)
     },
     {
       name: `<code>신비한 폭발</code> <em>(4 레벨 · 10m 광역)</em> ${mkToggle('ae')}`,
@@ -1709,7 +1722,8 @@ function renderSingleSpellTable() {
       time: '즉시 (' + (1.5 / env.haste).toFixed(2) + 's GCD)',
       coeff: '<span class="coeff-pill">14.3%</span> <em style="font-size:11px;">광역 즉시 시전</em>',
       dmg: `<strong>~${aeDmg} / 대상</strong>` + (stAe > 0 ? ` <em>(+${Math.round(stAe * env.abStepSp * 0.1472)})</em>` : ' <em>(반경 10m 광역)</em>'),
-      dps: `${(aeDmg / (1.5 / env.haste)).toFixed(1)} DPS (단일)`
+      dps: `${(aeDmg / (1.5 / env.haste)).toFixed(1)} DPS (단일)`,
+      dpm: formatSpellDpm(aeDmg, 250, '(단일)')
     },
     {
       name: `<code>냉기화염 화살</code> <em>(1 레벨 · 35m 신규 ✅)</em> ${mkToggle('ffb')}`,
@@ -1717,7 +1731,8 @@ function renderSingleSpellTable() {
       time: (3.0 / env.haste).toFixed(2) + '초',
       coeff: '<span class="coeff-pill gen-only">85.7%</span> <em style="font-size:11px;">냉기·화염 이중 학파</em>',
       dmg: `<strong>~${ffbDmg}</strong>` + (stFfb > 0 ? ` <em>(+${Math.round(stFfb * env.abStepSp * 0.8827)})</em>` : ' <em>(즉발+9초 DoT · 40% 감속)</em>'),
-      dps: `${(ffbDmg / (3.0 / env.haste)).toFixed(1)} DPS`
+      dps: `${(ffbDmg / (3.0 / env.haste)).toFixed(1)} DPS`,
+      dpm: formatSpellDpm(ffbDmg, 205)
     },
     {
       name: `<code>얼음 화살(1 레벨)</code> <em>(5초 감속 -40%)</em> ${mkToggle('fb1')}`,
@@ -1725,12 +1740,13 @@ function renderSingleSpellTable() {
       time: (1.5 / env.haste).toFixed(2) + '초',
       coeff: '<span class="coeff-pill gen-only">~33%</span> <em style="font-size:11px;">일반+비작 버프 적용 ✅</em>',
       dmg: `<strong>~${fb1Dmg}</strong>` + (stFb1 > 0 ? ` <em>(+${Math.round(stFb1 * env.abStepSp * 0.3399)})</em>` : ' <em>(초저마나 카이팅 유틸)</em>'),
-      dps: `${(fb1Dmg / (1.5 / env.haste)).toFixed(1)} DPS`
+      dps: `${(fb1Dmg / (1.5 / env.haste)).toFixed(1)} DPS`,
+      dpm: formatSpellDpm(fb1Dmg, 25)
     }
   ];
 
   tbody.innerHTML = rows.map(r =>
-    `<tr><td data-label="주문 (등급)">${r.name}</td><td data-label="마나">${r.mana}</td><td data-label="시전 시간">${r.time}</td><td data-label="주문력 계수">${r.coeff}</td><td data-label="기대 피해">${r.dmg}</td><td data-label="DPS">${r.dps}</td></tr>`
+    `<tr><td data-label="주문 (등급)">${r.name}</td><td data-label="마나">${r.mana}</td><td data-label="시전 시간">${r.time}</td><td data-label="주문력 계수">${r.coeff}</td><td data-label="기대 피해">${r.dmg}</td><td data-label="DPS">${r.dps}</td><td data-label="DPM">${r.dpm}</td></tr>`
   ).join('');
   if (typeof hydrateWowTooltipsIn === 'function') hydrateWowTooltipsIn(tbody);
 }
@@ -1826,6 +1842,7 @@ function renderComboSimTable() {
     ).join('');
 
     const isPinned = pinnedCycleId === c.id;
+    const dpmLabel = m.totalMana > 0 ? `${m.dpm.toFixed(2)} DPM` : (m.totalDmg > 0 ? '∞ DPM (무료)' : '0.00 DPM');
     return `<tr>
       <td class="col-type" data-label="사이클 유형">
         <button class="cycle-type-btn ${isPinned ? 'pinned' : ''}" data-cycle-id="${c.id}"
@@ -1849,7 +1866,7 @@ function renderComboSimTable() {
         </div>
       </td>
       <td class="col-num" data-label="소모 마나"><strong>${m.totalMana}</strong><span class="mana-sub">종료 비작 ${m.endStacks}중</span></td>
-      <td class="col-num" data-label="누적 기대 피해"><strong>${m.totalDmg.toLocaleString()}</strong></td>
+      <td class="col-num" data-label="기대 피해 (DPM)"><strong>${m.totalDmg.toLocaleString()}</strong><span class="dpm-pill">${dpmLabel}</span></td>
       <td class="col-num" data-label="총소요시간 (DPS)"><div>${m.totalTime.toFixed(1)}초</div><span class="dps-pill">${m.dps.toFixed(1)} DPS</span></td>
     </tr>`;
   }).join('');
