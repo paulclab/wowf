@@ -1,7 +1,7 @@
 /* WoW Forever Character Progression — 3-Tree Talents, Spell Sim, Combo Presets & Update Badges */
 const IG_TALENT_TREES = {
   arcane: {
-    name: '비전 (Arcane)', pts: 30, icon: 'spell_arcane_blast', bg: 'bg-arcane',
+    name: '비전 (Arcane)', pts: 31, icon: 'spell_arcane_blast', bg: 'bg-arcane',
     arrows: [
       { r1: 2, c1: 3, r2: 4, c2: 3 },  // 신비한 정신 집중 -> 신비한 명상
       { r1: 3, c1: 4, r2: 4, c2: 4 },  // 비전 작렬 -> 비전 격노
@@ -61,7 +61,7 @@ const IG_TALENT_TREES = {
       { r:6, c:3, base:3, cur:3, max:3, key:'신비한 불안정성', icon:'spell_shadow_teleport', en:'Arcane Instability',
         steps:['피해 +1% · 치명 +1%','+2% · +2%','+3% · +3%'],
         fmt: r => `모든 주문의 공격력이 ${r}% 증가하고 모든 주문의 극대화 적중률이 ${r}% 증가합니다.` },
-      { r:7, c:2, base:0, cur:0, max:1, key:'신비의 마법 강화', icon:'spell_nature_lightning', en:'Arcane Power',
+      { r:7, c:2, base:1, cur:1, max:1, key:'신비의 마법 강화', icon:'spell_nature_lightning', en:'Arcane Power',
         req:{ r:5, c:2 },
         steps:['습득 (15초 주문력 +30% / 마나 +30%)'],
         fmt: () => `활성화 시 15초간 모든 주문 공격력이 30% 증가하고 마나 소모량이 30% 증가합니다 (Off-GCD, 쿨 3분).` }
@@ -199,33 +199,33 @@ const IG_TALENT_TREES = {
 const SIM_SPELLS = {
   aw: {
     id: 'aw', short: '비격2', name: '비전 격노(2 레벨)', wowKey: '비전 격노', icon: 'ability_mage_arcanebarrage',
-    mana: 220, cast: 3.5, baseDmg: 518.8, coeff: 1.03, school: 'arcane',
-    note: 'Lv.40 2레벨 (기본 187 + 비전 168 + 마나5% 148.7 × 불안정 1.03 = ~519 · 오일 +16 시 ~535!)'
+    mana: 220, cast: 3.5, baseDmg: 538.1, coeff: 1.03, school: 'arcane',
+    note: 'Lv.41 2레벨 (기본 187 + 비전 179 + 마나5% 156.5 × 불안정 1.03 = ~538 · 신마강 +30% 시 ~700!)'
   },
   ab: {
     id: 'ab', short: '비작3', name: '비전 작렬(3 레벨)', wowKey: '비전 작렬', icon: 'spell_arcane_blast',
-    mana: 104, cast: 1.5, baseDmg: 178.2, coeff: 0.4415, school: 'arcane', stacksAB: true,
-    note: 'Lv.40 3레벨 신규 ✅ (비전 +168 · 불안정 3% 반영 ~178) · 중첩당 지능 12%(+19.2 SP) 전 학파 적용'
+    mana: 104, cast: 1.5, baseDmg: 183.1, coeff: 0.4415, school: 'arcane', stacksAB: true,
+    note: 'Lv.41 3레벨 (비전 +179 · 불안정 3% 반영 ~183) · 중첩당 지능 12%(+20.3 SP) 전 학파 적용'
   },
   am: {
     id: 'am', short: '신화5', name: '신비한 화살(5 레벨)', wowKey: '신비한 화살(5 레벨)', icon: 'spell_nature_starfall',
-    mana: 410, cast: 5.0, baseDmg: 775.6, coeff: 1.03, school: 'arcane', isMissiles: true,
-    note: 'Lv.40 5레벨 신규 ✅ 총 ~776 (발당 ~155.1 × 5) · 화살 탄막 프록 시 2.5초 & 마나 0 (310.2 DPS 🔥!)'
+    mana: 410, cast: 5.0, baseDmg: 786.9, coeff: 1.03, school: 'arcane', isMissiles: true,
+    note: 'Lv.41 5레벨 총 ~787 (발당 ~157.4 × 5) · 화살 탄막 프록 시 2.5초 & 마나 0 (314.8 DPS · 신마강 409.2 DPS 🔥!)'
   },
   fb1: {
     id: 'fb1', short: '얼화1', name: '얼음 화살(1 레벨)', wowKey: '얼음 화살(1 레벨)', icon: 'spell_frost_frostshock',
-    mana: 25, cast: 1.5, baseDmg: 64.0, coeff: 0.3399, school: 'frost',
-    note: '마나 25 · 1.5초 감속(-40%, 5초) · 일반+128 및 비작 전학파 버프(+19.2/중) 적용!'
+    mana: 25, cast: 1.5, baseDmg: 67.7, coeff: 0.3399, school: 'frost',
+    note: '마나 25 · 1.5초 감속(-40%, 5초) · 일반+139 및 비작 전학파 버프(+20.3/중) 적용!'
   },
   fbl: {
     id: 'fbl', short: '화작5', name: '화염 작렬(5 레벨)', wowKey: '화염 작렬', icon: 'spell_fire_fireball',
-    mana: 220, cast: 1.5, baseDmg: 311.0, coeff: 0.4415, school: 'fire',
-    note: '5레벨 (마나 220 · 기본 226~268 + 일반 128 × 1.03 = ~311!) · 즉시(On-GCD 1.5초) · 8초 쿨'
+    mana: 220, cast: 1.5, baseDmg: 315.8, coeff: 0.4415, school: 'fire',
+    note: '5레벨 (마나 220 · 기본 226~268 + 일반 139 × 1.03 = ~316!) · 즉시(On-GCD 1.5초) · 8초 쿨'
   },
   ffb: {
     id: 'ffb', short: '냉화1', name: '냉기화염 화살(1 레벨)', wowKey: '냉기화염 화살', icon: 'ability_mage_frostfirebolt',
-    mana: 205, cast: 3.0, baseDmg: 243.8, coeff: 0.8827, school: 'frostfire',
-    note: 'Lv.40 신규 ✅ (마나 205 · 3초 · 35m · 즉발 92~108 + 9초 DoT 27 + 일반 128 × 85.7% × 1.03 = ~244 · 40% 감속)'
+    mana: 205, cast: 3.0, baseDmg: 253.5, coeff: 0.8827, school: 'frostfire',
+    note: 'Lv.41 (마나 205 · 3초 · 35m · 즉발 92~108 + 9초 DoT 27 + 일반 139 × 85.7% × 1.03 = ~254 · 40% 감속)'
   },
   wd: {
     id: 'wd', short: '법봉', name: '황천의 마법봉', wowKey: '황천의 마법봉', icon: 'inv_wand_07',
@@ -238,57 +238,57 @@ const DEFAULT_COMBOS = [
   {
     id: 'c_aw', label: '① 비격 선공',
     tipTitle: '① 비전 격노(2) 선공 + 신화(5) · 화작(5) 마무리 (필드 정석 ⭐)',
-    tipBody: '풀링 전 3.5초 선타로 <strong>~519</strong>을 꽂고, 비전 작렬(3레벨) → <strong>신비한 화살(5레벨 ~795!)</strong> → 화염 작렬(5레벨 ~319)로 마무리해 <strong>단일 1,811</strong>! 탄막 시 <strong>9.0초 (201.2 DPS)</strong>.',
+    tipBody: '풀링 전 3.5초 선타로 <strong>~538</strong>을 꽂고, 비전 작렬(3레벨 ~183) → <strong>신비한 화살(5레벨 ~808!)</strong> → 화염 작렬(5레벨 ~325)로 마무리해 <strong>단일 1,854</strong>! 탄막 시 <strong>9.0초 (206.0 DPS)</strong>.',
     seq: ['aw', 'ab', 'am', 'fbl'], barrage: false, clearcast: false, startStack: 0
   },
   {
     id: 'c_ab', label: '② 비작3 선공',
     tipTitle: '② 비전 작렬(3) 2연타 + 신화(5) · 화작(5) 마무리 (던전 · 속공)',
-    tipBody: '비작(3레벨) 2중첩(+38.4 SP!) 후 <strong>신비한 화살(5레벨 ~815!)</strong> + 화염 작렬(5레벨 ~328)로 즉각 마무리! <strong>누적 1,508 · 탄막 7.0초 (215.4 DPS 🔥)</strong>.',
+    tipBody: '비작(3레벨) 2중첩(+40.6 SP!) 후 <strong>신비한 화살(5레벨 ~829!)</strong> + 화염 작렬(5레벨 ~334)로 즉각 마무리! <strong>누적 1,538 · 탄막 7.0초 (219.7 DPS 🔥)</strong>.',
     seq: ['ab', 'ab', 'am', 'fbl'], barrage: false, clearcast: false, startStack: 0
   },
   {
     id: 'c_fb1', label: '③ 얼화1 카이팅',
     tipTitle: '③ 얼음 화살(1) 선감속 + 비작(3) · 신화(5) 마무리',
-    tipBody: '1레벨(1.5초·25마나)로 5초간 -40% 감속 후 비전 작렬(3레벨) 2타 → 신비한 화살(5레벨) → 화염 작렬(5레벨) 마무리. <strong>누적 1,572 (탄막 8.5초 · 184.9 DPS)</strong>.',
+    tipBody: '1레벨(1.5초·25마나)로 5초간 -40% 감속 후 비전 작렬(3레벨) 2타 → 신비한 화살(5레벨) → 화염 작렬(5레벨) 마무리. <strong>누적 1,606 (탄막 8.5초 · 188.9 DPS)</strong>.',
     seq: ['fb1', 'ab', 'ab', 'am', 'fbl'], barrage: false, clearcast: false, startStack: 0
   },
   {
     id: 'c_boss', label: '④ 보스 폭딜',
-    tipTitle: '④ 던전 보스 프록 폭발 — 2,000 딜 돌파! 🔥',
-    tipBody: '비작(3레벨) 2중첩(+38.4 SP) 후 화살 탄막(2.5초 <strong>신화5 815</strong>!) → 2중첩 비전 격노(2레벨 <strong>558</strong>!) → 2중첩 화염 작렬(5레벨 328)까지 연계해 <strong>누적 2,066 (10.5초 · 196.8 DPS)</strong>!',
+    tipTitle: '④ 던전 보스 프록 폭발 — 2,118 딜 돌파! (신마강 시 2,750+ 🔥)',
+    tipBody: '비작(3레벨) 2중첩(+40.6 SP) 후 화살 탄막(2.5초 <strong>신화5 829</strong>!) → 2중첩 비전 격노(2레벨 <strong>580</strong>!) → 2중첩 화염 작렬(5레벨 334)까지 연계해 <strong>누적 2,118 (10.5초 · 201.7 DPS)</strong>!',
     seq: ['ab', 'ab', 'am', 'aw', 'fbl'], barrage: true, clearcast: false, startStack: 0
   }
 ];
 
 const RECENTLY_UPDATED_TABS = {
   'tab-talent': {
-    v: '2026-12-02-v3',
-    text: '12/02 23:08 Lv.40 돌파! (30/0/1 · 불안정성 3/3 마스터!) — 12/02 체력+15 반영 노버프 1,460/2,973 · 전투 MP5 100.0 돌파 · 비전 168(오일 184)'
+    v: '2026-12-05-v1',
+    text: '12/05 01:51 Lv.41 달성! (31/0/1 · 비전 궁극기 [신비의 마법 강화] 1/1 마스터! 🔥) — 노버프 1,573/3,129 · 비전 179(일반 139+40) · 전투 MP5 101.9'
   },
   'tab-gear': {
-    v: '2026-12-02-v2',
-    text: '12/02 23:08 3부위 대격변 교체! [혈기가시 지팡이](+46·체12) · [황천의 마법봉](46.7 DPS) · [마술사의 흙점쟁이 바지] (키트 추가 추천!)'
+    v: '2026-12-05-v1',
+    text: '12/05 01:51 4부위 대폭 교체 + 다리 키트 완성 ✅ ([담녹색 어깨보호대] · [마법의 흙점쟁이 웃옷](+20) · [성난 비전의 왕실 장화](비전+20) · [정화된 반지] · 4부위 키트 전원 완료!)'
   },
   'tab-skills': {
-    v: '2026-12-03-v2',
-    text: '12/03 스킬 자원표 & 딜 사이클 시뮬레이터에 DPM(마나당 피해량) 실시간 계산 추가!'
+    v: '2026-12-05-v1',
+    text: '12/05 Lv.41 [신비의 마법 강화] & [순간이동: 다르나서스] 반영 + 비전 +179/일반 +139 기준 실시간 DPS·DPM 시뮬레이터 갱신!'
   },
   'tab-prof': {
-    v: '2026-12-02-v2',
-    text: '12/02 전체 경매장 시세 그래프(85종) X축·수치 겹침 0건 개선 + 무두질 225/225 대가 승급(4.5G) 경보 유지'
+    v: '2026-12-05-v1',
+    text: '12/05 경매장 시세 그래프 85종 전면 최신화 (Auctionator 12/02~12/03 11:35 실측 반영) + 무두질 225/225 대가 승급(4.5G) 경보!'
   },
   'tab-quests': {
-    v: '2026-12-02-v1',
-    text: '12/02 3대 졸업 달성 ✅ — 가라앉은 도시(혈기가시+올퀘) · 붉은십자군 수도원(올퀘) · 마법사 직업 연퀘(황천의 마법봉) 완전 완료!'
+    v: '2026-12-05-v1',
+    text: '12/05 가시덩굴 우리 & 달라란 도시 완전 졸업 ✅ + 졸업 던전 7곳 전체 [완료 — 던전명] 접기 토글 통일 개편!'
   },
   'tab-rules': {
-    v: '2026-12-02-v2',
-    text: '12/02 경험치 계산기 Lv.40(회색 Lv.31 이하 · 동렙 245 XP) 및 5SR 전투 MP5 100.0 돌파 최신화'
+    v: '2026-12-05-v1',
+    text: '12/05 경험치 계산기 Lv.41(회색 Lv.32 이하 · 동렙 250 XP) 및 5SR 전투 MP5 101.9 최신화'
   },
   'tab-zones': {
-    v: '2026-12-02-v2',
-    text: '12/02 Lv.40 탈것(초급 타기+적마) 획득 완료 ✅ · Lv.40+ 울다만·줄파락 다음 구간 안내 및 소모품 20종'
+    v: '2026-12-05-v1',
+    text: '12/05 소모품 20종 경매장 시세 그래프 최신화 + 가시덩굴 우리·달라란 졸업 반영 & Lv.41+ 울다만·줄파락·가시덩굴 구릉 로드맵'
   },
   'tab-macro': {
     v: '2026-12-02-v1',
