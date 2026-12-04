@@ -938,7 +938,8 @@ const TALENT_SIM_STATE = {
   unlimited: false,
   clickDir: 1, // 1: +찍기, -1: -빼기
   maxTotal: 51,
-  activeSpec: 'arcane'
+  activeSpec: 'arcane',
+  activePreset: 'actual'
 };
 
 function getTreePoints(specId) {
@@ -965,15 +966,25 @@ function getTalentRank(key) {
   return 0;
 }
 
-function isTalentUnlocked(specId, node) {
-  if (TALENT_SIM_STATE.simMode && TALENT_SIM_STATE.unlimited) return true;
+function getTalentLockReason(specId, node) {
+  if (TALENT_SIM_STATE.simMode && TALENT_SIM_STATE.unlimited) return '';
+  const reasons = [];
   const reqPts = (node.r - 1) * 5;
-  if (getTreePointsBeforeRow(specId, node.r) < reqPts) return false;
+  const curBefore = getTreePointsBeforeRow(specId, node.r);
+  if (curBefore < reqPts) {
+    reasons.push(`${IG_TALENT_TREES[specId].name.split(' ')[0]} ${reqPts}pt 필요 (현재 ${curBefore}pt)`);
+  }
   if (node.req) {
     const parent = IG_TALENT_TREES[specId].nodes.find(x => x.r === node.req.r && x.c === node.req.c);
-    if (parent && parent.cur < parent.max) return false;
+    if (parent && parent.cur < parent.max) {
+      reasons.push(`선행: ${parent.key} ${parent.max}/${parent.max} 필요`);
+    }
   }
-  return true;
+  return reasons.join(' · ');
+}
+
+function isTalentUnlocked(specId, node) {
+  return getTalentLockReason(specId, node) === '';
 }
 
 function canDecrementTalent(specId, node) {
@@ -995,14 +1006,18 @@ function canDecrementTalent(specId, node) {
 
 function syncTalentEntryToWowDb(specId, node) {
   const tree = IG_TALENT_TREES[specId];
-  const unlocked = isTalentUnlocked(specId, node);
+  const lockReason = getTalentLockReason(specId, node);
+  const unlocked = lockReason === '';
   const statusTxt = node.cur >= node.max
     ? '마스터 완료 ★'
-    : (node.cur > 0 ? '투자 중' : (unlocked ? '투자 가능' : `${(node.r - 1) * 5}pt / 선행 필요`));
+    : (node.cur > 0 ? '투자 중' : (unlocked ? '투자 가능' : `잠김 (${lockReason})`));
   const rows = [
     [`등급: ${node.cur} / ${node.max}`, statusTxt],
     [`위치: ${tree.name}`, `${node.r}티어 ${node.c}열`]
   ];
+  if (node.cost) {
+    rows.push([node.cost, '액티브 스킬']);
+  }
   const effects = [];
   if (node.cur > 0) {
     effects.push(`현재 (${node.cur}/${node.max}): ${node.fmt(node.cur)}`);
@@ -1011,15 +1026,15 @@ function syncTalentEntryToWowDb(specId, node) {
     effects.push(`다음 (${node.cur + 1}/${node.max}): ${node.fmt(node.cur + 1)}`);
   }
   const stepsSummary = (node.steps && node.steps.length > 1)
-    ? '단계별 수치: ' + node.steps.map((s, idx) => (idx + 1 === node.cur ? `[${idx+1}:${s}]` : `${idx+1}:${s}`)).join(' → ')
+    ? '등급별 변화: ' + node.steps.map((s, idx) => (idx + 1 === node.cur ? `[${idx+1}:${s}]` : `${idx+1}:${s}`)).join(' → ')
     : '';
   const simHint = TALENT_SIM_STATE.simMode
-    ? (TALENT_SIM_STATE.unlimited ? '🔓 무제한 시뮬레이션 ON — 클릭 +1 / 우클릭 -1' : '🧪 시뮬레이션 ON — 클릭 +1 / 우클릭 -1')
-    : '📘 실제 Lv.40 (30/0/1) 기준 · 상단 [시뮬레이션] 토글로 수치 실험 가능';
+    ? (TALENT_SIM_STATE.unlimited ? '🔓 무제한 편집 ON — 클릭 +1 / 우클릭·Shift클릭 -1' : '🧪 편집 ON — 클릭 +1 / 우클릭·Shift클릭 -1')
+    : '💡 클릭하면 즉시 편집 모드로 전환되어 포인트 조절 가능! (우클릭 -1)';
 
   WOW_DB[node.key] = {
     en: node.en || node.key,
-    kind: `${tree.name} 특성 · ${node.r}티어 ${node.c}열`,
+    kind: `${tree.name} · ${node.r}티어 ${node.c}열`,
     quality: 'talent',
     icon: node.icon,
     rows,
@@ -1034,7 +1049,7 @@ function getActiveTalentMods() {
   const rResil = getTalentRank('신비한 인내');
   const rWand = getTalentRank('마법봉 전문화');
   const rAbsorb = getTalentRank('마법 흡수');
-  const rClear = getTalentRank('신비한 정신 집중');
+  const rClear = getTalentRank('신비한 정신집중');
   const rBarrage = getTalentRank('화살 탄막');
   const rImpact = getTalentRank('신비한 충돌');
   const rMed = getTalentRank('신비한 명상');
@@ -1043,29 +1058,38 @@ function getActiveTalentMods() {
   const rAP = getTalentRank('신비의 마법 강화');
   const rPoM = getTalentRank('냉정');
 
-  const rAccel = getTalentRank('촉진제 (화염구 연마)');
-  const rImpFbl = getTalentRank('화염 작렬 연마');
   const rIncin = getTalentRank('소각');
-  const rCritMass = getTalentRank('임계 질량');
+  const rAccel = getTalentRank('촉진제');
+  const rIgnite = getTalentRank('작열');
+  const rBurnSoul = getTalentRank('불타는 영혼');
+  const rPyro = getTalentRank('불덩이 작렬');
+  const rImpFbl = getTalentRank('화염 작렬 연마');
+  const rImpScorch = getTalentRank('불태우기 연마');
+  const rHeatUp = getTalentRank('열기');
+  const rMasterElem = getTalentRank('원소 마법의 대가');
+  const rCritMass = getTalentRank('화염 결집');
+  const rBlastWave = getTalentRank('화염 폭풍');
   const rFirePow = getTalentRank('화염 마법 강화');
+  const rCombust = getTalentRank('발화');
 
   const rImpFb = getTalentRank('얼음 화살 연마');
   const rElemHit = getTalentRank('정밀함');
   const rIceShards = getTalentRank('얼음 파편');
-  const rPiercing = getTalentRank('사무치는 냉기');
+  const rIceLance = getTalentRank('얼음 창');
   const rShatter = getTalentRank('산산조각');
+  const rFoF = getTalentRank('서리의 손가락');
   const rIceBar = getTalentRank('얼음 보호막');
 
   return {
     rSubtlety, rResil, rWand, rAbsorb, rClear, rBarrage, rImpact, rMed, rMind, rInstab, rAP, rPoM,
-    rAccel, rImpFbl, rIncin, rCritMass, rFirePow,
-    rImpFb, rElemHit, rIceShards, rPiercing, rShatter, rIceBar,
+    rIncin, rAccel, rIgnite, rBurnSoul, rPyro, rImpFbl, rImpScorch, rHeatUp, rMasterElem, rCritMass, rBlastWave, rFirePow, rCombust,
+    rImpFb, rElemHit, rIceShards, rIceLance, rShatter, rFoF, rIceBar,
     intPct: rMind * 0.02,
     arcaneCritBonus: 0.50 * (1 + rMind * 0.20),
     frostCritBonus: 0.50 * (1 + rIceShards * 0.20),
     armorFromIntPct: rResil * 0.25,
     spellPen: [0, 8, 15][rSubtlety] || 0,
-    allRes: rAbsorb * 2,
+    allRes: rAbsorb * 5,
     meditation: [0, 0.17, 0.33, 0.50][rMed] || 0,
     wandPct: [0, 13, 25][rWand] || 0,
     allDmgPct: rInstab * 0.01,
@@ -1073,13 +1097,14 @@ function getActiveTalentMods() {
     arcaneExtraCrit: rImpact * 2.0,
     abFblExtraCrit: rIncin * 2.0,
     fireExtraCrit: rCritMass * 2.0,
-    fireDmgPct: rFirePow * 0.02,
-    fireBlastCd: 8.0 - rImpFbl * 0.5,
+    fireDmgPct: rFirePow * 0.04, // 최대 4중첩(효과당 1/2/3%, 최대 4/8/12%)
+    fireBlastCd: 8.0 - rImpFbl * 1.0,
+    fireBlastRange: 20 + ([0, 8, 15][rImpFbl] || 0),
     wrathCastReduce: rAccel * 0.1,
     frostCastReduce: rImpFb * 0.1,
-    frostDmgPct: rPiercing * 0.02 + (rIceBar ? 0.15 : 0),
+    frostDmgPct: rIceBar ? 0.15 : 0,
     elemHitPct: rElemHit * 2.0,
-    shatterPct: [0, 17, 34, 50][rShatter] || 0
+    shatterPct: [0, 17, 33, 50][rShatter] || 0
   };
 }
 
@@ -1194,7 +1219,7 @@ function renderTalentImpactSummary() {
       lbl: '관통 · 방어 · 마법봉 · 화작',
       val: `관통 ${m.spellPen} · 방어 ${effArmor}`,
       delta: dBadge(armorBonus, ' 방어'),
-      sub: `법봉 ~${wandAvg.toFixed(1)}(+${m.wandPct}%) · 화작 ~${Math.round(fblDmg)}(쿨 ${m.fireBlastCd.toFixed(1)}s)`,
+      sub: `법봉 ~${wandAvg.toFixed(1)}(+${m.wandPct}%) · 화작 ~${Math.round(fblDmg)}(쿨 ${m.fireBlastCd.toFixed(0)}s · ${m.fireBlastRange}m)`,
       changed: m.spellPen !== 15 || armorBonus !== 0 || m.wandPct !== 25 || Math.abs(fblDmg - fblBase) >= 0.5 || m.fireBlastCd !== 8.0
     }
   ];
@@ -1210,15 +1235,26 @@ function renderTalentImpactSummary() {
   const activeEffects = [];
   if (m.rPoM) activeEffects.push('⚡ 냉정 (Off-GCD 즉시 시전)');
   if (m.rAP) activeEffects.push('🔥 신비의 마법 강화 (+30% 피해 / 15초)');
-  if (m.rClear) activeEffects.push(`✨ 정신 집중 ${m.rClear*2}%`);
-  if (m.rBarrage) activeEffects.push(`☄️ 화살 탄막 ${m.rBarrage*20}%`);
+  if (m.rClear) activeEffects.push(`✨ 정신집중(번뜩임) ${m.rClear*2}%`);
+  if (m.rBarrage) activeEffects.push(`☄️ 화살 탄막 (비작 ${m.rBarrage*20}% / 기타 ${m.rBarrage*10}%)`);
   if (m.allRes) activeEffects.push(`🛡️ 모든 저항 +${m.allRes}`);
   if (m.elemHitPct) activeEffects.push(`🎯 모든 주문 적중 +${m.elemHitPct}% (동렙 빗나감 ${Math.max(0, 4 - m.elemHitPct)}%)`);
-  if (m.fireDmgPct) activeEffects.push(`🔥 화염 피해 +${Math.round(m.fireDmgPct*100)}%`);
-  if (m.fireExtraCrit) activeEffects.push(`💥 화염 치명 +${m.fireExtraCrit}%`);
-  if (m.frostDmgPct) activeEffects.push(`❄️ 냉기 피해 +${Math.round(m.frostDmgPct*100)}%`);
+  if (m.rIncin) activeEffects.push(`🔥 소각 (불태·화작·비작·얼창 치명 +${m.rIncin*2}%)`);
+  if (m.fireExtraCrit) activeEffects.push(`💥 화염 결집 (화염 치명 +${m.fireExtraCrit}%)`);
+  if (m.rIgnite) activeEffects.push(`🌋 작열 (+${m.rIgnite*8}% 4초 DoT)`);
+  if (m.rHeatUp) activeEffects.push('🔥 열기 (불작 -25%/중 · 화작 확정 +1중)');
+  if (m.rImpFbl) activeEffects.push(`⚡ 화염 작렬 연마 (쿨 ${m.fireBlastCd}초 · ${m.fireBlastRange}m)`);
+  if (m.rImpScorch) activeEffects.push(`🔥 불태우기 연마 (화염 취약 +15%)`);
+  if (m.rBurnSoul) activeEffects.push(`🛡️ 불타는 영혼 (밀림 ${[0,23,47,70][m.rBurnSoul]}% · 위협 -${m.rBurnSoul*10}%)`);
+  if (m.rMasterElem) activeEffects.push(`💧 원소 마법의 대가 (치명 마나 ${m.rMasterElem*10}% 환급)`);
+  if (m.fireDmgPct) activeEffects.push(`🔥 화염 마법 강화 (최대 +${Math.round(m.fireDmgPct*100)}%)`);
+  if (m.rBlastWave) activeEffects.push('💥 화염 폭풍 (즉시 광역 + 6초 감속)');
+  if (m.rCombust) activeEffects.push('☀️ 발화 (3분 쿨 치명 누적)');
+  if (m.frostDmgPct) activeEffects.push(`❄️ 얼음 보호막 (냉기 +15~20%)`);
   if (m.rIceShards) activeEffects.push(`🧊 냉기 치명배율 ${150 + m.rIceShards*10}%`);
-  if (m.shatterPct) activeEffects.push(`❄️ 산산조각(빙결 치명 +${m.shatterPct}%)`);
+  if (m.rIceLance) activeEffects.push('❄️ 얼음 창 (빙결 +300%)');
+  if (m.rFoF) activeEffects.push(`🧊 서리의 손가락 (다음 ${m.rFoF}회 빙결 판정)`);
+  if (m.shatterPct) activeEffects.push(`❄️ 산산조각 (빙결 치명 +${m.shatterPct}%)`);
   if (m.frostCastReduce) activeEffects.push(`⏱️ 얼음 화살 -${m.frostCastReduce.toFixed(1)}초`);
 
   tags.innerHTML = activeEffects.map(t => `<span class="ti-tag ${TALENT_SIM_STATE.simMode ? 'boost' : ''}">${t}</span>`).join('');
@@ -1229,6 +1265,7 @@ function updateTalentChromeUI() {
   const fPts = getTreePoints('fire');
   const frPts = getTreePoints('frost');
   const total = aPts + fPts + frPts;
+  const reqLv = total > 0 ? total + 9 : 10;
 
   const sumEl = document.getElementById('igBuildSummary');
   if (sumEl) sumEl.textContent = `${aPts} / ${fPts} / ${frPts}`;
@@ -1248,26 +1285,34 @@ function updateTalentChromeUI() {
   }
   if (modeBadge) {
     if (!TALENT_SIM_STATE.simMode) {
-      modeBadge.textContent = '✅ Lv.40 (31pt 투자 완료)';
+      modeBadge.textContent = '✅ Lv.41 (32pt 투자 완료)';
       modeBadge.className = 'badge verified';
     } else if (TALENT_SIM_STATE.unlimited) {
-      modeBadge.textContent = '🔓 무제한 시뮬레이션';
+      modeBadge.textContent = `🔓 무제한 (${total}pt)`;
       modeBadge.className = 'badge warn';
     } else {
-      modeBadge.textContent = '🧪 시뮬레이션 모드';
+      const pInfo = (typeof TALENT_PRESETS !== 'undefined' && TALENT_SIM_STATE.activePreset && TALENT_PRESETS[TALENT_SIM_STATE.activePreset])
+        ? TALENT_PRESETS[TALENT_SIM_STATE.activePreset] : null;
+      modeBadge.textContent = pInfo && pInfo.id !== 'actual'
+        ? `🧪 ${pInfo.label}`
+        : `🧪 시뮬레이션 (요구 Lv.${reqLv})`;
       modeBadge.className = 'badge arcane';
     }
   }
   if (ptsTxt) {
     ptsTxt.innerHTML = TALENT_SIM_STATE.unlimited
       ? `무제한 투자: <strong>${total}pt</strong> <small>(트리 순서·포인트 한도 해제됨)</small>`
-      : `투자: <strong>${total}</strong> / ${TALENT_SIM_STATE.maxTotal}pt <small>(Lv.40 실측 · 30/0/1)</small>`;
+      : `투자: <strong>${total}</strong> / ${TALENT_SIM_STATE.maxTotal}pt &middot; 요구 <strong>Lv.${reqLv}</strong> <small>(현재 실제 Lv.41 · 31/0/1)</small>`;
   }
   if (legendTip) {
     legendTip.textContent = TALENT_SIM_STATE.simMode
-      ? '클릭으로 투자/차감 · 호버 시 실시간 등급 수치 확인!'
-      : '아이콘 호버/탭 시 등급별 수치 툴팁!';
+      ? '좌클릭 +1 · 우클릭/Shift클릭 -1 · 호버 시 실시간 등급 툴팁!'
+      : '노드 클릭 시 자동 편집 ON · 호버 시 인게임(1.60.1) 등급별 툴팁!';
   }
+
+  document.querySelectorAll('.talent-preset-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.preset === TALENT_SIM_STATE.activePreset);
+  });
 
   // Sync Char Stat Lab stMed dropdown when simulating
   const medSel = document.getElementById('stMed');
@@ -1307,10 +1352,9 @@ function renderInGameTalentTrees() {
     const slotsHtml = tree.nodes.map(n => {
       const unlocked = isTalentUnlocked(specId, n);
       const state = n.cur >= n.max ? 'maxed' : (n.cur > 0 ? 'partial' : (unlocked ? 'available' : 'locked'));
-      const simCls = TALENT_SIM_STATE.simMode ? ' sim-clickable' : '';
       const safeKey = escapeHtml(n.key);
       const jsKey = n.key.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-      return `<div class="ig-slot ${state}${simCls}" style="grid-column:${n.c};grid-row:${n.r};" data-wow="${safeKey}" data-spec="${specId}" tabindex="0" aria-label="${safeKey} ${n.cur}/${n.max}" onclick="onTalentSlotClick('${specId}','${jsKey}',event)" oncontextmenu="return onTalentSlotContext('${specId}','${jsKey}',event)">
+      return `<div class="ig-slot ${state} sim-clickable" style="grid-column:${n.c};grid-row:${n.r};" data-wow="${safeKey}" data-spec="${specId}" tabindex="0" aria-label="${safeKey} ${n.cur}/${n.max}" onclick="onTalentSlotClick('${specId}','${jsKey}',event)" oncontextmenu="return onTalentSlotContext('${specId}','${jsKey}',event)">
         <img src="${WOW_ICON_BASE}${n.icon}.jpg" alt="${safeKey}" loading="lazy" onerror="this.style.display='none'">
         <span class="ig-rank">${n.cur}/${n.max}</span>
       </div>`;
@@ -1320,7 +1364,10 @@ function renderInGameTalentTrees() {
       <div class="ig-talent-frame ${tree.bg}">
         <div class="ig-tree-header">
           <span class="tree-title-left"><img src="${WOW_ICON_BASE}${tree.icon}.jpg" alt=""><span>${tree.name}</span></span>
-          <span>투자 포인트: <strong style="color:#ffd100;">${tree.pts}</strong></span>
+          <span class="tree-hdr-right">
+            <span><strong style="color:#ffd100;">${tree.pts}</strong>pt</span>
+            ${tree.pts > 0 ? `<button type="button" class="tree-reset-btn" onclick="clearSingleTalentTree('${specId}')" title="${tree.name} 트리 초기화">↺</button>` : ''}
+          </span>
         </div>
         <div class="ig-tree-stage">
           <svg class="ig-arrows-svg" viewBox="0 0 100 100" preserveAspectRatio="none">${arrowSvg}</svg>
@@ -1333,8 +1380,16 @@ function renderInGameTalentTrees() {
   updateTalentChromeUI();
 }
 
+function ensureTalentSimEnabled() {
+  if (!TALENT_SIM_STATE.simMode) {
+    TALENT_SIM_STATE.simMode = true;
+    const sEl = document.getElementById('talentSimToggle');
+    if (sEl) sEl.checked = true;
+  }
+}
+
 function adjustTalentRank(specId, key, delta, ev) {
-  if (!TALENT_SIM_STATE.simMode) return false;
+  ensureTalentSimEnabled();
   const node = findTalentNode(specId, key);
   if (!node) return false;
   let changed = false;
@@ -1352,8 +1407,8 @@ function adjustTalentRank(specId, key, delta, ev) {
     }
   }
   if (changed) {
+    TALENT_SIM_STATE.activePreset = 'custom';
     renderInGameTalentTrees();
-    // Refresh live tooltip immediately so user sees numbers climb in real time
     const entry = resolveWowEntry(key);
     const updatedSlot = document.querySelector(`.ig-slot[data-spec="${specId}"][data-wow="${CSS.escape ? CSS.escape(key) : key}"]`);
     if (entry && updatedSlot) {
@@ -1370,7 +1425,6 @@ function adjustTalentRank(specId, key, delta, ev) {
 }
 
 function onTalentSlotClick(specId, key, ev) {
-  if (!TALENT_SIM_STATE.simMode) return;
   if (ev) ev.stopPropagation();
   const delta = (ev && ev.shiftKey) ? -1 : TALENT_SIM_STATE.clickDir;
   const changed = adjustTalentRank(specId, key, delta, ev);
@@ -1386,16 +1440,83 @@ function onTalentSlotClick(specId, key, ev) {
 }
 
 function onTalentSlotContext(specId, key, ev) {
-  if (!TALENT_SIM_STATE.simMode) return true;
   if (ev) ev.preventDefault();
   adjustTalentRank(specId, key, -1, ev);
   return false;
+}
+
+function clearSingleTalentTree(specId) {
+  ensureTalentSimEnabled();
+  if (!IG_TALENT_TREES[specId]) return;
+  IG_TALENT_TREES[specId].nodes.forEach(n => { n.cur = 0; });
+  TALENT_SIM_STATE.activePreset = 'custom';
+  renderInGameTalentTrees();
+}
+
+function applyTalentPreset(presetId) {
+  if (typeof TALENT_PRESETS === 'undefined' || !TALENT_PRESETS[presetId]) return;
+  const preset = TALENT_PRESETS[presetId];
+  if (presetId === 'actual' || !preset.ranks) {
+    TALENT_SIM_STATE.simMode = false;
+    TALENT_SIM_STATE.unlimited = false;
+    TALENT_SIM_STATE.activePreset = 'actual';
+    const sEl = document.getElementById('talentSimToggle'); if (sEl) sEl.checked = false;
+    const uEl = document.getElementById('talentUnlimToggle'); if (uEl) uEl.checked = false;
+    restoreActualTalentsDataOnly();
+  } else {
+    ensureTalentSimEnabled();
+    TALENT_SIM_STATE.unlimited = false;
+    const uEl = document.getElementById('talentUnlimToggle'); if (uEl) uEl.checked = false;
+    TALENT_SIM_STATE.activePreset = presetId;
+    Object.entries(IG_TALENT_TREES).forEach(([specId, tree]) => {
+      const specMap = preset.ranks[specId] || {};
+      tree.nodes.forEach(n => { n.cur = specMap[n.key] || 0; });
+    });
+  }
+  if (preset.focusSpec) {
+    TALENT_SIM_STATE.activeSpec = preset.focusSpec;
+    document.querySelectorAll('.spec-tab-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.spec === preset.focusSpec);
+    });
+  }
+  renderInGameTalentTrees();
+}
+
+function jumpToTalentPreset(presetId, focusSpec) {
+  openTab('tab-talent');
+  applyTalentPreset(presetId);
+  if (focusSpec) {
+    TALENT_SIM_STATE.activeSpec = focusSpec;
+    renderInGameTalentTrees();
+  }
+  const el = document.getElementById('talentEditorCard');
+  if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+}
+
+function copyTalentBuildText(btn) {
+  const aPts = getTreePoints('arcane');
+  const fPts = getTreePoints('fire');
+  const frPts = getTreePoints('frost');
+  const total = aPts + fPts + frPts;
+  const reqLv = total > 0 ? total + 9 : 10;
+  const lines = [`[WoW Forever 1.60.1 마법사 특성: ${aPts}/${fPts}/${frPts} (총 ${total}pt · 요구 Lv.${reqLv})]`];
+  Object.entries(IG_TALENT_TREES).forEach(([specId, tree]) => {
+    const picked = tree.nodes.filter(n => n.cur > 0).map(n => `${n.key}(${n.cur}/${n.max})`);
+    if (picked.length) lines.push(`- ${tree.name} ${tree.pts}pt: ${picked.join(', ')}`);
+  });
+  const text = lines.join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      if (btn) { const old = btn.textContent; btn.textContent = '✅ 복사됨!'; setTimeout(() => { btn.textContent = old; }, 1400); }
+    }).catch(() => {});
+  }
 }
 
 function toggleTalentSim(on) {
   TALENT_SIM_STATE.simMode = Boolean(on);
   if (!TALENT_SIM_STATE.simMode) {
     TALENT_SIM_STATE.unlimited = false;
+    TALENT_SIM_STATE.activePreset = 'actual';
     const uEl = document.getElementById('talentUnlimToggle');
     if (uEl) uEl.checked = false;
     restoreActualTalentsDataOnly();
@@ -1426,14 +1547,15 @@ function restoreActualTalentsDataOnly() {
 }
 
 function resetTalentSimToActual() {
-  restoreActualTalentsDataOnly();
-  renderInGameTalentTrees();
+  applyTalentPreset('actual');
 }
 
 function clearTalentSimAll() {
+  ensureTalentSimEnabled();
   Object.values(IG_TALENT_TREES).forEach(tree => {
     tree.nodes.forEach(n => { n.cur = 0; });
   });
+  TALENT_SIM_STATE.activePreset = 'custom';
   renderInGameTalentTrees();
 }
 

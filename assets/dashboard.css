@@ -4000,6 +4000,109 @@
   .ig-slot.sim-clickable { cursor: pointer; }
   .ig-slot.sim-clickable:active { transform: scale(0.96); }
 
+  .talent-preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .talent-preset-btn {
+    border: 1.5px solid var(--rd-ink);
+    background: var(--rd-paper-2);
+    color: var(--rd-ink);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    font-family: var(--font-ui);
+    cursor: pointer;
+    transition: transform 0.1s ease, background 0.12s ease;
+  }
+  .talent-preset-btn:hover { transform: translateY(-1px); background: var(--rd-paper); }
+  .talent-preset-btn.active {
+    background: var(--rd-yellow);
+    color: #17181a;
+    box-shadow: 2px 2px 0 var(--rd-ink);
+  }
+  html[data-theme="dark"] .talent-preset-btn {
+    background: #1a2130;
+    border-color: #475569;
+    color: #e2e8f0;
+  }
+  html[data-theme="dark"] .talent-preset-btn.active {
+    background: #ffd100;
+    color: #111827;
+    border-color: #ffd100;
+  }
+  .tree-hdr-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tree-reset-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(0,0,0,0.35);
+    color: #e5e7eb;
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    line-height: 1.3;
+  }
+  .tree-reset-btn:hover { background: rgba(239,68,68,0.65); color: #fff; }
+
+  .scorch-cycle-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 8px 0 12px;
+    font-size: 12.6px;
+    font-weight: 700;
+  }
+  .scorch-step-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 8px;
+    border: 1.5px solid var(--rd-ink);
+    background: var(--rd-paper-2);
+    color: var(--rd-ink);
+  }
+  .scorch-step-pill.fire {
+    background: rgba(239, 68, 68, 0.10);
+    border-color: #dc2626;
+  }
+  .scorch-step-pill.arcane {
+    background: rgba(124, 58, 237, 0.10);
+    border-color: #7c3aed;
+  }
+  html[data-theme="dark"] .scorch-step-pill { background: #1a2130; border-color: #475569; color: #f1f5f9; }
+  html[data-theme="dark"] .scorch-step-pill.fire { background: rgba(239, 68, 68, 0.18); border-color: #f87171; }
+  html[data-theme="dark"] .scorch-step-pill.arcane { background: rgba(167, 139, 250, 0.18); border-color: #c084fc; }
+  .scorch-arrow { font-weight: 900; color: var(--rd-ink-3); }
+
+  .spec-compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .spec-compare-box {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--rd-ink);
+    background: var(--rd-paper-2);
+  }
+  .spec-compare-box.arcane { border-color: #7c3aed; }
+  .spec-compare-box.fire { border-color: #dc2626; }
+  .spec-compare-box h4 { margin: 0 0 6px; font-size: 14.5px; font-weight: 850; }
+  .spec-compare-box ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.55; }
+  html[data-theme="dark"] .spec-compare-box { background: #141a26; }
+
   /* Live Talent Impact Grid */
   .talent-impact-box {
     margin-top: 12px;
