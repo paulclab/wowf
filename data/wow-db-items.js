@@ -333,7 +333,7 @@ const WOW_DB_ITEMS = {
     note: '✅ 12/05 4부위 전원 적용 완료! ([흙점쟁이 웃옷]·[현인 장갑]·[흙점쟁이 바지]·[왕실 장화] 합산 +16 일반 주문력 / +96 방어도)',
     bind: '비귀속 (거래·경매 가능)',
     source: '가죽세공(135) 제작 / 경매장 구매 (적용 부위: 가슴·손·다리·발)',
-    ahPrice: '22s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '22s (12/05 12:24 Auctionator 실측)'
   },
   '신비한 일반 방어구 키트': {
     en: 'Mystic Medium Armor Kit', kind: '가죽세공 영구 방어구 키트 · 고급', quality: 'uncommon', icon: 'inv_misc_pelt_bear_01',
@@ -342,7 +342,7 @@ const WOW_DB_ITEMS = {
     note: '하위 키트 — 현재는 상위 [신비한 고급 방어구 키트](주문+4/방+24) 4부위 전원 적용 중',
     bind: '비귀속 (거래·경매 가능)',
     source: '가죽세공(80) 제작 / 경매장 구매 (적용 부위: 가슴·손·다리·발)',
-    ahPrice: '9.9s (12/04 12:05 Auctionator 실측)'
+    ahPrice: '9.9s (12/05 12:24 Auctionator 실측)'
   },
   '신비한 두꺼운 방어구 키트': {
     en: 'Mystic Thick Armor Kit', kind: '가죽세공 영구 방어구 키트 · 고급', quality: 'uncommon', icon: 'inv_misc_pelt_bear_01',
@@ -351,7 +351,7 @@ const WOW_DB_ITEMS = {
     note: '📍 도안: 잊혀진 땅 몰카르/고르하크 · 4부위 업글 시 주문력 +4 · 방어도 +32 상승 (경매 1G 대비 재료 의뢰 52% 저렴!)',
     bind: '비귀속 (거래·경매 가능)',
     source: '가죽세공(185) 제작 — 잊혀진 땅 도안 / 경매장 (ID: 252462)',
-    ahPrice: '97s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '97s (12/05 12:24 Auctionator 실측)'
   },
   '신비한 튼튼한 방어구 키트': {
     en: 'Mystic Rugged Armor Kit', kind: '가죽세공 영구 방어구 키트 · 희귀', quality: 'rare', icon: 'inv_misc_pelt_bear_01',
@@ -360,7 +360,7 @@ const WOW_DB_ITEMS = {
     note: '📍 도안: 붉은마루 삼거리 [다니엘 스티치송] (상인의 호의 90개) · Lv.50+ 종결 키트 (11/21 15G → 11/29 8G 하락)',
     bind: '비귀속 (거래·경매 가능)',
     source: '가죽세공(235) 제작 — 붉은마루 삼거리 상인의 호의 90개 도안 / 경매장 (ID: 252487)',
-    ahPrice: '12.3G (12/05 12:05 Auctionator 실측)'
+    ahPrice: '12.3G (12/05 12:24 Auctionator 실측)'
   },
   '삼색 바지': { alias: '집정관의 바지' },
   "Magistrate's Pantaloons": { alias: '집정관의 바지' },
@@ -1165,7 +1165,7 @@ const WOW_DB_ITEMS = {
     note: '📍 획득처: iLv 16~25 녹템 무기(75%) · 방어구(20%) 마력 추출 / 경매장 구매 (3분해 시 하급 40c/개로 압도적 저렴!)',
     bind: '비귀속 (거래·경매 가능)',
     source: 'iLv 16~25 녹템 무기(75%)·방어구(20%) 마력 추출 / 경매장',
-    ahPrice: '6.4s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '6.4s (12/05 12:24 Auctionator 실측)'
   },
   '하급 마법의 정수': {
     en: 'Lesser Magic Essence', kind: '마법부여 재료 · 시세 1.4s', quality: 'uncommon', icon: 'inv_enchant_essencemagicsmall',
@@ -1174,7 +1174,7 @@ const WOW_DB_ITEMS = {
     note: '📍 획득처: iLv 6~15 녹템 무기(75%) · 방어구(20%) 마력 추출 / 상급 마법의 정수(1.3s) 쪼개기',
     bind: '비귀속 (거래·경매 가능)',
     source: 'iLv 6~15 녹템 무기(75%)·방어구(20%) 마력 추출 / 상급 분해(40c)',
-    ahPrice: '3.3s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '3.3s (12/05 12:24 Auctionator 실측)'
   },
   '이상한 가루': {
     en: 'Strange Dust', kind: '마법부여 재료 · 시세 1.5s', quality: 'common', icon: 'inv_enchant_duststrange',
@@ -1183,7 +1183,7 @@ const WOW_DB_ITEMS = {
     note: '📍 획득처: iLv 5~25 녹템 방어구(75%) 마력 추출 · 죽음의 폐광 솔플 / 경매장 구매',
     bind: '비귀속 (거래·경매 가능)',
     source: 'iLv 5~25 녹템 방어구(75%) 마력 추출 (폐광 솔플 등) / 경매장',
-    ahPrice: '2s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '2s (12/05 12:24 Auctionator 실측)'
   },
   '영혼 가루': {
     en: 'Soul Dust', kind: '마법부여 재료 · 시세 12.8s', quality: 'common', icon: 'inv_enchant_dustsoul',
@@ -1192,7 +1192,7 @@ const WOW_DB_ITEMS = {
     note: '📍 획득처: iLv 26~35 녹템 방어구(75%) 마력 추출 (지하감옥·놈리건·30대 퀘템) / 경매장 구매',
     bind: '비귀속 (거래·경매 가능)',
     source: 'iLv 26~35 녹템 방어구(75%) 마력 추출 (지하감옥·저습지·놈리건) / 경매장',
-    ahPrice: '6s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '6s (12/05 12:24 Auctionator 실측)'
   },
   '희미하게 빛나는 큰 결정': {
     en: 'Large Glimmering Shard', kind: '마법부여 결정 · 시세 75s', quality: 'rare', icon: 'inv_enchant_shardglimmeringlarge',
@@ -1201,7 +1201,7 @@ const WOW_DB_ITEMS = {
     note: '📍 획득처: iLv 26~35 희귀(파템) 장비 100% 마력 추출 (지하감옥·놈리건 파템) / 경매장 구매',
     bind: '비귀속 (거래·경매 가능)',
     source: 'iLv 26~35 희귀(파템) 장비 100% 마력 추출 / 경매장',
-    ahPrice: '98.3s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '98.3s (12/05 12:24 Auctionator 실측)'
   },
   '희미하게 빛나는 작은 결정': {
     en: 'Small Glimmering Shard', kind: '마법부여 결정 · 시세 24s', quality: 'rare', icon: 'inv_enchant_shardglimmeringsmall',
@@ -1219,7 +1219,7 @@ const WOW_DB_ITEMS = {
     note: '📍 획득처: iLv 31~35 녹템 무기(75%) · 방어구(20%) 마력 추출 / 경매장 구매',
     bind: '비귀속 (거래·경매 가능)',
     source: 'iLv 31~35 녹템 무기(75%)·방어구(20%) 마력 추출 / 경매장',
-    ahPrice: '24s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '24s (12/05 12:24 Auctionator 실측)'
   },
   '감청색 염료': {
     en: 'Cerulean Dye', kind: '포에버 특수 염료 · 시세 1.1G', quality: 'uncommon', icon: 'inv_potion_15',
@@ -1228,7 +1228,7 @@ const WOW_DB_ITEMS = {
     note: '📍 획득처: 연금술(숙련 35: 주름진 이끼 2 + 유리 약병 1) / 경매장 구매',
     bind: '비귀속 (거래·경매 가능)',
     source: '연금술(35: 주름진 이끼 2 + 유리 약병 1) 제조 / 경매장',
-    ahPrice: '1.1G (12/05 12:05 Auctionator 실측)'
+    ahPrice: '1.1G (12/05 12:24 Auctionator 실측)'
   },
   '자홍색 염료': {
     en: 'Magenta Dye', kind: '포에버 특수 염료 · 시세 99s', quality: 'uncommon', icon: 'inv_potion_11',
@@ -1237,7 +1237,7 @@ const WOW_DB_ITEMS = {
     note: '📍 획득처: 연금술 특수 제조 / 경매장 선매집 추천!',
     bind: '비귀속 (거래·경매 가능)',
     source: '연금술 특수 염료 제조 / 경매장',
-    ahPrice: '1.8G (12/05 12:05 Auctionator 실측)'
+    ahPrice: '1.8G (12/05 12:24 Auctionator 실측)'
   },
   '자홍 염료': { alias: '자홍색 염료' },
   '청록색 염료': {
@@ -1538,7 +1538,7 @@ const WOW_DB_ITEMS = {
     note: '📍 획득처: 스톰윈드 [예사라 코르델] (52.8, 74.3) / 아이언포지 [틸리 시슬퍼즈] (61.0, 44.0) 주문식 구매 (요구 Lv.30)',
     bind: '비귀속 (거래·경매 가능 · 사용 요구 Lv.30)',
     source: '마법부여(200) 제작 — 스톰윈드 [예사라 코르델](52.8, 74.3) 주문식 구매 / 경매장',
-    ahPrice: '14.7s (12/05 12:05 Auctionator 실측)',
+    ahPrice: '14.7s (12/05 12:24 Auctionator 실측)',
     craftCost: '환상 가루1 + 가시덤불씨앗2 + 가연약병1'
   },
   '최하급 마나 오일': {
@@ -1638,7 +1638,7 @@ const WOW_DB_ITEMS = {
     note: '✅ 10c 확보 완료 — 1→45 두루마리 제작 즉시 진행 가능!',
     bind: '비귀속 (거래·경매 가능)',
     source: 'Lv.5~20 인간형 몹(엘윈 숲·서부몰락지대·폐광) 드랍 / 경매장',
-    ahPrice: '30c (12/05 12:05 Auctionator 실측)'
+    ahPrice: '30c (12/05 12:24 Auctionator 실측)'
   },
   '리넨 두루마리': {
     en: 'Bolt of Linen Cloth', kind: '재봉술 반제품 · 시세 40c', quality: 'common', icon: 'inv_fabric_linen_02',
@@ -1657,7 +1657,7 @@ const WOW_DB_ITEMS = {
     note: '✅ 11/26 기준 1s 저점대 복귀 — 75→125 돌파 부담 0!',
     bind: '비귀속 (거래·경매 가능)',
     source: 'Lv.16~30 인간형 몹(지하감옥·그늘숲·저습지) 드랍 / 경매장',
-    ahPrice: '1.3s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '1.3s (12/05 12:24 Auctionator 실측)'
   },
   '양모 두루마리': {
     en: 'Bolt of Woolen Cloth', kind: '재봉술 반제품 · 시세 2.6s', quality: 'common', icon: 'inv_fabric_wool_03',
@@ -1666,7 +1666,7 @@ const WOW_DB_ITEMS = {
     note: '📍 110~125 [이중 바느질 양모 어깨보호구] 15개 제작에 전량 소모',
     bind: '비귀속 (거래·경매 가능)',
     source: '재봉술(75) 제작 (양모 옷감 × 3) / 경매장',
-    ahPrice: '5s (12/05 12:05 Auctionator 실측)',
+    ahPrice: '5.1s (12/05 12:24 Auctionator 실측)',
     craftCost: '3.1s (옷감 1s × 3 — 숙련용 직접 감기)'
   },
   '비단 옷감': {
@@ -1676,7 +1676,7 @@ const WOW_DB_ITEMS = {
     note: '💡 비단 두루마리(9s)보다 직접 감기(1.5s×4=6s)가 33% 저렴!',
     bind: '비귀속 (거래·경매 가능)',
     source: 'Lv.25~40 인간형 몹(지하감옥·수도원·힐스브래드) 드랍 / 경매장',
-    ahPrice: '1.9s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '1.8s (12/05 12:24 Auctionator 실측)'
   },
   '비단 두루마리': {
     en: 'Bolt of Silk Cloth', kind: '재봉술 반제품 · 시세 9s', quality: 'common', icon: 'inv_fabric_silk_03',
@@ -1685,7 +1685,7 @@ const WOW_DB_ITEMS = {
     note: '📍 125→145 구간 40개(비단 160장, 보유 44장 제외 116장=1.7G) 제작',
     bind: '비귀속 (거래·경매 가능)',
     source: '재봉술(125) 제작 (비단 옷감 × 4) / 경매장',
-    ahPrice: '10.5s (12/05 12:05 Auctionator 실측)',
+    ahPrice: '10.5s (12/05 12:24 Auctionator 실측)',
     craftCost: '6s (옷감 1.5s × 4 — 직접 감기가 33% 저렴!)'
   },
   '마법 옷감': {
@@ -1695,7 +1695,7 @@ const WOW_DB_ITEMS = {
     note: '📍 마법 두루마리(28.7s)보다 직접 감기(5.2s×5=26s)가 저렴',
     bind: '비귀속 (거래·경매 가능)',
     source: 'Lv.40~50 인간형 몹(줄파락·페랄라스·타나리스 해적 등) 드랍 / 경매장',
-    ahPrice: '6.4s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '6.5s (12/05 12:24 Auctionator 실측)'
   },
   '마법 두루마리': {
     en: 'Bolt of Mageweave', kind: '재봉술 반제품 · 시세 28.7s', quality: 'common', icon: 'inv_fabric_mageweave_03',
@@ -1714,7 +1714,7 @@ const WOW_DB_ITEMS = {
     note: '📍 룬무늬 두루마리(29.4s)보다 직접 감기(4.8s×5=24.2s)가 저렴',
     bind: '비귀속 (거래·경매 가능)',
     source: 'Lv.50+ 인간형 몹(역병지대·여명의 설원·만렙 인던) 드랍 / 경매장',
-    ahPrice: '4.5s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '4.7s (12/05 12:24 Auctionator 실측)'
   },
   '룬무늬 두루마리': {
     en: 'Bolt of Runecloth', kind: '재봉술 후반 반제품 · 시세 29.4s', quality: 'common', icon: 'inv_fabric_purplefire_02',
@@ -1841,7 +1841,7 @@ const WOW_DB_ITEMS = {
     note: '📍 잿빛골짜기·저습지 조개 파밍 또는 경매장 저렴 구매',
     bind: '비귀속 (거래·경매 가능)',
     source: '멀록·나가 드랍 [작은 조개] 개봉 / 경매장',
-    ahPrice: '2.8s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '2.5s (12/05 12:24 Auctionator 실측)'
   },
   '작은 진주': { alias: '반짝이는 작은 진주' },
   '황금 진주': {
@@ -1851,7 +1851,7 @@ const WOW_DB_ITEMS = {
     note: '11/26 00:24 시세 1.9G (어제 1.1G 저점 이후 반등)',
     bind: '비귀속 (거래·경매 가능)',
     source: '타나리스·아즈샤라 거대 조개 개봉 / 경매장',
-    ahPrice: '1.3G (12/05 12:05 Auctionator 실측)'
+    ahPrice: '1.3G (12/05 12:24 Auctionator 실측)'
   },
   '야생덩굴': {
     en: 'Wildvine', kind: '약초·트로피 재료 · 시세 1s', quality: 'common', icon: 'inv_misc_herb_03',
@@ -1860,7 +1860,7 @@ const WOW_DB_ITEMS = {
     note: '⭐ Lv.40 꿈매듭 세트 3부위(14개=15.2s!) 부담 없이 확보 가능!',
     bind: '비귀속 (거래·경매 가능)',
     source: '가시덤불 골짜기·동부 내륙지 트롤 드랍 및 보라연꽃 채집 / 경매장',
-    ahPrice: '80c (12/05 12:05 Auctionator 실측)'
+    ahPrice: '80c (12/05 12:24 Auctionator 실측)'
   },
   '야생의 싹': {
     en: 'Heart of the Wild', kind: '재봉·연금 희귀 재료 · 시세 3.9s', quality: 'common', icon: 'inv_misc_herb_08',
@@ -1896,7 +1896,7 @@ const WOW_DB_ITEMS = {
     note: '💰 33~40레벨 탈것 골드 마련의 핵심 기둥',
     bind: '비귀속 (거래·경매 가능)',
     source: 'Lv.41~50 야수 무두질 (질긴 가죽 2.2s / 튼튼한 가죽 11.9s) / 경매장',
-    ahPrice: '5.2s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '6.7s (12/05 12:24 Auctionator 실측)'
   },
   '두꺼운 리넨 장갑': {
     en: 'Heavy Linen Gloves', kind: '재봉술 육성품 · 숙련 45→70', quality: 'common', icon: 'inv_gauntlets_05',
@@ -2494,7 +2494,7 @@ const WOW_DB_ITEMS = {
     note: '📍 유령버섯 기반 연금술 제조 / 경매장 구매',
     bind: '비귀속 (거래·경매 가능)',
     source: '연금술 제작 (유령버섯 + 보라연꽃 + 수정약병) / 경매장',
-    ahPrice: '1G (12/05 12:05 Auctionator 실측)'
+    ahPrice: '1G (12/05 12:24 Auctionator 실측)'
   },
   '불의 원소': {
     en: 'Elemental Fire', kind: '원소 재료 · 시세 49.9s', quality: 'common', icon: 'spell_fire_volcano',
@@ -2548,7 +2548,7 @@ const WOW_DB_ITEMS = {
     note: '📍 붉은덩굴 의복 세트 · 고급 가죽 장비 제작용 / 경매장 구매',
     bind: '비귀속 (거래·경매 가능)',
     source: '마법부여(250) 변환 (튼튼한 가죽 + 하급 영원의 정수) / 경매장',
-    ahPrice: '2G (12/05 12:05 Auctionator 실측)'
+    ahPrice: '2G (12/05 12:24 Auctionator 실측)'
   },
   '질긴 가죽': {
     en: 'Heavy Leather', kind: '무두질 중급 가죽 · 시세 2.2s', quality: 'common', icon: 'inv_misc_leatherscrap_07',
@@ -2556,7 +2556,7 @@ const WOW_DB_ITEMS = {
     note: '📍 Lv.32~40 야수 무두질로 자체 수급 가능',
     bind: '비귀속 (거래·경매 가능)',
     source: 'Lv.32~40 야수 무두질 / 경매장',
-    ahPrice: '3s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '3s (12/05 12:24 Auctionator 실측)'
   },
   '튼튼한 가죽': {
     en: 'Rugged Leather', kind: '무두질 후반 가죽 · 시세 11.9s', quality: 'common', icon: 'inv_misc_leatherscrap_02',
@@ -2564,7 +2564,7 @@ const WOW_DB_ITEMS = {
     note: '📍 Lv.51+ 야수 무두질로 고수익 확보',
     bind: '비귀속 (거래·경매 가능)',
     source: 'Lv.51~61 야수 무두질 / 경매장',
-    ahPrice: '12.5s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '12.5s (12/05 12:24 Auctionator 실측)'
   },
   '황수정': {
     en: 'Citrine', kind: '보석 재료 · 시세 7.3s', quality: 'uncommon', icon: 'inv_misc_gem_opal_02',
@@ -2605,7 +2605,7 @@ const WOW_DB_ITEMS = {
     note: '💡 완제품이 69.9s에 넘쳐나므로 도안을 16G에 살 필요 없음!',
     bind: '착용/학습 전 거래 가능',
     source: '동부왕국 > 알터랙 산맥 정예 [불안정한 파수병] 10% 드랍 / 경매장',
-    ahPrice: '20.9G (12/05 12:05 Auctionator 실측)'
+    ahPrice: '20.9G (12/05 12:24 Auctionator 실측)'
   },
   '베틀': {
     en: 'Loom', kind: '야영 재봉 설비 (티어 3 · 숙련 300)', quality: 'rare', icon: 'inv_fabric_moonrag_01',
@@ -2621,7 +2621,7 @@ const WOW_DB_ITEMS = {
     note: '📍 경매장 구매 (4.2G → 2.7G 반토막 하락)',
     bind: '비귀속 (거래·경매 가능)',
     source: '포에버 후반 드랍 / 경매장 (베틀 제작 재료)',
-    ahPrice: '2.6G (12/05 12:05 Auctionator 실측)'
+    ahPrice: '2.6G (12/05 12:24 Auctionator 실측)'
   },
   '황금 끌신': {
     en: 'Golden Slippers', kind: '발 · 천 · 방어도 35', quality: 'rare', icon: 'inv_boots_cloth_05',
@@ -2885,7 +2885,7 @@ const WOW_DB_ITEMS = {
     note: '📍 경매장 물량 2,272개로 50c까지 급락',
     bind: '비귀속 (연금 130 제조 · 거래/경매 가능)',
     source: '불지느러미퉁돔 연금 추출 / 경매장',
-    ahPrice: '90c (12/05 12:05 Auctionator 실측)'
+    ahPrice: '90c (12/05 12:24 Auctionator 실측)'
   },
   '적색 염료': {
     en: 'Red Dye', kind: '재봉 상점 염료 · 상점가 50c', quality: 'common', icon: 'inv_potion_11',
@@ -2902,7 +2902,7 @@ const WOW_DB_ITEMS = {
     note: '📍 무두질 또는 경매장 저렴 구매',
     bind: '비귀속 (무두질/거래 가능)',
     source: '저레벨 야수 무두질·드랍 / 리버글레이드 NPC / 경매장',
-    ahPrice: '1.7s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '1.7s (12/05 12:24 Auctionator 실측)'
   },
   '수호자의 돌': {
     en: 'Guardian Stone', kind: '만렙 희귀 돌 · 시세 5G', quality: 'rare', icon: 'inv_misc_gem_stone_01',
@@ -3390,7 +3390,7 @@ const WOW_DB_ITEMS = {
     note: '⭐ 수습 부품 상자(+20 호의) 최저가 충전 재료',
     bind: '비귀속 (거래·경매 가능)',
     source: '기계공학 제작 / 경매장 (ID: 4382)',
-    ahPrice: '10s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '10s (12/05 12:24 Auctionator 실측)'
   },
   '청동관': {
     en: 'Bronze Tube', kind: '기계공학 부품 · 수습 부품 8개 필요', quality: 'common', icon: 'inv_gizmo_pipe_01',
@@ -3398,7 +3398,7 @@ const WOW_DB_ITEMS = {
     note: '수습 부품 상자(+20 호의) 2순위 대안 재료',
     bind: '비귀속 (거래·경매 가능)',
     source: '기계공학 제작 / 경매장 (ID: 4371)',
-    ahPrice: '6.5s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '6.5s (12/05 12:24 Auctionator 실측)'
   },
   '청동 회전장치': {
     en: 'Whirring Bronze Gizmo', kind: '기계공학 부품 · 수습 부품 7개 필요', quality: 'common', icon: 'inv_gizmo_02',
@@ -3406,7 +3406,7 @@ const WOW_DB_ITEMS = {
     note: '수습 부품 상자 선택지 (현재 고가 — 청동 골격 추천)',
     bind: '비귀속 (거래·경매 가능)',
     source: '기계공학 제작 / 경매장 (ID: 4375)',
-    ahPrice: '20s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '20s (12/05 12:24 Auctionator 실측)'
   },
   '황금 동력핵': {
     en: 'Gold Power Core', kind: '기계공학 부품 · 수습 부품 45개 필요', quality: 'common', icon: 'inv_battery_02',
@@ -3414,7 +3414,7 @@ const WOW_DB_ITEMS = {
     note: '수습 부품 상자 선택지 (45개 필요로 비효율)',
     bind: '비귀속 (거래·경매 가능)',
     source: '기계공학 제작 / 경매장 (ID: 10558)',
-    ahPrice: '8.1s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '8.1s (12/05 12:24 Auctionator 실측)'
   },
   '경화된 일반 가죽': {
     en: 'Cured Medium Hide', kind: '가죽세공 원단 · 수습 원단 2개 필요', quality: 'common', icon: 'inv_misc_pelt_bear_02',
@@ -3422,7 +3422,7 @@ const WOW_DB_ITEMS = {
     note: '⭐ 수습 원단 상자(+20 호의 + 10s) 초가성비 1위 재료!',
     bind: '비귀속 (거래·경매 가능)',
     source: '가죽세공 제작(일반 가죽통+소금) / 경매장 (ID: 4233)',
-    ahPrice: '3.9s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '3.9s (12/05 12:24 Auctionator 실측)'
   },
   '경화된 얇은 가죽': {
     en: 'Cured Light Hide', kind: '가죽세공 원단 · 초급 원단 2개 필요', quality: 'common', icon: 'inv_misc_pelt_wolf_01',
@@ -3438,7 +3438,7 @@ const WOW_DB_ITEMS = {
     note: '⭐ 수습 약초 상자(+10 호의 + 5s) 실질 공짜 충전 재료!',
     bind: '비귀속 (거래·경매 가능)',
     source: '약초채집 / 경매장 (ID: 2453)',
-    ahPrice: '1s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '1s (12/05 12:24 Auctionator 실측)'
   },
   '무덤이끼': {
     en: 'Grave Moss', kind: '약초 · 수습 약초 10개 필요', quality: 'common', icon: 'inv_misc_dust_02',
@@ -3446,7 +3446,7 @@ const WOW_DB_ITEMS = {
     note: '수습 약초 상자 선택지 (생채기풀이 6배 저렴)',
     bind: '비귀속 (거래·경매 가능)',
     source: '묘지 약초채집 / 경매장 (ID: 3369)',
-    ahPrice: '2.6s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '2.5s (12/05 12:24 Auctionator 실측)'
   },
   '야생 철쭉': {
     en: 'Wild Steelbloom', kind: '약초 · 수습 약초 10개 필요', quality: 'common', icon: 'inv_misc_flower_01',
@@ -3454,7 +3454,7 @@ const WOW_DB_ITEMS = {
     note: '수습 약초 상자 선택지',
     bind: '비귀속 (거래·경매 가능)',
     source: '약초채집 / 경매장 (ID: 3355)',
-    ahPrice: '8s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '8.1s (12/05 12:24 Auctionator 실측)'
   },
   '갈래물풀': {
     en: 'Stranglekelp', kind: '약초 · 수습 약초 10개 필요', quality: 'common', icon: 'inv_misc_herb_11',
@@ -3462,7 +3462,7 @@ const WOW_DB_ITEMS = {
     note: '수습 약초 상자 선택지',
     bind: '비귀속 (거래·경매 가능)',
     source: '해안 수중 약초채집 / 경매장 (ID: 3820)',
-    ahPrice: '5.4s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '5.4s (12/05 12:24 Auctionator 실측)'
   },
   '왕꽃잎풀': {
     en: 'Kingsblood', kind: '약초 · 수습 약초 10개 필요', quality: 'common', icon: 'inv_misc_herb_03',
@@ -3470,7 +3470,7 @@ const WOW_DB_ITEMS = {
     note: '수습 약초 상자 최저가 선택지 (새벽 13.6s 급등 후 80c로 정상화)',
     bind: '비귀속 (거래·경매 가능)',
     source: '약초채집 / 경매장 (ID: 3356)',
-    ahPrice: '1.2s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '1.2s (12/05 12:24 Auctionator 실측)'
   },
   '일반 가죽': {
     en: 'Medium Leather', kind: '가죽 · 수습 직물 20장 필요', quality: 'common', icon: 'inv_misc_leatherscrap_05',
@@ -3478,7 +3478,7 @@ const WOW_DB_ITEMS = {
     note: '⭐ 수습 직물 상자(+10 호의) 최저가 재료 · 무두질 205로 자급 가능!',
     bind: '비귀속 (거래·경매 가능)',
     source: '무두질(Lv.15~28 야수) / 경매장 (ID: 2319)',
-    ahPrice: '1.1s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '1.1s (12/05 12:24 Auctionator 실측)'
   },
   '은엽수 잎': {
     en: 'Silverleaf', kind: '약초 · 초급 약초 20개 필요', quality: 'common', icon: 'inv_misc_herb_10',
@@ -3663,7 +3663,7 @@ const WOW_DB_ITEMS = {
     note: 'Lv.1~10 야수 무두질 / 3장 모아 얇은 가죽 제작 가능',
     bind: '비귀속 (거래·경매 가능)',
     source: 'Lv.1~12 야수 무두질 / 경매장 (ID: 2934)',
-    ahPrice: '40c (12/05 12:05 Auctionator 실측)'
+    ahPrice: '40c (12/05 12:24 Auctionator 실측)'
   },
   '얇은 가죽': {
     en: 'Light Leather', kind: '무두질 초급 가죽 · 시세 1.3s', quality: 'common', icon: 'inv_misc_leatherscrap_03',
@@ -3671,7 +3671,7 @@ const WOW_DB_ITEMS = {
     note: 'Lv.5~20 야수 무두질 기본 재료',
     bind: '비귀속 (거래·경매 가능)',
     source: 'Lv.5~20 야수 무두질 / 경매장 (ID: 2318)',
-    ahPrice: '1.4s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '1.2s (12/05 12:24 Auctionator 실측)'
   },
   '얇은 통가죽': {
     en: 'Light Hide', kind: '무두질 초급 통가죽 · 시세 2s', quality: 'common', icon: 'inv_misc_pelt_wolf_ruin_02',
@@ -3679,7 +3679,7 @@ const WOW_DB_ITEMS = {
     note: '저레벨 야수 무두질 시 희귀 확률 드랍',
     bind: '비귀속 (거래·경매 가능)',
     source: 'Lv.10~20 야수 무두질 / 경매장 (ID: 783)',
-    ahPrice: '1.5s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '1.5s (12/05 12:24 Auctionator 실측)'
   },
   '일반 통가죽': {
     en: 'Medium Hide', kind: '무두질 중급 통가죽 · 시세 3s', quality: 'common', icon: 'inv_misc_pelt_boar_ruin_02',
@@ -3687,7 +3687,7 @@ const WOW_DB_ITEMS = {
     note: '소금 1개와 조합해 경화된 일반 가죽으로 가공 가능',
     bind: '비귀속 (거래·경매 가능)',
     source: 'Lv.18~30 야수 무두질 / 경매장 (ID: 4232)',
-    ahPrice: '1.7s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '1.7s (12/05 12:24 Auctionator 실측)'
   },
   '질긴 통가죽': {
     en: 'Heavy Hide', kind: '무두질 중상급 통가죽 · 시세 28.3s', quality: 'common', icon: 'inv_misc_pelt_wolf_ruin_03',
@@ -3695,7 +3695,7 @@ const WOW_DB_ITEMS = {
     note: '가시덤불·아라시 Lv.30~40 야수 무두질 고수익 품목',
     bind: '비귀속 (거래·경매 가능)',
     source: 'Lv.30~40 야수 무두질 / 경매장 (ID: 4235)',
-    ahPrice: '17.6s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '17.6s (12/05 12:24 Auctionator 실측)'
   },
   '두꺼운 통가죽': {
     en: 'Thick Hide', kind: '무두질 상급 통가죽 · 시세 4.9s', quality: 'common', icon: 'inv_misc_pelt_bear_ruin_01',
@@ -3703,7 +3703,7 @@ const WOW_DB_ITEMS = {
     note: 'Lv.41~50 야수 무두질 (대가 승급 후 수급 가능)',
     bind: '비귀속 (거래·경매 가능)',
     source: 'Lv.41~50 야수 무두질 / 경매장 (ID: 8169)',
-    ahPrice: '5.9s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '5.9s (12/05 12:24 Auctionator 실측)'
   },
   '거친 통가죽': {
     en: 'Rugged Hide', kind: '무두질 만렙 통가죽 · 시세 5.2s', quality: 'common', icon: 'inv_misc_pelt_bear_ruin_02',
@@ -3711,7 +3711,7 @@ const WOW_DB_ITEMS = {
     note: 'Lv.51~60 야수 무두질 통가죽',
     bind: '비귀속 (거래·경매 가능)',
     source: 'Lv.51~60 야수 무두질 / 경매장 (ID: 8171)',
-    ahPrice: '5.1s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '5.1s (12/05 12:24 Auctionator 실측)'
   },
   '온전한 생가죽': {
     en: 'Pristine Hide', kind: '포에버 무두질 재료 · 시세 2.4s', quality: 'common', icon: 'inv_misc_pelt_wolf_02',
@@ -3719,7 +3719,7 @@ const WOW_DB_ITEMS = {
     note: '와우 포에버 야수 무두질 시 추가 드랍되는 포에버 고유 생가죽',
     bind: '비귀속 (거래·경매 가능)',
     source: '아제로스 전역 야수 무두질 / 경매장 (ID: 249428)',
-    ahPrice: '2.4s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '2.4s (12/05 12:24 Auctionator 실측)'
   },
   '온전한 비늘': {
     en: 'Pristine Scale', kind: '포에버 무두질 비늘 · 시세 10.4s', quality: 'common', icon: 'inv_misc_monsterscales_15',
@@ -3727,7 +3727,7 @@ const WOW_DB_ITEMS = {
     note: '⭐ Lv.50 종결 방어구 키트 및 포에버 비늘 장비 핵심 재료',
     bind: '비귀속 (거래·경매 가능)',
     source: '파충류·용족·악어 무두질 / 경매장 (ID: 249429)',
-    ahPrice: '9s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '8.9s (12/05 12:24 Auctionator 실측)'
   },
   '지옥 가죽': {
     en: 'Fel Leather', kind: '포에버 후반 무두질 · 시세 8.5s', quality: 'uncommon', icon: 'inv_misc_leatherscrap_08',
@@ -3735,7 +3735,7 @@ const WOW_DB_ITEMS = {
     note: '와우 포에버 악마 오염 야수·만렙 구간 무두질 재료',
     bind: '비귀속 (거래·경매 가능)',
     source: '후반 오염 야수 무두질 / 경매장 (ID: 248825)',
-    ahPrice: '8s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '8s (12/05 12:24 Auctionator 실측)'
   },
   '지옥 통가죽': {
     en: 'Fel Hide', kind: '포에버 핵심 고급 통가죽 · 시세 2.3G', quality: 'uncommon', icon: 'inv_misc_pelt_04',
@@ -3743,7 +3743,7 @@ const WOW_DB_ITEMS = {
     note: '💰 고가 수익원 — 무두 300 달성 후 오염 야수(악령숲/역병/하이잘)에서 파밍!',
     bind: '비귀속 (거래·경매 가능)',
     source: '악령숲·역병지대·하이잘 오염 야수 무두질 / 경매장 (ID: 248824)',
-    ahPrice: '2.3G (12/05 12:05 Auctionator 실측)'
+    ahPrice: '2.3G (12/05 12:24 Auctionator 실측)'
   },
   '거북 등딱지': {
     en: 'Turtle Scale', kind: '특수 무두질 비늘 · 시세 9s', quality: 'common', icon: 'inv_misc_monsterscales_02',
@@ -3751,7 +3751,7 @@ const WOW_DB_ITEMS = {
     note: '타나리스·동부 내륙지·먼지진흙 거북이 무두질 (숙련 200+ 추천)',
     bind: '비귀속 (거래·경매 가능)',
     source: '거북이류 야수 무두질 / 경매장 (ID: 8167)',
-    ahPrice: '3s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '2.9s (12/05 12:24 Auctionator 실측)'
   },
   '전갈 딱지': {
     en: 'Scorpid Scale', kind: '특수 무두질 비늘 · 시세 18.1s', quality: 'common', icon: 'inv_misc_monsterscales_03',
@@ -3759,7 +3759,7 @@ const WOW_DB_ITEMS = {
     note: '타나리스·실리더스·소금 평원 전갈 무두질 (안정적 고가)',
     bind: '비귀속 (거래·경매 가능)',
     source: '전갈류 야수 무두질 / 경매장 (ID: 8154)',
-    ahPrice: '19.9s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '19.9s (12/05 12:24 Auctionator 실측)'
   },
   '데빌사우루스 가죽': {
     en: 'Devilsaur Leather', kind: '운고로 희귀 무두질 · 시세 1.5G', quality: 'uncommon', icon: 'inv_misc_leatherscrap_06',
@@ -3767,7 +3767,7 @@ const WOW_DB_ITEMS = {
     note: '💰 운고로 분화구 정예 데빌사우루스(Lv.54~55 · 무두 275+) 전용 파밍',
     bind: '비귀속 (거래·경매 가능)',
     source: '칼림도어 > 운고로 분화구 데빌사우루스 무두질 / 경매장 (ID: 15417)',
-    ahPrice: '76.9s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '76.9s (12/05 12:24 Auctionator 실측)'
   },
   '검은용 비늘': {
     en: 'Black Dragonscale', kind: '만렙 용족 무두질 · 시세 1.1G', quality: 'uncommon', icon: 'inv_misc_monsterscales_07',
@@ -3775,7 +3775,7 @@ const WOW_DB_ITEMS = {
     note: '불타는 평원·검은바위 첨탑 검은용족 무두질 (무두 290~300+)',
     bind: '비귀속 (거래·경매 가능)',
     source: '불타는 평원·검은바위 첨탑 검은용족 무두질 / 경매장 (ID: 15416)',
-    ahPrice: '59s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '58s (12/05 12:24 Auctionator 실측)'
   },
   // ── 2026-12-02 사냥터·솔플 소모품(비약·요리·오일·두루마리·물약) 툴팁 DB ──
   '최하급 방어의 비약': {
@@ -3803,7 +3803,7 @@ const WOW_DB_ITEMS = {
     note: '✅ Lv.39 폴 솔플 1순위! 방어도 454 → 704 (+250) 상승 · 12/02 기준 3.4s로 하급보다 압도적 가성비 (보호의 두루마리와 비중첩)',
     bind: '비귀속 (거래·경매 가능)',
     source: '연금술(195) 교관 / 경매장 (ID: 8951)',
-    ahPrice: '7.8s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '7.7s (12/05 12:24 Auctionator 실측)'
   },
   '상급 방어의 비약': {
     en: 'Elixir of Greater Defense', kind: '방어 비약 · 연금 265 · Lv.43+', quality: 'consumable', icon: 'inv_potion_66',
@@ -3839,7 +3839,7 @@ const WOW_DB_ITEMS = {
     note: 'Lv.37부터 사용 가능 — 보스전·수도원 인던·고효율 닥사용 (방어/인내 비약과 동시 중첩)',
     bind: '비귀속 (거래·경매 가능)',
     source: '연금술(235) 교관 / 경매장 (ID: 9155)',
-    ahPrice: '49s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '49s (12/05 12:24 Auctionator 실측)'
   },
   '상급 신비의 비약': {
     en: 'Greater Arcane Elixir', kind: '주문력 비약 · 연금 285 · Lv.47+', quality: 'consumable', icon: 'inv_potion_109',
@@ -3902,7 +3902,7 @@ const WOW_DB_ITEMS = {
     note: '✅ 무조건 20~40개 상비 필수! 개당 1s 미만인데 주문력 +22 + 경치 +5%를 동시에 제공 (비약과 100% 중첩)',
     bind: '비귀속 (거래·경매 가능)',
     source: '타나리스 [긱킥스] 요리(225) 제작 / 경매장 (ID: 6887)',
-    ahPrice: '70c (12/05 12:05 Auctionator 실측)'
+    ahPrice: '70c (12/05 12:24 Auctionator 실측)'
   },
   '밤비늘퉁돔 수프': {
     en: 'Nightfin Soup', kind: '전투 요리 · 마나 유지용', quality: 'consumable', icon: 'inv_drink_17',
@@ -3920,7 +3920,7 @@ const WOW_DB_ITEMS = {
     note: '⏳ 다음 1레벨(Lv.40) 즉시 해금! 사망 시에도 유지되며 영구 마법부여와 겹치지 않음 (현재는 [하급 마술사 오일] 추천)',
     bind: '비귀속 (거래·경매 가능)',
     source: '검은바위 나락·실리더스 주문식 / 경매장 (ID: 20750)',
-    ahPrice: '49.5s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '35.5s (12/05 12:24 Auctionator 실측)'
   },
   '하급 마나 오일': {
     en: 'Lesser Mana Oil', kind: '무기 부여 소모품 · 마부 250 · Lv.40+', quality: 'consumable', icon: 'inv_potion_99',
@@ -3947,7 +3947,7 @@ const WOW_DB_ITEMS = {
     note: '사제 없는 솔플 시 마법사 갑옷 시전 중 마나 재생 & 탐 속도 소폭 보강 (비약·음식과 중첩)',
     bind: '비귀속 (거래·경매 가능)',
     source: '월드 드랍·멀고어 [학자 타데우스 페일로] / 경매장 (ID: 4424)',
-    ahPrice: '2s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '2s (12/05 12:24 Auctionator 실측)'
   },
   '지능의 두루마리 III': {
     en: 'Scroll of Intellect III', kind: '두루마리 · 지능 +12 (중복 주의)', quality: 'consumable', icon: 'inv_scroll_06',
@@ -3965,7 +3965,7 @@ const WOW_DB_ITEMS = {
     note: '✅ 12/02 패치 최대 수혜! 하급 인내의 비약(+120 HP · 13.6s/h) 대비 4.6배 가성비 압승 (서로 중첩 가능 · 사제 인내만 비중첩)',
     bind: '비귀속 (거래·경매 가능)',
     source: '월드 드랍 / 경매장 (ID: 4422)',
-    ahPrice: '2.2s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '2.2s (12/05 12:24 Auctionator 실측)'
   },
   '최상급 치유 물약': {
     en: 'Superior Healing Potion', kind: '즉시 치유 물약 · Lv.35 (반동 없음 ✅)', quality: 'consumable', icon: 'inv_potion_53',
@@ -3974,7 +3974,7 @@ const WOW_DB_ITEMS = {
     note: '✅ Lv.41 안전 치유 1순위! 상급 변색된 치유 물약(20s · 75% 독/질병 반동)을 완벽히 대체하는 최고 가성비 물약',
     bind: '비귀속 (거래·경매 가능)',
     source: '연금술(215) / 월드 드랍 / 경매장 (ID: 3928)',
-    ahPrice: '6.7s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '6.6s (12/05 12:24 Auctionator 실측)'
   },
   '마나 물약': {
     en: 'Mana Potion', kind: '즉시 마나 회복 물약 · 2분 쿨', quality: 'consumable', icon: 'inv_potion_72',
@@ -3992,7 +3992,7 @@ const WOW_DB_ITEMS = {
     note: '붉은십자군 수도원 등 인던 보스전·광역 콤보 중 비상용 (Lv.39 현재 최상위급 실용 물약)',
     bind: '비귀속 (거래·경매 가능)',
     source: '연금술(205) / 경매장 (ID: 6149)',
-    ahPrice: '3s (12/05 12:05 Auctionator 실측)'
+    ahPrice: '3s (12/05 12:24 Auctionator 실측)'
   },
   '상급 변색된 치유 물약': {
     en: 'Greater Discolored Healing Potion', kind: '긴급 치유 물약 (도트 반동 주의!)', quality: 'consumable', icon: 'inv_potion_38',
