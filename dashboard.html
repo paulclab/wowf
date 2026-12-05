@@ -640,157 +640,151 @@
           </div>
         </details>
 
-        <!-- DUAL-SPEC CANDIDATE: SCORCH FIRE MAGE (18/30/3) -->
+        <!-- DUAL-SPEC CANDIDATE: SCORCH FIRE MAGE (18/30/3) — MIRRORED STRUCTURE WITH ARCANE -->
         <div class="card">
-          <h2>🔥 이중특성 후보: 불태우기 화법 (스코치 메이지 · 18/30/3) <span class="badge warn">연구 중 · Lv.40 이중특성 50G</span></h2>
-          <p class="prose-note" style="margin-top:0;">
-            느린 화염구(3초)를 과감히 포기하고 1.5초 <code>불태우기</code> + 6초 쿨 <code>화염 작렬</code>(사거리 35m!)의 높은 치명타율로 <code>열기</code> 3중첩 <code>불덩이 작렬</code>을 고속 회전시키는 하이브리드 화법입니다. 번뜩임은 <code>비전 작렬</code>로 털어 증뎀 + <code>화살 탄막</code> 프록까지 끌어옵니다.
-            (<a href="https://youtu.be/pT_T9sYo-GU?si=G7fN9jw6Rwwi2pqh" target="_blank">참고 영상: YouTube</a> · <a href="https://wowf.io/ko/talents/mage" target="_blank">WOWF.IO</a>)
-          </p>
+          <h2>🔥 이중특성 후보: 스코치 화법 (불태우기 화법 · 18/30/3) <span class="badge warn">연구 중 · Lv.40 이중특성 50G</span></h2>
+          <div class="rot-buff-bar">
+            <label class="rot-toggle-chip"><input type="checkbox" id="scorchVulnCb" checked onchange="renderScorchSim()"> 🔥 화염 취약 5중 (+15%)</label>
+            <label class="rot-toggle-chip"><input type="checkbox" id="scorchFpCb" checked onchange="renderScorchSim()"> 🔥 화염 마법 강화 3효과 (+9%)</label>
+            <span class="rot-sp-pill fire" id="scorchEffectivePill">화염 SP +139 (일반만 적용) · 화염 증뎀 +25% · 불태/화작 치명 ~21.5%</span>
+          </div>
           <div class="sim-toolbar" style="margin-top:0; margin-bottom:12px;">
             <div class="sim-toolbar-left">
-              <button type="button" class="sim-btn primary" onclick="jumpToTalentPreset('scorch60','fire')">🔥 특성 편집기에서 18/30/3 (Lv.60) 열기</button>
-              <button type="button" class="sim-btn" onclick="jumpToTalentPreset('scorch41','fire')">⚡ Lv.41 즉시 전환 (0/30/2) 미리보기</button>
+              <button type="button" class="sim-btn primary" onclick="jumpToTalentPreset('scorch60','fire')">🔥 특성 편집기: 18/30/3 (Lv.60)</button>
+              <button type="button" class="sim-btn" onclick="jumpToTalentPreset('scorch41','fire')">⚡ Lv.41 즉시 체험 (0/30/2)</button>
+            </div>
+            <div class="sim-toolbar-right">
+              <span class="badge" style="font-size:11.2px;">🔗 상단 가속·오일 토글 자동 연동 · <a href="https://youtu.be/pT_T9sYo-GU?si=G7fN9jw6Rwwi2pqh" target="_blank">참고 영상</a></span>
             </div>
           </div>
 
-          <h3>01. 단일 &amp; 광역 실전 딜링 사이클</h3>
-          <div class="scorch-cycle-flow">
-            <span class="scorch-step-pill fire">① 오프닝: 화염구 / <code>냉기화염 화살</code> / <code>불덩이 작렬</code></span>
-            <span class="scorch-arrow">&rarr;</span>
-            <span class="scorch-step-pill fire">② <code>화염 작렬</code> (6초 쿨마다 즉시 · <code>열기</code> 확정 +1중)</span>
-            <span class="scorch-arrow">&rarr;</span>
-            <span class="scorch-step-pill fire">③ <code>불태우기</code> 난사 (1.5초 · 치명 +16%)</span>
-            <span class="scorch-arrow">&rarr;</span>
-            <span class="scorch-step-pill arcane">④ 번뜩임 시 <code>비전 작렬</code> &rarr; 프록 시 <code>신비한 화살</code></span>
-            <span class="scorch-arrow">&rarr;</span>
-            <span class="scorch-step-pill fire">⑤ <code>열기</code> 3중첩 <code>불덩이 작렬</code> (1.5초)</span>
-          </div>
-          <p class="prose-note" style="margin-top:0;">
-            &bull; <strong>단기 광역 폭딜:</strong> <code>불기둥</code> &rarr; <code>화염 폭풍</code>(즉시 광역 + 6초 감속) &rarr; <code>신비한 폭발</code> 난사!<br>
-            &bull; <strong><code>무기 - 계시</code> 시너지:</strong> 계시 마부 프록 시 <code>화염 작렬</code> 한 방이 <code>열기</code> 2중첩을 당겨 <code>불덩이 작렬</code> 회전이 한층 빨라집니다.
-          </p>
-
-          <h3>02. 핵심 설계 포인트 (왜 이렇게 찍는가?)</h3>
-          <div class="table-wrap" style="margin-bottom:14px;">
+          <h3>1) 스킬 자원 &amp; DPS · DPM <em style="font-weight:600; font-size:12px; opacity:0.8;">(폴 Lv.41 일반 주문력 +139 기준 · 비전 표와 1:1 동일 구조 · <code>불덩이 작렬</code>은 <code>열기</code> 3중첩 1.5초 기준)</em></h3>
+          <div class="table-wrap" style="margin-bottom:16px;">
             <table>
               <thead>
-                <tr><th>설계 포인트</th><th>선택 이유 &amp; 실전 체감</th></tr>
+                <tr><th>주문 (등급)</th><th>마나</th><th>시전 시간</th><th>주문력 계수 (계열)</th><th>기대 피해</th><th>DPS</th><th>DPM</th></tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td><strong><code>불타는 영혼</code> 3/3 채택</strong></td>
-                  <td>와우헤드 레이드 기준(안 맞는 전제)과 달리 던전·필드는 피격이 잦음. 1.5초 <code>불태우기</code>라도 밀리면 스트레스가 크며, 위협 -30%로 어그로 폭주 완화!</td>
-                </tr>
-                <tr>
-                  <td><strong>화염구 포기 &rarr; <code>소각</code> 5/5</strong></td>
-                  <td>화염구는 <code>촉진제</code>를 찍어도 3초 시전이라 6초 쿨 <code>화염 작렬</code>·<code>화살 탄막</code>과 타이밍이 계속 꼬임. <code>불태우기</code> 2발은 화염구 1발과 딜·마나가 비슷하면서 치명·<code>열기</code> 회전 압승!</td>
-                </tr>
-                <tr>
-                  <td><strong><code>발화</code> 생략 &rarr; <code>신비한 명상</code> 3/3</strong></td>
-                  <td><code>소각</code>(+10%) + <code>화염 결집</code>(+6%) 덕분에 기본 치명률이 높아 <code>발화</code> 없이도 3열기 <code>불덩이 작렬</code>이 고속 순환. 1포인트를 비전 <code>신비한 명상</code> 완성에 투자!</td>
-                </tr>
-              </tbody>
+              <tbody id="scorchSpellTableBody"></tbody>
             </table>
           </div>
 
-          <h3>03. 18/30/3 레벨별 빌드 순서 (Lv.10 ~ Lv.60 · 51pt)</h3>
+          <h3>2) 실전 딜 사이클 <em style="font-weight:600; font-size:12px; opacity:0.8;">(비전 시뮬레이터 동일 표 형식 · 사이클 유형 클릭 시 툴팁 고정 · 칩 호버 시 스킬 상세)</em></h3>
           <div class="table-wrap" style="margin-bottom:14px;">
-            <table>
+            <table class="sim-table">
               <thead>
-                <tr><th>구간</th><th>화염 30pt (Lv.10~39)</th><th>냉기 3pt (Lv.40~42)</th><th>비전 18pt (Lv.43~60)</th></tr>
+                <tr>
+                  <th class="col-type">사이클 유형</th>
+                  <th>스킬 연계 순서 (위 비전 사이클과 바로 비교)</th>
+                  <th class="col-num">소모 마나</th>
+                  <th class="col-num">기대 피해 (DPM)</th>
+                  <th class="col-num">총소요시간 (DPS)</th>
+                </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td><strong>1단계</strong></td>
-                  <td>Lv.10~14 <code>소각</code> 5/5 &rarr; Lv.15~19 <code>작열</code> 5/5</td>
-                  <td rowspan="3"><strong>Lv.40~42</strong><br><code>정밀함</code> 3/3<br><em>(모든 주문 적중 +6%)</em></td>
-                  <td>Lv.43~47 <code>정신 집중 연마</code> 5/5 &rarr; Lv.48~52 <code>신비한 정신집중</code> 5/5</td>
-                </tr>
-                <tr>
-                  <td><strong>2단계</strong></td>
-                  <td>Lv.20 <code>불덩이 작렬</code> 1/1 &rarr; Lv.21~22 <code>화염 작렬 연마</code> 2/2 &rarr; Lv.23~25 <code>불타는 영혼</code> 3/3 &rarr; Lv.26~28 <code>불태우기 연마</code> 3/3</td>
-                  <td>Lv.53~54 <code>신비한 미묘함</code> 2/2 &rarr; Lv.55~56 <code>화살 탄막</code> 2/2</td>
-                </tr>
-                <tr>
-                  <td><strong>3단계</strong></td>
-                  <td>Lv.29 <code>열기</code> 1/1 &rarr; Lv.30~32 <code>원소 마법의 대가</code> 3/3 &rarr; Lv.33 <code>화염 폭풍</code> 1/1 &rarr; Lv.34~36 <code>화염 결집</code> 3/3 &rarr; Lv.37~39 <code>화염 마법 강화</code> 3/3</td>
-                  <td>Lv.57 <code>비전 작렬</code> 1/1 &rarr; Lv.58~60 <code>신비한 명상</code> 3/3 <em>(51pt 완성!)</em></td>
-                </tr>
-              </tbody>
+              <tbody id="scorchComboSimBody"></tbody>
             </table>
           </div>
 
-          <div class="spec-compare-grid" style="margin-bottom:0;">
-            <div class="spec-compare-box fire">
-              <h4>✅ 스코치 메이지 장점</h4>
-              <ul>
-                <li><strong>압도적 손맛 &amp; 템포:</strong> 1.5초 <code>불태우기</code> + 6초 원거리(35m) <code>화염 작렬</code> + <code>열기</code> <code>불덩이 작렬</code> + 탄막 <code>신비한 화살</code>이 끊임없이 터짐</li>
-                <li><strong>최상위권 단일·순간 광역딜:</strong> 단일딜은 사냥꾼과 비비거나 상회하고, <code>불기둥</code>&rarr;<code>화염 폭풍</code>&rarr;<code>신비한 폭발</code> 순간 광역 폭발력 최강</li>
-              </ul>
-            </div>
-            <div class="spec-compare-box">
-              <h4>⚠️ 스코치 메이지 단점 (롤스로이스급 연비!)</h4>
-              <ul>
-                <li><strong>극심한 마나 소모:</strong> <code>원소 마법의 대가</code>(30% 환급)·번뜩임·명상 3/3을 다 찍어도 번뜩임까지 <code>비전 작렬</code>로 소진해 상시 3비작 비법 수준으로 마나가 마름</li>
-                <li><strong>전투 준비 &amp; 어그로:</strong> 던전 입장 시 만렙 물 100개 이상 넉넉히 준비 필수 + 작정하고 딜하면 탱커 어그로 탈취 주의</li>
-              </ul>
-            </div>
+          <div class="callout" style="margin-bottom:12px;">
+            <strong>스코치 화법 핵심 설계 3원칙 (왜 이렇게 찍는가?):</strong><br>
+            ① <strong>화염구(3초) 포기 &rarr; <code>소각</code> 5/5 + 1.5초 <code>불태우기</code>:</strong> 6초 쿨 <code>화염 작렬</code>(35m) 타이밍을 절대 밀리지 않고 <code>열기</code> 3중첩 <code>불덩이 작렬</code>을 고속 회전합니다. (<code>무기 - 계시</code> 프록 시 화작 = 2열기!)<br>
+            ② <strong><code>불타는 영혼</code> 3/3 채택:</strong> 레이드와 달리 던전·필드는 피격이 잦아 밀림 저항 70% + 위협 -30%로 어그로 폭주를 완화합니다.<br>
+            ③ <strong><code>발화</code> 생략 &rarr; <code>신비한 명상</code> 3/3:</strong> 기본 치명 보너스(+16%)가 높아 <code>발화</code> 없이도 3열기가 잘 돌며, 1포인트를 마나 회복에 투자합니다. (단, 연비는 롤스로이스급 — 물빵 100개+ 필수!)
           </div>
+
+          <details class="fold-card">
+            <summary>📋 18/30/3 레벨별 빌드 순서 (Lv.10 ~ Lv.60 · 3단계 51pt)</summary>
+            <div class="fold-body">
+              <div class="scorch-build-grid">
+                <div class="scorch-phase-card fire">
+                  <div class="scorch-phase-head"><span>🔥 1단계: 화염 본체</span><span class="badge warn">30pt · Lv.10~39</span></div>
+                  <ul class="scorch-phase-list">
+                    <li><span><code>소각</code> 5/5</span><span class="scorch-lv">Lv.10~14</span></li>
+                    <li><span><code>작열</code> 5/5</span><span class="scorch-lv">Lv.15~19</span></li>
+                    <li><span><code>불덩이 작렬</code> 1/1</span><span class="scorch-lv">Lv.20</span></li>
+                    <li><span><code>화염 작렬 연마</code> 2/2</span><span class="scorch-lv">Lv.21~22</span></li>
+                    <li><span><code>불타는 영혼</code> 3/3</span><span class="scorch-lv">Lv.23~25</span></li>
+                    <li><span><code>불태우기 연마</code> 3/3</span><span class="scorch-lv">Lv.26~28</span></li>
+                    <li><span><code>열기</code> 1/1</span><span class="scorch-lv">Lv.29</span></li>
+                    <li><span><code>원소 마법의 대가</code> 3/3</span><span class="scorch-lv">Lv.30~32</span></li>
+                    <li><span><code>화염 폭풍</code> 1/1</span><span class="scorch-lv">Lv.33</span></li>
+                    <li><span><code>화염 결집</code> 3/3</span><span class="scorch-lv">Lv.34~36</span></li>
+                    <li><span><code>화염 마법 강화</code> 3/3</span><span class="scorch-lv">Lv.37~39</span></li>
+                  </ul>
+                </div>
+                <div class="scorch-phase-card frost">
+                  <div class="scorch-phase-head"><span>❄️ 2단계: 만적중</span><span class="badge">3pt · Lv.40~42</span></div>
+                  <ul class="scorch-phase-list">
+                    <li><span><code>정밀함</code> 3/3 <em>(모든 주문 적중 +6%)</em></span><span class="scorch-lv">Lv.40~42</span></li>
+                  </ul>
+                  <p class="prose-note" style="margin:10px 0 0; font-size:12.4px;">
+                    현재 폴 <strong>Lv.41(32pt)</strong>에서 즉시 이중특성 체험 시 <strong>화염 30pt + <code>정밀함</code> 2/3 (0/30/2)</strong>으로 동렙 4% 만적중 세팅이 완성됩니다.
+                  </p>
+                </div>
+                <div class="scorch-phase-card arcane">
+                  <div class="scorch-phase-head"><span>🟣 3단계: 하이브리드 완성</span><span class="badge arcane">18pt · Lv.43~60</span></div>
+                  <ul class="scorch-phase-list">
+                    <li><span><code>정신 집중 연마</code> 5/5</span><span class="scorch-lv">Lv.43~47</span></li>
+                    <li><span><code>신비한 정신집중</code> 5/5 <em>(번뜩임)</em></span><span class="scorch-lv">Lv.48~52</span></li>
+                    <li><span><code>신비한 미묘함</code> 2/2</span><span class="scorch-lv">Lv.53~54</span></li>
+                    <li><span><code>화살 탄막</code> 2/2</span><span class="scorch-lv">Lv.55~56</span></li>
+                    <li><span><code>비전 작렬</code> 1/1</span><span class="scorch-lv">Lv.57</span></li>
+                    <li><span><code>신비한 명상</code> 3/3 <em>(51pt 완성!)</em></span><span class="scorch-lv">Lv.58~60</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </details>
         </div>
 
         <!-- FINAL SECTION: ARCANE (31/0/1) VS SCORCH FIRE (18/30/3) HEAD-TO-HEAD COMPARISON -->
         <div class="card">
-          <h2>⚔️ 최종 비교: 현재 비전 마법사 (31/0/1) vs 불태우기 화법 (스코치 메이지) <span class="badge arcane">폴 Lv.41 기준 진단</span></h2>
+          <h2>⚔️ 최종 비교: 현재 비전 마법사 (31/0/1) vs 스코치 화법 <span class="badge arcane">폴 Lv.41 라이브 비교</span></h2>
+          <div class="spec-kpi-grid" id="specHeadToHeadKpi"></div>
+
           <div class="table-wrap" style="margin-bottom:14px;">
             <table>
               <thead>
-                <tr><th>비교 항목</th><th>🟣 현재 비전 마법사 (31/0/1 · Lv.41)</th><th>🔥 불태우기 화법 (Lv.41 0/30/2 &rarr; Lv.60 18/30/3)</th></tr>
+                <tr><th>비교 항목</th><th>🟣 현재 비전 (31/0/1 · Lv.41)</th><th>🔥 스코치 화법 (Lv.41 0/30/2 &rarr; Lv.60 18/30/3)</th></tr>
               </thead>
               <tbody>
                 <tr>
                   <td><strong>핵심 딜 구조</strong></td>
-                  <td><code>비전 격노</code>(538) + <code>비전 작렬</code>(+20.3 SP/중) + 탄막 <code>신비한 화살</code>(787) + <code>신비의 마법 강화</code>(+30%) 쿨기 폭딜</td>
-                  <td><code>화염 작렬</code>(6초·35m) + <code>불태우기</code>(1.5초·치명 +16%) &rarr; <code>열기</code> 3중첩 <code>불덩이 작렬</code> + (후반) 번뜩임 <code>비전 작렬</code>/탄막 연계</td>
+                  <td><code>비전 작렬</code> 중첩(+20.3 SP/중) &rarr; 탄막 <code>신비한 화살</code> + <code>비전 격노</code> + <code>신비의 마법 강화</code>(+30%)</td>
+                  <td><code>화염 작렬</code>(6초·35m) + 1.5초 <code>불태우기</code> &rarr; <code>열기</code> 3중첩 <code>불덩이 작렬</code> + (후반) 번뜩임 <code>비전 작렬</code>·탄막</td>
                 </tr>
                 <tr>
                   <td><strong>단일 화력</strong></td>
-                  <td>쿨기(<code>신마강</code>+<code>냉정</code>) 구간 순간 폭발력 최상 · 치명 배율 <strong>200%</strong> 완성</td>
-                  <td>노쿨 상시 지속 단일딜 최상(냥꾼급) · <code>작열</code>(+40% DoT) + <code>화염 취약</code>(+15%) + <code>화염 마법 강화</code>(+12%) 누적</td>
+                  <td><strong>쿨기 폭딜 우위</strong> — <code>신비의 마법 강화</code>+<code>냉정</code> 순간 폭발 &middot; 비전 치명 배율 200%</td>
+                  <td><strong>상시 지속딜 우위</strong> — 노쿨 냥꾼급 단일딜 &middot; <code>작열</code>(+40% DoT) + <code>화염 취약</code>(+15%) + <code>화염 마법 강화</code>(+12%)</td>
                 </tr>
                 <tr>
                   <td><strong>광역 (AoE)</strong></td>
-                  <td><code>불기둥</code> &rarr; <code>눈보라</code> / <code>신비한 폭발</code> (안정형)</td>
-                  <td><code>불기둥</code> &rarr; <code>화염 폭풍</code>(즉시+6초 감속) &rarr; <code>신비한 폭발</code> (<strong>단기 폭딜 우위!</strong>)</td>
+                  <td><code>불기둥</code> &rarr; <code>눈보라</code> / <code>신비한 폭발</code> (안정·긴 지속형)</td>
+                  <td><code>불기둥</code> &rarr; <code>화염 폭풍</code>(즉시+6초 감속) &rarr; <code>신비한 폭발</code> (<strong>단기 폭딜 압승!</strong>)</td>
                 </tr>
                 <tr>
-                  <td><strong>마나 연비 &amp; 유지력</strong></td>
-                  <td><strong>매우 우수 ✅</strong> — <code>신비한 명상</code> 3/3 + <code>마법사 갑옷</code> = 시전 중 재생 100%(<strong>101.9 MP5</strong>) + <code>황천의 마법봉</code> 마무리</td>
-                  <td><strong>롤스로이스급 연비 ⚠️</strong> — <code>원소 마법의 대가</code> 30% 환급에도 난사 속도 때문에 마나 고갈 극심 (물빵 대량 필수)</td>
+                  <td><strong>마나 연비</strong></td>
+                  <td><strong>매우 우수 ✅</strong> — <code>신비한 명상</code> 3/3 + <code>마법사 갑옷</code> = 시전 중 재생 100% (101.9 MP5) + <code>황천의 마법봉</code></td>
+                  <td><strong>롤스로이스급 ⚠️</strong> — <code>원소 마법의 대가</code> 30% 환급에도 난사 속도로 마나 급소진 (만렙 물 100개+ 필수)</td>
                 </tr>
                 <tr>
-                  <td><strong>폴 현재 Lv.41 장비 호환</strong></td>
-                  <td><strong>100% 활용 ✅</strong> — 일반 139 + 비전 전용 40(<code>왕실 장화</code> 20 · <code>현인 장갑</code> 11 · <code>황천의 마법봉</code> 9) = <strong>179 풀적용</strong></td>
-                  <td><strong>일반 139(77.7%)만 화염 적용</strong> — 비전 전용 40은 화염에 미적용(단, 18/30/3 완성 후 번뜩임 <code>비작</code>·<code>신화</code>에는 적용!)</td>
+                  <td><strong>장비 호환 (Lv.41)</strong></td>
+                  <td><strong>100% 풀적용 ✅</strong> — 일반 139 + 비전 전용 40 = <strong>179 전부 활용</strong></td>
+                  <td><strong>일반 139 (77.7%)만 화염 적용</strong> — 비전 전용 40은 후반 번뜩임 <code>비전 작렬</code>·<code>신비한 화살</code>에만 적용</td>
                 </tr>
                 <tr>
-                  <td><strong>Lv.41(32pt) 완성도</strong></td>
-                  <td><strong>지금 당장 100% 완성 ✅</strong> (<code>신비의 마법 강화</code> + <code>신비한 정신</code> 5/5 + <code>명상</code> 3/3 모두 가동)</td>
-                  <td>Lv.41에서는 <strong>0/30/2</strong>로 화염 본체는 완성되나, 핵심 <strong>비전 18pt(번뜩임·탄막·비작·명상)는 Lv.43~60에 순차 해금</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>어그로 &amp; 생존</strong></td>
-                  <td><code>신비한 미묘함</code>(-30% 위협) + <code>정신 집중 연마</code>(신화 100% 밀림 저항) + 원거리 카이팅 안정</td>
-                  <td><code>불타는 영혼</code>(밀림 70% · 위협 -30%)이 있으나 폭딜 시 어그로 튐 주의 · <code>화염 폭풍</code> 6초 감속 유틸 보유</td>
+                  <td><strong>손맛 &amp; 어그로</strong></td>
+                  <td><code>신비한 미묘함</code>(-30% 위협) + <code>정신 집중 연마</code>(신화 밀림 100% 저항)으로 안정적</td>
+                  <td>손맛 최상 &middot; <code>불타는 영혼</code>(-30% 위협)이 있으나 폭딜 시 탱커 어그로 탈취 주의</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <div class="callout verified" style="margin-bottom:0;">
-            <strong>🎯 폴(Lv.41) 이중특성 추천 판단:</strong><br>
-            1. <strong>필드 레벨업 · 퀘스트 · 장거리 솔플(주력):</strong> 현재 <strong>비전 31/0/1</strong>이 압도적으로 쾌적합니다. (비전 주문력 179 100% 적용 + 전투 MP5 101.9 + 물빵 다운타임 최소화)<br>
-            2. <strong>이중특성(50G)으로 스코치 화법을 지금 열면?:</strong> Lv.41에서 <code>0/30/2</code>로 <strong>던전 손맛·<code>화염 폭풍</code> 광역 폭딜·<code>열기</code> 불작</strong> 체험은 지금도 충분히 재밌습니다! 다만 진짜 진가인 <code>18/30/3</code>(번뜩임&rarr;<code>비작</code>&rarr;<code>탄막</code>+<code>명상</code>)과 높은 치명타 장비 세팅은 <strong>Lv.55~60(비전 18pt 완성 + 일반 주문력/치명템 구비 시점)</strong>에 폭발하므로, <strong>비전 주력 육성 + 던전 재미/파티 광역용 보조 특성</strong>으로 활용하는 전략이 최적입니다!
+            <strong>🎯 폴(Lv.41) 이중특성 결론:</strong><br>
+            &bull; <strong>필드·퀘스트 주력:</strong> <strong>비전 31/0/1</strong>이 압도적 우위 (비전 SP 179 풀적용 · 전투 MP5 101.9 · 100% 완성).<br>
+            &bull; <strong>이중특성(50G) 활용:</strong> 지금 0/30/2로도 던전 <code>화염 폭풍</code> 광역·<code>열기</code> 불작 손맛 체험은 충분하며, 진짜 포텐(18/30/3 번뜩임·탄막·명상)은 <strong>Lv.55~60</strong>에 폭발합니다.
           </div>
         </div>
       </section>

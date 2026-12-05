@@ -304,6 +304,105 @@ const DEFAULT_COMBOS = [
   }
 ];
 
+const SCORCH_SIM_SPELLS = {
+  sc: {
+    id: 'sc', short: '불태4', name: '불태우기(4 레벨)', wowKey: '불태우기', icon: 'spell_fire_soulburn',
+    mana: 100, cast: 1.5, baseRaw: 152, coeff: 0.4286, school: 'fire', critBonus: 16,
+    note: '1.5초 고속 주력기 · 치명 +16%(소각10+결집6) · 화염 취약 +15% 유지'
+  },
+  fbl: {
+    id: 'fbl', short: '화작5', name: '화염 작렬(5 레벨)', wowKey: '화염 작렬', icon: 'spell_fire_fireball',
+    mana: 220, cast: 1.5, baseRaw: 247, coeff: 0.4286, school: 'fire', critBonus: 16,
+    note: '6초 쿨 · 사거리 35m! 즉시 시전 · 열기 확정 +1중(치명 시 +2중)'
+  },
+  pyro: {
+    id: 'pyro', short: '불작4', name: '불덩이 작렬(4 레벨)', wowKey: '불덩이 작렬', icon: 'spell_fire_fireball02',
+    mana: 240, cast: 1.5, baseCast: 6.0, baseRaw: 516, directRaw: 392, coeff: 1.70, directCoeff: 1.00, school: 'fire', critBonus: 6,
+    note: '열기 3중첩 시 6초 → 1.5초 압축! 즉발 100% + 12초 DoT 70% 계수'
+  },
+  ffb: {
+    id: 'ffb', short: '냉화1', name: '냉기화염 화살(1 레벨)', wowKey: '냉기화염 화살', icon: 'ability_mage_frostfirebolt',
+    mana: 205, cast: 3.0, baseRaw: 127, coeff: 0.8571, school: 'frostfire', critBonus: 6,
+    note: '35m 원거리 오프닝 · 40% 감속 + DoT (이중 학파라 화마강 제외)'
+  },
+  bw: {
+    id: 'bw', short: '화폭2', name: '화염 폭풍(2 레벨)', wowKey: '화염 폭풍', icon: 'spell_holy_excorcism_02',
+    mana: 270, cast: 1.5, baseRaw: 221, coeff: 0.1357, school: 'fire', critBonus: 6, isAoe: true,
+    note: '즉시 시전(45초 쿨) · 주변 광역 화염 + 6초 50% 감속(멍해짐)'
+  },
+  fs: {
+    id: 'fs', short: '불기둥4', name: '불기둥(4 레벨)', wowKey: '불기둥', icon: 'spell_fire_selfdestruct',
+    mana: 650, cast: 3.0, baseRaw: 442, coeff: 0.3571, school: 'fire', critBonus: 6, isAoe: true,
+    note: '3초 광역 오프닝 · 즉발 + 8초 지속 화염(화마강 중첩 기여)'
+  },
+  ae: {
+    id: 'ae', short: '신폭4', name: '신비한 폭발(4 레벨)', wowKey: '신비한 폭발', icon: 'spell_nature_wispsplode',
+    mana: 250, cast: 1.5, baseRaw: 145, coeff: 0.1429, school: 'arcane', critBonus: 0, isAoe: true,
+    note: '반경 10m 즉시 광역 마무리 · 비전 SP +179 적용'
+  },
+  ab: {
+    id: 'ab', short: '비작3', name: '비전 작렬(3 레벨)', wowKey: '비전 작렬', icon: 'spell_arcane_blast',
+    mana: 104, cast: 1.5, baseRaw: 101, coeff: 0.4286, school: 'arcane', critBonus: 10,
+    note: 'Lv.57+ 18/30/3 번뜩임(마나 0)으로 소비 · 전학파 +20.3 SP + 탄막 40% 프록'
+  },
+  am: {
+    id: 'am', short: '신화5', name: '신비한 화살(5 레벨)', wowKey: '신비한 화살(5 레벨)', icon: 'spell_nature_starfall',
+    mana: 410, cast: 2.5, baseRaw: 585, coeff: 1.00, school: 'arcane', critBonus: 0,
+    note: 'Lv.55+ 화살 탄막 프록 시 마나 0 · 2.5초 고속 발사 (비전 SP +179 적용)'
+  }
+};
+
+const SCORCH_DEFAULT_COMBOS = [
+  {
+    id: 's_field', label: '① 필드 기본',
+    tipTitle: '① 필드 오프닝 + 열기 3중첩 불작 (Lv.41 0/30/2 즉시 가동)',
+    tipBody: '35m <strong>냉기화염 화살</strong>(또는 불작) 감속 선공 후 <strong>화염 작렬</strong>(열기+1) → <strong>불태우기</strong> 2연타로 치명·화염 취약 누적 → <strong>열기 3중첩 불덩이 작렬(1.5초 🔥)</strong>로 마무리합니다.',
+    steps: [
+      { sid: 'ffb', tag: '감속 선공' },
+      { sid: 'fbl', tag: '열기+1', tagKind: 'fire' },
+      { sid: 'sc', tag: '취약' },
+      { sid: 'sc', tag: '치명+16%' },
+      { sid: 'pyro', tag: '열기3 · 1.5s', tagKind: 'fire' }
+    ]
+  },
+  {
+    id: 's_boss', label: '② 보스 6초 루프',
+    tipTitle: '② 보스 표준 6초 화작 루프 (노쿨 상시 최상위 단일딜 🔥)',
+    tipBody: '<strong>화염 작렬(6초 쿨)</strong>을 쿨마다 눌러 열기 확정 +1중(치명 시 +2중)을 공급하고, 남는 구간을 1.5초 <strong>불태우기</strong>로 채워 <strong>열기 3중첩 불덩이 작렬(1.5초)</strong>을 고속 회전합니다. (계시 마부 프록 시 화작 = 2열기!)',
+    steps: [
+      { sid: 'fbl', tag: '6초쿨·열기+1', tagKind: 'fire' },
+      { sid: 'sc', tag: '1.5s' },
+      { sid: 'sc', tag: '1.5s' },
+      { sid: 'sc', tag: '1.5s' },
+      { sid: 'pyro', tag: '열기3 · 1.5s', tagKind: 'fire' }
+    ]
+  },
+  {
+    id: 's_hybrid', label: '③ 18/30/3 완성',
+    tipTitle: '③ Lv.55~60 완성형 하이브리드 (번뜩임 비작 → 탄막 신화 연계!)',
+    tipBody: '화염 루프 중 <strong>번뜩임</strong>이 뜨면 마나 0으로 <strong>비전 작렬</strong>(+20.3 SP 전학파 증뎀 + 40% 탄막 프록)을 꽂고, <strong>화살 탄막</strong> 발동 시 2.5초 무료 <strong>신비한 화살</strong>까지 털어 화력과 연비를 동시에 끌어올립니다.',
+    steps: [
+      { sid: 'fbl', tag: '열기+1', tagKind: 'fire' },
+      { sid: 'sc', tag: '취약' },
+      { sid: 'ab', free: true, tag: '번뜩임 0', tagKind: 'free' },
+      { sid: 'am', free: true, tag: '탄막 2.5s', tagKind: 'free' },
+      { sid: 'pyro', tag: '열기3 · 1.5s', tagKind: 'fire' }
+    ]
+  },
+  {
+    id: 's_aoe', label: '④ 단기 광역 폭딜',
+    tipTitle: '④ 던전 무리 단기 광역 폭딜 (대상당 수치 · 4마리 시 ×4 폭발!)',
+    tipBody: '탱커 풀링 직후 <strong>불기둥(3초)</strong> → 즉시 <strong>화염 폭풍</strong>(광역 + 6초 50% 감속) → <strong>신비한 폭발</strong> 2연타로 짧은 시간에 폭발적인 광역 피해를 뽑습니다. (표 수치는 1타겟 기준)',
+    steps: [
+      { sid: 'fs', tag: '광역 선공', tagKind: 'fire' },
+      { sid: 'bw', tag: '즉시·감속', tagKind: 'fire' },
+      { sid: 'ae', tag: '10m 광역' },
+      { sid: 'ae', tag: '10m 광역' }
+    ],
+    isAoeCombo: true
+  }
+];
+
 const RECENTLY_UPDATED_TABS = {
   'tab-talent': {
     v: '2026-12-05-v2',
@@ -314,8 +413,8 @@ const RECENTLY_UPDATED_TABS = {
     text: '12/05 01:51 4부위 대폭 교체 + 다리 키트 완성 ✅ ([담녹색 어깨보호대] · [마법의 흙점쟁이 웃옷](+20) · [성난 비전의 왕실 장화](비전+20) · [정화된 반지] · 4부위 키트 전원 완료!)'
   },
   'tab-skills': {
-    v: '2026-12-05-v2',
-    text: '12/05 이중특성 후보 [불태우기 화법(스코치 메이지 · 18/30/3)] 가이드 신설 + [비전 vs 스코치 화법] 심층 비교 영역 추가!'
+    v: '2026-12-06-v1',
+    text: '12/06 스코치 화법(18/30/3) 섹션을 비전 딜 사이클과 동일한 실시간 수치 표·아이콘 칩 시퀀스 + 라이브 KPI 비교 구조로 전면 리뉴얼!'
   },
   'tab-prof': {
     v: '2026-12-05-v2',

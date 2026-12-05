@@ -1998,6 +1998,245 @@ function renderComboSimTable() {
 function updateAllSim() {
   renderSingleSpellTable();
   renderComboSimTable();
+  renderScorchSim();
+}
+
+function getScorchEnv() {
+  const base = getSimEnv();
+  const vulnOn = !!(document.getElementById('scorchVulnCb') && document.getElementById('scorchVulnCb').checked);
+  const fpOn = !!(document.getElementById('scorchFpCb') && document.getElementById('scorchFpCb').checked);
+  return {
+    haste: base.haste,
+    oil: base.oil,
+    fireSp: 139 + base.oil,
+    arcaneSp: 179 + base.oil,
+    abStepSp: base.abStepSp,
+    vulnOn,
+    fpOn,
+    vulnMult: vulnOn ? 1.15 : 1.0,
+    fpMult: fpOn ? 1.09 : 1.0
+  };
+}
+
+function calcScorchSpellDmg(sp, senv, extraSp = 0) {
+  const spPool = (sp.school === 'arcane' ? senv.arcaneSp : senv.fireSp) + extraSp;
+  const raw = sp.baseRaw + spPool * sp.coeff;
+  if (sp.school === 'fire') return raw * senv.vulnMult * senv.fpMult;
+  if (sp.school === 'frostfire') return raw * senv.vulnMult;
+  return raw;
+}
+
+function renderScorchSpellTable(senv) {
+  const tbody = document.getElementById('scorchSpellTableBody');
+  if (!tbody || typeof SCORCH_SIM_SPELLS === 'undefined') return;
+
+  const pill = document.getElementById('scorchEffectivePill');
+  if (pill) {
+    const hStr = senv.haste > 1 ? '가속 +15% · ' : '';
+    const multPct = Math.round((senv.vulnMult * senv.fpMult - 1) * 100);
+    pill.textContent = `${hStr}화염 SP +${senv.fireSp} (일반만 적용) · 화염 증뎀 +${multPct}% · 불태/화작 치명 ~21.5%`;
+  }
+
+  const sc = SCORCH_SIM_SPELLS.sc;
+  const fbl = SCORCH_SIM_SPELLS.fbl;
+  const pyro = SCORCH_SIM_SPELLS.pyro;
+  const ffb = SCORCH_SIM_SPELLS.ffb;
+  const bw = SCORCH_SIM_SPELLS.bw;
+  const fs = SCORCH_SIM_SPELLS.fs;
+  const am = SCORCH_SIM_SPELLS.am;
+
+  const scDmg = Math.round(calcScorchSpellDmg(sc, senv));
+  const fblDmg = Math.round(calcScorchSpellDmg(fbl, senv));
+  const pyroTotal = Math.round(calcScorchSpellDmg(pyro, senv));
+  const pyroDirect = Math.round((pyro.directRaw + senv.fireSp * pyro.directCoeff) * senv.vulnMult * senv.fpMult);
+  const ffbDmg = Math.round(calcScorchSpellDmg(ffb, senv));
+  const bwDmg = Math.round(calcScorchSpellDmg(bw, senv));
+  const fsDmg = Math.round(calcScorchSpellDmg(fs, senv));
+  const amDmg = Math.round(calcScorchSpellDmg(am, senv));
+
+  const t15 = 1.5 / senv.haste;
+  const t25 = 2.5 / senv.haste;
+  const t30 = 3.0 / senv.haste;
+  const t60 = 6.0 / senv.haste;
+
+  const rows = [
+    {
+      name: '<code>불태우기</code> <em>(4 레벨 · 주력)</em>',
+      mana: '<strong>100</strong> <em>(치명 시 30% 환급)</em>',
+      time: `${t15.toFixed(2)}초`,
+      coeff: '<span class="coeff-pill fire-only">42.9%</span> <em style="font-size:11px;">치명 +16% · 취약 +15%</em>',
+      dmg: `<strong>~${scDmg}</strong> <em>(비치명 · 치명+작열 별도)</em>`,
+      dps: `<strong>${(scDmg / t15).toFixed(1)} DPS</strong>`,
+      dpm: formatSpellDpm(scDmg, sc.mana)
+    },
+    {
+      name: '<code>화염 작렬</code> <em>(5 레벨 · 6초 쿨 · 35m)</em>',
+      mana: '220',
+      time: `즉시 (${t15.toFixed(2)}s GCD)`,
+      coeff: '<span class="coeff-pill fire-only">42.9%</span> <em style="font-size:11px;">열기 확정 +1중 (치명 +2)</em>',
+      dmg: `<strong>~${fblDmg}</strong> <em>(쿨마다 최우선 시전)</em>`,
+      dps: `<strong>${(fblDmg / t15).toFixed(1)} DPS</strong>`,
+      dpm: formatSpellDpm(fblDmg, fbl.mana)
+    },
+    {
+      name: '<code>불덩이 작렬</code> <em>(4 레벨 · <code>열기</code> 3중)</em>',
+      mana: '240',
+      time: `<strong>${t15.toFixed(2)}초</strong> <em>(기본 ${t60.toFixed(1)}s)</em>`,
+      coeff: '<span class="coeff-pill fire-only">170%</span> <em style="font-size:11px;">즉발 100% + 12초 DoT 70%</em>',
+      dmg: `<strong>~${pyroTotal}</strong> <em>(즉발 ~${pyroDirect} + DoT ~${pyroTotal - pyroDirect})</em>`,
+      dps: `<strong style="color:#dc2626;">${(pyroTotal / t15).toFixed(1)} DPS 🔥</strong>`,
+      dpm: formatSpellDpm(pyroTotal, pyro.mana)
+    },
+    {
+      name: '<code>냉기화염 화살</code> <em>(1 레벨 · 35m 선공)</em>',
+      mana: '205',
+      time: `${t30.toFixed(2)}초`,
+      coeff: '<span class="coeff-pill gen-only">85.7%</span> <em style="font-size:11px;">40% 감속 · 화마강 제외</em>',
+      dmg: `<strong>~${ffbDmg}</strong> <em>(필드 카이팅 오프닝)</em>`,
+      dps: `${(ffbDmg / t30).toFixed(1)} DPS`,
+      dpm: formatSpellDpm(ffbDmg, ffb.mana)
+    },
+    {
+      name: '<code>화염 폭풍</code> <em>(2 레벨 · 45초 쿨 광역)</em>',
+      mana: '270',
+      time: `즉시 (${t15.toFixed(2)}s GCD)`,
+      coeff: '<span class="coeff-pill fire-only">13.6%</span> <em style="font-size:11px;">광역 + 6초 50% 감속</em>',
+      dmg: `<strong>~${bwDmg} / 대상</strong> <em>(4마리 시 ~${(bwDmg * 4).toLocaleString()})</em>`,
+      dps: `${(bwDmg / t15).toFixed(1)} DPS (단일)`,
+      dpm: formatSpellDpm(bwDmg, bw.mana, '(단일)')
+    },
+    {
+      name: '<code>불기둥</code> <em>(4 레벨 · 광역 선공)</em>',
+      mana: '650',
+      time: `${t30.toFixed(2)}초`,
+      coeff: '<span class="coeff-pill fire-only">35.7%</span> <em style="font-size:11px;">즉발 + 8초 DoT 광역</em>',
+      dmg: `<strong>~${fsDmg} / 대상</strong> <em>(4마리 시 ~${(fsDmg * 4).toLocaleString()})</em>`,
+      dps: `${(fsDmg / t30).toFixed(1)} DPS (단일)`,
+      dpm: formatSpellDpm(fsDmg, fs.mana, '(단일)')
+    },
+    {
+      name: '<code>신비한 화살(5 레벨)</code> <em>(<code>화살 탄막</code> · Lv.55+)</em>',
+      mana: '<strong style="color:var(--verified);">0 (무료)</strong>',
+      time: `<strong>${t25.toFixed(2)}초</strong>`,
+      coeff: '<span class="coeff-pill">100%</span> <em style="font-size:11px;">18/30/3 비전 +179 풀적용!</em>',
+      dmg: `<strong>~${amDmg}</strong> <em>(번뜩임 비작 후 탄막 연계)</em>`,
+      dps: `<strong style="color:var(--arcane);">${(amDmg / t25).toFixed(1)} DPS</strong>`,
+      dpm: formatSpellDpm(amDmg, 0)
+    }
+  ];
+
+  tbody.innerHTML = rows.map(r =>
+    `<tr><td data-label="주문 (등급)">${r.name}</td><td data-label="마나">${r.mana}</td><td data-label="시전 시간">${r.time}</td><td data-label="주문력 계수">${r.coeff}</td><td data-label="기대 피해">${r.dmg}</td><td data-label="DPS">${r.dps}</td><td data-label="DPM">${r.dpm}</td></tr>`
+  ).join('');
+  if (typeof hydrateWowTooltipsIn === 'function') hydrateWowTooltipsIn(tbody);
+}
+
+function calcScorchCombo(combo, senv) {
+  let totalMana = 0;
+  let totalDmg = 0;
+  let totalTime = 0;
+  let abStacks = 0;
+  const rendered = combo.steps.map(st => {
+    const sp = SCORCH_SIM_SPELLS[st.sid];
+    if (!sp) return null;
+    const extraSp = abStacks * senv.abStepSp;
+    const dmg = calcScorchSpellDmg(sp, senv, extraSp);
+    const mana = st.free ? 0 : sp.mana;
+    const time = sp.cast / senv.haste;
+    if (st.sid === 'ab') abStacks = Math.min(4, abStacks + 1);
+    totalMana += mana;
+    totalDmg += dmg;
+    totalTime += time;
+    return { sp, tag: st.tag || '', tagKind: st.tagKind || '', dmg: Math.round(dmg), mana, time };
+  }).filter(Boolean);
+  const dps = totalTime > 0 ? totalDmg / totalTime : 0;
+  const dpm = totalMana > 0 ? totalDmg / totalMana : Infinity;
+  return { rendered, totalMana, totalDmg: Math.round(totalDmg), totalTime, dps, dpm };
+}
+
+function renderScorchComboTable(senv) {
+  const tbody = document.getElementById('scorchComboSimBody');
+  if (!tbody || typeof SCORCH_DEFAULT_COMBOS === 'undefined') return null;
+
+  const metricsMap = {};
+  tbody.innerHTML = SCORCH_DEFAULT_COMBOS.map(c => {
+    const m = calcScorchCombo(c, senv);
+    metricsMap[c.id] = m;
+    const chipsHtml = m.rendered.map((st, idx) =>
+      (idx > 0 ? '<span class="seq-arrow">→</span>' : '') +
+      `<span class="seq-chip" data-wow="${escapeHtml(st.sp.wowKey)}" tabindex="0">
+        <img src="${WOW_ICON_BASE}${st.sp.icon}.jpg" alt="">
+        <span>${st.sp.short}</span>
+        ${st.tag ? `<span class="chip-tag ${st.tagKind}">${st.tag}</span>` : ''}
+      </span>`
+    ).join('');
+    const isPinned = pinnedCycleId === c.id;
+    const dpmLabel = `${m.dpm.toFixed(2)} DPM`;
+    const subNote = c.isAoeCombo ? '1타겟 기준 (×N마리)' : (c.id === 's_hybrid' ? '번뜩임+탄막 발동 시' : '비치명 기준 (작열 별도)');
+    return `<tr>
+      <td class="col-type" data-label="사이클 유형">
+        <button class="cycle-type-btn ${isPinned ? 'pinned' : ''}" data-cycle-id="${c.id}"
+          onmouseenter="hoverCycleTip(event, '${c.id}')"
+          onmouseleave="leaveCycleTip()"
+          onclick="togglePinCycleTip(event, '${c.id}')">
+          <span>${escapeHtml(c.label)}</span>
+          <span class="cycle-info-dot">i</span>
+        </button>
+      </td>
+      <td class="col-seq" data-label="스킬 연계 순서">
+        <div class="seq-chips" style="margin-bottom:0;">${chipsHtml}</div>
+      </td>
+      <td class="col-num" data-label="소모 마나"><strong>${m.totalMana}</strong><span class="mana-sub">${subNote}</span></td>
+      <td class="col-num" data-label="기대 피해 (DPM)"><strong>${m.totalDmg.toLocaleString()}</strong><span class="dpm-pill">${dpmLabel}</span></td>
+      <td class="col-num" data-label="총소요시간 (DPS)"><div>${m.totalTime.toFixed(1)}초</div><span class="dps-pill">${m.dps.toFixed(1)} DPS</span></td>
+    </tr>`;
+  }).join('');
+  if (typeof hydrateWowTooltipsIn === 'function') hydrateWowTooltipsIn(tbody);
+  return metricsMap;
+}
+
+function renderSpecHeadToHeadKpi(senv, scorchMap) {
+  const el = document.getElementById('specHeadToHeadKpi');
+  if (!el || !scorchMap) return;
+  const env = getSimEnv();
+  const arcBoss = comboList.find(x => x.id === 'c_boss') || comboList[0];
+  const arcM = arcBoss ? calcComboMetrics(arcBoss, env) : { dps: 201.7, dpm: 2.85, totalMana: 744 };
+  const scBoss = scorchMap.s_boss || { dps: 0, dpm: 0, totalMana: 760 };
+  const scHyb = scorchMap.s_hybrid || { dps: 0, dpm: 0, totalMana: 560 };
+
+  el.innerHTML = `
+    <div class="spec-kpi-card">
+      <div class="spec-kpi-title">🎯 현재 Lv.41 실적용 주문력</div>
+      <div class="spec-kpi-row arcane"><span class="k-lbl">🟣 비전</span><span class="k-val">+${179 + env.oil} (100%)</span></div>
+      <div class="spec-kpi-row fire"><span class="k-lbl">🔥 스코치</span><span class="k-val">+${senv.fireSp} (일반만)</span></div>
+      <div class="spec-kpi-note">비전 전용 +40(장화·장갑·법봉)은 화염 미적용</div>
+    </div>
+    <div class="spec-kpi-card">
+      <div class="spec-kpi-title">⚔️ 대표 보스 사이클 DPS (비치명)</div>
+      <div class="spec-kpi-row arcane"><span class="k-lbl">🟣 비전 (④ 폭딜)</span><span class="k-val">${arcM.dps.toFixed(1)} DPS</span></div>
+      <div class="spec-kpi-row fire"><span class="k-lbl">🔥 스코치 (② 루프)</span><span class="k-val">${scBoss.dps.toFixed(1)} DPS</span></div>
+      <div class="spec-kpi-note">비전은 신마강 +30% 쿨기 · 화법은 치명+작열 우위</div>
+    </div>
+    <div class="spec-kpi-card">
+      <div class="spec-kpi-title">💧 마나 효율 &amp; 전투 유지력</div>
+      <div class="spec-kpi-row arcane"><span class="k-lbl">🟣 비전</span><span class="k-val">${arcM.dpm.toFixed(2)} DPM · 101.9 MP5</span></div>
+      <div class="spec-kpi-row fire"><span class="k-lbl">🔥 스코치</span><span class="k-val">${scBoss.dpm.toFixed(2)} DPM (18/30/3 ${scHyb.dpm.toFixed(2)})</span></div>
+      <div class="spec-kpi-note">비전 시전 중 재생 100% vs 화법 롤스로이스 연비</div>
+    </div>
+    <div class="spec-kpi-card">
+      <div class="spec-kpi-title">📈 현재 Lv.41 (32pt) 완성도</div>
+      <div class="spec-kpi-row arcane"><span class="k-lbl">🟣 비전</span><span class="k-val">100% 완성 (31/0/1)</span></div>
+      <div class="spec-kpi-row fire"><span class="k-lbl">🔥 스코치</span><span class="k-val">화염 본체 (0/30/2)</span></div>
+      <div class="spec-kpi-note">스코치 비전 18pt(번뜩임·탄막·명상)는 Lv.43~60 해금</div>
+    </div>
+  `;
+}
+
+function renderScorchSim() {
+  const senv = getScorchEnv();
+  renderScorchSpellTable(senv);
+  const scorchMap = renderScorchComboTable(senv);
+  renderSpecHeadToHeadKpi(senv, scorchMap);
 }
 function addComboStep(rIdx, sid) {
   if (!comboList[rIdx]) return;
@@ -2052,7 +2291,8 @@ let pinnedCycleId = null;
 
 function showCycleTip(anchorEl, cycleId, pin) {
   const pop = document.getElementById('cycleTipPop');
-  const c = comboList.find(x => x.id === cycleId);
+  const c = comboList.find(x => x.id === cycleId)
+    || (typeof SCORCH_DEFAULT_COMBOS !== 'undefined' && SCORCH_DEFAULT_COMBOS.find(x => x.id === cycleId));
   if (!pop || !c) return;
   pop.innerHTML = `<div class="ctip-head">
       <span class="ctip-title">${escapeHtml(c.tipTitle)}</span>
@@ -2092,6 +2332,7 @@ function togglePinCycleTip(e, cycleId) {
   }
   pinnedCycleId = cycleId;
   renderComboSimTable();
+  renderScorchSim();
   const btn = document.querySelector(`.cycle-type-btn[data-cycle-id="${cycleId}"]`);
   if (btn) showCycleTip(btn, cycleId, true);
 }
