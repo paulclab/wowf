@@ -1,4 +1,4 @@
-/* WoW Forever Auctionator Price History — 74 Items Synced via Auctionator.lua (through 2026-12-05 12:24 KST) */
+/* WoW Forever Auctionator Price History — 75 Items Synced via Auctionator.lua (through 2026-12-05 12:24 KST) */
 const MAT_PRICE_HISTORY = [
   {
     name: '상급 마법의 정수', color: '#7c3aed',
@@ -1264,6 +1264,12 @@ const CONSUMABLE_PRICE_HISTORY = [
     name: '점박이놀래기 구이', color: '#f59e0b',
     points: [
       { d: '11/20', v: 1.00 }, { d: '11/21', v: 0.59 }, { d: '11/22', v: 1.00 }, { d: '11/23', v: 1.80 }, { d: '11/24', v: 0.60 }, { d: '11/25', v: 0.87 }, { d: '11/26', v: 0.90 }, { d: '11/27', v: 0.49 }, { d: '11/29', v: 1.13 }, { d: '11/30', v: 0.39 }, { d: '12/01', v: 0.90 }, { d: '12/02', v: 0.78 }, { d: '12/03', v: 0.85 }, { d: '12/04', v: 0.72 }, { d: '12/05', v: 0.71 }
+    ]
+  },
+  {
+    name: '하급 신비의 비약', color: '#a855f7',
+    points: [
+      { d: '11/20', v: 11.99 }, { d: '11/21', v: 5.80 }, { d: '11/22', v: 7.58 }, { d: '11/23', v: 7.38 }, { d: '11/24', v: 13.78 }, { d: '11/25', v: 12.00 }, { d: '11/26', v: 11.99 }, { d: '11/27', v: 13.46 }, { d: '11/29', v: 9.86 }, { d: '11/30', v: 12.00 }, { d: '12/01', v: 12.98 }, { d: '12/02', v: 11.55 }, { d: '12/04', v: 14.99 }, { d: '12/05', v: 12.68 }
     ]
   },
   {

@@ -3830,7 +3830,7 @@ const WOW_DB_ITEMS = {
     note: '✅ Lv.39 솔플 가성비 1순위 공격 비약! [신비의 비약](30.5s) 대비 절반 이하 가격에 +15 확보',
     bind: '비귀속 (거래·경매 가능)',
     source: '붉은마루 산맥 [니나 슈어파이어](10.8, 72.5) 조제법 / 경매장 (ID: 250342)',
-    ahPrice: '11.5s (12/02 Auctionator 실측)'
+    ahPrice: '12.6s (12/05 12:24 Auctionator 실측)'
   },
   '신비의 비약': {
     en: 'Arcane Elixir', kind: '주문력 비약 · 연금 235', quality: 'consumable', icon: 'inv_potion_30',
