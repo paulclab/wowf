@@ -16,8 +16,8 @@ const ADDON_DB = {
     kind: '전투 · 프록 알림',
     quality: 'spell',
     icon: 'spell_arcane_arcane04',
-    rows: [['다운로드: ~5.88만+ (CurseForge)', '인기도: 와우 포에버 특화 인기'], ['기능: 93종 사운드 · TTS · 최대중첩', '조작: 중앙 핸들 드래그·휠']],
-    desc: '와우 포에버 전용 직업 프록(화살 탄막, 신비한 정신 집중 등)을 별도 쿨다운 매니저 없이 표시하며 93종 분류 사운드와 TTS 음성 알림을 지원합니다.',
+    rows: [['다운로드: ~5.88만+ (CurseForge)', '인기도: 와우 포에버 특화 인기'], ['기능: 93종 사운드 · TTS · 태세/Crusader', '조작: 중앙 핸들 드래그·휠']],
+    desc: '와우 포에버 전용 직업 프록(화살 탄막, 신비한 정신 집중 등)과 전사 제압/복수 태세 안내, 성전사(Crusader) 발동 알림 및 93종 사운드/TTS를 지원합니다.',
     note: '⚡ 비전 마법사의 화살 탄막/정신 집중 타이밍 포착 및 휠 크기 조절 핵심 애드온'
   },
   'addon:ForeverCombatText': {
@@ -46,8 +46,8 @@ const ADDON_DB = {
     kind: '퀘스트 · 지도 핀',
     quality: 'rare',
     icon: 'inv_misc_map_01',
-    rows: [['다운로드: ~2억 2,900만+ (CurseForge)', '인기도: 클래식·포에버 절대 표준'], ['구성: Questie + DB + Trace', '기능: By Latest 정렬 · 포에버 XP']],
-    desc: '와우 포에버 전역의 수락 가능/진행 중/완료 퀘스트 위치와 목표를 지도에 표시하고, 최신순(By Latest) 정렬 및 연계 자동완료 감지를 지원합니다.',
+    rows: [['다운로드: ~2억 2,900만+ (CurseForge)', '인기도: 클래식·포에버 절대 표준'], ['구성: Questie + DB + Trace', '기능: 호버 하이라이트 · 파티 거리 제한']],
+    desc: '와우 포에버 전역의 퀘스트 위치와 목표를 지도에 표시하며, 추적기 마우스오버 시 지도 핀 하이라이트, 파티원 거리/개수 제한 및 퀘스트 시작템 알림음을 지원합니다.',
     note: '💡 QuestieTrace는 제보 수집용 로거이므로 기여 목적이 아니면 꺼둘 수 있습니다.'
   },
   'addon:EzWoW-MapFinder': {
@@ -76,9 +76,9 @@ const ADDON_DB = {
     kind: '통합 세계 지도',
     quality: 'uncommon',
     icon: 'inv_misc_map02',
-    rows: [['다운로드: CurseForge 호스팅 (오픈소스)', '인기도: 포에버 지도 인기 애드온'], ['구성: OpenMap + NoDungeonMap', '명령어: /openmap']],
-    desc: '대륙·지역·전장 지도를 이어붙이고 상단 검색창(Find a place)·미니맵 디테일·TomTom 연동 토글·전투 중 지연 아이콘 처리를 제공합니다.',
-    note: '🗺️ OpenMap_NoDungeonMap 패치로 FDJ와 연동 · 전투 중 오류 및 검색창 위치 수정'
+    rows: [['다운로드: CurseForge 호스팅 (오픈소스)', '인기도: 포에버 지도 인기 애드온'], ['기능: /openmap follow · 동굴·지형 보기', '연동: OpenMap_NoDungeonMap · API v6']],
+    desc: '대륙·지역·동굴·전장 지도를 이어붙이고 /openmap follow 추적 모드, 전문기술 교관 12종·탄약 상인, 지형 보기, 귀환석 버튼 및 던전 보스 초상화를 제공합니다.',
+    note: '🗺️ OpenMap_NoDungeonMap 패치로 FDJ와 연동 · 겹침 아이콘 숨김 지원'
   },
   'addon:SquareMinimap': {
     title: 'Square Minimap by Foofi',
@@ -96,8 +96,8 @@ const ADDON_DB = {
     kind: '좌표 내비게이션',
     quality: 'rare',
     icon: 'ability_spy',
-    rows: [['다운로드: ~9,300만+ (CurseForge)', '인기도: 글로벌 표준 내비'], ['명령어: /way X Y', '기능: 화살표·거리 안내']],
-    desc: '입력한 좌표나 연동 애드온이 지정한 목표 지점까지 화면 화살표·거리·예상 도착 시간을 안내하는 휴대용 내비게이션입니다.',
+    rows: [['다운로드: ~9,300만+ (CurseForge)', '인기도: 글로벌 표준 내비'], ['명령어: /way X Y', '기능: Modern purple 테마 · 전투 중 숨김']],
+    desc: '입력한 좌표나 연동 애드온이 지정한 목표 지점까지 화면 화살표·거리·예상 도착 시간을 안내하며 Modern purple 테마와 전투 중 화살표·좌표창 숨김을 지원합니다.',
     note: '🧭 대시보드 지도/퀘스트 좌표를 /way 로 바로 찍어 이동할 때 활용'
   },
   'addon:ForeverDungeonJournal': {
@@ -106,9 +106,9 @@ const ADDON_DB = {
     kind: '던전 도감 · 공략',
     quality: 'rare',
     icon: 'inv_misc_book_07',
-    rows: [['다운로드: ~2,070만+ (CurseForge)', '인기도: 글로벌 인기 던전 도감'], ['기능: Dark Mode · BRD 루트 · 핀 정지', '연동: OpenMap 던전 아이콘']],
-    desc: '클래식·와우 포에버의 던전별 보스 목록, 드랍 아이템, 퀘스트·Route·PvP 보상을 통합 조회하며 다크 모드와 순찰 보스 핀 우클릭 정지를 지원합니다.',
-    note: '🏰 OpenMap_NoDungeonMap과 연동하며 길안내 화살표 지원'
+    rows: [['다운로드: ~2,070만+ (CurseForge)', '인기도: 글로벌 인기 던전 도감'], ['기능: 실시간 위치 · 순차 공유 · LiveKoKR', '연동: OpenMap 던전 아이콘']],
+    desc: '클래식·포에버 던전의 실시간 플레이어 위치 점·층 자동 전환, 순차 연퀘 공유를 지원하며 로컬 LiveKoKR 패치로 신규 던전 퀘스트 목표·NPC·지역명을 한글로 표시합니다.',
+    note: '✅ 로컬 Systems/LiveKoKR.lua 실시간 한국어 패치 적용 (업데이트 시 .toc 1줄 재등록)'
   },
   'addon:Attune': {
     title: 'Attune',
@@ -116,9 +116,9 @@ const ADDON_DB = {
     kind: '입장 연퀘 추적',
     quality: 'uncommon',
     icon: 'inv_misc_key_14',
-    rows: [['다운로드: ~1,480만+ (CurseForge)', '인기도: 클래식 입장 연퀘 표준'], ['지원: 포에버 던전·레이드', '상태: ⚠️ 한글패치 업데이트 덮어쓰임']],
-    desc: '오닉시아·화산 심장부·검은날개 둥지·던전 열쇠 등 입장 선행 연퀘와 평판 진행률을 단계별 트리로 보여줍니다.',
-    note: '⚠️ 16001-46 업데이트로 로컬 실시간 한국어(koKR) 조회 패치가 초기화됨 (원할 시 재패치 가능)'
+    rows: [['다운로드: ~1,480만+ (CurseForge)', '인기도: 클래식 입장 연퀘 표준'], ['기능: 레이드 · 티어 0.5(D2) 4단계 연퀘', '상태: ⚠️ 한글패치 업데이트 덮어쓰임']],
+    desc: '오닉시아·화산 심장부·검은날개 둥지와 티어 0.5(D2) 4단계 업그레이드 연퀘, 길드 완료 토스트 및 Ctrl 보상 미리보기를 단계별 트리로 보여줍니다.',
+    note: '⚠️ 로컬 실시간 한국어(koKR) 조회 패치는 미적용 상태 (원할 시 재패치 가능)'
   },
   'addon:ForeverLootSparkles': {
     title: 'Forever Loot Sparkles',
@@ -127,7 +127,7 @@ const ADDON_DB = {
     quality: 'uncommon',
     icon: 'spell_holy_flashheal',
     rows: [['다운로드: ~160만+ (CurseForge)', '인기도: 포에버 편의 필수'], ['동작: 로그인·옵션 변경 시 자동 복구', '대상: 루팅·퀘스트 오브젝트']],
-    desc: '그래픽 프리셋 변경 등으로 꺼지기 쉬운 루팅 시체·퀘스트 오브젝트의 반짝임 효과를 항상 켜진 상태로 유지해 줍니다.',
+    desc: '그래픽 프리셋 변경 등으로 꺼지기 쉬운 루팅 시체·퀘스트 오브젝트의 반짝임 효과를 항상 켜진 상태로 유지해 주며 다국어 로컬라이징이 추가됐습니다.',
     note: '✨ 필드 오브젝트 및 무두질 대상 시인성 확보'
   },
   'addon:ForeverLevelingBiS': {
@@ -136,8 +136,8 @@ const ADDON_DB = {
     kind: '성장 · 장비 BiS',
     quality: 'rare',
     icon: 'inv_chest_cloth_17',
-    rows: [['다운로드: ~95.6만+ (CurseForge)', '인기도: 포에버 레벨링 필수'], ['기능: 60세트 BiS · 경매장 검색 · 무기 유형', '명령어: /bis']],
-    desc: '레벨·특성별 BiS 추천, 60레벨 세트 단위(적중/세트효과) BiS, Edit Mode 가중치, 경매장 착귀 검색, 상위 장비 상승치 및 공유 가중치를 지원합니다.',
+    rows: [['다운로드: ~95.6만+ (CurseForge)', '인기도: 포에버 레벨링 필수'], ['기능: 전 탭 필터 바 · Lv60 고급 필터', '명령어: /bis']],
+    desc: '전 탭 통합 필터 바, 60레벨 적중/방숙/최소 스탯 목표치 고급 필터, 세트 단위 BiS, 경매장 BoE 우클릭 검색 및 8,335개 아이템 DB 기반 상승치를 지원합니다.',
     note: '💡 경매장 창에서 BoE 아이템 우클릭으로 바로 시세 검색 가능'
   },
   'addon:CharExport': {
@@ -166,8 +166,8 @@ const ADDON_DB = {
     kind: '전문기술 · 수익 분석',
     quality: 'rare',
     icon: 'trade_engraving',
-    rows: [['다운로드: ~120만+ (CurseForge)', '인기도: 포에버 전문기술 종합 1순위'], ['기능: 1~300 가이드 · 최저가 · 마추 시세', '명령어: /mc']],
-    desc: '1~300 육성 가이드(Cheapest right now), 전문기술·전문화·낚시 도우미, 다국어 경매장 검색, 마력 추출 재료 시세 및 낚싯대 교체를 통합 제공합니다.',
+    rows: [['다운로드: ~120만+ (CurseForge)', '인기도: 포에버 전문기술 종합 1순위'], ['기능: 동적 체크리스트 · 미습득 도안 · 실시간 TSM', '명령어: /mc']],
+    desc: '가방·은행·우편·부캐 동적 수량 체크리스트, 재료 툴팁 미습득 도안 표시, 실시간 TSM 시세 연동, Auctionator 통합 및 낚시·전문화 가이드를 제공합니다.',
     note: '💡 툴팁의 Auctionator 1d 표시를 숨기려면 /mc → 설정 → 툴팁 → 경매장 가격 끄기'
   },
   'addon:Baganator': {
@@ -206,9 +206,9 @@ const ADDON_DB = {
     kind: '유틸 · 위상 전환',
     quality: 'uncommon',
     icon: 'spell_arcane_portaldalaran',
-    rows: [['다운로드: CurseForge 호스팅 (인기)', '인기도: 포에버/클래식 위상 필수'], ['명령어: /ls · /ls watch', '기능: 지역별 10회 Cap · 침낭 대기 · 정예 Host정지']],
-    desc: '위상 표시·전환, 포에버 지역별 10회 Who.CAP 추적, Cozy Sleeping Bag 4분 대기, 정예/보스전 기준 Host 일시정지 및 4분 자동 Host를 제공합니다.',
-    note: '🌐 동일 샤드 예외·단일 위상 감지 및 전투/유령 중 초대 자동 거절 지원'
+    rows: [['다운로드: CurseForge 호스팅 (인기)', '인기도: 포에버/클래식 위상 필수'], ['명령어: /ls · /ls watch', '기능: 언어/지역 쌍 매칭 · 6초 자동 탈퇴']],
+    desc: '언어/지역 쌍 우선 매칭, 포에버 자동 탈퇴 6초 대기, 지역별 10회 Who.CAP 추적, Cozy Sleeping Bag 4분 대기 및 정예/보스전 기준 Host 일시정지를 제공합니다.',
+    note: '🌐 조용한 모드 사운드 차단 및 전투/유령 중 초대 자동 거절 지원'
   },
   'addon:FindParty': {
     title: 'FindParty Forever',
@@ -266,9 +266,9 @@ const ADDON_DB = {
     kind: 'UI · 기본 프레임 확장',
     quality: 'rare',
     icon: 'spell_holy_blessingofstrength',
-    rows: [['다운로드: ~970만+ (CurseForge)', '인기도: 기본 프레임 커스텀 1순위'], ['주의: 구버전 애드온 허용 체크', '기능: 버프 필터·시전바']],
-    desc: '블리자드 순정 개체창 외형을 유지하면서 버프/디버프 필터링, 파티원 시전바, 전투 중 아이콘 등 세밀한 커스터마이징을 제공합니다.',
-    note: '🟡 .toc Interface가 본섭 기준이라 접속 시 "구버전 애드온 불러오기" 체크 필요'
+    rows: [['다운로드: ~970만+ (CurseForge)', '인기도: 기본 프레임 커스텀 1순위'], ['주의: 구버전 애드온 허용 체크', '기능: 내장 연계 점수 · Second Name']],
+    desc: '블리자드 순정 개체창 외형을 유지하면서 내장 클래식 연계 점수, Show Second Name, 배경 텍스처 숨김 및 버프/디버프 필터링을 제공합니다.',
+    note: '🟡 .toc Interface가 120107 기준이라 접속 시 "구버전 애드온 불러오기" 체크 필요'
   },
   'addon:WhisperMessenger': {
     title: 'Whisper Messenger',
@@ -276,8 +276,8 @@ const ADDON_DB = {
     kind: '소통 · 귓속말 메신저',
     quality: 'uncommon',
     icon: 'inv_letter_09',
-    rows: [['다운로드: ~57.2만+ (CurseForge)', '인기도: 포에버/클래식 메신저 인기'], ['기능: 대화 로그 저장 · 알림 뱃지', '유형: 귓속말 분리창']],
-    desc: '채팅창에 흩어지기 쉬운 귓속말을 상대별 메신저 창으로 분리해 주고, 재접속 후에도 대화 기록·접속 상태·안 읽음 뱃지를 유지합니다.',
+    rows: [['다운로드: ~57.2만+ (CurseForge)', '인기도: 포에버/클래식 메신저 인기'], ['기능: 오프라인 즉시 표시 · 컨트롤러 초대', '유형: 귓속말 분리창']],
+    desc: '귓속말을 상대별 메신저 창으로 분리해 대화 기록·안 읽음 뱃지·오프라인 상태 즉시 표시 및 포에버 컨트롤러 초대 메뉴를 안정적으로 지원합니다.',
     note: '💬 거래·파티·길드 귓속말 누락 방지'
   },
   'addon:Spoken': {
