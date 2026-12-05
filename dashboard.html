@@ -950,114 +950,134 @@
 
         <details class="fold-card" open style="margin-top:14px;">
           <summary>
-            <span>🧪 <strong>솔플·인던 소모품(비약·요리·오일·두루마리) &amp; 경매장 시세</strong> <span class="badge verified">12/02 실측 · Lv.39 기준</span></span>
+            <span>🧪 <strong>Lv.41 마법사 정예 소모품(9종) · 중첩 효율 분석 &amp; 시세</strong> <span class="badge verified">12/05 12:05 실측 · 20&rarr;9종 정예화</span></span>
           </summary>
           <div class="fold-body">
-            <h3>비약 중복 규칙 &amp; Lv.39 폴 실전 도핑 조합</h3>
-            <div class="callout info" style="margin-bottom:14px;">
-              <strong>✅ 비약은 무제한 동시 중첩 가능 (TBC 전투/보호 1+1 제한 폐지 · [Method Forever]):</strong><br>
-              서로 다른 스탯·효과를 주는 비약은 제한 없이 동시에 마실 수 있으며, 요리·영약·무기 오일과도 모두 겹쳐 적용됩니다. (단 비약·두루마리는 사망 시 증발 / 무기 오일은 사망해도 유지)<br>
-              <strong>⚠️ 동일 스탯·버프 덮어쓰기 주의:</strong> <code>방어의 비약</code>(+250 방어도)과 <code>보호의 두루마리 III</code>(+180 방어도)는 같은 평점 방어도 버프라 중첩되지 않고 상위 1종만 적용되며, <code>지능의 두루마리 III</code>(+12)는 <code>신비한 지능</code>(3레벨 +15)과 겹쳐 효과가 없으므로 구매 금지!<br>
-              <strong>🎯 Lv.39 추천 4종 기본 세트:</strong> <code>방어의 비약</code>(3.4s) + <code>점박이놀래기 구이</code>(70c) + <code>하급 신비의 비약</code>(12.8s) + <code>하급 마술사 오일</code>(회당 3.4s) &rarr; 시간당 소모 약 <strong>32.4s</strong>로 <strong>방어도 +250 · 주문력 +53 · 경치 +5%</strong> 확보!
+            <h3>01. 비약 vs 두루마리 vs 자버프 중첩 &amp; 효율 비교 분석 (12/05 12:05 기준)</h3>
+            <div class="callout info" style="margin-top:0; margin-bottom:12px;">
+              <strong>✅ 핵심 중첩 원칙:</strong> 서로 다른 스탯을 올리는 비약끼리는 무제한 중첩(요리·무기 오일 포함)되지만, <strong>동일 스탯 버프(비약·두루마리·직업 버프)끼리는 상위 1종만 적용</strong>됩니다.<br>
+              <strong>🎯 Lv.41 솔플 추천 5종 정예 세트:</strong> <code>방어의 비약</code>(7.8s/1h) + <code>체력의 두루마리 III</code>(4.4s/1h · <strong>+180 HP</strong>) + <code>정신력의 두루마리 III</code>(4s/1h · MP5 +7.5) + <code>점박이놀래기 구이</code>(2.8s/1h) + <code>하급 마술사 오일</code>(5.8s/1h) &rarr; 시간당 약 <strong>24.8s</strong>로 <strong>방어 +250 · HP +180 · 주문력 +38 · MP5 +7.5 · 경치 +5%</strong> 확보!
             </div>
 
-            <h3>Lv.39 맞춤 소모품 티어 &amp; 경매 추천표 (호버·탭: 상세 툴팁)</h3>
+            <div class="table-wrap" style="margin-bottom:14px;">
+              <table>
+                <thead>
+                  <tr><th>스탯 영역</th><th>비약 vs 두루마리 / 자버프 비교 (12/05)</th><th>중첩 여부</th><th>최종 채택 &amp; 제외 사유</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>방어도</strong></td>
+                    <td><code>방어의 비약</code>(+250방 · <strong>7.8s/1h</strong> · 매물 800) vs <code>보호의 두루마리 III</code>(+180방 · 3.8s/1h · 매물 5)</td>
+                    <td><span class="badge warn">❌ 비중첩</span></td>
+                    <td><strong><code>방어의 비약</code> 승 ✅</strong> — 방어 +70 우위 + 매물 풍부 (<code>보호 III</code>·<code>하급 방어</code>·Lv.43 <code>상급 방어</code> 제외)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>생명력 / 체력</strong></td>
+                    <td><strong><code>체력의 두루마리 III</code></strong>(+12체 = <strong>+180 HP</strong> · <strong>4.4s/1h</strong>) vs <code>하급 인내의 비약</code>(고정 +120 HP · 13.6s/1h)</td>
+                    <td><span class="badge verified">✅ 서로 중첩!</span><br><em>(단 사제 인내와는 두루마리 비중첩)</em></td>
+                    <td><strong><code>체력의 두루마리 III</code> 4.6배 압승 ✅</strong> — 기존엔 12/02 체력 +15 HP 패치 전이라 누락됐으나, 패치 후 <strong>+180 HP / 2.2s</strong>로 최고 효율 등극! (파티 사제 인내 시에만 <code>하급 인내의 비약</code> 보강)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>정신력</strong></td>
+                    <td><strong><code>정신력의 두루마리 III</code></strong>(+11정 &rarr; 인간 +12 · 전투 MP5 +7.5 · <strong>4s/1h</strong>)</td>
+                    <td><span class="badge verified">✅ 비약 중첩</span><br><em>(사제 정신만 비중첩)</em></td>
+                    <td><strong><code>정신력의 두루마리 III</code> 단독 채택 ✅</strong> — 경쟁 비약 없음 · Lv.41 최고 효율 마나 유지 도핑</td>
+                  </tr>
+                  <tr>
+                    <td><strong>지능</strong></td>
+                    <td><code>상급 지능의 비약</code>(+25지 · 30.4s) vs 자버프 <code>신비한 지능</code>(Lv.41 +15 / Lv.42 +22)</td>
+                    <td><span class="badge warn">❌ 비중첩!</span></td>
+                    <td><strong>완전 제외 ❌</strong> — <code>신비한 지능</code>과 중첩 불가(Lv.42부터 순이득 +3뿐) · 30.4s 낭비</td>
+                  </tr>
+                  <tr>
+                    <td><strong>주문 공격력</strong></td>
+                    <td><strong><code>신비의 비약</code></strong>(주문력 +20 · <strong>49s</strong>) vs 자버프 <code>신비한 지능</code></td>
+                    <td><span class="badge verified">✅ 100% 중첩!</span></td>
+                    <td><strong><code>신비의 비약</code> 채택 ✅</strong> — 지능이 아니라 주문력 버프라 완벽 중첩! (<code>상급 신비</code> 1.4G/Lv.47 제외 · 솔플 저가 대안은 <code>하급 신비의 비약</code> +15 SP 12.6s)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>02. Lv.41 정예 소모품 9종 요약표 (불필요 12종 제거 · 12/05 12:05 실측)</h3>
+            <p class="prose-note" style="margin-top:0; font-size:12.8px; color:var(--rd-ink-2);">
+              <strong>제외 항목:</strong> <code>밤비늘퉁돔 수프</code>(점박이놀래기 압승) · <code>하급 마나 오일</code>(미사용) · <code>상급 지능의 비약</code>(신비한 지능 비중첩) · <code>상급 신비의 비약</code>(1.4G 과고가) · <code>보호의 두루마리 III</code>(방어비약 비중첩) · <code>트롤의 피 비약</code>(80s 급등) · <code>상급 변색된 치유 물약</code>(20s+독반동) · <code>하급/최하급</code> 중복 하위 티어.
+            </p>
             <div class="table-wrap" style="margin-bottom:16px;">
               <table>
                 <thead>
                   <tr>
                     <th>분류</th>
-                    <th>소모품 (Lv 조건)</th>
+                    <th>정예 소모품 (Lv 조건)</th>
                     <th>핵심 효과 &amp; 지속</th>
-                    <th>12/02 경매가</th>
-                    <th>판정 &amp; 활용 팁</th>
+                    <th>12/05 경매가</th>
+                    <th>실전 활용 팁</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><strong>방어 비약</strong></td>
                     <td><strong><code>방어의 비약</code></strong> (Lv.29)</td>
-                    <td>1시간 방어도 <strong>+250</strong> (454&rarr;704)</td>
-                    <td><strong>3.4s</strong></td>
-                    <td><span class="badge verified">✅ Lv.39 1순위 강추</span> <code>마법사 갑옷</code> 유지한 채 맷집 급상승</td>
+                    <td>1시간 방어도 <strong>+250</strong> (479&rarr;729)</td>
+                    <td><strong>7.8s</strong></td>
+                    <td><span class="badge verified">✅ 솔플 필수</span> 12/02 필드 몹 +20% 대응 · Lv.43 <code>상급 방어의 비약</code>(+450) 승급 예정</td>
                   </tr>
                   <tr>
-                    <td><strong>방어 비약</strong></td>
-                    <td><code>하급 방어의 비약</code> (Lv.16)</td>
-                    <td>1시간 방어도 +150</td>
-                    <td><strong>30s</strong></td>
-                    <td><span class="badge warn">❌ 현재 비추</span> 전일 1G 스파이크 여파로 상위 비약보다 9배 비쌈</td>
+                    <td><strong>체력 두루마리</strong></td>
+                    <td><strong><code>체력의 두루마리 III</code></strong> (Lv.35)</td>
+                    <td>30분 체력 +12 (<strong>+180 HP!</strong>)</td>
+                    <td><strong>2.2s</strong> (1h 4.4s)</td>
+                    <td><span class="badge verified">✅ 생존 가성비 킹</span> 12/02 체력+15 패치 최대 수혜! (매물 29개)</td>
                   </tr>
                   <tr>
-                    <td><strong>방어 비약</strong></td>
-                    <td><code>상급 방어의 비약</code> (Lv.43)</td>
-                    <td>1시간 방어도 +450</td>
-                    <td><strong>19.9s</strong></td>
-                    <td><span class="badge">⏳ Lv.43 해금</span> 4레벨 뒤 업그레이드 예정 (<code>최하급 방어의 비약</code> +50 = 90c)</td>
+                    <td><strong>정신 두루마리</strong></td>
+                    <td><strong><code>정신력의 두루마리 III</code></strong> (Lv.30)</td>
+                    <td>30분 정신력 +11 (전투 MP5 <strong>+7.5</strong>)</td>
+                    <td><strong>2s</strong> (1h 4s)</td>
+                    <td><span class="badge verified">✅ 마나 유지</span> <code>신비한 명상</code>+<code>마법사 갑옷</code> 100% 유지 시너지</td>
                   </tr>
                   <tr>
                     <td><strong>요리</strong></td>
                     <td><strong><code>점박이놀래기 구이</code></strong> (Lv.35)</td>
                     <td>15분 <strong>주문력 +22 · 처치 경치 +5%</strong></td>
-                    <td><strong>70c</strong></td>
-                    <td><span class="badge verified">✅ 필수 상비템</span> 20~40개 사서 상시 섭취 (가성비 최강!)</td>
-                  </tr>
-                  <tr>
-                    <td><strong>요리</strong></td>
-                    <td><code>밤비늘퉁돔 수프</code> (Lv.35)</td>
-                    <td>주문력 +22 · 10분 <strong>5초당 MP +8</strong></td>
-                    <td><strong>2.7s</strong></td>
-                    <td><span class="badge">🟡 보스·장기전</span> 렙업 중에는 경치 +5% <code>점박이놀래기 구이</code> 우선</td>
+                    <td><strong>70c</strong> (1h 2.8s)</td>
+                    <td><span class="badge verified">✅ 상시 필수</span> 매물 1,374개 · <code>밤비늘퉁돔 수프</code> 제외, 단독 최강 가성비</td>
                   </tr>
                   <tr>
                     <td><strong>주문력 비약</strong></td>
-                    <td><strong><code>하급 신비의 비약</code></strong> (Lv.25)</td>
-                    <td>30분 <strong>주문 공격력 +15</strong></td>
-                    <td><strong>12.8s</strong></td>
-                    <td><span class="badge verified">✅ 솔플 가성비 킹</span> 초저가 상시용은 <code>최하급 신비의 비약</code>(+5 · 1s)</td>
-                  </tr>
-                  <tr>
-                    <td><strong>주문력 비약</strong></td>
-                    <td><code>신비의 비약</code> (Lv.37)</td>
-                    <td>30분 <strong>주문 공격력 +20</strong></td>
-                    <td><strong>30.5s</strong></td>
-                    <td><span class="badge">🟡 인던·정예전</span> <code>상급 신비의 비약</code>(+35 · 1.7G)은 Lv.47 해금</td>
-                  </tr>
-                  <tr>
-                    <td><strong>지능·생존</strong></td>
-                    <td><code>상급 지능의 비약</code> (Lv.37)<br><code>하급 인내의 비약</code> (Lv.25) · <code>트롤의 피 비약</code> (Lv.26)</td>
-                    <td>1시간 지능 +25 (MP+375)<br>1시간 HP +120 · 5초당 HP +12</td>
-                    <td><strong>10.4s</strong><br>10s · 14.9s</td>
-                    <td><span class="badge">🟡 선택 보강</span> <code>상급 지능의 비약</code>은 <code>신비한 지능</code> 합산 여부 1병 확인 권장 · <code>하급 트롤의 피 비약</code>(+6/5s) 1s</td>
+                    <td><strong><code>신비의 비약</code></strong> (Lv.37)</td>
+                    <td>30분 <strong>모든 주문력 +20</strong></td>
+                    <td><strong>49s</strong></td>
+                    <td><span class="badge">🟡 인던·보스전</span> <code>신비한 지능</code>과 100% 중첩! (솔플 저가용은 <code>하급 신비</code> +15 · 12.6s)</td>
                   </tr>
                   <tr>
                     <td><strong>무기 오일</strong></td>
-                    <td><strong><code>하급 마술사 오일</code></strong> (Lv.30)<br><code>마술사 오일</code> (Lv.40) · <code>하급 마나 오일</code> (Lv.40)</td>
-                    <td>30분×5회 주문력 <strong>+16</strong><br>주문력 +24 · 5초당 MP +10</td>
-                    <td><strong>16s</strong> (회당 3.2s)<br>76.9s · 44.9s</td>
-                    <td><span class="badge verified">✅ Lv.41 오일 핵심</span> 영구 마부와 별개 유지! <code>하급 마술사 오일</code> 가성비 최강 (16s = 회당 3.2s)</td>
+                    <td><strong><code>마술사 오일</code></strong> (Lv.40)<br><strong><code>하급 마술사 오일</code></strong> (Lv.30)</td>
+                    <td>30분&times;5회 주문력 <strong>+24</strong><br>30분&times;5회 주문력 <strong>+16</strong></td>
+                    <td><strong>49.5s</strong> (회당 9.9s)<br><strong>14.7s</strong> (회당 2.9s)</td>
+                    <td><span class="badge verified">✅ 화력 핵심</span> 인던·보스 <code>마술사 오일</code>(+24) / 필드 솔플 <code>하급 마술사 오일</code>(회당 2.9s!)</td>
                   </tr>
                   <tr>
-                    <td><strong>두루마리</strong></td>
-                    <td><code>정신력의 두루마리 III</code> (Lv.30)<br><code>체력의 두루마리 III</code> (Lv.35) · <code>보호의 두루마리 III</code> (Lv.30)</td>
-                    <td>30분 정신력 +11<br>체력 +12 (+180 HP!) · 방어도 +180</td>
-                    <td><strong>5.5s</strong><br>4.3s · 1.7s</td>
-                    <td><span class="badge warn">⚠️ 중복 주의</span> <code>보호 III</code>은 <code>방어의 비약</code>(2.4s)과 비중첩, <code>지능의 두루마리 III</code>은 <code>신비한 지능</code>과 겹쳐 비추</td>
+                    <td><strong>마나 물약</strong></td>
+                    <td><strong><code>상급 마나 물약</code></strong> (Lv.31)</td>
+                    <td>즉시 <strong>MP 700~900</strong> 회복 (2분 쿨)</td>
+                    <td><strong>3s</strong></td>
+                    <td><span class="badge verified">✅ 마나 비상용</span> Lv.41 <code>최상급 마나 물약</code>(45s) 대비 <strong>15배 가성비</strong>!</td>
                   </tr>
                   <tr>
-                    <td><strong>물약</strong></td>
-                    <td><code>마나 물약</code> · <code>상급 마나 물약</code><br><code>상급 변색된 치유 물약</code> (Lv.21)</td>
-                    <td>즉시 MP 455~585 · 700~900<br>즉시 HP 1,040 (75% 도트 반동)</td>
-                    <td><strong>1.7s</strong> · <strong>3.3s</strong><br>2s (12/02)</td>
-                    <td><span class="badge warn">⚠️ 독·질병 주의</span> 마법사는 변색 물약 도트(780 피해) 해제 불가! 끔살 1초 버티기용으로만 사용</td>
+                    <td><strong>치유 물약</strong></td>
+                    <td><strong><code>최상급 치유 물약</code></strong> (Lv.35)</td>
+                    <td>즉시 <strong>HP 875~1,125</strong> (12/02 +25%!)</td>
+                    <td><strong>6.7s</strong></td>
+                    <td><span class="badge verified">✅ 안전 치유</span> 독/질병 반동 없는 최고 효율 치유 물약 (매물 890개 · 변색 20s 대체!)</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <h3>소모품 20종 경매장 시세 추이 (11/20 ~ 12/03 11:35 Auctionator 실측)</h3>
+            <h3>03. 정예 소모품 9종 경매장 시세 추이 (11/20 ~ 12/05 12:05 Auctionator 실측)</h3>
             <p class="prose-note" style="margin-top:0; font-size:13px; color:var(--rd-ink-2);">
-              로컬 경매 애드온 실측 데이터입니다. 소모품 이름을 호버·탭하면 효과와 제작·획득처 툴팁이 열립니다. (단위: 실버 s · 골드 G · 코퍼 c)
+              Lv.41 실사용 최고 효율 9종만 정예화한 실측 그래프입니다. 명칭을 호버·탭하면 효과와 제작·획득처 툴팁이 열립니다. (단위: 실버 s · 골드 G · 코퍼 c)
             </p>
             <div id="consumablePriceChartGrid" class="price-chart-grid" style="margin-bottom:0;"></div>
           </div>
@@ -1831,7 +1851,7 @@
 
               <h3>주요 재료 &amp; 방어구 키트 가격 추이</h3>
               <p class="prose-note" style="margin-top:0; font-size:13px; color:var(--rd-ink-2);">
-                11/20 ~ 12/03 11:35 Auctionator 실측 추이 (신비한 방어구 키트 4종 포함 · 고급 키트 45s&rarr;23s!) &middot; 명칭을 호버·탭하면 획득처와 시세 툴팁이 열립니다.
+                11/20 ~ 12/05 12:05 Auctionator 실측 추이 (신비한 방어구 키트 4종 포함 · 고급 키트 22s!) &middot; 명칭을 호버·탭하면 획득처와 시세 툴팁이 열립니다.
               </p>
               <div id="tailoringPriceChartGrid" class="price-chart-grid" style="margin-bottom:0;"></div>
             </div>
@@ -1878,7 +1898,7 @@
               </div>
 
               <h3>재료별 시세 추이</h3>
-              <p class="prose-note" style="margin-top:0; font-size:13px; color:var(--rd-ink-2);">11/20 ~ 12/03 11:35 Auctionator 실측 &middot; 재료명을 호버·탭하면 획득처와 추출 iLv 툴팁이 열립니다. (단위: 실버 s)</p>
+              <p class="prose-note" style="margin-top:0; font-size:13px; color:var(--rd-ink-2);">11/20 ~ 12/05 12:05 Auctionator 실측 &middot; 재료명을 호버·탭하면 획득처와 추출 iLv 툴팁이 열립니다. (단위: 실버 s)</p>
               <div id="matPriceChartGrid" class="price-chart-grid" style="margin-bottom:16px;"></div>
 
               <h3>유용한 마법부여 &amp; 제작 원가</h3>
@@ -1938,13 +1958,13 @@
                   <strong>📍 승급 NPC &amp; 구간별 파밍</strong><br>
                   &bull; <strong>대가(300) 승급:</strong> 스톰윈드 구시가지 가죽세공점 <strong>마리스 그레인저</strong> <code>72.2, 62.0</code> (우호 <strong>4.5G</strong>)<br>
                   &bull; <strong>225 &rarr; 300:</strong> 승급 직후 가시덤불·먼지진흙·페랄라스·타나리스 &rarr; 운고로·여명의 설원<br>
-                  &bull; <strong>고부가 야수:</strong> 운고로 <code>데빌사우루스 가죽</code>(70s) &middot; 페랄라스/역병 <code>지옥 통가죽</code>(1.3G)
+                  &bull; <strong>고부가 야수:</strong> 운고로 <code>데빌사우루스 가죽</code>(76.9s) &middot; 페랄라스/역병 <code>지옥 통가죽</code>(2.3G)
                 </div>
               </div>
 
               <h3>무두질 가죽&middot;통가죽&middot;비늘 경매가 추이</h3>
               <p class="prose-note" style="margin-top:0; font-size:13px; color:var(--rd-ink-2);">
-                11/20 ~ 12/03 11:35 Auctionator 실측 (기본 가죽 6종 &middot; 통가죽 5종 &middot; 포에버 신규 5종 &middot; 특수 비늘 4종) &middot; 재료명을 호버·탭하면 Lv 구간과 시세 툴팁이 열립니다.
+                11/20 ~ 12/05 12:05 Auctionator 실측 (기본 가죽 6종 &middot; 통가죽 5종 &middot; 포에버 신규 5종 &middot; 특수 비늘 4종) &middot; 재료명을 호버·탭하면 Lv 구간과 시세 툴팁이 열립니다.
               </p>
               <div id="skinningPriceChartGrid" class="price-chart-grid" style="margin-bottom:0;"></div>
             </div>
@@ -2251,7 +2271,7 @@
 
               <h3>보유 상자 필요 재료 경매가 추이</h3>
               <p class="prose-note" style="margin-top:0; font-size:13px; color:var(--rd-ink-2);">
-                <code>수습 원단</code>(3종) · <code>수습 부품</code>(4종) · <code>수습 약초</code>(5종) · <code>수습 직물</code>(3종) 전체 재료 15종의 11/20 ~ 12/03 11:35 Auctionator 실측 경매가 추이입니다.
+                <code>수습 원단</code>(3종) · <code>수습 부품</code>(4종) · <code>수습 약초</code>(5종) · <code>수습 직물</code>(3종) 전체 재료 15종의 11/20 ~ 12/05 12:05 Auctionator 실측 경매가 추이입니다.
               </p>
               <div id="favorMatPriceChartGrid" class="price-chart-grid" style="margin-bottom:0;"></div>
             </div>
