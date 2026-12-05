@@ -98,7 +98,7 @@
    - `QuestieDB (1.1.6)`: `[Forever]` 퀘스트 경험치 데이터 재갱신, `Tattered Journal` 시작점, 드랍률/NPC 부제목·번역 갱신.
 4. **✅ 유지 중인 로컬 패치 (`Details!` · `RangeDisplay` · `CharExport`)**:
    - **`Details! (20261124.15450.172)`**: 업데이트 대상에서 제외되어 **한글 메뉴 글꼴 로컬 패치(`cooltip.lua`·`languages.lua`·`windows.lua`)가 그대로 유지 ✅**되었습니다.
-   - **`RangeDisplay (v6.3.7)`**: 업데이트 대상에서 제외되어 **인던 내 `UnitGUID` Secret Value(`issecretvalue`) 미표시 로컬 패치(`LibRangeCheck-3.0.lua`)가 그대로 유지 ✅**되었습니다.
+   - **`RangeDisplay (v6.3.7)`**: 인던 내 `UnitGUID` Secret Value(`issecretvalue`) 미표시 패치 유지 + **`12/05 23:11` 마법사 5m~45m 다구간 세분화 패치 적용 ✅** (`LibRangeCheck-3.0.lua`: `item:2091` 등 캐시 아이템이 `30m` 주문을 덮어 `0~30`·`30~35` 2칸만 뜨던 문제를 `spellList` 우선 등록으로 해결, `HarmSpells.MAGE`에 `화염 작렬 2136`·`비전 작렬 400574`·`냉기화염 화살 401417` 추가 및 주문북 실측 사거리 반영; `45~100` 숨김은 `/rangedisplay` → `대상` → `거리 제한` `45` 또는 `40` 조정).
    - **`ForeverDungeonJournal (3.0.2)`**: 로컬 `Systems/LiveKoKR.lua` 실시간 한국어화 패치를 적용 ✅했습니다.
    - `CharExport (2.3.1)`(`/ce`·`/cea`·`/ceall`, 114종) · `ShortTooltip (1.0.0)`(`/st`) · `BetterBlizzFrames (v2.2.4d)`(`120107` 구버전 체크 필요) 정상 유지.
 5. **🟡 메모리·로딩 경량화 선택 정리 대상**:
@@ -114,7 +114,7 @@
 | **전투 · 프록 · 딜미터** (4종 / 12폴더) | **`Details!`** (+7 플러그인: `Compare2`, `DataStorage`, `EncounterDetails`, `RaidCheck`, `Streamer`, `TinyThreat`, `Vanguard`) | `20261124.15450.172` | `120105` | 활성 · 실시간 DPS·주문별 비중·어그로(`TinyThreat`)·차단 분석 *(한글 메뉴 패치 유지 ✅)* |
 | | **`Shadowflare`** | `0.27.3` | ✅ | **활성 (`enabled`)** · 포에버 전용 프록 알림 (`화살 탄막` · `신비한 정신 집중` · 태세 안내 · `Crusader` · 93종 사운드/TTS) |
 | | **`ForeverCombatText`** | `0.19.0` | ✅ | **활성 (`enabled`)** · 네임플레이트 주문 학파 피해 + 치명타 색·파티 시 숨김 옵션 |
-| | **`RangeDisplay`** (+`_Options`) | `v6.3.7` | ✅ | **활성 (`enabled`)** · 대상 30m 사거리 표시 *(인던 Secret Value 패치 유지 ✅)* |
+| | **`RangeDisplay`** (+`_Options`) | `v6.3.7` | ✅ | **활성 (`enabled`)** · 대상 5m 단위 사거리 표시 *(인던 Secret + `12/05` 마법사 세분화 패치 ✅)* |
 | **지도 · 퀘스트 · 던전 · 도서관** (9종 / 33폴더) | **`Questie`** + **`QuestieDB`** + **`QuestieTrace`** | `12.18.0` / `1.1.10` / `1.15.0` | ✅ | **활성 (`enabled`)** · 포에버 퀘스트 핀/추적 + 파티 거리/개수 제한·추적기 하이라이트·시작템 알림음 |
 | | **`EzWoW-MapFinder`** (+`EzWoW-Data*` 21폴더) | `2.0.61` / `1.0.31` | ✅ | 활성 · 오프라인 위치 검색 & 웨이포인트 *(본가 6국어 자동 드랍 유지 ✅)* |
 | | **`Books_on_map_Forever`** | `2.4.5` | ✅ | 활성 · **와우 포에버 도서관 책 월드맵 핀 표시!** |

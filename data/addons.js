@@ -36,9 +36,9 @@ const ADDON_DB = {
     kind: '전투 · 사거리 측정',
     quality: 'rare',
     icon: 'ability_hunter_snipershot',
-    rows: [['다운로드: ~400만+ (CurseForge)', '인기도: 장수 원거리 표준'], ['패치: 인던 Secret Value 보정 ✅', '명령어: /rangedisplay']],
-    desc: '대상·주시·마우스오버까지의 예상 거리를 미터 단위로 실시간 표시합니다(/rangedisplay).',
-    note: '✅ LibRangeCheck-3.0의 16001 인던 Secret GUID/주문 판정 패치 적용됨 (/reload 즉시 반영)'
+    rows: [['다운로드: ~400만+ (CurseForge)', '인기도: 장수 원거리 표준'], ['패치: Secret Value + 마법사 세분화 ✅', '명령어: /rangedisplay']],
+    desc: '대상·주시·마우스오버까지의 예상 거리를 미터 단위로 실시간 표시합니다(/rangedisplay). 거리 제한(Range limit)으로 45m 이상 미표시 설정 가능.',
+    note: '✅ LibRangeCheck-3.0 16001 인던 Secret 보정 + spellList 우선 등록·화염 작렬/비전 작렬/냉기화염 화살 추가 완료'
   },
   'addon:Questie': {
     title: 'Questie',
