@@ -307,8 +307,8 @@ const DEFAULT_COMBOS = [
 const SCORCH_SIM_SPELLS = {
   sc: {
     id: 'sc', short: '불태4', name: '불태우기(4 레벨)', wowKey: '불태우기', icon: 'spell_fire_soulburn',
-    mana: 100, cast: 1.5, baseRaw: 152, coeff: 0.4286, school: 'fire', critBonus: 16,
-    note: '1.5초 고속 주력기 · 치명 +16%(소각10+결집6) · 화염 취약 +15% 유지'
+    mana: 100, cast: 1.5, baseRaw: 97, coeff: 0.4286, school: 'fire', critBonus: 16,
+    note: '포에버 1.60.1 기본 89~105(평균 97 · 실측 검증 ✅) · 치명 +16% · 화염 취약 +15%'
   },
   fbl: {
     id: 'fbl', short: '화작5', name: '화염 작렬(5 레벨)', wowKey: '화염 작렬', icon: 'spell_fire_fireball',
@@ -317,8 +317,8 @@ const SCORCH_SIM_SPELLS = {
   },
   pyro: {
     id: 'pyro', short: '불작4', name: '불덩이 작렬(4 레벨)', wowKey: '불덩이 작렬', icon: 'spell_fire_fireball02',
-    mana: 240, cast: 1.5, baseCast: 6.0, baseRaw: 516, directRaw: 392, coeff: 1.70, directCoeff: 1.00, school: 'fire', critBonus: 6,
-    note: '열기 3중첩 시 6초 → 1.5초 압축! 즉발 100% + 12초 DoT 70% 계수'
+    mana: 230, cast: 1.5, baseCast: 6.0, baseRaw: 359.5, directRaw: 259.5, coeff: 1.70, directCoeff: 1.00, school: 'fire', critBonus: 6,
+    note: '포에버 1.60.1 기본 즉발 230~289 + 12초 DoT 100 (열기 3중첩 시 6초 → 1.5초!)'
   },
   ffb: {
     id: 'ffb', short: '냉화1', name: '냉기화염 화살(1 레벨)', wowKey: '냉기화염 화살', icon: 'ability_mage_frostfirebolt',
@@ -327,13 +327,13 @@ const SCORCH_SIM_SPELLS = {
   },
   bw: {
     id: 'bw', short: '화폭2', name: '화염 폭풍(2 레벨)', wowKey: '화염 폭풍', icon: 'spell_holy_excorcism_02',
-    mana: 270, cast: 1.5, baseRaw: 221, coeff: 0.1357, school: 'fire', critBonus: 6, isAoe: true,
-    note: '즉시 시전(45초 쿨) · 주변 광역 화염 + 6초 50% 감속(멍해짐)'
+    mana: 270, cast: 1.5, baseRaw: 212, coeff: 0.1357, school: 'fire', critBonus: 6, isAoe: true,
+    note: '포에버 1.60.1 기본 193~231 · 즉시 시전(45초 쿨) · 광역 화염 + 6초 50% 감속'
   },
   fs: {
     id: 'fs', short: '불기둥4', name: '불기둥(4 레벨)', wowKey: '불기둥', icon: 'spell_fire_selfdestruct',
-    mana: 650, cast: 3.0, baseRaw: 442, coeff: 0.3571, school: 'fire', critBonus: 6, isAoe: true,
-    note: '3초 광역 오프닝 · 즉발 + 8초 지속 화염(화마강 중첩 기여)'
+    mana: 650, cast: 3.0, baseRaw: 434, coeff: 0.3571, school: 'fire', critBonus: 6, isAoe: true,
+    note: '포에버 1.60.1 기본 즉발 220~272 + 8초 DoT 188 · 광역 오프닝'
   },
   ae: {
     id: 'ae', short: '신폭4', name: '신비한 폭발(4 레벨)', wowKey: '신비한 폭발', icon: 'spell_nature_wispsplode',
@@ -413,8 +413,8 @@ const RECENTLY_UPDATED_TABS = {
     text: '12/05 01:51 4부위 대폭 교체 + 다리 키트 완성 ✅ ([담녹색 어깨보호대] · [마법의 흙점쟁이 웃옷](+20) · [성난 비전의 왕실 장화](비전+20) · [정화된 반지] · 4부위 키트 전원 완료!)'
   },
   'tab-skills': {
-    v: '2026-12-06-v1',
-    text: '12/06 스코치 화법(18/30/3) 섹션을 비전 딜 사이클과 동일한 실시간 수치 표·아이콘 칩 시퀀스 + 라이브 KPI 비교 구조로 전면 리뉴얼!'
+    v: '2026-12-08-v1',
+    text: '12/08 스코치 화법 화염 주문 기본 피해 바닐라 오기 정정 ✅ (포에버 1.60.1 실측: 불태우기 89~105 · 불작 230~289+100 · 화폭 193~231)'
   },
   'tab-prof': {
     v: '2026-12-05-v2',
