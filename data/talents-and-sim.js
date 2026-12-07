@@ -72,7 +72,7 @@ const IG_TALENT_TREES = {
     ]
   },
   fire: {
-    name: '화염 (Fire)', pts: 0, icon: 'spell_fire_firebolt02', bg: 'bg-fire',
+    name: '화염 (Fire)', pts: 1, icon: 'spell_fire_firebolt02', bg: 'bg-fire',
     arrows: [
       { r1: 3, c1: 3, r2: 4, c2: 3 }, // 불덩이 작렬 -> 열기
       { r1: 5, c1: 2, r2: 7, c2: 2 }  // 화염 결집 -> 발화
@@ -81,7 +81,7 @@ const IG_TALENT_TREES = {
       { r:1, c:2, base:0, cur:0, max:5, key:'소각', icon:'spell_fire_flameshock', en:'Incineration',
         steps:['화작·얼창·비작·불태 치명 +2%','+4%','+6%','+8%','+10%'],
         fmt: r => `화염 작렬, 얼음 창, 비전 작렬, 불태우기 주문의 극대화 적중률이 ${r*2}% 증가합니다.` },
-      { r:1, c:3, base:0, cur:0, max:5, key:'촉진제', icon:'spell_fire_flamebolt', en:'Accelerant',
+      { r:1, c:3, base:1, cur:1, max:5, key:'촉진제', icon:'spell_fire_flamebolt', en:'Accelerant',
         steps:['화염구·냉화·비격 시전 -0.1초','-0.2초','-0.3초','-0.4초','-0.5초'],
         fmt: r => `화염구, 냉기화염 화살, 비전 격노의 시전 시간이 ${(r*0.1).toFixed(1)}초 단축됩니다.` },
       { r:2, c:1, base:0, cur:0, max:5, key:'작열', icon:'spell_fire_incinerate', en:'Ignite',
@@ -137,7 +137,7 @@ const IG_TALENT_TREES = {
     ]
   },
   frost: {
-    name: '냉기 (Frost)', pts: 1, icon: 'spell_frost_frostbolt02', bg: 'bg-frost',
+    name: '냉기 (Frost)', pts: 2, icon: 'spell_frost_frostbolt02', bg: 'bg-frost',
     arrows: [
       { r1: 3, c1: 3, r2: 5, c2: 3 }, // 얼음 창 -> 서리의 손가락
       { r1: 5, c1: 2, r2: 7, c2: 2 }  // 매서운 한파 -> 얼음 보호막
@@ -149,7 +149,7 @@ const IG_TALENT_TREES = {
       { r:1, c:2, base:0, cur:0, max:5, key:'얼음 화살 연마', icon:'spell_frost_frostbolt02', en:'Improved Frostbolt',
         steps:['시전 -0.1초','-0.2초','-0.3초','-0.4초','-0.5초'],
         fmt: r => `얼음 화살의 시전 시간을 ${(r*0.1).toFixed(1)}초 단축합니다.` },
-      { r:1, c:3, base:1, cur:1, max:3, key:'정밀함', icon:'spell_ice_magicdamage', en:'Precision',
+      { r:1, c:3, base:2, cur:2, max:3, key:'정밀함', icon:'spell_ice_magicdamage', en:'Precision',
         steps:['모든 주문 적중 +2%','+4%','+6%'],
         fmt: r => `비전·화염·냉기 모든 주문의 적중률이 ${r*2}% 증가합니다. (동렙 4% / +2렙 6% 만적중)` },
       { r:2, c:1, base:0, cur:0, max:5, key:'얼음 파편', icon:'spell_frost_iceshard', en:'Ice Shards',
@@ -210,14 +210,14 @@ const IG_TALENT_TREES = {
 const TALENT_PRESETS = {
   actual: {
     id: 'actual',
-    label: '내 Lv.41 비전 (31/0/1)',
+    label: '내 Lv.43 비전 (31/1/2)',
     focusSpec: 'arcane',
-    note: '현재 실측 Lv.41 (32pt · 31/0/1 · 신비의 마법 강화 마스터)',
+    note: '현재 실측 Lv.43 (34pt · 31/1/2 · 정밀함 2/3 동렙 만적중 + 화염 1pt)',
     ranks: null // restores node.base
   },
   scorch60: {
     id: 'scorch60',
-    label: '🔥 스코치 화법 Lv.60 (18/30/3)',
+    label: '🔥 스코치 메이지 Lv.60 (18/30/3)',
     focusSpec: 'fire',
     note: '이중특성 연구 빌드: 18/30/3 (51pt · 불태우기+화작+열기 불작+비작/탄막 하이브리드)',
     ranks: {
@@ -228,13 +228,13 @@ const TALENT_PRESETS = {
   },
   scorch41: {
     id: 'scorch41',
-    label: '🔥 스코치 화법 Lv.41 (0/30/2)',
+    label: '🔥 스코치 메이지 Lv.43 (1/30/3)',
     focusSpec: 'fire',
-    note: 'Lv.41(32pt) 즉시 이중특성 체험: 화염 30pt 핵심 본체 + 정밀함 2/3(동렙 4% 만적중)',
+    note: 'Lv.43(34pt) 즉시 이중특성 체험: 화염 30pt 핵심 본체 + 정밀함 3/3(6% 만적중) + 정신 집중 연마 1/5',
     ranks: {
-      arcane: {},
+      arcane: { '정신 집중 연마': 1 },
       fire: { '소각': 5, '작열': 5, '불타는 영혼': 3, '불덩이 작렬': 1, '화염 작렬 연마': 2, '불태우기 연마': 3, '열기': 1, '원소 마법의 대가': 3, '화염 결집': 3, '화염 폭풍': 1, '화염 마법 강화': 3 },
-      frost: { '정밀함': 2 }
+      frost: { '정밀함': 3 }
     }
   }
 };
@@ -242,33 +242,33 @@ const TALENT_PRESETS = {
 const SIM_SPELLS = {
   aw: {
     id: 'aw', short: '비격2', name: '비전 격노(2 레벨)', wowKey: '비전 격노', icon: 'ability_mage_arcanebarrage',
-    mana: 220, cast: 3.5, baseDmg: 538.1, coeff: 1.03, school: 'arcane',
-    note: 'Lv.41 2레벨 (기본 187 + 비전 179 + 마나5% 156.5 × 불안정 1.03 = ~538 · 신마강 +30% 시 ~700!)'
+    mana: 220, cast: 3.5, baseDmg: 553.9, coeff: 1.03, school: 'arcane',
+    note: 'Lv.43 2레벨 (기본 187 + 비전 181 + 마나5% 169.8 × 불안정 1.03 = ~554 · 신마강 +30% 시 ~720!)'
   },
   ab: {
     id: 'ab', short: '비작3', name: '비전 작렬(3 레벨)', wowKey: '비전 작렬', icon: 'spell_arcane_blast',
-    mana: 104, cast: 1.5, baseDmg: 183.1, coeff: 0.4415, school: 'arcane', stacksAB: true,
-    note: 'Lv.41 3레벨 (비전 +179 · 불안정 3% 반영 ~183) · 중첩당 지능 12%(+20.3 SP) 전 학파 적용'
+    mana: 104, cast: 1.5, baseDmg: 183.9, coeff: 0.4415, school: 'arcane', stacksAB: true,
+    note: 'Lv.43 3레벨 (비전 +181 · 불안정 3% 반영 ~184) · 중첩당 지능 12%(+22.1 SP) 전 학파 적용'
   },
   am: {
     id: 'am', short: '신화5', name: '신비한 화살(5 레벨)', wowKey: '신비한 화살(5 레벨)', icon: 'spell_nature_starfall',
-    mana: 410, cast: 5.0, baseDmg: 786.9, coeff: 1.03, school: 'arcane', isMissiles: true,
-    note: 'Lv.41 5레벨 총 ~787 (발당 ~157.4 × 5) · 화살 탄막 프록 시 2.5초 & 마나 0 (314.8 DPS · 신마강 409.2 DPS 🔥!)'
+    mana: 410, cast: 5.0, baseDmg: 789.0, coeff: 1.03, school: 'arcane', isMissiles: true,
+    note: 'Lv.43 5레벨 총 ~789 (발당 ~157.8 × 5) · 화살 탄막 프록 시 2.5초 & 마나 0 (315.6 DPS · 신마강 410.3 DPS 🔥!)'
   },
   fb1: {
     id: 'fb1', short: '얼화1', name: '얼음 화살(1 레벨)', wowKey: '얼음 화살(1 레벨)', icon: 'spell_frost_frostshock',
-    mana: 25, cast: 1.5, baseDmg: 67.7, coeff: 0.3399, school: 'frost',
-    note: '마나 25 · 1.5초 감속(-40%, 5초) · 일반+139 및 비작 전학파 버프(+20.3/중) 적용!'
+    mana: 25, cast: 1.5, baseDmg: 71.7, coeff: 0.3399, school: 'frost',
+    note: '마나 25 · 1.5초 감속(-40%, 5초) · 일반+152 및 비작 전학파 버프(+22.1/중) 적용!'
   },
   fbl: {
     id: 'fbl', short: '화작5', name: '화염 작렬(5 레벨)', wowKey: '화염 작렬', icon: 'spell_fire_fireball',
-    mana: 220, cast: 1.5, baseDmg: 315.8, coeff: 0.4415, school: 'fire',
-    note: '5레벨 (마나 220 · 기본 226~268 + 일반 139 × 1.03 = ~316!) · 즉시(On-GCD 1.5초) · 8초 쿨'
+    mana: 220, cast: 1.5, baseDmg: 321.5, coeff: 0.4415, school: 'fire',
+    note: '5레벨 (마나 220 · 기본 226~268 + 일반 152 × 1.03 = ~322!) · 즉시(On-GCD 1.5초) · 8초 쿨'
   },
   ffb: {
     id: 'ffb', short: '냉화1', name: '냉기화염 화살(1 레벨)', wowKey: '냉기화염 화살', icon: 'ability_mage_frostfirebolt',
-    mana: 205, cast: 3.0, baseDmg: 253.5, coeff: 0.8827, school: 'frostfire',
-    note: 'Lv.41 (마나 205 · 3초 · 35m · 즉발 92~108 + 9초 DoT 27 + 일반 139 × 85.7% × 1.03 = ~254 · 40% 감속)'
+    mana: 205, cast: 3.0, baseDmg: 265.0, coeff: 0.8827, school: 'frostfire',
+    note: 'Lv.43 (마나 205 · 3초 · 35m · 즉발 92~108 + 9초 DoT 27 + 일반 152 × 85.7% × 1.03 = ~265 · 40% 감속)'
   },
   wd: {
     id: 'wd', short: '법봉', name: '황천의 마법봉', wowKey: '황천의 마법봉', icon: 'inv_wand_07',
@@ -281,26 +281,26 @@ const DEFAULT_COMBOS = [
   {
     id: 'c_aw', label: '① 비격 선공',
     tipTitle: '① 비전 격노(2) 선공 + 신화(5) · 화작(5) 마무리 (필드 정석 ⭐)',
-    tipBody: '풀링 전 3.5초 선타로 <strong>~538</strong>을 꽂고, 비전 작렬(3레벨 ~183) → <strong>신비한 화살(5레벨 ~808!)</strong> → 화염 작렬(5레벨 ~325)로 마무리해 <strong>단일 1,854</strong>! 탄막 시 <strong>9.0초 (206.0 DPS)</strong>.',
-    seq: ['aw', 'ab', 'am', 'fbl'], barrage: false, clearcast: false, startStack: 0
+    tipBody: '바닐라 기본 기준: <strong>비격2(~554)</strong> → 비작3(~184) → <strong>신화5(~789)</strong> → 화작5(~322) = <strong>1,848</strong>! 비작 중첩·탄막 체크 시 증뎀/DPS 변화를 즉시 비교할 수 있습니다.',
+    seq: ['aw', 'ab', 'am', 'fbl'], barrage: false, clearcast: false, abStackOn: false, startStack: 0
   },
   {
     id: 'c_ab', label: '② 비작3 선공',
     tipTitle: '② 비전 작렬(3) 2연타 + 신화(5) · 화작(5) 마무리 (던전 · 속공)',
-    tipBody: '비작(3레벨) 2중첩(+40.6 SP!) 후 <strong>신비한 화살(5레벨 ~829!)</strong> + 화염 작렬(5레벨 ~334)로 즉각 마무리! <strong>누적 1,538 · 탄막 7.0초 (219.7 DPS 🔥)</strong>.',
-    seq: ['ab', 'ab', 'am', 'fbl'], barrage: false, clearcast: false, startStack: 0
+    tipBody: '바닐라 기본 기준: 비작3 ×2 → 신화5 → 화작5 = <strong>1,478</strong>! 상단 <strong>비작 중첩 반영</strong> 체크 시 +44.2 SP 증뎀 & 마나 2배 적용, 탄막 체크 시 7.0초 폭딜!',
+    seq: ['ab', 'ab', 'am', 'fbl'], barrage: false, clearcast: false, abStackOn: false, startStack: 0
   },
   {
     id: 'c_fb1', label: '③ 얼화1 카이팅',
     tipTitle: '③ 얼음 화살(1) 선감속 + 비작(3) · 신화(5) 마무리',
-    tipBody: '1레벨(1.5초·25마나)로 5초간 -40% 감속 후 비전 작렬(3레벨) 2타 → 신비한 화살(5레벨) → 화염 작렬(5레벨) 마무리. <strong>누적 1,606 (탄막 8.5초 · 188.9 DPS)</strong>.',
-    seq: ['fb1', 'ab', 'ab', 'am', 'fbl'], barrage: false, clearcast: false, startStack: 0
+    tipBody: '1레벨(1.5초·25마나)로 5초간 -40% 감속 후 비작3 2타 → 신화5 → 화작5 마무리. 바닐라 기본 <strong>1,550</strong> (비작 중첩·탄막 체크로 실전 비교).',
+    seq: ['fb1', 'ab', 'ab', 'am', 'fbl'], barrage: false, clearcast: false, abStackOn: false, startStack: 0
   },
   {
     id: 'c_boss', label: '④ 보스 폭딜',
-    tipTitle: '④ 던전 보스 프록 폭발 — 2,118 딜 돌파! (신마강 시 2,750+ 🔥)',
-    tipBody: '비작(3레벨) 2중첩(+40.6 SP) 후 화살 탄막(2.5초 <strong>신화5 829</strong>!) → 2중첩 비전 격노(2레벨 <strong>580</strong>!) → 2중첩 화염 작렬(5레벨 334)까지 연계해 <strong>누적 2,118 (10.5초 · 201.7 DPS)</strong>!',
-    seq: ['ab', 'ab', 'am', 'aw', 'fbl'], barrage: true, clearcast: false, startStack: 0
+    tipTitle: '④ 던전 보스 연계 — 비작 ×2 · 신화5 · 비격2 · 화작5 (신마강 +30%!)',
+    tipBody: '바닐라 기본 <strong>2,032</strong>! 상단 <strong>비작 중첩 반영</strong> + <strong>탄막</strong> 체크 시 2중첩(+44.2 SP) 신화5·비격2·화작5가 합쳐져 <strong>~2,160+ (10.5초 · 205+ DPS)</strong>로 도약합니다.',
+    seq: ['ab', 'ab', 'am', 'aw', 'fbl'], barrage: false, clearcast: false, abStackOn: false, startStack: 0
   }
 ];
 
@@ -405,16 +405,16 @@ const SCORCH_DEFAULT_COMBOS = [
 
 const RECENTLY_UPDATED_TABS = {
   'tab-talent': {
-    v: '2026-12-05-v2',
-    text: '12/05 특성 편집기 1.60.1 실측 53종 전면 개편! (인게임·wowf.io 기준 정확한 배치/설명 + 원클릭 스코치 화법 프리셋·클릭 즉시 편집·빌드 복사)'
+    v: '2026-12-08-v1',
+    text: '12/08 Lv.43 (31/1/2) 스냅샷 반영 ✅ (노버프 HP 1,632 / MP 3,396 · 지능 184 · 일반 152 / 비전 181 · 정밀함 2/3 동렙 만적중!)'
   },
   'tab-gear': {
-    v: '2026-12-05-v1',
-    text: '12/05 01:51 4부위 대폭 교체 + 다리 키트 완성 ✅ ([담녹색 어깨보호대] · [마법의 흙점쟁이 웃옷](+20) · [성난 비전의 왕실 장화](비전+20) · [정화된 반지] · 4부위 키트 전원 완료!)'
+    v: '2026-12-08-v1',
+    text: '12/08 Lv.43 3부위 교체 완료 ✅ ([영롱한 망토] · [마법의 검은안개 장갑](+14+키트4) · [자선가의 반지](도서관 20권 · 지5/주10) · +12.75 EP!)'
   },
   'tab-skills': {
-    v: '2026-12-08-v1',
-    text: '12/08 스코치 화법 화염 주문 기본 피해 바닐라 오기 정정 ✅ (포에버 1.60.1 실측: 불태우기 89~105 · 불작 230~289+100 · 화폭 193~231)'
+    v: '2026-12-08-v2',
+    text: '12/08 Lv.43 반영 + 전 스킬/딜사이클 바닐라 기본화(비작중첩·화염취약·화마강 OFF 기본) + 공통 버프(가속·오일·점박이놀래기) 일괄 연동 + 스코치 메이지 명칭 통일!'
   },
   'tab-prof': {
     v: '2026-12-05-v2',
@@ -425,8 +425,8 @@ const RECENTLY_UPDATED_TABS = {
     text: '12/05 가시덩굴 우리 & 달라란 도시 완전 졸업 ✅ + 졸업 던전 7곳 전체 [완료 — 던전명] 접기 토글 통일 개편!'
   },
   'tab-rules': {
-    v: '2026-12-05-v1',
-    text: '12/05 경험치 계산기 Lv.41(회색 Lv.32 이하 · 동렙 250 XP) 및 5SR 전투 MP5 101.9 최신화'
+    v: '2026-12-08-v1',
+    text: '12/08 경험치 계산기 Lv.43(회색 Lv.34 이하 · 동렙 260 XP) 및 5SR 전투 MP5 104.4(정신력 115) 최신화!'
   },
   'tab-zones': {
     v: '2026-12-08-v2',
