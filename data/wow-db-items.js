@@ -1538,7 +1538,7 @@ const WOW_DB_ITEMS = {
     note: '📍 획득처: 스톰윈드 [예사라 코르델] (52.8, 74.3) / 아이언포지 [틸리 시슬퍼즈] (61.0, 44.0) 주문식 구매 (요구 Lv.30)',
     bind: '비귀속 (거래·경매 가능 · 사용 요구 Lv.30)',
     source: '마법부여(200) 제작 — 스톰윈드 [예사라 코르델](52.8, 74.3) 주문식 구매 / 경매장',
-    ahPrice: '14.7s (12/05 12:24 Auctionator 실측)',
+    ahPrice: '38s (12/07 23:58 Auctionator 실측)',
     craftCost: '환상 가루1 + 가시덤불씨앗2 + 가연약병1'
   },
   '최하급 마나 오일': {
@@ -3803,7 +3803,7 @@ const WOW_DB_ITEMS = {
     note: '✅ Lv.39 폴 솔플 1순위! 방어도 454 → 704 (+250) 상승 · 12/02 기준 3.4s로 하급보다 압도적 가성비 (보호의 두루마리와 비중첩)',
     bind: '비귀속 (거래·경매 가능)',
     source: '연금술(195) 교관 / 경매장 (ID: 8951)',
-    ahPrice: '7.7s (12/05 12:24 Auctionator 실측)'
+    ahPrice: '26.1s (12/07 23:58 Auctionator 실측)'
   },
   '상급 방어의 비약': {
     en: 'Elixir of Greater Defense', kind: '방어 비약 · 연금 265 · Lv.43+', quality: 'consumable', icon: 'inv_potion_66',
@@ -3830,7 +3830,7 @@ const WOW_DB_ITEMS = {
     note: '✅ Lv.39 솔플 가성비 1순위 공격 비약! [신비의 비약](30.5s) 대비 절반 이하 가격에 +15 확보',
     bind: '비귀속 (거래·경매 가능)',
     source: '붉은마루 산맥 [니나 슈어파이어](10.8, 72.5) 조제법 / 경매장 (ID: 250342)',
-    ahPrice: '12.6s (12/05 12:24 Auctionator 실측)'
+    ahPrice: '19.9s (12/07 23:58 Auctionator 실측)'
   },
   '신비의 비약': {
     en: 'Arcane Elixir', kind: '주문력 비약 · 연금 235', quality: 'consumable', icon: 'inv_potion_30',
@@ -3839,7 +3839,7 @@ const WOW_DB_ITEMS = {
     note: 'Lv.37부터 사용 가능 — 보스전·수도원 인던·고효율 닥사용 (방어/인내 비약과 동시 중첩)',
     bind: '비귀속 (거래·경매 가능)',
     source: '연금술(235) 교관 / 경매장 (ID: 9155)',
-    ahPrice: '49s (12/05 12:24 Auctionator 실측)'
+    ahPrice: '37.9s (12/07 23:58 Auctionator 실측)'
   },
   '상급 신비의 비약': {
     en: 'Greater Arcane Elixir', kind: '주문력 비약 · 연금 285 · Lv.47+', quality: 'consumable', icon: 'inv_potion_109',
@@ -3902,7 +3902,7 @@ const WOW_DB_ITEMS = {
     note: '✅ 무조건 20~40개 상비 필수! 개당 1s 미만인데 주문력 +22 + 경치 +5%를 동시에 제공 (비약과 100% 중첩)',
     bind: '비귀속 (거래·경매 가능)',
     source: '타나리스 [긱킥스] 요리(225) 제작 / 경매장 (ID: 6887)',
-    ahPrice: '70c (12/05 12:24 Auctionator 실측)'
+    ahPrice: '80c (12/07 23:58 Auctionator 실측)'
   },
   '밤비늘퉁돔 수프': {
     en: 'Nightfin Soup', kind: '전투 요리 · 마나 유지용', quality: 'consumable', icon: 'inv_drink_17',
@@ -3920,7 +3920,7 @@ const WOW_DB_ITEMS = {
     note: '⏳ 다음 1레벨(Lv.40) 즉시 해금! 사망 시에도 유지되며 영구 마법부여와 겹치지 않음 (현재는 [하급 마술사 오일] 추천)',
     bind: '비귀속 (거래·경매 가능)',
     source: '검은바위 나락·실리더스 주문식 / 경매장 (ID: 20750)',
-    ahPrice: '35.5s (12/05 12:24 Auctionator 실측)'
+    ahPrice: '1.9G (12/07 23:58 Auctionator 실측)'
   },
   '하급 마나 오일': {
     en: 'Lesser Mana Oil', kind: '무기 부여 소모품 · 마부 250 · Lv.40+', quality: 'consumable', icon: 'inv_potion_99',
@@ -3962,10 +3962,28 @@ const WOW_DB_ITEMS = {
     en: 'Scroll of Stamina III', kind: '두루마리 · 체력 +12 (+180 HP!)', quality: 'consumable', icon: 'inv_scroll_07',
     rows: [['사용 요구 Lv.35', '30분 지속 · 재사용 1초']],
     effects: ['사용 효과: 30분 동안 대상의 체력을 12만큼 증가시킵니다. (12/02 체력 20+당 +15 HP 적용 → +180 HP!)'],
-    note: '✅ 12/02 패치 최대 수혜! 하급 인내의 비약(+120 HP · 13.6s/h) 대비 4.6배 가성비 압승 (서로 중첩 가능 · 사제 인내만 비중첩)',
+    note: '✅ 12/02 패치 최대 수혜! 하급 인내의 비약(+120 HP) 대비 가성비 압승 (서로 중첩 가능 · 사제 인내만 비중첩)',
     bind: '비귀속 (거래·경매 가능)',
     source: '월드 드랍 / 경매장 (ID: 4422)',
-    ahPrice: '2.2s (12/05 12:24 Auctionator 실측)'
+    ahPrice: '4.7s (12/07 23:58 Auctionator 실측)'
+  },
+  '타격 주입의 두루마리': {
+    en: 'Scroll of Imbue Striking', kind: '마법사 전용 두루마리 · 지팡이 주입 (1시간)', quality: 'uncommon', icon: 'inv_scroll_02',
+    rows: [['직업: 마법사 · 사용 Lv.16', '시전 3초 · 1시간 지속']],
+    effects: ['사용 효과: 1시간 동안 지팡이에 마력을 주입해 공격 주문 적중 시 일정 확률로 대상에게 신비한 화살을 발사합니다.'],
+    note: '✅ 와우 포에버 본섭 실측: 하급 마술사 오일 / 마술사 오일과 정상 중복 적용! (슬롯 16 자동 매크로 권장)',
+    bind: '비귀속 (거래·경매 가능)',
+    source: '마법사 [두루마리 이해] 해독 / 경매장 (ID: 277486)',
+    ahPrice: '9s (12/07 23:58 Auctionator 실측)'
+  },
+  '고양이 사역마의 두루마리': {
+    en: 'Scroll of Cat Familiar', kind: '마법사 전용 두루마리 · 사역마 소환 (1시간)', quality: 'uncommon', icon: 'inv_scroll_06',
+    rows: [['직업: 마법사 · 사용 Lv.25', '시전 3초 · 1시간 지속']],
+    effects: ['사용 효과: 1시간 동안 충직한 고양이 사역마를 소환하며, 소환되어 있는 동안 지능이 12만큼 증가합니다.'],
+    note: '✅ 자버프 [신비한 지능]과 별도 중첩! 최대 마나 +180 & 비전 작렬 주문력 전환 + 치명 동시 보강',
+    bind: '비귀속 (거래·경매 가능)',
+    source: '마법사 [두루마리 이해] 해독 / 경매장 (ID: 277493)',
+    ahPrice: '35s (12/07 23:58 Auctionator 실측)'
   },
   '최상급 치유 물약': {
     en: 'Superior Healing Potion', kind: '즉시 치유 물약 · Lv.35 (반동 없음 ✅)', quality: 'consumable', icon: 'inv_potion_53',
@@ -3974,7 +3992,7 @@ const WOW_DB_ITEMS = {
     note: '✅ Lv.41 안전 치유 1순위! 상급 변색된 치유 물약(20s · 75% 독/질병 반동)을 완벽히 대체하는 최고 가성비 물약',
     bind: '비귀속 (거래·경매 가능)',
     source: '연금술(215) / 월드 드랍 / 경매장 (ID: 3928)',
-    ahPrice: '6.6s (12/05 12:24 Auctionator 실측)'
+    ahPrice: '3.2s (12/07 23:58 Auctionator 실측)'
   },
   '마나 물약': {
     en: 'Mana Potion', kind: '즉시 마나 회복 물약 · 2분 쿨', quality: 'consumable', icon: 'inv_potion_72',
@@ -3992,7 +4010,7 @@ const WOW_DB_ITEMS = {
     note: '붉은십자군 수도원 등 인던 보스전·광역 콤보 중 비상용 (Lv.39 현재 최상위급 실용 물약)',
     bind: '비귀속 (거래·경매 가능)',
     source: '연금술(205) / 경매장 (ID: 6149)',
-    ahPrice: '3s (12/05 12:24 Auctionator 실측)'
+    ahPrice: '4.9s (12/07 23:58 Auctionator 실측)'
   },
   '상급 변색된 치유 물약': {
     en: 'Greater Discolored Healing Potion', kind: '긴급 치유 물약 (도트 반동 주의!)', quality: 'consumable', icon: 'inv_potion_38',
