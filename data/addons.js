@@ -6,9 +6,9 @@ const ADDON_DB = {
     kind: '전투 · 딜미터',
     quality: 'rare',
     icon: 'inv_misc_pocketwatch_01',
-    rows: [['다운로드: ~3억 7,700만+ (CurseForge)', '인기도: 최상위 글로벌 필수'], ['구성: 본체 + 7 플러그인', '패치: 한국어 메뉴 글꼴 재적용']],
+    rows: [['다운로드: ~3억 7,700만+ (CurseForge)', '인기도: 최상위 글로벌 필수'], ['구성: 본체 + 7 플러그인', '상태: ⚠️ 12/07 업데이트로 한글패치 초기화']],
     desc: '실시간 DPS·HPS, 주문별 피해 비중, TinyThreat 어그로 미터기, 마법 차단 기록 및 보스 페이즈 분석을 제공합니다.',
-    note: '✅ cooltip·languages·windows 로컬 한글 패치 재적용 완료 (/reload 즉시 반영)'
+    note: '⚠️ 12/07 업데이트로 로컬 한글 메뉴 글꼴 패치가 덮어쓰임 (요청 시 즉시 재적용 가능)'
   },
   'addon:Shadowflare': {
     title: 'Shadowflare',
@@ -16,9 +16,9 @@ const ADDON_DB = {
     kind: '전투 · 프록 알림',
     quality: 'spell',
     icon: 'spell_arcane_arcane04',
-    rows: [['다운로드: ~5.88만+ (CurseForge)', '인기도: 와우 포에버 특화 인기'], ['기능: 93종 사운드 · TTS · 태세/Crusader', '조작: 중앙 핸들 드래그·휠']],
-    desc: '와우 포에버 전용 직업 프록(화살 탄막, 신비한 정신 집중 등)과 전사 제압/복수 태세 안내, 성전사(Crusader) 발동 알림 및 93종 사운드/TTS를 지원합니다.',
-    note: '⚡ 비전 마법사의 화살 탄막/정신 집중 타이밍 포착 및 휠 크기 조절 핵심 애드온'
+    rows: [['다운로드: ~5.88만+ (CurseForge)', '인기도: 와우 포에버 특화 인기'], ['기능: 내 알림 100개 · 93종 사운드 · TTS', '조작: 중앙 핸들 드래그·휠']],
+    desc: '와우 포에버 전용 직업 프록(화살 탄막, 신비한 정신 집중 등)과 내 알림(장신구 67/무기 6/버프 ID 최대 100개), 태세·Crusader 알림 및 TTS를 지원합니다.',
+    note: '⚡ 비전 마법사의 화살 탄막/정신 집중 타이밍 포착 및 장신구 버프 추적에 활용'
   },
   'addon:ForeverCombatText': {
     title: 'Forever Combat Text',
@@ -76,9 +76,9 @@ const ADDON_DB = {
     kind: '통합 세계 지도',
     quality: 'uncommon',
     icon: 'inv_misc_map02',
-    rows: [['다운로드: CurseForge 호스팅 (오픈소스)', '인기도: 포에버 지도 인기 애드온'], ['기능: /openmap follow · 동굴·지형 보기', '연동: OpenMap_NoDungeonMap · API v6']],
-    desc: '대륙·지역·동굴·전장 지도를 이어붙이고 /openmap follow 추적 모드, 전문기술 교관 12종·탄약 상인, 지형 보기, 귀환석 버튼 및 던전 보스 초상화를 제공합니다.',
-    note: '🗺️ OpenMap_NoDungeonMap 패치로 FDJ와 연동 · 겹침 아이콘 숨김 지원'
+    rows: [['다운로드: CurseForge 호스팅 (오픈소스)', '인기도: 포에버 지도 인기 애드온'], ['기능: 창 잠금 · 추적 모드 · 동굴·지형 보기', '연동: OpenMap_NoDungeonMap']],
+    desc: '대륙·지역·동굴·전장 지도를 이어붙이고 창 잠금, /openmap follow 추적 모드, 전문기술 교관 12종·탄약 상인, 탐험 업적 연동 및 귀환석 버튼을 제공합니다.',
+    note: '🗺️ OpenMap_NoDungeonMap 패치로 FDJ와 연동 · 클래식/모던 상급자 아이콘 선택 지원'
   },
   'addon:SquareMinimap': {
     title: 'Square Minimap by Foofi',
@@ -106,9 +106,9 @@ const ADDON_DB = {
     kind: '던전 도감 · 공략',
     quality: 'rare',
     icon: 'inv_misc_book_07',
-    rows: [['다운로드: ~2,070만+ (CurseForge)', '인기도: 글로벌 인기 던전 도감'], ['기능: 실시간 위치 · 순차 공유 · LiveKoKR', '연동: OpenMap 던전 아이콘']],
-    desc: '클래식·포에버 던전의 실시간 플레이어 위치 점·층 자동 전환, 순차 연퀘 공유를 지원하며 로컬 LiveKoKR 패치로 신규 던전 퀘스트 목표·NPC·지역명을 한글로 표시합니다.',
-    note: '✅ 로컬 Systems/LiveKoKR.lua 실시간 한국어 패치 적용 (업데이트 시 .toc 1줄 재등록)'
+    rows: [['다운로드: ~2,070만+ (CurseForge)', '인기도: 글로벌 인기 던전 도감'], ['기능: 실시간 위치 · 층 자동 전환 · 순차 공유', '상태: ⚠️ 12/07 업데이트로 한글패치 초기화']],
+    desc: '클래식·포에버 던전의 실시간 플레이어 위치 점·층 자동 전환, 순차 연퀘 공유, 보스·전리품·루트를 통합 조회합니다.',
+    note: '⚠️ 12/07 본체 업데이트로 로컬 Systems/LiveKoKR.lua 한글 패치가 초기화됨 (재적용 가능)'
   },
   'addon:Attune': {
     title: 'Attune',
@@ -136,9 +136,9 @@ const ADDON_DB = {
     kind: '성장 · 장비 BiS',
     quality: 'rare',
     icon: 'inv_chest_cloth_17',
-    rows: [['다운로드: ~95.6만+ (CurseForge)', '인기도: 포에버 레벨링 필수'], ['기능: 전 탭 필터 바 · Lv60 고급 필터', '명령어: /bis']],
-    desc: '전 탭 통합 필터 바, 60레벨 적중/방숙/최소 스탯 목표치 고급 필터, 세트 단위 BiS, 경매장 BoE 우클릭 검색 및 8,335개 아이템 DB 기반 상승치를 지원합니다.',
-    note: '💡 경매장 창에서 BoE 아이템 우클릭으로 바로 시세 검색 가능'
+    rows: [['다운로드: ~95.6만+ (CurseForge)', '인기도: 포에버 레벨링 필수'], ['기능: 마법부여 보기 · Lv60 고급 필터 · 경매장 검색', '명령어: /bis']],
+    desc: '부위별 최고 마법부여(Enchants) 추천 보기, 전 탭 통합 필터 바, 60레벨 적중/방숙 목표 고급 필터, 12월 직업 밸런스 반영 및 경매장 BoE 검색을 지원합니다.',
+    note: '💡 최고 장비 창에서 현재 레벨 기준 마법부여 추천을 바로 확인 가능'
   },
   'addon:CharExport': {
     title: 'CharExport (로컬 커스텀)',
@@ -266,9 +266,9 @@ const ADDON_DB = {
     kind: 'UI · 기본 프레임 확장',
     quality: 'rare',
     icon: 'spell_holy_blessingofstrength',
-    rows: [['다운로드: ~970만+ (CurseForge)', '인기도: 기본 프레임 커스텀 1순위'], ['주의: 구버전 애드온 허용 체크', '기능: 내장 연계 점수 · Second Name']],
-    desc: '블리자드 순정 개체창 외형을 유지하면서 내장 클래식 연계 점수, Show Second Name, 배경 텍스처 숨김 및 버프/디버프 필터링을 제공합니다.',
-    note: '🟡 .toc Interface가 120107 기준이라 접속 시 "구버전 애드온 불러오기" 체크 필요'
+    rows: [['다운로드: ~970만+ (CurseForge)', '인기도: 기본 프레임 커스텀 1순위'], ['주의: 구버전 애드온 허용 체크', '기능: 브론즈 버프 · 가방바 페이드 · 차단 녹색 틱']],
+    desc: '블리자드 순정 개체창 외형을 유지하면서 플레이어 버프 브론즈 테두리, 가방바 분리 페이드, 차단 쿨다운 녹색 틱 및 버프/디버프 필터링을 제공합니다.',
+    note: '🟡 .toc Interface가 본섭 기준이라 접속 시 "구버전 애드온 불러오기" 체크 필요'
   },
   'addon:WhisperMessenger': {
     title: 'Whisper Messenger',
