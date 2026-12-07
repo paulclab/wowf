@@ -3507,14 +3507,15 @@
         <div class="card">
           <h2>🧪 소비템 1칸 통합 도핑 매크로 (지속시간 100% 정렬 · Shift 1키만 사용) <span class="badge verified">12/07 인게임 실측 ✅</span></h2>
           <p class="prose-note" style="margin-top:0;">
-            와우 포에버 본섭 실측 결과 <strong>비약류끼리는 쿨을 공유</strong>하지만, <strong>비약 1종 + 무기 도포(3초) 1종은 1클릭 동시 실행</strong>됩니다.<br>
-            30분·60분·15분 지속시간을 100% 맞춰 비약 낭비 없이 <strong>1칸 통합(236자)</strong>으로 압축했습니다. (<code>하급 마술사 오일</code> + <code>타격 주입의 두루마리</code> 중복 적용 실측 완료 ✅)
+            와우 포에버 본섭 실측 결과 <strong>비약류끼리는 쿨을 공유</strong>하지만, <strong>비약 1종 + 두루마리 + 무기 도포(3초)는 1클릭 동시 실행</strong>됩니다.<br>
+            30분·60분·15분 지속시간을 100% 맞춰 비약 낭비 없이 <strong>소비템 7종을 1칸(250자)</strong>으로 압축했습니다. (<code>하급 마술사 오일</code> + <code>타격 주입의 두루마리</code> 중복 실측 ✅)
           </p>
           <div class="code-block">
-            <div class="code-head"><span>소비템 6종 1칸 통합 (30분 좌 / 15분 우 / 60분 Shift+좌·우 · 236자)</span><button class="copy-btn" onclick="copyCode('m-consumables', this)">복사</button></div>
+            <div class="code-head"><span>소비템 7종 1칸 통합 (30분 좌 / 15분 우 / 60분 Shift+좌·우 · 250자)</span><button class="copy-btn" onclick="copyCode('m-consumables', this)">복사</button></div>
             <pre id="m-consumables">#showtooltip
-/use [nomod,btn:1] 하급 신비의 비약; [mod:shift,btn:1] 방어의 비약
-/use [nomod,btn:1] 하급 마술사 오일; [nomod,btn:2] 점박이놀래기 구이; [mod:shift,btn:1] 타격 주입의 두루마리; [mod:shift,btn:2] 고양이 사역마의 두루마리
+/use [mod:shift,btn:1] 방어의 비약; [btn:1] 하급 신비의 비약
+/use [nomod,btn:1,@player] 체력의 두루마리 III
+/use [mod:shift,btn:1] 타격 주입의 두루마리; [mod:shift,btn:2] 고양이 사역마의 두루마리; [btn:2] 점박이놀래기 구이; 하급 마술사 오일
 /use [btn:1] 16
 /click [btn:1] StaticPopup1Button1</pre>
           </div>
@@ -3524,9 +3525,9 @@
                 <tr><th>입력</th><th>실행 소비템</th><th>지속시간</th><th>특징 (손해 0%)</th></tr>
               </thead>
               <tbody>
-                <tr><td><strong>좌클릭</strong></td><td><code>하급 신비의 비약</code> + <code>하급 마술사 오일</code> (슬롯 16)</td><td><strong>30분 + 30분</strong></td><td>30분 갱신 딱 1클릭 · 덮어쓰기 팝업 자동 확인</td></tr>
+                <tr><td><strong>좌클릭</strong></td><td><code>하급 신비의 비약</code> + <code>체력의 두루마리 III</code>(본인) + <code>하급 마술사 오일</code>(16)</td><td><strong>30분 × 3종</strong></td><td>30분 풀갱신 1클릭 · <code>@player</code>로 아군 오시전 방지</td></tr>
                 <tr><td><strong>우클릭</strong></td><td><code>점박이놀래기 구이</code></td><td><strong>15분</strong></td><td>단독 섭취 · 비약 낭비 0%</td></tr>
-                <tr><td><strong>Shift + 좌클릭</strong></td><td><code>방어의 비약</code> + <code>타격 주입의 두루마리</code> (슬롯 16)</td><td><strong>60분 + 60분</strong></td><td>60분 갱신 딱 1클릭 · 3초 시전 중 비약 쿨 자연 해소</td></tr>
+                <tr><td><strong>Shift + 좌클릭</strong></td><td><code>방어의 비약</code> + <code>타격 주입의 두루마리</code> (슬롯 16)</td><td><strong>60분 × 2종</strong></td><td>60분 갱신 딱 1클릭 · 3초 시전 중 비약 쿨 자연 해소</td></tr>
                 <tr><td><strong>Shift + 우클릭</strong></td><td><code>고양이 사역마의 두루마리</code></td><td><strong>60분</strong></td><td>3초 단독 소환 · 이동 취소 시에도 비약 낭비 없음</td></tr>
               </tbody>
             </table>
