@@ -5,7 +5,12 @@ allowed-tools: google
 ---
 # WoW Forever Guide (`SKILL.md`)
 
-와우 포에버(World of Warcraft: Forever) 서버 환경에 맞춘 데이터 검증 및 공략 가이드 스킬이다. 본섭(리테일)이나 일반 클래식(1.12), 타 확장팩(불타는 성전, 리치 왕의 분노 등) 데이터를 무검증 혼입하지 않고, 공식 패치노트와 와우 포에버 전용 데이터베이스 및 인게임 실측을 교차 검증하여 답변한다.
+## 0. 🚨 절대 최우선 지침: 100% 와우 포에버 전용 · 일반 클래식(1.12) 참고 절대 금지 (`2026-12-08`)
+- **타 버전(일반 클래식 1.12 · SoD · 터틀 · 리테일 · 타 확장팩) 참고 및 혼입 절대 금지.**
+- 웹 검색 시 `"wow classic"`, `"vanilla"`, `"1.12"`, `"클래식"` 키워드 사용 금지 → 반드시 `"wow forever"` / `"와우 포에버"` 전용 출처(`wowf.io`, `wowcalc.net`, `metaforge.app`, `metabot.gg`, `db.icy-veins.com/wow-forever`, `method.gg/wow-forever`, `mobalytics.gg/wow-forever`, `conquestcapped.com/guides/wow-forever`, `와우 인벤 포에버`)만 조회한다.
+- 스킬·특성 수치, 레벨링 지역(`강물터`, `셴드랄라스`, `하이잘 산`), 신규 던전(`크롤도크 보루`, `알카즈 감옥`, `검은아귀 요새`, `구체자의 정원`)은 절대 클래식 사전 기억으로 답하지 않고 **포에버 전용 DB + 인게임 실측**을 선조회하며, 미확인 항목은 클래식 수치로 대체하지 않고 `⚠️ 포에버 미확인`으로 분리한다.
+
+와우 포에버(World of Warcraft: Forever) 서버 환경에 맞춘 데이터 검증 및 공략 가이드 스킬이다.
 
 ## 1. 모듈형 마크다운(`.md`) 컨텍스트 및 `docs/` 디렉토리 구조
 
