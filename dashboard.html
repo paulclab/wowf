@@ -53,8 +53,8 @@
         <button class="nav-btn" data-tab="tab-skills" data-group="성장" data-title="스킬" onclick="openTab('tab-skills', this)">
           <span>스킬</span><span class="pill">딜·계수</span>
         </button>
-        <button class="nav-btn" data-tab="tab-zones" data-group="성장" data-title="사냥터 로드맵" onclick="openTab('tab-zones', this)">
-          <span>사냥터</span><span class="pill">루트</span>
+        <button class="nav-btn" data-tab="tab-zones" data-group="성장" data-title="레벨링 (Lv.42 ~ Lv.60)" onclick="openTab('tab-zones', this)">
+          <span>레벨링</span><span class="pill">Lv.42+</span>
         </button>
         <button class="nav-btn" data-tab="tab-gear" data-group="성장" data-title="장비 &amp; 득템" onclick="openTab('tab-gear', this)">
           <span>장비 &amp; 득템</span><span class="pill">15/17</span>
@@ -153,7 +153,7 @@
       <button class="q-pill" data-tab="tab-macro" onclick="openTab('tab-macro')">매크로</button>
       <button class="q-pill" data-tab="tab-mech" onclick="openTab('tab-mech')">메커니즘</button>
       <button class="q-pill" data-tab="tab-books" onclick="openTab('tab-books')">도서관</button>
-      <button class="q-pill" data-tab="tab-zones" onclick="openTab('tab-zones')">사냥터</button>
+      <button class="q-pill" data-tab="tab-zones" onclick="openTab('tab-zones')">레벨링</button>
     </div>
     </div>
 
@@ -789,214 +789,178 @@
         </div>
       </section>
 
-      <!-- TAB: ZONES & DUNGEONS -->
+      <!-- TAB: LEVELING (Lv.42 ~ Lv.60) -->
       <section id="tab-zones" class="tab">
         <div class="card">
-          <h2>사냥터 추천 루트 (위치·좌표 &amp; 지도 직통 연결)</h2>
+          <h2>🗺️ 추천 레벨링 사냥터 (Lv.42 ~ Lv.60 · 퀘스트 · 솔플 · 인던 연계)</h2>
           <div class="callout" style="margin-top:0;">
-            <strong>던전 가이드 이동 안내:</strong> 5인 인던 로드맵(<strong>7대 던전 졸업 ✅</strong>: 가시덩굴 우리·달라란·가라앉은 도시·붉십 수도원·놈리건·저습지·지하감옥 &rarr; <strong>다음 목표: 울다만 · 줄파락 ⭐</strong>)은 좌측 <strong>던전 &amp; 퀘스트</strong> 탭으로 통합되었습니다.
+            <strong>인던 로드맵 연동:</strong> Lv.41 이하 7대 던전 졸업 완료 ✅ &rarr; 다음 목표 <strong>울다만 · 줄파락 · 마라우돈 ⭐</strong> 상세 동선·득템은 <strong>던전 &amp; 퀘스트</strong> 탭을 참고하세요.
             <button class="map-jump-btn" onclick="openTab('tab-quests')" style="margin-left:6px;">🏰 던전 &amp; 퀘스트 바로가기</button>
           </div>
-          <div class="table-wrap">
+          <div class="table-wrap" style="margin-bottom:0;">
             <table>
               <thead>
-                <tr><th>레벨 구간</th><th>1순위 추천 사냥터 (위치 · 좌표 · 지도 링크)</th><th>병행 지역 (좌표 · 지도)</th><th>무두질(164/225) · 옷감 &amp; 파밍 포인트</th></tr>
+                <tr><th>레벨 구간</th><th>1순위 추천 사냥터 (대륙 · 위치 · 좌표)</th><th>병행 지역 &amp; 인던</th><th>파밍 &amp; 핵심 포인트</th></tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Lv.26~29</strong><br><span class="badge verified">통과</span></td>
+                  <td><strong>Lv.42~45</strong><br><span class="badge verified">현재 구간 ⭐</span></td>
                   <td>
-                    <strong>저습지 (Wetlands)</strong> — 동부왕국 중부<br>
-                    랩터·거대한 악어 (<code>16.3, 61.3</code> · <code>57.0, 36.0</code>) · <code>녹색지기 레시엘</code> (<code>56.2, 40.6</code>)<br>
-                    <button class="map-jump-btn" onclick="jumpToMicroZone('menethil','hz_wet_raptors')">🗺️ 저습지 사냥터 영역</button>
-                    <button class="map-jump-btn" onclick="jumpToMicroZone('menethil','hz_wet_dunmodr')">🗺️ 던 모드르</button>
+                    <strong>가시덤불 골짜기 남부</strong> — 동부왕국 최남단<br>
+                    무법항(<code>27.2, 77.2</code>) 기점 · 오우거/나가/야수 (<code>28~42, 55~78</code>)<br>
+                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('bootybay')">🌍 무법항 대륙 맵</button>
                     <br style="margin-bottom:4px;">
-                    <strong>그늘숲 (Duskwood)</strong> — 동부왕국 남부<br>
-                    까마귀 언덕 묘지 (<code>15~32, 30~55</code>) · 어스름 숲 늑대인간 (<code>55~78, 55~82</code>)<br>
-                    <button class="map-jump-btn" onclick="jumpToMicroZone('darkshire','hz_dusk_raven')">🗺️ 까마귀 언덕</button>
-                    <button class="map-jump-btn" onclick="jumpToMicroZone('darkshire','hz_dusk_worgen')">🗺️ 어스름 숲</button>
+                    <strong>타나리스 북부 (가젯잔)</strong> — 칼림도어 남동부<br>
+                    가젯잔(<code>51.6, 28.0</code>) · 사막유랑단(<code>63.0, 31.0</code>) · 바실리스크/전갈<br>
+                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('gadgetzan')">🌍 가젯잔 대륙 맵</button>
                   </td>
                   <td>
-                    붉은마루 돌망루 (<code>55~82, 25~55</code>)<br>
-                    <button class="map-jump-btn" onclick="jumpToMicroZone('lakeshire','hz_red_keep')">🗺️ 붉은마루 영역</button><br>
-                    잿빛골짜기 아스트라나르 (<code>34.4, 48.0</code>)<br>
-                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('astranaar')">🌍 대륙 맵</button>
+                    <strong>페랄라스 (페더문 요새)</strong> — 칼림도어 남서부 (<code>30.2, 43.2</code>)<br>
+                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('feathermoon')">🌍 페더문 대륙 맵</button><br>
+                    <strong>인던:</strong> 울다만 (<code>42.6, 12.2</code>) &middot; 줄파락 선행 퀘 수집
                   </td>
-                  <td>저습지 일반 악어는 Lv.30 기준 초록/회색(0 XP)이라 <strong>신규 인던 <code>발굴 현장: 저습지</code>(Lv.26~33)</strong> 내부 야수·퀘스트 병행 권장</td>
+                  <td><code>무두질</code> 대가(300) 승급 후 <code>두꺼운 가죽</code> 수급 &middot; <code>마법옷감</code> 드랍 시작 &middot; <strong>가젯잔·페더문 비행 거점 신규 해금 필수!</strong></td>
                 </tr>
                 <tr>
-                  <td><strong>Lv.29~33</strong><br><span class="badge verified">현재 구간 (Lv.30 ✅)</span></td>
+                  <td><strong>Lv.45~50</strong></td>
                   <td>
-                    <strong>힐스브래드 구릉지 (사우스쇼어)</strong> — 동부왕국 북부<br>
-                    무쇠턱거북 강변 (<code>19.0, 49.0</code> · <code>32.0, 31.0</code>) · 북부 사자 (<code>28~40, 45~50</code>)<br>
-                    <button class="map-jump-btn" onclick="jumpToMicroZone('southshore','hz_hb_turtles')">🗺️ 강가 거북이 영역</button>
-                    <button class="map-jump-btn" onclick="jumpToMicroZone('southshore','hz_hb_yeti')">🗺️ 설인·사자 영역</button>
+                    <strong>타나리스 중·남부</strong> — 칼림도어 남동부<br>
+                    잊혀진 항구 해적단(<code>68.5, 41.5</code> 동굴 &rarr; <code>73.0, 45.0</code>) · 남부 오우거<br>
+                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('gadgetzan')">🌍 타나리스 대륙 맵</button>
+                    <br style="margin-bottom:4px;">
+                    <strong>페랄라스 중부</strong> — 칼림도어 남서부<br>
+                    설인 동굴(<code>58.0, 55.0</code>) · 숲발톱 놀(<code>72.0, 46.0</code>)<br>
+                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('feathermoon')">🌍 페랄라스 대륙 맵</button>
                   </td>
                   <td>
-                    <strong>버섯구름 봉우리 (소금 평원)</strong> — 칼림도어 남동부<br>
-                    바실리스크·신기루 경주장 (<code>78.0, 74.0 ~ 78.2, 87.8</code>)<br>
-                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('mirage')">🌍 소금 평원 대륙 맵</button>
+                    <strong>동부 내륙지 (아에리 봉우리)</strong> — 동부왕국 북동부 (<code>14.2, 44.8</code>)<br>
+                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('aeriepeak')">🌍 아에리 대륙 맵</button><br>
+                    <strong>인던:</strong> 줄파락 (Lv.44~49) &middot; 마라우돈 (Lv.45~52)
                   </td>
-                  <td>무두질 <code>164</code>(최대 Lv.32 야수) 기준 <strong><code>질긴 가죽</code>(Heavy Leather)</strong> 골드·숙련 200 돌파 핵심 구간 + 거북이 요리 재료</td>
+                  <td>줄파락 <code>당근이 달린 지팡이</code>(탈것 이속 +3%) 확보 &middot; <code>마법옷감</code> 대량 수급 &middot; <code>두꺼운 가죽</code> &rarr; <code>튼튼한 가죽</code> 전환</td>
                 </tr>
                 <tr>
-                  <td><strong>Lv.33~37</strong></td>
+                  <td><strong>Lv.50~55</strong></td>
                   <td>
-                    <strong>가시덤불 골짜기 북부</strong> — 동부왕국 최남단<br>
-                    네싱워리 원정대 (<code>35.7, 10.8</code>) · 호랑이/표범/랩터 (<code>28~48, 10~28</code>)<br>
-                    <button class="map-jump-btn" onclick="jumpToMicroZone('bootybay','hz_stv_nesing')">🗺️ 가시덤불 북부 영역</button>
-                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('nesingwary')">🌍 대륙 맵</button><br>
-                    <strong>아라시 고원</strong> — 동부왕국 중북부<br>
-                    벌판 랩터 (<code>46~72, 35~58</code>) · <code>스트롬가드 요새</code> (<code>27.0, 58.8</code>)<br>
-                    <button class="map-jump-btn" onclick="jumpToMicroZone('refuge','hz_arathi_raptors')">🗺️ 아라시 사냥터</button>
-                    <button class="map-jump-btn" onclick="jumpToMicroZone('refuge','hz_arathi_strom')">🗺️ 스트롬가드</button>
+                    <strong>운고로 분화구</strong> — 칼림도어 최남단<br>
+                    타나리스 서남쪽 입구(<code>27.0, 57.0</code>) &rarr; 마샬의 야영지(<code>43.6, 9.6</code>)<br>
+                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('gadgetzan')">🌍 운고로 방면 맵</button>
+                    <br style="margin-bottom:4px;">
+                    <strong>악령의 숲</strong> — 칼림도어 북부<br>
+                    잿빛골짜기 북쪽 도로 진입 &rarr; 에메랄드 성소(<code>51.2, 82.0</code>)
                   </td>
                   <td>
-                    <strong>잊혀진 땅 (나이젤 야영지)</strong> — 칼림도어 서부<br>
-                    서부·중앙 사냥터 (<code>35~68, 42~75</code>)<br>
-                    <button class="map-jump-btn" onclick="jumpToMicroZone('nijel','hz_deso_center')">🗺️ 잊혀진 땅 영역</button>
+                    <strong>서부 역병지대 (서리바람 야영지)</strong> — 동부왕국 북부 (<code>43.0, 85.2</code>)<br>
+                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('chillwind')">🌍 서리바람 대륙 맵</button><br>
+                    <strong>인던:</strong> 가라앉은 사원 (Lv.50~55) &middot; 검은바위 나락 (Lv.52~60)
                   </td>
-                  <td>네싱워리 원정대 연퀘로 <strong>무두질 225+</strong> / 아라시 <code>스트롬가드 요새(27.0, 58.8)</code> 데네브 워커 <code>응급치료</code> 225 서적 <em>(대가 300은 테라모어)</em></td>
+                  <td>운고로 공룡·야수 <code>튼튼한 가죽</code> 최상 효율 &middot; <code>룬매듭 옷감</code> 본격 드랍 &middot; 서리바람 비행 거점 해금</td>
                 </tr>
                 <tr>
-                  <td><strong>Lv.37~40</strong></td>
+                  <td><strong>Lv.55~60</strong></td>
                   <td>
-                    <strong>황야의 땅</strong> — 동부왕국 중남부 (울다만 외곽 <code>42.6, 12.2</code>)<br>
-                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('ulda')">🌍 황야의 땅 대륙 맵</button><br>
-                    <strong>가시덤불 중부</strong> — 쿠르젠/야수 지대 (<code>26~50, 32~52</code>)<br>
-                    <button class="map-jump-btn" onclick="jumpToMicroZone('bootybay','hz_stv_mid')">🗺️ 가시덤불 중부 영역</button>
+                    <strong>서부·동부 역병지대</strong> — 동부왕국 북동부<br>
+                    서리바람(<code>43.0, 85.2</code>) &rarr; 희망의 빛 예배당(<code>81.6, 59.2</code>)<br>
+                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('lightshope')">🌍 역병지대 대륙 맵</button>
+                    <br style="margin-bottom:4px;">
+                    <strong>여명의 설원</strong> — 칼림도어 북동부<br>
+                    악령의 숲 북부 나무구렁 요새 통과 &rarr; 눈망루 마을(<code>61.2, 38.8</code>)
                   </td>
                   <td>
-                    <strong>먼지진흙 습지대</strong> — 칼림도어 동부<br>
-                    <code>타베사</code> (<code>46.0, 57.0</code>) · 테라모어 (<code>67.8, 49.0</code>) · 늪지 악어 (Lv.35~42)<br>
-                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('npc_tabetha')">🌍 타베사 대륙 맵</button>
+                    <strong>불타는 평원</strong> — 동부왕국 남동부 (모건의 망루 <code>84.6, 68.8</code>)<br>
+                    <strong>인던:</strong> 스칼로맨스 &middot; 스트라솔름 &middot; 혈투의 전장 &middot; 검은바위 첨탑
                   </td>
-                  <td>40레벨 탈것 골드 마련 구간 (<code>두꺼운 가죽</code> · Lv.35+ 먼지진흙 악어 무두질) + 마법사 타베사 직업 연퀘 병행</td>
+                  <td>은빛 여명회 평판 &amp; 만렙 Pre-BiS 파밍 &middot; <code>룬매듭 옷감</code> &middot; 천골마(<code>숙련 타기</code> 900G) 자금 완성</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <details class="fold-card" id="sec-lv40-mount" open style="margin-top:14px;">
-          <summary>
-            <span>🐎 <strong>40레벨 탈것 (말 타기) 획득 가이드</strong> <span class="badge verified">📘 포에버 검증 · 첫 말 무료!</span></span>
-          </summary>
-          <div class="fold-body">
-            <div class="callout warn" style="margin-top:0; margin-bottom:14px;">
-              <strong>🚨 최대 주의 함정 (20G 절약!):</strong> 와우 포에버에서는 <code>수습 타기</code>를 배우면 바로 옆 <strong>케이티 헌터</strong>의 느낌표(<strong>!</strong>) 무료 퀘스트로 <strong>첫 종족 말 1종이 0G에 지급</strong>됩니다. 절대 상점 창에서 20G(우호 18G) 주고 먼저 구매하지 마세요! (<a href="https://conquestcapped.com/guides/wow-forever/" target="_blank">ConquestCapped</a> · <a href="https://wowf.io/ko" target="_blank">WOWF.IO</a>)
-            </div>
-
-            <h3>01. 비용 &amp; 평판 할인 요약 (스톰윈드 우호 10% 상한)</h3>
-            <div class="table-wrap" style="margin-bottom:14px;">
-              <table>
-                <thead>
-                  <tr><th>구분 · 기술</th><th>요구 조건</th><th>기본가</th><th>스톰윈드 우호 (10% 상한)</th><th>핵심 메모</th></tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong><code>수습 타기</code> (+60%)</strong></td>
-                    <td>Lv.40</td>
-                    <td>100G</td>
-                    <td><strong>90G</strong></td>
-                    <td>학습 시 <strong>첫 종족 말 무료 퀘스트(0G)</strong> 해금 ✅</td>
-                  </tr>
-                  <tr>
-                    <td><strong>추가 색상 말 구매</strong></td>
-                    <td>수습 타기</td>
-                    <td>20G</td>
-                    <td>18G</td>
-                    <td>다른 색(밤색·얼룩·갈색 등) 수집 시에만 선택 구매</td>
-                  </tr>
-                  <tr>
-                    <td><strong>참고 · <code>이중 특성</code></strong></td>
-                    <td>Lv.40</td>
-                    <td>50G</td>
-                    <td>50G</td>
-                    <td>스톰윈드 마법사 성소(<code>38.6, 79.4</code>) · 탈것 합산 140G</td>
-                  </tr>
-                  <tr>
-                    <td><strong>참고 · <code>숙련 타기</code> (+100%)</strong></td>
-                    <td>Lv.60</td>
-                    <td>1,000G</td>
-                    <td><strong>900G</strong></td>
-                    <td>천골마 (매우 우호·확고 추가 할인 없음 · <a href="https://www.method.gg/wow-forever" target="_blank">Method</a>)</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h3>02. 인간 40레벨 말 획득 3단계 동선</h3>
-            <ol style="margin-top:0; margin-bottom:14px;">
-              <li><strong>출발 전 체크:</strong> Lv.40 달성 + <strong>90G</strong> 준비 + 평판 창(<strong>U</strong>)에서 <strong>스톰윈드 우호적</strong> 여부 확인(중립이면 100G).</li>
-              <li><strong>동부 벌목지 이동:</strong> <strong>동부왕국 &gt; 엘윈 숲 동쪽 동부 벌목지</strong> — 스톰윈드 정문 동쪽 도로 직진 또는 <strong>레이크샤이어</strong> 비행 후 서쪽 다리 건너 도보 진입. <button class="map-jump-btn macro" onclick="jumpToMacroNode('npc_eastvale')">🌍 동부 벌목지 대륙 맵</button></li>
-              <li><strong>훈련 &rarr; 무료 수령:</strong> 타기 교관 <strong>랜들 헌터</strong>(<code>/way 엘윈 숲 84.3 64.9</code>)에게 <code>수습 타기</code> 학습(90G) &rarr; 바로 옆 말 상인 <strong>케이티 헌터</strong>(<code>/way 엘윈 숲 84.1 65.4</code>) 무료 퀘스트로 첫 말 수령 &rarr; <code>Shift+P</code> 수집품에서 단축바 등록!</li>
-            </ol>
-
-            <h3>03. 와우 포에버 탈것 핵심 규칙 &amp; 향후 이속 강화</h3>
-            <ul style="margin:0;">
-              <li><strong>계정 공유 수집품 (<code>Shift+P</code>):</strong> 가방 칸을 차지하지 않으며 계정 내 부캐와 탈것 외형이 공유됩니다. 단, 승마술 훈련비는 캐릭터별 개별 결제입니다.</li>
-              <li><strong><code>아늑한 침낭</code> 탑승 취침 불가 (11/18 핫픽스):</strong> 탈것에 탄 상태에서는 취침이 막혀 있으므로 반드시 하마 후 지면 지정 설치로 사용하세요.</li>
-              <li><strong>향후 탈것 이속 강화:</strong> <code>당근이 달린 지팡이</code>(Lv.44+ 줄파락 장신구 +3%) · <code>미스릴 박차</code>(스왑 장화 +4%) · 장갑 승마술(+2%). <em>(검은색 종마 등 추가 색상은 동부왕국 &gt; 저습지 메네실 항구 웅거 스탯포스에서도 판매)</em></li>
-            </ul>
+        <div class="card">
+          <h2>❄️🔥 마법사 추천 광사냥터 (Lv.42 ~ Lv.60 AoE 파밍 전용)</h2>
+          <div class="callout warn" style="margin-top:0;">
+            <strong>포에버 1.60.1 광사냥 핵심 주의:</strong> 11/18 핫픽스로 <code>눈보라</code> 피해가 <code>얼음 회오리</code> 속박을 해제하며, 12/02 패치로 필드 몹 공격력이 <strong>+20%</strong> 상향되었습니다.<br>
+            대규모 <code>눈보라</code> 몰이는 <strong>이중특성 냉기(<code>눈보라 연마</code> · <code>얼음 보호막</code>)</strong> 전환 시 안전하며, 현재 비전/스코치 화법은 <strong>3~5마리 소규모 <code>불기둥</code> &rarr; <code>화염 폭풍</code>/<code>신비한 폭발</code></strong>을 권장합니다.
           </div>
-        </details>
+          <div class="table-wrap" style="margin-bottom:0;">
+            <table>
+              <thead>
+                <tr><th>레벨 구간</th><th>추천 광사냥터 (대륙 · 위치 · 좌표 · 대상)</th><th>몰이 특징 &amp; 위험 요소</th><th>드랍 &amp; 시너지</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Lv.42~44</strong><br><span class="badge verified">지금 가능 ⭐</span></td>
+                  <td>
+                    <strong>타나리스 — 사막유랑단 야영지</strong> (칼림도어 남동부)<br>
+                    가젯잔 동쪽 <strong>물의 샘 벌판</strong> (<code>63.0, 31.0</code>) · 사막유랑단 도적/강도 (Lv.40~43)<br>
+                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('gadgetzan')">🌍 가젯잔 대륙 맵</button>
+                  </td>
+                  <td>근접 인간형 밀집 &middot; 지형 평탄해 카이팅 최상<br><em>(주의: 은신 도적 &middot; 그물 투척 개체 경계)</em></td>
+                  <td><code>마법옷감</code> &middot; 상점 잡템 &middot; 가젯잔 퀘스트 동시 완료</td>
+                </tr>
+                <tr>
+                  <td><strong>Lv.42~45</strong><br><span class="badge">혼잡 시 대체</span></td>
+                  <td>
+                    <strong>슬픔의 늪 — 동부 해안 멀록</strong> (동부왕국 남동부 · <code>83~86, 28~50</code> · Lv.40~43)<br>
+                    <strong>페랄라스 — 숲발톱 놀</strong> (칼림도어 남서부 · <code>70~74, 39~48</code> · Lv.42~46)<br>
+                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('nethergarde')">🌍 슬픔의 늪 방면</button>
+                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('feathermoon')">🌍 페랄라스 방면</button>
+                  </td>
+                  <td>멀록은 근접 위주로 몰기 편함(도주 애드 주의)<br>놀 부락은 주술사 캐스터 혼재 &rarr; 시야 꺾기(LoS) 필수</td>
+                  <td>타나리스 경쟁 심할 때 쾌적한 대체 스팟 &middot; <code>마법옷감</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Lv.43~48</strong><br><span class="badge warn">S티어 명당 🔥</span></td>
+                  <td>
+                    <strong>타나리스 — 남쪽바다 해적단 (잊혀진 항구)</strong> (칼림도어 남동부)<br>
+                    해안 동굴 입구(<code>68.5, 41.5</code>) 통과 &rarr; 해안·선박 밀집 구역(<code>73.0, 45.0</code>) · 해적 (Lv.44~45)<br>
+                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('gadgetzan')">🌍 타나리스 대륙 맵</button>
+                  </td>
+                  <td><strong>클래식·포에버 최고 효율 필드 광스팟!</strong><br><em>(주의: 포수/총잡이 원거리 몹은 건물·배 모서리로 시야 꺾기)</em></td>
+                  <td>압도적 밀집도 &middot; <code>마법옷감</code> &middot; 가젯잔 해적 퀘스트 병행</td>
+                </tr>
+                <tr>
+                  <td><strong>Lv.44~52</strong><br><span class="badge arcane">인던 솔플/파티</span></td>
+                  <td>
+                    <strong>줄파락 (ZF) 묘지 광사냥</strong> (칼림도어 타나리스 북서쪽)<br>
+                    지상 입구(<code>38.6, 20.0</code>) 진입 &rarr; 인던 내부 묘지 무덤 구간<br>
+                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('gadgetzan')">🌍 타나리스 대륙 맵</button>
+                  </td>
+                  <td>필드 경쟁 0% &middot; 좀비 대량 몰이 최강<br><em>(주의: 냉기 광특성 필수 + 포에버 인던 지형 안전성 사전 확인)</em></td>
+                  <td>시간당 경험치 &middot; 골드 &middot; <code>마법옷감</code> 최상위</td>
+                </tr>
+                <tr>
+                  <td><strong>Lv.50~54</strong></td>
+                  <td>
+                    <strong>서부 역병지대 — 슬픔의 언덕</strong> (동부왕국 북부)<br>
+                    안돌할 남동쪽 묘지(<code>51.0, 77.0</code>) · 언데드 (Lv.51~53)<br>
+                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('chillwind')">🌍 서리바람 대륙 맵</button>
+                  </td>
+                  <td>순수 근접 언데드 밀집 + 체력 낮아 광역 처리 쾌적<br><em>(주의: 주변 로밍 정예 및 상위 레벨 몹 경계)</em></td>
+                  <td><code>룬매듭 옷감</code> &middot; 은빛 여명회 스컬지석 파밍 시작</td>
+                </tr>
+                <tr>
+                  <td><strong>Lv.52~58</strong></td>
+                  <td>
+                    <strong>서부 역병지대 — 달슨의 눈물 농장</strong>(<code>46.0, 51.0</code> · Lv.52~54)<br>
+                    &rarr; <strong>북마루 벌목지</strong>(<code>70.0, 58.0</code> · Lv.55~57)<br>
+                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('chillwind')">🌍 서부 역병지대 맵</button>
+                  </td>
+                  <td>농장 언데드 순환 루프 최강 &middot; 벌목지는 인간형 밀집<br><em>(주의: 벌목지 캐스터/감독관 차단 및 시야 꺾기 필요)</em></td>
+                  <td><code>룬매듭 옷감</code> 대량 수급 &middot; 만렙 직행 최단 광루트</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
 
         <details class="fold-card" open style="margin-top:14px;">
           <summary>
-            <span>🧪 <strong>Lv.41 마법사 정예 소모품(11종) · 중첩 효율 분석 &amp; 시세</strong> <span class="badge verified">12/07 23:58 실측 · 11종 정예화</span></span>
+            <span>🧪 <strong>Lv.42 마법사 정예 소모품(11종) · 요약표 &amp; 시세 추이</strong> <span class="badge verified">12/07 23:58 실측</span></span>
           </summary>
           <div class="fold-body">
-            <h3>01. 비약 vs 두루마리 vs 자버프 중첩 &amp; 효율 비교 분석 (12/07 23:58 기준)</h3>
-            <div class="callout info" style="margin-top:0; margin-bottom:12px;">
-              <strong>✅ 핵심 중첩 원칙:</strong> 서로 다른 스탯을 올리는 비약끼리는 무제한 중첩(요리·무기 오일·마법사 전용 두루마리 포함)되지만, <strong>동일 스탯 버프(비약·두루마리·직업 버프)끼리는 상위 1종만 적용</strong>됩니다.<br>
-              <strong>🎯 Lv.41 실전 도핑 풀세트 (7종 통합 매크로 기준):</strong> 60분 <code>방어의 비약</code>(26.1s) + <code>타격 주입의 두루마리</code>(9s) + <code>고양이 사역마의 두루마리</code>(35s) · 30분 <code>체력의 두루마리 III</code>(4.7s · +180 HP) + <code>하급 마술사 오일</code>(회당 7.6s) + <code>하급 신비의 비약</code>(19.9s) · 15분 <code>점박이놀래기 구이</code>(80c)
-            </div>
-
-            <div class="table-wrap" style="margin-bottom:14px;">
-              <table>
-                <thead>
-                  <tr><th>스탯 영역</th><th>비약 vs 두루마리 / 자버프 비교 (12/07)</th><th>중첩 여부</th><th>최종 채택 &amp; 제외 사유</th></tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>방어도</strong></td>
-                    <td><code>방어의 비약</code>(+250방 · <strong>26.1s/1h</strong> · 매물 1,148) vs <code>보호의 두루마리 III</code>(+180방)</td>
-                    <td><span class="badge warn">❌ 비중첩</span></td>
-                    <td><strong><code>방어의 비약</code> 승 ✅</strong> — 방어 +70 우위 + 1시간 지속 (<code>보호 III</code>·<code>하급 방어</code>·Lv.43 <code>상급 방어</code> 제외)</td>
-                  </tr>
-                  <tr>
-                    <td><strong>생명력 / 체력</strong></td>
-                    <td><strong><code>체력의 두루마리 III</code></strong>(+12체 = <strong>+180 HP</strong> · <strong>4.7s/30m</strong>) vs <code>하급 인내의 비약</code>(고정 +120 HP)</td>
-                    <td><span class="badge verified">✅ 서로 중첩!</span><br><em>(단 사제 인내와는 두루마리 비중첩)</em></td>
-                    <td><strong><code>체력의 두루마리 III</code> 압승 ✅</strong> — 12/02 체력 +15 HP 패치 후 <strong>+180 HP</strong>로 최고 생존 가성비! (사제 인내 시에만 <code>하급 인내의 비약</code> 보강)</td>
-                  </tr>
-                  <tr>
-                    <td><strong>지능</strong></td>
-                    <td><strong><code>고양이 사역마의 두루마리</code></strong>(1h 지능 +12 · <strong>35s</strong>) vs <code>상급 지능의 비약</code> vs <code>신비한 지능</code></td>
-                    <td><span class="badge verified">✅ 사역마 중첩!</span><br><em>(지능 비약만 비중첩 ❌)</em></td>
-                    <td><strong><code>고양이 사역마의 두루마리</code> 채택 ✅</strong> — 사역마 소환 버프라 <code>신비한 지능</code>과 정상 중첩! (<code>상급 지능의 비약</code>은 비중첩으로 제외)</td>
-                  </tr>
-                  <tr>
-                    <td><strong>무기 도포</strong></td>
-                    <td><strong><code>타격 주입의 두루마리</code></strong>(1h 신화 발사 · <strong>9s</strong>) + <strong><code>하급 마술사 오일</code></strong>(회당 <strong>7.6s</strong>)</td>
-                    <td><span class="badge verified">✅ 본섭 중복 실측!</span></td>
-                    <td><strong>동시 적용 ✅</strong> — 와우 포에버 본섭 실측 결과 지팡이 주입 + 무기 오일이 서로 덮어쓰지 않고 정상 중복 적용!</td>
-                  </tr>
-                  <tr>
-                    <td><strong>주문 공격력</strong></td>
-                    <td><strong><code>하급 신비의 비약</code></strong>(+15 SP · <strong>19.9s</strong>) / <strong><code>신비의 비약</code></strong>(+20 SP · <strong>37.9s</strong>) vs <code>신비한 지능</code></td>
-                    <td><span class="badge verified">✅ 100% 중첩!</span></td>
-                    <td><strong>2종 병행 채택 ✅</strong> — <code>신비한 지능</code>과 완벽 중첩! 솔플은 <code>하급 신비</code>(19.9s), 보스전은 <code>신비의 비약</code>(37.9s · 하락!) 선택</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h3>02. Lv.41 정예 소모품 11종 요약표 (12/07 23:58 Auctionator 실측)</h3>
-            <p class="prose-note" style="margin-top:0; font-size:12.8px; color:var(--rd-ink-2);">
-              <strong>제외 항목:</strong> <code>정신력의 두루마리 III</code>(제외) · <code>밤비늘퉁돔 수프</code>(점박이놀래기 압승) · <code>하급 마나 오일</code>(미사용) · <code>상급 지능의 비약</code>(신비한 지능 비중첩) · <code>상급 신비의 비약</code>(과고가) · <code>보호의 두루마리 III</code>(방어비약 비중첩) · <code>트롤의 피 비약</code> · <code>상급 변색된 치유 물약</code>(독반동).
-            </p>
+            <h3>Lv.42 정예 소모품 11종 요약표 (12/07 23:58 Auctionator 실측)</h3>
             <div class="table-wrap" style="margin-bottom:16px;">
               <table>
                 <thead>
@@ -1066,9 +1030,9 @@
               </table>
             </div>
 
-            <h3>03. 정예 소모품 11종 경매장 시세 추이 (11/20 ~ 12/07 23:58 Auctionator 실측)</h3>
+            <h3>정예 소모품 11종 경매장 시세 추이 (11/20 ~ 12/07 23:58 Auctionator 실측)</h3>
             <p class="prose-note" style="margin-top:0; font-size:13px; color:var(--rd-ink-2);">
-              Lv.41 실사용 정예 11종(<code>타격 주입</code>·<code>고양이 사역마</code> 포함 · <code>정신력 두루마리</code> 제외) 실측 그래프입니다. 명칭을 호버·탭하면 효과와 획득처 툴팁이 열립니다. (단위: 실버 s · 골드 G · 코퍼 c)
+              Lv.42 실사용 정예 11종 시세 그래프입니다. 명칭을 호버·탭하면 효과와 획득처 툴팁이 열립니다. (단위: 실버 s · 골드 G · 코퍼 c)
             </p>
             <div id="consumablePriceChartGrid" class="price-chart-grid" style="margin-bottom:0;"></div>
           </div>
