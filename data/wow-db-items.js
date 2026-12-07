@@ -3860,13 +3860,13 @@ const WOW_DB_ITEMS = {
     ahPrice: '10.4s (12/02 Auctionator 실측)'
   },
   '하급 인내의 비약': {
-    en: 'Elixir of Lesser Fortitude', kind: '생존 비약 · 연금 175', quality: 'consumable', icon: 'inv_potion_43',
+    en: 'Elixir of Lesser Fortitude', kind: '생존 비약 · 최대 생명력 +120 (중복 가능 ✅)', quality: 'consumable', icon: 'inv_potion_43',
     rows: [['사용 요구 Lv.25', '1시간 지속'], ['재료: 야생철쭉1 + 황금가시1 + 가연약병1']],
     effects: ['사용 효과: 1시간 동안 최대 생명력이 120만큼 증가합니다.'],
-    note: '위험 인던·정예 솔플 시 [방어의 비약]과 동시 중첩해 끔살 방지',
+    note: '✅ [체력의 두루마리 III](+180 HP) 및 사제 [신의 권능: 인내]와 100% 중복 적용! (두루마리 합산 +300 HP)',
     bind: '비귀속 (거래·경매 가능)',
     source: '연금술(175) 월드 드랍 조제법 / 경매장 (ID: 3825)',
-    ahPrice: '10s (12/02 Auctionator 실측)'
+    ahPrice: '22.2s (12/07 23:58 Auctionator 실측)'
   },
   '인내의 비약': {
     en: 'Elixir of Fortitude', kind: '생존 비약 · 연금 150 · Lv.45+', quality: 'consumable', icon: 'inv_potion_44',

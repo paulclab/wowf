@@ -94,6 +94,7 @@ def main():
                     "--headless=new",
                     "--disable-gpu",
                     "--no-sandbox",
+                    "--host-resolver-rules=MAP * ~NOTFOUND",
                     f"--user-data-dir={prof}",
                     "--virtual-time-budget=4000",
                     "--dump-dom",
