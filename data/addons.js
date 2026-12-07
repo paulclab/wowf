@@ -6,9 +6,9 @@ const ADDON_DB = {
     kind: '전투 · 딜미터',
     quality: 'rare',
     icon: 'inv_misc_pocketwatch_01',
-    rows: [['다운로드: ~3억 7,700만+ (CurseForge)', '인기도: 최상위 글로벌 필수'], ['구성: 본체 + 7 플러그인', '상태: ⚠️ 12/07 업데이트로 한글패치 초기화']],
+    rows: [['다운로드: ~3억 7,700만+ (CurseForge)', '인기도: 최상위 글로벌 필수'], ['구성: 본체 + 7 플러그인', '한글패치: 메뉴 글꼴 로컬 패치 복구 ✅']],
     desc: '실시간 DPS·HPS, 주문별 피해 비중, TinyThreat 어그로 미터기, 마법 차단 기록 및 보스 페이즈 분석을 제공합니다.',
-    note: '⚠️ 12/07 업데이트로 로컬 한글 메뉴 글꼴 패치가 덮어쓰임 (요청 시 즉시 재적용 가능)'
+    note: '✅ 12/07 업데이트 후 한글 메뉴 글꼴 로컬 패치(cooltip·languages·windows) 재적용 완료'
   },
   'addon:Shadowflare': {
     title: 'Shadowflare',
@@ -36,9 +36,9 @@ const ADDON_DB = {
     kind: '전투 · 사거리 측정',
     quality: 'rare',
     icon: 'ability_hunter_snipershot',
-    rows: [['다운로드: ~400만+ (CurseForge)', '인기도: 장수 원거리 표준'], ['패치: Secret Value + 마법사 세분화 ✅', '명령어: /rangedisplay']],
-    desc: '대상·주시·마우스오버까지의 예상 거리를 미터 단위로 실시간 표시합니다(/rangedisplay). 거리 제한(Range limit)으로 45m 이상 미표시 설정 가능.',
-    note: '✅ LibRangeCheck-3.0 16001 인던 Secret 보정 + spellList 우선 등록·화염 작렬/비전 작렬/냉기화염 화살 추가 완료'
+    rows: [['다운로드: ~400만+ (CurseForge)', '인기도: 장수 원거리 표준'], ['패치: 5m~45m 다구간 + 인던 Secret ✅', '명령어: /rangedisplay']],
+    desc: '대상·주시·마우스오버까지의 예상 거리를 5m 단위로 실시간 표시하며(/rangedisplay), 기본 거리 제한(rangeLimit 45)으로 45~100m 구간을 숨깁니다.',
+    note: '✅ 12/07 LibRangeCheck-3.0 적대 아이템 선캐싱·RequestLoadItemDataByID·401502 냉기화염 화살 보정 + rangeLimit 45 적용 완료'
   },
   'addon:Questie': {
     title: 'Questie',
@@ -106,9 +106,9 @@ const ADDON_DB = {
     kind: '던전 도감 · 공략',
     quality: 'rare',
     icon: 'inv_misc_book_07',
-    rows: [['다운로드: ~2,070만+ (CurseForge)', '인기도: 글로벌 인기 던전 도감'], ['기능: 실시간 위치 · 층 자동 전환 · 순차 공유', '상태: ⚠️ 12/07 업데이트로 한글패치 초기화']],
+    rows: [['다운로드: ~2,070만+ (CurseForge)', '인기도: 글로벌 인기 던전 도감'], ['기능: 실시간 위치 · 층 자동 전환 · 순차 공유', '한글패치: LiveKoKR 실시간 패치 복구 ✅']],
     desc: '클래식·포에버 던전의 실시간 플레이어 위치 점·층 자동 전환, 순차 연퀘 공유, 보스·전리품·루트를 통합 조회합니다.',
-    note: '⚠️ 12/07 본체 업데이트로 로컬 Systems/LiveKoKR.lua 한글 패치가 초기화됨 (재적용 가능)'
+    note: '✅ 12/07 업데이트 후 로컬 Systems/LiveKoKR.lua 실시간 한국어 패치 재적용 완료'
   },
   'addon:Attune': {
     title: 'Attune',
@@ -116,9 +116,9 @@ const ADDON_DB = {
     kind: '입장 연퀘 추적',
     quality: 'uncommon',
     icon: 'inv_misc_key_14',
-    rows: [['다운로드: ~1,480만+ (CurseForge)', '인기도: 클래식 입장 연퀘 표준'], ['기능: 레이드 · 티어 0.5(D2) 4단계 연퀘', '상태: ⚠️ 한글패치 업데이트 덮어쓰임']],
+    rows: [['다운로드: ~1,480만+ (CurseForge)', '인기도: 클래식 입장 연퀘 표준'], ['기능: 레이드 · 티어 0.5(D2) 4단계 연퀘', '한글패치: LiveKoKR 실시간 패치 복구 ✅']],
     desc: '오닉시아·화산 심장부·검은날개 둥지와 티어 0.5(D2) 4단계 업그레이드 연퀘, 길드 완료 토스트 및 Ctrl 보상 미리보기를 단계별 트리로 보여줍니다.',
-    note: '⚠️ 로컬 실시간 한국어(koKR) 조회 패치는 미적용 상태 (원할 시 재패치 가능)'
+    note: '✅ Locales/koKR.lua + Attune.lua 실시간 한국어(Attune_InitLiveKoKRLocale) 조회 패치 재적용 완료'
   },
   'addon:ForeverLootSparkles': {
     title: 'Forever Loot Sparkles',

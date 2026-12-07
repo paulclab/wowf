@@ -22,16 +22,19 @@
 
 ---
 
-## 2. 로컬 실측 설치 애드온 관리부 (`2026-12-07 17:36` 직접 스캔 ✅)
+## 2. 로컬 실측 설치 애드온 관리부 (`2026-12-07 22:38` 스캔 & 로컬 패치 복구 ✅)
 - **스캔 경로 (영구 등록)**: `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns`
 - **캐릭터 활성 설정**: `C:\Program Files (x86)\World of Warcraft\_forever_\WTF\Account\1524025208#1\92\폴-최\AddOns.txt`
-- **진단 요약**: **총 28개 스위트 (73개 폴더)** · **26/28 스위트(64/73 폴더) `Interface: 16001` (`1.60.1`) 네이티브 지원 ✅** (`BetterBlizzFrames` · `Details!` 계열 `120107` TOC) · **정면 충돌 `0건` ✅** · **`RangeDisplay` (`12/05` 5m 다구간 + 인던) · `EzWoW` (본가 6국어 자동 드랍) · `CharExport` · `ShortTooltip` 유지 ✅ · ⚠️ `12/07` 업데이트로 `ForeverDungeonJournal` (`LiveKoKR`) & `Details!` 한글 패치 초기화 (기존 `Attune` 포함 총 3종 미적용)**
+- **진단 요약**: **총 28개 스위트 (73개 폴더)** · **26/28 스위트(64/73 폴더) `Interface: 16001` (`1.60.1`) 네이티브 지원 ✅** (`BetterBlizzFrames` · `Details!` 계열 `120107` TOC) · **정면 충돌 `0건` ✅** · **`RangeDisplay` (`12/07` 5m~45m 즉시 캐싱 + `rangeLimit 45`) · `ForeverDungeonJournal` (`LiveKoKR`) · `Details!` 한글 · `Attune` 한글 · `EzWoW` (본가 6국어 자동 드랍) · `CharExport` · `ShortTooltip` 전부 정상 적용 ✅**
 
-### A. 진단 & 최적화 포인트 (`2026-12-07 17:36` 실측 · 버전 표기 생략)
-1. **🚨 `12/07` 업데이트로 로컬 한글 패치 2종 초기화 (`ForeverDungeonJournal` · `Details!`)**:
-   - **`ForeverDungeonJournal`**: `12/07 17:33` 업데이트 과정에서 로컬 `Systems/LiveKoKR.lua` 파일과 `ForeverDungeonJournal.toc` 등록 줄이 덮어쓰였습니다.
-   - **`Details!`**: `12/07 17:33` 업데이트로 `cooltip.lua`·`languages.lua`·`windows.lua` 한글 메뉴 글꼴 로컬 패치가 초기화되었고 TOC가 `120107`로 갱신되었습니다.
-   - **`Attune`**: `Locales/koKR.lua` + `Attune_InitLiveKoKRLocale` 패치 미적용 상태가 유지되고 있습니다. *(원할 경우 FDJ·Details!·Attune 모두 재적용 가능)*
+### A. 진단 & 최적화 포인트 (`2026-12-07 22:38` 실측 · 버전 표기 생략)
+1. **✅ `RangeDisplay` `0~20, 20~30, 30~35` 고착 재발 원인 해결 + `45~100` 숨김 (`12/07 22:38` ✅)**:
+   - **재발 원인**: 재접속 등으로 아이템 캐시가 비어 있을 때 `LibRangeCheck-3.0`의 `processItemRequests`가 `FriendItems`를 먼저 처리하면서 1개당 `10초`씩 타임아웃 대기(`RequestLoadItemDataByID` 미호출)하고, **모든 아군·적대 아이템 요청이 끝날 때까지 `self:init(true)`를 한 번도 실행하지 않아** `HarmItems`(`5·10·15·25·40·45`)가 수 분간 빠진 채 마법사 주문(`20·30·35m`)만 표시되던 구조였습니다. 또한 포에버 `냉기화염 화살` 실제 ID(`401502`)·`비전 작렬` 상위 등급(`1239696~7`)이 빠져 있었습니다.
+   - **수정 내용**: ① `harmItemRequests` 최우선 처리 + `C_Item.RequestLoadItemDataByID` 명시 호출 + 타임아웃 `1.5초`/갱신 주기 `0.1초` 단축 및 구간별 **즉시 `self:init(true)` 재초기화**, ② `HarmSpells.MAGE`에 포에버 ID `401502`·`1237312`·`1239696`·`1239697` 추가 및 `HarmItems[10]`/`[35]` 실제 아이템 선배치, ③ `RangeDisplay.lua` 기본 `rangeLimit = 45` 설정으로 `45~100m` 구간 자동 숨김.
+2. **✅ `12/07` 업데이트 후 로컬 한글 패치 3종 전면 원복 (`ForeverDungeonJournal` · `Details!` · `Attune` ✅)**:
+   - **`ForeverDungeonJournal`**: `Systems/LiveKoKR.lua` 신설 및 `ForeverDungeonJournal.toc` 등록 복구 완료 (`QuestieDB`·`C_Map`·`C_QuestLog` 실시간 한국어화).
+   - **`Details!`**: `Libs/DF/cooltip.lua` · `Libs/DF/languages.lua` · `core/windows.lua` 한글 메뉴 글꼴 로컬 패치 복구 완료.
+   - **`Attune`**: `Locales/koKR.lua` 지역명 보강 + `Attune.lua` `Attune_InitLiveKoKRLocale()` 실시간 한국어 API 조회 복구 완료.
 2. **🆕 `12/05 밤 ~ 12/07` 업데이트 11개 스위트 (45폴더 갱신) & `RangeDisplay` 로컬 패치**:
    - **`ForeverLevelingBiS`** (`12/07`): **`마법부여(Enchants)` 보기**(최고 장비에서 현재 레벨 최적 마부 표시) · **탱커 피해량 슬라이더**(`능력치 가중치` 피해 vs 생존 조절) · **`12월 4일 · 7일` 직업 밸런스** 가중치(사냥꾼·도적·곰 드루이드·성기사·암흑 사제·주술사) 반영.
    - **`BetterBlizzFrames`** (`12/07`): **`Extra Bronze Tints: Player Buffs`** · **`Fade Bags Bar`**(마이크로 메뉴에서 분리) · **차단 쿨타임 초록 체크** · 레벨 글꼴 `Keep difficulty colors` · 전장 `Leave Queue` 2클릭 확인 · `Hide Background Texture` 투명도/커스텀 파티·레이드 프레임 수정 · NPC 시전바 직업색·ToT/마나숨김 이름 위치·`Hide Max Level Text` 즉시 반영·VuhDo 파티 시전바 수정 (`120107, 120105` TOC).
@@ -39,7 +42,7 @@
    - **`Mastercraft`** (`12/07`): `My Ledger` 제거, 검색에서 텍스처 경로(`|T...|t`) 제외, 안정성 보정.
    - **`LayerSwap`** (`12/07`): 외부 호출이 LayerSwap 애드온 메시지 접두사를 가로채지 못하도록 `Send.guard()` 차단 추가.
    - **`ForeverDungeonJournal` · `Details!` · `ForeverMove` · `SquareMinimap` · `Spoken` 한국어 음성팩 5종(`Places`·`Gossip`·`Horde`·`Shared`·`Readables`)** (`12/07`): 각각 최신 판올림 및 클래식 TOC 보정.
-   - **`RangeDisplay`** (`12/05 23:11` 로컬 패치 유지 ✅): `LibRangeCheck-3.0.lua` 내 `spellList` 우선 순위 + 마법사 `화염 작렬`/`용암 폭발`/`냉기화염 화살` + 주문북 사거리 + 인던 `issecretvalue` 보정으로 `0~5m`부터 `45~100m`까지 세분화 출력 유지.
+   - **`RangeDisplay`** (`12/07 22:38` 개선 완료 ✅): `LibRangeCheck-3.0.lua` 적대 아이템 선요청 + `RequestLoadItemDataByID` + 구간별 즉시 `init(true)` + 포에버 주문 `401502`/`1239696~7` 보강 + `rangeLimit = 45`로 재접속 직후에도 `0~5m` ~ `40~45m` 전 구간 즉시 표시(`45~100m` 제외).
    - **`OpenMap`** (`12/05 21:55`): **`Lock the map window`**(제목바/모서리 핸들 숨김) · **클래식 교관 아이콘 복원**(`Modern trainer icons` 토글) · 인접 마을 NPC 표시 · `Center on player, keep zoom` 줌 유지 · `"Scale must be > 0"` 및 탐험 업적 밝기·BlizzMove 드래그·퀘스트 상세창·전장 `Report` taint 수정.
    - **`Shadowflare`** (`12/05 21:55`): **`My alerts`** 최대 **100개**(7개 초과 스크롤) · **장신구 67종/무기 6종/버프 주문 ID 알림** 신설(무음·프로필 불러오기·복사 시 사운드 꼬임 수정).
    - **`EzWoW-MapFinder` (+21 `EzWoW-Data*` 폴더)** (`12/05 21:55`): 본체·데이터 일괄 판올림 *(본가 `dropUnusedBuiltInNames` 6국어 자동 드랍 유지 ✅)*.
@@ -50,10 +53,10 @@
    - **11/27**: `ForeverDungeonJournal` 다크 모드·BRD/그림자송곳니/검은아귀 루트 / `LayerSwap` 자동 탈퇴 선택 해제·패널 위치 저장 / `ForeverMove` 주사위 창 이동·툴팁 핀 고정.
    - **11/26 · 11/25**: `EzWoW-MapFinder` 본가 6국어 자동 드랍 도입 / `FindParty` 신규 설치 / `ForeverLevelingBiS` 편집 모드·다중 위시리스트 / `Questie` 최신순 정렬·연계 자동 완료 / `ForeverDungeonJournal` 수도원 방 이름·울다만 드랍 보정.
 4. **✅ 유지 중인 로컬 패치 & 커스텀 애드온**:
-   - **`Details!`** *(⚠️ `12/07` 업데이트로 초기화)*: 한글 메뉴 글꼴 로컬 패치(`cooltip.lua`·`languages.lua`·`windows.lua`)가 덮어쓰여 초기화 상태입니다.
-   - **`ForeverDungeonJournal`** *(⚠️ `12/07` 업데이트로 초기화)*: 로컬 `Systems/LiveKoKR.lua` 실시간 한국어화 패치 및 `.toc` 등록이 덮어쓰여 초기화 상태입니다.
-   - **`Attune`** *(⚠️ 미적용)*: 실시간 한국어 조회 패치(`Attune_InitLiveKoKRLocale`) 초기화 상태입니다.
-   - **`RangeDisplay`**: 인던 내 `UnitGUID` Secret Value(`issecretvalue`) 미표시 패치 + `12/05` 마법사 5m~45m 다구간 세분화 패치 정상 유지 ✅ (`LibRangeCheck-3.0.lua`).
+   - **`Details!`** *(✅ `12/07` 복구)*: 한글 메뉴 글꼴 로컬 패치(`cooltip.lua`·`languages.lua`·`windows.lua`) 적용 완료.
+   - **`ForeverDungeonJournal`** *(✅ `12/07` 복구)*: 로컬 `Systems/LiveKoKR.lua` 실시간 한국어화 패치 및 `.toc` 등록 완료.
+   - **`Attune`** *(✅ `12/07` 복구)*: `Locales/koKR.lua` + 실시간 한국어 조회 패치(`Attune_InitLiveKoKRLocale`) 적용 완료.
+   - **`RangeDisplay`** *(✅ `12/07` 개선)*: 인던 `issecretvalue` + 적대 아이템 즉시 선요청(`RequestLoadItemDataByID`) + `401502` 냉기화염 화살 + `rangeLimit = 45` 적용 완료.
    - `CharExport`(`/ce`·`/cea`·`/ceall`, 114종) · `ShortTooltip`(`/st`) · `BetterBlizzFrames`(구버전 체크 필요) 정상 유지.
 5. **🟡 메모리·로딩 경량화 선택 정리 대상**:
    - `EzWoW-Data-Names-*` (`deDE`·`esES`·`frFR`·`ruRU`·`zhCN`·`zhTW` 6종): `koKR`·`enUS` 외 언어팩은 비활성화해도 정상 작동.
@@ -61,22 +64,22 @@
    - `QuestieTrace` & `SpokenContributions`: 개발자 DB 제보/수집용 로거이므로 기여 목적이 아니면 비활성화해도 본 기능 정상 작동.
    - `Details_Streamer` / `Details_Vanguard`: 방송/탱커 전용 플러그인이라 평소 꺼둬도 무방.
 
-### B. 전체 설치 애드온 28종 (73폴더) 실측 목록 (`2026-12-07 17:36` 기준 · 버전 표기 제외)
+### B. 전체 설치 애드온 28종 (73폴더) 실측 목록 (`2026-12-07 22:38` 기준 · 버전 표기 제외)
 
 | 분류 | 스위트 / 폴더명 | `16001` | 상태 및 핵심 역할 |
 | :--- | :--- | :---: | :--- |
-| **전투 · 프록 · 딜미터** (4종 / 12폴더) | **`Details!`** (+7 플러그인: `Compare2`, `DataStorage`, `EncounterDetails`, `RaidCheck`, `Streamer`, `TinyThreat`, `Vanguard`) | `120107` | 실시간 DPS·주문별 비중·어그로(`TinyThreat`)·차단 분석 *(⚠️ `12/07` 업데이트로 한글 패치 초기화)* |
+| **전투 · 프록 · 딜미터** (4종 / 12폴더) | **`Details!`** (+7 플러그인: `Compare2`, `DataStorage`, `EncounterDetails`, `RaidCheck`, `Streamer`, `TinyThreat`, `Vanguard`) | `120107` | 실시간 DPS·주문별 비중·어그로(`TinyThreat`)·차단 분석 *(한글 메뉴 글꼴 패치 복구 ✅)* |
 | | **`Shadowflare`** | ✅ | **활성** · 포에버 프록 알림 · **내 알림(장신구 67/무기 6/버프 ID 최대 100개)** · 93종 사운드/TTS |
 | | **`ForeverCombatText`** | ✅ | **활성** · 네임플레이트 주문 학파 피해 + 치명타 색·파티 시 숨김 옵션 |
-| | **`RangeDisplay`** (+`_Options`) | ✅ | **활성** · 대상 5m 단위 사거리 표시 *(인던 Secret + `12/05` 마법사 세분화 패치 ✅)* |
+| | **`RangeDisplay`** (+`_Options`) | ✅ | **활성** · 대상 5m~45m 사거리 즉시 표시 *(적대 아이템 선요청·401502·`rangeLimit 45` ✅)* |
 | **지도 · 퀘스트 · 던전 · 도서관** (9종 / 33폴더) | **`Questie`** + **`QuestieDB`** + **`QuestieTrace`** | ✅ | **활성** · 포에버 퀘스트 핀/추적 + 티어 0.5 연퀘·수도원·실리더스·순찰 보강 |
 | | **`EzWoW-MapFinder`** (+`EzWoW-Data*` 21폴더) | ✅ | **활성** · 오프라인 위치 검색 & 웨이포인트 *(본가 6국어 자동 드랍 유지 ✅)* |
 | | **`Books_on_map_Forever`** | ✅ | **활성** · **와우 포에버 도서관 책 월드맵 핀 표시!** |
 | | **`OpenMap`** + **`OpenMap_NoDungeonMap`** | ✅ | **활성** · 통합 세계 지도 (**창 잠금 · 추적 모드 · 동굴 · 교관 12종 · 지형 보기 · 탐험 업적 연동**) |
 | | **`SquareMinimap`** | ✅ | **활성** · 포에버 사각 브론즈 프레임 미니맵 (`FoofiSettings` 탑재) |
 | | **`TomTom`** | ✅ | **활성** · `/way` 좌표 화살표 내비게이션 (`Modern purple` 테마 · 전투 중 숨김) |
-| | **`ForeverDungeonJournal`** | ✅ | **활성** · 클래식/포에버 던전 도감 (실시간 위치 점 · 층 자동 전환 · 순차 공유 · ⚠️ `12/07` 업데이트로 `LiveKoKR` 초기화) |
-| | **`Attune`** | ✅ | **활성** · 던전·공격대·티어 0.5(D2) 4단계 연퀘 추적 *(⚠️ 한글 패치 미적용)* |
+| | **`ForeverDungeonJournal`** | ✅ | **활성** · 클래식/포에버 던전 도감 (실시간 위치 점 · 층 자동 전환 · 순차 공유 · `LiveKoKR` 패치 복구 ✅) |
+| | **`Attune`** | ✅ | **활성** · 던전·공격대·티어 0.5(D2) 4단계 연퀘 추적 *(`LiveKoKR` 패치 복구 ✅)* |
 | | **`ForeverLootSparkles`** | ✅ | **활성** · 루팅·퀘스트 오브젝트 반짝임 효과 상시 유지 |
 | **경제 · 가방 · 전문기술 · 성장** (6종 / 7폴더) | **`ForeverLevelingBiS`** | ✅ | **활성** · **부위별 마법부여(Enchants) 추천 보기 · 12월 직업 밸런스 반영 · Lv60 고급 필터 · 경매장 BoE 검색** |
 | | **`CharExport`** *(로컬 커스텀 ✅)* | ✅ | **활성** · **`/ce` 캐릭터 전용 + `/cea` 시세 전용 + `/ceall` 전체 출력 (114종)** |
