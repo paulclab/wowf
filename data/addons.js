@@ -6,9 +6,9 @@ const ADDON_DB = {
     kind: '전투 · 딜미터',
     quality: 'rare',
     icon: 'inv_misc_pocketwatch_01',
-    rows: [['다운로드: ~3억 7,700만+ (CurseForge)', '인기도: 최상위 글로벌 필수'], ['구성: 본체 + 7 플러그인 (Camelot 16001)', '한글패치: ❌ 12/08 업데이트로 초기화']],
+    rows: [['다운로드: ~3억 7,700만+ (CurseForge)', '인기도: 최상위 글로벌 필수'], ['구성: 본체 + 7 플러그인 (Camelot 16001)', '한글패치: ✅ 메뉴 글꼴 로컬 패치 복구']],
     desc: '실시간 DPS·HPS, 주문별 피해 비중, TinyThreat 어그로 미터기, 마법 차단 기록 및 보스 페이즈 분석을 제공합니다.',
-    note: '⚠️ 12/08 21:14 업데이트(Streamer 수정)로 로컬 한글 메뉴 글꼴 패치가 초기화됨 (재적용 가능)'
+    note: '✅ 12/08 21:34 업데이트 후 한글 메뉴 글꼴 로컬 패치(cooltip·languages·windows) 재적용 완료'
   },
   'addon:Shadowflare': {
     title: 'Shadowflare',
@@ -116,9 +116,9 @@ const ADDON_DB = {
     kind: '입장 연퀘 추적',
     quality: 'uncommon',
     icon: 'inv_misc_key_14',
-    rows: [['다운로드: ~1,480만+ (CurseForge)', '인기도: 클래식 입장 연퀘 표준'], ['기능: 레이드 · 티어 0.5(D2) 4단계 연퀘', '한글패치: ❌ 12/08 업데이트로 초기화']],
+    rows: [['다운로드: ~1,480만+ (CurseForge)', '인기도: 클래식 입장 연퀘 표준'], ['기능: 레이드 · 티어 0.5(D2) 4단계 연퀘', '한글패치: ✅ LiveKoKR 실시간 패치 복구']],
     desc: '오닉시아·화산 심장부·검은날개 둥지와 티어 0.5(D2) 4단계 업그레이드 연퀘, 길드 완료 토스트 및 Ctrl 보상 미리보기를 단계별 트리로 보여줍니다.',
-    note: '⚠️ 12/08 21:14 업데이트로 로컬 실시간 한국어 조회(Attune_InitLiveKoKRLocale) 패치 초기화됨 (재적용 가능)'
+    note: '✅ 12/08 21:34 업데이트 후 실시간 한국어 조회(Attune_InitLiveKoKRLocale · koKR.lua) 패치 재적용 완료'
   },
   'addon:ForeverLootSparkles': {
     title: 'Forever Loot Sparkles',

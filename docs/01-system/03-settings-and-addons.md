@@ -22,15 +22,15 @@
 
 ---
 
-## 2. 로컬 실측 설치 애드온 관리부 (`2026-12-08 21:15` 스캔 · `폴-최` 영향 기준 ✅)
+## 2. 로컬 실측 설치 애드온 관리부 (`2026-12-08 21:34` 스캔 · 로컬 패치 전면 복구 ✅)
 - **스캔 경로 (영구 등록)**: `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns`
 - **캐릭터 활성 설정**: `C:\Program Files (x86)\World of Warcraft\_forever_\WTF\Account\1524025208#1\92\폴-최\AddOns.txt`
 - **진단 요약**: **총 28개 스위트 (73개 폴더)** · **27/28 스위트 `Interface: 16001` (`1.60.1`) 네이티브 지원 ✅** (`Details!`도 `Details_Camelot.toc` `16001` 지원 · `BetterBlizzFrames`만 `120107`) · **정면 충돌 `0건` ✅**
 
-### A. 로컬 패치 유지 여부 & 업데이트 요약 (`2026-12-08 21:15` 기준)
+### A. 로컬 패치 유지 여부 & 업데이트 요약 (`2026-12-08 21:34` 기준)
 #### 🔒 1. 최상단 로컬 패치 유지 여부
-- **✅ 유지됨 (5종)**: `RangeDisplay` (적대 아이템 선요청·`401502`·인던 Secret·`rangeLimit 45`) · `ForeverDungeonJournal` (`LiveKoKR.lua` 실시간 한글) · `EzWoW-MapFinder` (본가 6국어 자동 드랍) · `CharExport` · `ShortTooltip`
-- **❌ 초기화됨 (2종 · `12/08` 업데이트로 덮어쓰임)**: **`Details!`** (한글 메뉴 글꼴 패치) · **`Attune`** (`Attune_InitLiveKoKRLocale`·`koKR.lua` 실시간 한국어 조회) *(원할 시 즉시 재적용 가능)*
+- **✅ 전체 유지 / 복구 완료 (7종)**: `RangeDisplay` (적대 아이템 선요청·`401502`·인던 Secret·`rangeLimit 45`) · `ForeverDungeonJournal` (`LiveKoKR.lua` 실시간 한글) · **`Details!`** (`12/08 21:34` 한글 메뉴 글꼴 패치 재적용 ✅) · **`Attune`** (`12/08 21:34` `Attune_InitLiveKoKRLocale`·`koKR.lua` 재적용 ✅) · `EzWoW-MapFinder` (본가 6국어 자동 드랍) · `CharExport` · `ShortTooltip`
+- **❌ 초기화됨**: 없음 (`0건` ✅)
 
 #### 🎯 2. `12/08 21:14~15` 업데이트 애드온별 내 캐릭터 영향 핵심 (10개 스위트)
 - **`ForeverLevelingBiS`** *(높은 영향 ⭐)*: 최고 장비 탭 **아이템 검색**(이름·세트·던전·보스·퀘스트 즉시 검색 — `울다만`·`줄파락`·`마라우돈` 득템 조회 유용) + **사용자 글꼴** 선택 추가 *(60레벨 `Lock Mode`는 만렙 후 활용)*.
@@ -38,8 +38,8 @@
 - **`Books_on_map_Forever`** *(높은 영향 ⭐)*: **`Baganator` 가방 연동**(가방 내 도서관 책 아이콘 표시 + **반납 완료 책 회색 처리**) · **`History` 수집 이력/그래프** · **`Shift+클릭` 채팅 위치 공유** · 신버전 알림(`/bom version off`).
 - **`Auctionator`** *(직접 영향 ✅)*: **전문기술 도안 경매장 검색 오프바이원(`off-by-one`) 오류 수정**(`마법부여`/`요리` 도안·재료 검색 정확도 개선) + 일자 키 DB 오류 수정.
 - **`Baganator`** *(직접 영향 ✅)*: **우편 전송 확인 폴백** 추가 · 다크 스킨 우측 버튼 여백 & 누락 텍스트 수정 · 현대식 은행 장비 세트 스캔 보정.
-- **`Attune`** *(보통 영향 · ⚠️ 한글 패치 초기화)*: `검은바위 나락`·`혈투의 전장` 미구현 퀘스트 정리 · 자물쇠 따기 오타·taint 수정 *(검은아귀 반복 퀘스트 제거는 Lv.55+ 대상; 로컬 한글 패치 재적용 필요)*.
-- **`Details!`** *(경미한 영향 · ⚠️ 한글 패치 초기화)*: 본가 수정점은 방송용 `Streamer!` 플러그인뿐(평소 미사용 무방)이나 **업데이트로 한글 메뉴 글꼴 패치가 덮어쓰임** (`Details_Camelot.toc` `16001` 포함).
+- **`Attune`** *(보통 영향 · ✅ `21:34` 한글 패치 복구)*: `검은바위 나락`·`혈투의 전장` 미구현 퀘스트 정리 · 자물쇠 따기 오타·taint 수정 *(검은아귀 반복 퀘스트 제거는 Lv.55+ 대상; `21:34` 로컬 `LiveKoKR` 재적용 완료 ✅)*.
+- **`Details!`** *(경미한 영향 · ✅ `21:34` 한글 패치 복구)*: 본가 수정점은 방송용 `Streamer!` 플러그인뿐(평소 미사용 무방)이며, `Details_Camelot.toc` `16001` 포함 · **`21:34` 한글 메뉴 글꼴 패치 재적용 완료 ✅**.
 - **`SquareMinimap` · `LayerSwap` · `Spoken koKR`** *(편의/유지보수)*: `SquareMinimap` 미니맵 버튼 허브(`FoofiMinimap`) 통합 · `LayerSwap` 안정화 · `Spoken` 한국어 음성팩 4종(`Gossip`·`Shared`·`Readables` / `Horde`는 얼라이언스이므로 해제 권장).
 
 #### 🗂️ 3. 이전 업데이트 요약 히스토리 (`11/25 ~ 12/07`)
@@ -49,18 +49,17 @@
 - **11/25 ~ 11/27**: `EzWoW-MapFinder` 본가 6국어 자동 드랍 도입 / `FindParty`(`/fp`) 신규 설치 / `FDJ` 다크 모드·BRD 루트 / `ForeverMove` 주사위 창 이동·툴팁 핀 고정.
 
 #### ✅ 4. 로컬 패치 & 경량화 체크
-- **유지 중**: `RangeDisplay` ✅ · `ForeverDungeonJournal` (`LiveKoKR`) ✅ · `EzWoW-MapFinder` ✅ · `CharExport`(`/ce`·`/cea`·`/ceall`) ✅ · `ShortTooltip`(`/st`) ✅
-- **재적용 대상**: `Details!` 한글 메뉴 글꼴 ⚠️ · `Attune` `LiveKoKR` ⚠️
+- **유지/복구 완료**: `RangeDisplay` ✅ · `ForeverDungeonJournal` (`LiveKoKR`) ✅ · `Details!` 한글 글꼴 (`21:34` 복구 ✅) · `Attune` `LiveKoKR` (`21:34` 복구 ✅) · `EzWoW-MapFinder` ✅ · `CharExport`(`/ce`·`/cea`·`/ceall`) ✅ · `ShortTooltip`(`/st`) ✅
 - **🟡 메모리·로딩 경량화 선택 정리 대상**:
    - `EzWoW-Data-Names-*` (`deDE`·`esES`·`frFR`·`ruRU`·`zhCN`·`zhTW` 6종): `koKR`·`enUS` 외 언어팩 비활성화 가능.
    - `SpokenQuestsAudioHorde_koKR`: 얼라이언스(`폴-최`) 전용이므로 비활성화 권장.
    - `QuestieTrace` & `SpokenContributions` & `Details_Streamer`/`Vanguard`: 기여/방송/탱커 전용이라 필요 시 비활성화 가능.
 
-### B. 전체 설치 애드온 28종 (73폴더) 실측 목록 (`2026-12-08 21:15` 기준 · 버전 표기 제외)
+### B. 전체 설치 애드온 28종 (73폴더) 실측 목록 (`2026-12-08 21:34` 기준 · 버전 표기 제외)
 
 | 분류 | 스위트 / 폴더명 | `16001` | 상태 및 핵심 역할 |
 | :--- | :--- | :---: | :--- |
-| **전투 · 프록 · 딜미터** (4종 / 12폴더) | **`Details!`** (+7 플러그인: `Compare2`, `DataStorage`, `EncounterDetails`, `RaidCheck`, `Streamer`, `TinyThreat`, `Vanguard`) | ✅ | 실시간 DPS·주문별 비중·어그로(`TinyThreat`)·차단 분석 *(⚠️ `12/08` 업데이트로 한글 패치 초기화)* |
+| **전투 · 프록 · 딜미터** (4종 / 12폴더) | **`Details!`** (+7 플러그인: `Compare2`, `DataStorage`, `EncounterDetails`, `RaidCheck`, `Streamer`, `TinyThreat`, `Vanguard`) | ✅ | 실시간 DPS·주문별 비중·어그로(`TinyThreat`)·차단 분석 *(한글 메뉴 글꼴 패치 복구 ✅)* |
 | | **`Shadowflare`** | ✅ | **활성** · 포에버 프록 알림 · **시각 타이머(모래시계/게이지/축소)** · `My alerts` 100개 · 93종 사운드/TTS |
 | | **`ForeverCombatText`** | ✅ | **활성** · 네임플레이트 주문 학파 피해 + 치명타 색·파티 시 숨김 옵션 |
 | | **`RangeDisplay`** (+`_Options`) | ✅ | **활성** · 대상 5m~45m 사거리 즉시 표시 *(적대 아이템 선요청·`401502`·`rangeLimit 45` 유지 ✅)* |
@@ -71,7 +70,7 @@
 | | **`SquareMinimap`** | ✅ | **활성** · 포에버 사각 브론즈 프레임 미니맵 (`FoofiMinimap` 버튼 허브 통합) |
 | | **`TomTom`** | ✅ | **활성** · `/way` 좌표 화살표 내비게이션 (`Modern purple` 테마 · 전투 중 숨김) |
 | | **`ForeverDungeonJournal`** | ✅ | **활성** · 클래식/포에버 던전 도감 (실시간 위치 점 · 층 자동 전환 · 순차 공유 · `LiveKoKR` 유지 ✅) |
-| | **`Attune`** | ✅ | **활성** · 던전·공격대·티어 0.5(D2) 연퀘 추적 *(⚠️ `12/08` 업데이트로 `LiveKoKR` 초기화)* |
+| | **`Attune`** | ✅ | **활성** · 던전·공격대·티어 0.5(D2) 연퀘 추적 *(`LiveKoKR` 한글 패치 복구 ✅)* |
 | | **`ForeverLootSparkles`** | ✅ | **활성** · 루팅·퀘스트 오브젝트 반짝임 효과 상시 유지 |
 | **경제 · 가방 · 전문기술 · 성장** (6종 / 7폴더) | **`ForeverLevelingBiS`** | ✅ | **활성** · **아이템 검색 · 사용자 글꼴 · 마법부여 추천 보기** · 12월 직업 밸런스 · 경매장 BoE 검색 |
 | | **`CharExport`** *(로컬 커스텀 ✅)* | ✅ | **활성** · **`/ce` 캐릭터 전용 + `/cea` 시세 전용 + `/ceall` 전체 출력 (114종)** |
