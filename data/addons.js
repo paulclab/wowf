@@ -6,9 +6,9 @@ const ADDON_DB = {
     kind: '전투 · 딜미터',
     quality: 'rare',
     icon: 'inv_misc_pocketwatch_01',
-    rows: [['다운로드: ~3억 7,700만+ (CurseForge)', '인기도: 최상위 글로벌 필수'], ['구성: 본체 + 7 플러그인', '한글패치: 메뉴 글꼴 로컬 패치 복구 ✅']],
+    rows: [['다운로드: ~3억 7,700만+ (CurseForge)', '인기도: 최상위 글로벌 필수'], ['구성: 본체 + 7 플러그인 (Camelot 16001)', '한글패치: ❌ 12/08 업데이트로 초기화']],
     desc: '실시간 DPS·HPS, 주문별 피해 비중, TinyThreat 어그로 미터기, 마법 차단 기록 및 보스 페이즈 분석을 제공합니다.',
-    note: '✅ 12/07 업데이트 후 한글 메뉴 글꼴 로컬 패치(cooltip·languages·windows) 재적용 완료'
+    note: '⚠️ 12/08 21:14 업데이트(Streamer 수정)로 로컬 한글 메뉴 글꼴 패치가 초기화됨 (재적용 가능)'
   },
   'addon:Shadowflare': {
     title: 'Shadowflare',
@@ -16,9 +16,9 @@ const ADDON_DB = {
     kind: '전투 · 프록 알림',
     quality: 'spell',
     icon: 'spell_arcane_arcane04',
-    rows: [['다운로드: ~5.88만+ (CurseForge)', '인기도: 와우 포에버 특화 인기'], ['기능: 내 알림 100개 · 93종 사운드 · TTS', '조작: 중앙 핸들 드래그·휠']],
-    desc: '와우 포에버 전용 직업 프록(화살 탄막, 신비한 정신 집중 등)과 내 알림(장신구 67/무기 6/버프 ID 최대 100개), 태세·Crusader 알림 및 TTS를 지원합니다.',
-    note: '⚡ 비전 마법사의 화살 탄막/정신 집중 타이밍 포착 및 장신구 버프 추적에 활용'
+    rows: [['다운로드: ~5.88만+ (CurseForge)', '인기도: 와우 포에버 특화 인기'], ['기능: 시각 타이머 · 내 알림 100개 · TTS', '조작: 중앙 핸들 드래그·휠']],
+    desc: '와우 포에버 전용 직업 프록(화살 탄막, 신비한 정신 집중 등)과 남은 시간 시각 타이머(모래시계·게이지·축소), 내 알림(최대 100개) 및 TTS를 지원합니다.',
+    note: '⚡ 12/08 시각 타이머(Visual timer) 및 연속 발동 타이머 오류 수정 반영'
   },
   'addon:ForeverCombatText': {
     title: 'Forever Combat Text',
@@ -66,9 +66,9 @@ const ADDON_DB = {
     kind: '도서관 책 수집',
     quality: 'uncommon',
     icon: 'inv_misc_book_09',
-    rows: [['다운로드: ~60.4만+ (CurseForge)', '인기도: 포에버 수집 필수 1순위'], ['기능: 월드맵·미니맵 자동 숨김', '명령어: /bom']],
-    desc: '와우 포에버 전용 도서관 책 위치를 세계 지도와 미니맵에 모두 표시하고, 습득 즉시 핀을 숨기며 보상 진행도를 추적합니다.',
-    note: '📚 도서관 반납 장비·평판 파밍에 필수'
+    rows: [['다운로드: ~60.4만+ (CurseForge)', '인기도: 포에버 수집 필수 1순위'], ['연동: Baganator 반납 회색 표시 ✅', '명령어: /bom · /bom version off']],
+    desc: '와우 포에버 전용 도서관 책 위치를 세계 지도·미니맵에 표시하고, Baganator 가방 아이콘(반납 완료 회색)·수집 이력(History)·Shift 채팅 링크를 지원합니다.',
+    note: '📚 12/08 업데이트로 Baganator 가방 연동 및 수집 이력·채팅 공유 대폭 강화'
   },
   'addon:OpenMap': {
     title: 'OpenMap',
@@ -116,9 +116,9 @@ const ADDON_DB = {
     kind: '입장 연퀘 추적',
     quality: 'uncommon',
     icon: 'inv_misc_key_14',
-    rows: [['다운로드: ~1,480만+ (CurseForge)', '인기도: 클래식 입장 연퀘 표준'], ['기능: 레이드 · 티어 0.5(D2) 4단계 연퀘', '한글패치: LiveKoKR 실시간 패치 복구 ✅']],
+    rows: [['다운로드: ~1,480만+ (CurseForge)', '인기도: 클래식 입장 연퀘 표준'], ['기능: 레이드 · 티어 0.5(D2) 4단계 연퀘', '한글패치: ❌ 12/08 업데이트로 초기화']],
     desc: '오닉시아·화산 심장부·검은날개 둥지와 티어 0.5(D2) 4단계 업그레이드 연퀘, 길드 완료 토스트 및 Ctrl 보상 미리보기를 단계별 트리로 보여줍니다.',
-    note: '✅ Locales/koKR.lua + Attune.lua 실시간 한국어(Attune_InitLiveKoKRLocale) 조회 패치 재적용 완료'
+    note: '⚠️ 12/08 21:14 업데이트로 로컬 실시간 한국어 조회(Attune_InitLiveKoKRLocale) 패치 초기화됨 (재적용 가능)'
   },
   'addon:ForeverLootSparkles': {
     title: 'Forever Loot Sparkles',
@@ -136,9 +136,9 @@ const ADDON_DB = {
     kind: '성장 · 장비 BiS',
     quality: 'rare',
     icon: 'inv_chest_cloth_17',
-    rows: [['다운로드: ~95.6만+ (CurseForge)', '인기도: 포에버 레벨링 필수'], ['기능: 마법부여 보기 · Lv60 고급 필터 · 경매장 검색', '명령어: /bis']],
-    desc: '부위별 최고 마법부여(Enchants) 추천 보기, 전 탭 통합 필터 바, 60레벨 적중/방숙 목표 고급 필터, 12월 직업 밸런스 반영 및 경매장 BoE 검색을 지원합니다.',
-    note: '💡 최고 장비 창에서 현재 레벨 기준 마법부여 추천을 바로 확인 가능'
+    rows: [['다운로드: ~95.6만+ (CurseForge)', '인기도: 포에버 레벨링 필수'], ['기능: 아이템 검색 · 마부 보기 · 사용자 글꼴', '명령어: /bis']],
+    desc: '최고 장비 아이템명·던전·보스·퀘스트 검색, 부위별 마법부여 추천, 사용자 글꼴 설정, 60레벨 고정 모드(Lock Mode) 및 경매장 BoE 검색을 지원합니다.',
+    note: '💡 12/08 업데이트로 아이템 검색 & 사용자 글꼴 지원이 추가되어 던전 득템 조회 편리'
   },
   'addon:CharExport': {
     title: 'CharExport (로컬 커스텀)',
@@ -156,9 +156,9 @@ const ADDON_DB = {
     kind: '경제 · 경매장',
     quality: 'rare',
     icon: 'inv_misc_coin_02',
-    rows: [['다운로드: ~2억 1,600만+ (CurseForge)', '인기도: 최상위 경매장 표준'], ['기능: 경매장 스캔·시세 툴팁', '상태: 무접미사 장비 가격 수정']],
+    rows: [['다운로드: ~2억 1,600만+ (CurseForge)', '인기도: 최상위 경매장 표준'], ['기능: 경매장 스캔·시세 툴팁', '수정: 전문기술 도안 검색 오류 해결']],
     desc: '빠른 경매장 전체 스캔, 일괄 판매/언더컷 출품, 쇼핑 리스트 및 아이템 툴팁 시세/상점가 표시를 제공합니다.',
-    note: '✅ Classic Era/포에버에서 랜덤 접미사가 없는 일반 장비 툴팁 가격 표시 수정 반영'
+    note: '✅ 12/08 전문기술 도안(레시피) 경매장 검색 off-by-one 및 일자 키 DB 오류 수정 반영'
   },
   'addon:Mastercraft': {
     title: 'Mastercraft',
@@ -176,9 +176,9 @@ const ADDON_DB = {
     kind: '통합 가방 UI',
     quality: 'rare',
     icon: 'inv_misc_bag_08',
-    rows: [['다운로드: ~4,600만+ (CurseForge)', '인기도: 차세대 통합 가방 대세'], ['연동: Syndicator · ItemRack', '기능: 카테고리 정렬·검색']],
-    desc: '모든 가방과 은행을 하나의 깔끔한 창으로 통합하고 카테고리 자동 정렬, 실시간 검색, 포에버 ItemRack 장비 세트 연동을 지원합니다.',
-    note: '🎒 가벼운 성능과 직관적인 카테고리 뷰 제공'
+    rows: [['다운로드: ~4,600만+ (CurseForge)', '인기도: 차세대 통합 가방 대세'], ['연동: Syndicator · ItemRack · Books', '기능: 카테고리 정렬·우편 폴백']],
+    desc: '모든 가방과 은행을 하나의 깔끔한 창으로 통합하고 카테고리 자동 정렬, 실시간 검색, 포에버 ItemRack 세트 연동 및 Books 도서관 책 표시를 지원합니다.',
+    note: '🎒 12/08 우편 전송 폴백 · 다크 스킨 우측 여백 · 은행 세트 스캔 수정 반영'
   },
   'addon:Syndicator': {
     title: 'Syndicator',
