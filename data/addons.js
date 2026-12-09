@@ -36,9 +36,9 @@ const ADDON_DB = {
     kind: '전투 · 사거리 측정',
     quality: 'rare',
     icon: 'ability_hunter_snipershot',
-    rows: [['다운로드: ~400만+ (CurseForge)', '인기도: 장수 원거리 표준'], ['패치: 5m~45m 다구간 + 인던 Secret ✅', '명령어: /rangedisplay']],
+    rows: [['다운로드: ~400만+ (CurseForge)', '인기도: 장수 원거리 표준'], ['패치: 인던 3상태 선형 스캔 + 5m~45m ✅', '명령어: /rangedisplay']],
     desc: '대상·주시·마우스오버까지의 예상 거리를 5m 단위로 실시간 표시하며(/rangedisplay), 기본 거리 제한(rangeLimit 45)으로 45~100m 구간을 숨깁니다.',
-    note: '✅ 12/07 LibRangeCheck-3.0 적대 아이템 선캐싱·RequestLoadItemDataByID·401502 냉기화염 화살 보정 + rangeLimit 45 적용 완료'
+    note: '✅ 12/10 인던 Secret/nil 무시 3상태 스캔(이진탐색 왜곡 차단)·마법사 주문 우선순서·RequestLoadItemDataByID·rangeLimit 45 적용 완료'
   },
   'addon:Questie': {
     title: 'Questie',

@@ -29,10 +29,13 @@
 
 ### A. 로컬 패치 유지 여부 & 업데이트 요약 (`2026-12-08 21:34` 기준)
 #### 🔒 1. 최상단 로컬 패치 유지 여부
-- **✅ 전체 유지 / 복구 완료 (7종)**: `RangeDisplay` (적대 아이템 선요청·`401502`·인던 Secret·`rangeLimit 45`) · `ForeverDungeonJournal` (`LiveKoKR.lua` 실시간 한글) · **`Details!`** (`12/08 21:34` 한글 메뉴 글꼴 패치 재적용 ✅) · **`Attune`** (`12/08 21:34` `Attune_InitLiveKoKRLocale`·`koKR.lua` 재적용 ✅) · `EzWoW-MapFinder` (본가 6국어 자동 드랍) · `CharExport` · `ShortTooltip`
-- **❌ 초기화됨**: 없음 (`0건` ✅)
+- **✅ 유지 / 개선 (5종)**: **`RangeDisplay`** (`12/10 00:03` 인던 3상태 스캔·`safeBool` 가드·주문 우선 배치 추가 ✅) · **`Attune`** (`LiveKoKR`) · **`EzWoW-MapFinder`** · `CharExport` · `ShortTooltip`
+- **❌ 초기화됨 (`12/09 22:19` 업데이트)**: `ForeverDungeonJournal` (`LiveKoKR`) · `Details!` 한글 메뉴 글꼴 *(원할 시 재적용 가능)*
 
-#### 🎯 2. `12/08 21:14~15` 업데이트 애드온별 내 캐릭터 영향 핵심 (10개 스위트)
+#### 🎯 2. `12/10` `RangeDisplay` 인던 오작동 해결 & `12/08` 업데이트 요약
+- **`RangeDisplay`** *(긴급 패치 ✅ `12/10 00:03`)*:
+  - **원인**: 크롤도크 보루 등 던전 인스턴스/전투 중 `C_Item.IsItemInRange`가 Secret Value(`nil`)나 대상 제한 `false`를 반환할 때 기존 이진 탐색(`getRangeWithCheckerList`)이 `nil`을 무조건 사거리 밖(`false`)으로 오인해 `20·30·35m` 마법사 주문 구간까지 통째로 날리던 문제.
+  - **해결**: ① `checkers_Spell`/`Item`/`Interact`를 엄격한 3상태(`true`/`false`/`nil`)로 분리해 Secret/`nil`은 건너뛰고 가장 가까운 `true`와 그 아래 최대 `false`를 스캔하는 **3상태 선형 스캔**으로 교체, ② `getRange`·`InCombatLockdownRestriction`에 `safeBool` 가드 추가, ③ `HarmSpells.MAGE`에서 실전 주문(`2136`/`400574`/`133`/`401502`)을 마법봉 `Shoot`(`5019`)보다 앞순위로 배치.
 - **`ForeverLevelingBiS`** *(높은 영향 ⭐)*: 최고 장비 탭 **아이템 검색**(이름·세트·던전·보스·퀘스트 즉시 검색 — `울다만`·`줄파락`·`마라우돈` 득템 조회 유용) + **사용자 글꼴** 선택 추가 *(60레벨 `Lock Mode`는 만렙 후 활용)*.
 - **`Shadowflare`** *(높은 영향 ⭐)*: **`Visual timer`(시각 타이머)** 신설(모래시계·게이지·축소 형태로 `신비한 정신 집중`/`화살 탄막`/`내 알림` 남은 시간 소진 표시) + 프록 중복 시 `0` 오표시 버그 수정.
 - **`Books_on_map_Forever`** *(높은 영향 ⭐)*: **`Baganator` 가방 연동**(가방 내 도서관 책 아이콘 표시 + **반납 완료 책 회색 처리**) · **`History` 수집 이력/그래프** · **`Shift+클릭` 채팅 위치 공유** · 신버전 알림(`/bom version off`).
