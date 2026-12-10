@@ -3325,6 +3325,56 @@
               </ul>
             </div>
           </details>
+
+          <!-- 7. CLASS COLORS & COLORBLIND ACCESSIBILITY GUIDE -->
+          <details class="fold-card" open>
+            <summary><span>🎨 <strong>직업별 고유 색상 &amp; 색약 구분 가이드</strong></span></summary>
+            <div class="fold-body">
+              <h3>와우 포에버 9대 직업 고유 색상표</h3>
+              <p class="prose-note" style="margin-top:0;">
+                파티·공격대창·미터기(Details!)·파티찾기(FindParty)는 9개 직업의 고유 색상으로 직업을 구분합니다.<br>
+                와우 포에버는 <strong>얼라 드워프 주술사 · 호드 언데드 성기사</strong>를 지원하며, 주술사는 분홍색이 아닌 <strong>진한 파란색</strong>을 씁니다.
+              </p>
+              <div class="table-wrap" style="margin-bottom:14px;">
+                <table>
+                  <thead>
+                    <tr><th>직업 (영문)</th><th>색상 견본 &amp; 색명</th><th>Hex 코드</th><th>방어구 · 역할</th><th>색약 시 혼동 주의 &amp; 구별 팁</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>전사</strong> (Warrior)</td><td><span class="class-color-chip"><span class="class-swatch" style="background:#C69B6D;"></span>황갈색 (탄색)</span></td><td><span class="class-hex">#C69B6D</span></td><td>판금 · 탱 / 근딜</td><td><strong>드루이드(주황)·사냥꾼(연두)</strong>과 혼동 주의 &rarr; 빨간 분노바·방패로 구분</td></tr>
+                    <tr><td><strong>성기사</strong> (Paladin)</td><td><span class="class-color-chip"><span class="class-swatch" style="background:#F48CBA;"></span>분홍색 (연핑크)</span></td><td><span class="class-hex">#F48CBA</span></td><td>판금 · 탱 / 힐 / 근딜</td><td><strong>마법사(하늘)·사제(흰)</strong>과 명도 비슷 &rarr; 축복 버프·판금으로 구분 <em>(호드 언데드 가능)</em></td></tr>
+                    <tr><td><strong>사냥꾼</strong> (Hunter)</td><td><span class="class-color-chip"><span class="class-swatch" style="background:#AAD372;"></span>연두색 (피스타치오)</span></td><td><span class="class-hex">#AAD372</span></td><td>사슬 · 원거리 물리</td><td><strong>전사(황갈)·드루(주황)·도적(노랑)</strong>과 적록 혼동 최다 &rarr; <strong>야수 펫 동행</strong>으로 구분</td></tr>
+                    <tr><td><strong>도적</strong> (Rogue)</td><td><span class="class-color-chip"><span class="class-swatch" style="background:#FFF468;"></span>밝은 노란색</span></td><td><span class="class-hex">#FFF468</span></td><td>가죽 · 근딜</td><td><strong>사냥꾼(연두)·사제(흰)</strong>과 밝기 비슷 &rarr; 펫 없음 + 기력(노란 자원바)으로 구분</td></tr>
+                    <tr><td><strong>사제</strong> (Priest)</td><td><span class="class-color-chip"><span class="class-swatch" style="background:#FFFFFF;"></span>흰색 (무채색)</span></td><td><span class="class-hex">#FFFFFF</span></td><td>천 · 힐 / 암사</td><td>어두운 창에서 가장 밝은 흰색 &rarr; <code>신의 권능: 인내</code>·어둠의 형상 유무로 구분</td></tr>
+                    <tr><td><strong>주술사</strong> (Shaman)</td><td><span class="class-color-chip"><span class="class-swatch" style="background:#0070DD;"></span>진한 파란색</span></td><td><span class="class-hex">#0070DD</span></td><td>사슬 · 원딜 / 힐</td><td><strong>마법사(하늘)·흑마(보라)</strong>와 혼동 주의 &rarr; 훨씬 짙은 파랑 + <strong>토템</strong>으로 구분 <em>(얼라 드워프 가능)</em></td></tr>
+                    <tr><td><strong>마법사</strong> (Mage)</td><td><span class="class-color-chip"><span class="class-swatch" style="background:#3FC7EB;"></span>하늘색 (밝은 청록)</span></td><td><span class="class-hex">#3FC7EB</span></td><td>천 · 원거리 마법</td><td><strong>주술사(진파랑)</strong>보다 훨씬 밝고 옅은 하늘색 &rarr; 지능 버프·물빵으로 구분</td></tr>
+                    <tr><td><strong>흑마법사</strong> (Warlock)</td><td><span class="class-color-chip"><span class="class-swatch" style="background:#8788EE;"></span>보라색 (연보라)</span></td><td><span class="class-hex">#8788EE</span></td><td>천 · 원거리 마법</td><td><strong>주술사(진파랑)·성기사(분홍)</strong>와 혼동 주의 &rarr; 악마 소환수(임프 등)·생명석으로 구분</td></tr>
+                    <tr><td><strong>드루이드</strong> (Druid)</td><td><span class="class-color-chip"><span class="class-swatch" style="background:#FF7C0A;"></span>주황색</span></td><td><span class="class-hex">#FF7C0A</span></td><td>가죽 · 탱 / 딜 / 힐</td><td><strong>사냥꾼(연두)·전사(황갈)</strong>과 적록 혼동 최다 &rarr; 변신·<code>야생의 징표</code>로 구분</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>색약 유형별 혼동 조합 &amp; 인게임 해결 설정</h3>
+              <div class="grid-2" style="margin-bottom:0;">
+                <div class="callout warn" style="margin:0;">
+                  <div class="callout-prose">
+                    <strong>⚠️ 헷갈리기 쉬운 대표 조합</strong><br>
+                    &bull; <strong>적록 색약</strong>: 사냥꾼(연두) &harr; 드루이드(주황) &harr; 전사(황갈) 구분 난이도 최상<br>
+                    &bull; <strong>명도(파스텔) 혼동</strong>: 성기사(분홍) &harr; 마법사(하늘) &harr; 사제(흰색)<br>
+                    &bull; <strong>청황·청보라 색약</strong>: 주술사(진파랑) &harr; 흑마법사(보라) / 도적(노랑) &harr; 사제(흰색)
+                  </div>
+                </div>
+                <div class="callout verified" style="margin:0;">
+                  <div class="callout-prose">
+                    <strong>✅ 색상 대신 구조로 구분하는 3가지 설정</strong><br>
+                    &bull; <strong>직업 아이콘 켜기</strong>: 기본 공격대창 및 Details! 미터기 설정에서 '직업 아이콘 표시' 활성화<br>
+                    &bull; <strong>기본 UI 색약 모드</strong>: <strong>ESC &rarr; 설정 &rarr; 손쉬운 사용 &rarr; 색약 모드</strong>에서 적색약/녹색약/청색약 필터 조정<br>
+                    &bull; <strong>커스텀 색상 애드온</strong>: 포에버 9직업 전용 <strong>Fab Class Colors</strong> 사용 시 색약 프리셋·고대비 색상 일괄 적용 가능
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
         </div>
       </section>
 

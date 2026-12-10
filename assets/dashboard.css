@@ -4624,3 +4624,44 @@
   .wt-meta-v.price-craft { color: #86efac; font-weight: 750; }
   .wt-meta-v.price-favor { color: #c4b5fd; font-weight: 800; }
 
+  /* ===== CLASS COLOR SWATCHES (COLORBLIND-FRIENDLY) ===== */
+  .class-color-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px 4px 6px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--rd-ink, #17181a);
+    background: var(--rd-paper-2, #f8fafc);
+    border: 1.5px solid var(--rd-line-2, rgba(23, 24, 26, 0.22));
+    white-space: nowrap;
+  }
+  .class-swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 5px;
+    flex-shrink: 0;
+    border: 1.5px solid #17181a;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  }
+  .class-hex {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 750;
+    color: var(--rd-ink-2, #475569);
+    white-space: nowrap;
+  }
+  html[data-theme="dark"] .class-color-chip {
+    color: #f8fafc;
+    background: #1e2436;
+    border-color: rgba(148, 163, 184, 0.35);
+  }
+  html[data-theme="dark"] .class-swatch {
+    border-color: #cbd5e1;
+  }
+  html[data-theme="dark"] .class-hex {
+    color: #cbd5e1;
+  }
+
