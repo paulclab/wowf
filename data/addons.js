@@ -6,9 +6,9 @@ const ADDON_DB = {
     kind: '전투 · 딜미터',
     quality: 'rare',
     icon: 'inv_misc_pocketwatch_01',
-    rows: [['다운로드: ~3억 7,700만+ (CurseForge)', '인기도: 최상위 글로벌 필수'], ['구성: 본체 + 7 플러그인 (Camelot 16001)', '한글패치: ✅ 메뉴 글꼴 로컬 패치 복구']],
+    rows: [['다운로드: ~3억 7,700만+ (CurseForge)', '인기도: 최상위 글로벌 필수'], ['구성: 본체 + 7 플러그인 (Camelot 16001)', '한글패치: ❌ 12/14 업데이트로 초기화']],
     desc: '실시간 DPS·HPS, 주문별 피해 비중, TinyThreat 어그로 미터기, 마법 차단 기록 및 보스 페이즈 분석을 제공합니다.',
-    note: '✅ 12/08 21:34 업데이트 후 한글 메뉴 글꼴 로컬 패치(cooltip·languages·windows) 재적용 완료'
+    note: '⚠️ 12/14 업데이트(특성 아이콘 Secret 검증·RaidCheck 비로드)로 한글 메뉴 글꼴 패치 초기화됨 (재적용 가능)'
   },
   'addon:Shadowflare': {
     title: 'Shadowflare',
@@ -16,9 +16,9 @@ const ADDON_DB = {
     kind: '전투 · 프록 알림',
     quality: 'spell',
     icon: 'spell_arcane_arcane04',
-    rows: [['다운로드: ~5.88만+ (CurseForge)', '인기도: 와우 포에버 특화 인기'], ['기능: 시각 타이머 · 내 알림 100개 · TTS', '조작: 중앙 핸들 드래그·휠']],
-    desc: '와우 포에버 전용 직업 프록(화살 탄막, 신비한 정신 집중 등)과 남은 시간 시각 타이머(모래시계·게이지·축소), 내 알림(최대 100개) 및 TTS를 지원합니다.',
-    note: '⚡ 12/08 시각 타이머(Visual timer) 및 연속 발동 타이머 오류 수정 반영'
+    rows: [['다운로드: ~5.88만+ (CurseForge)', '인기도: 와우 포에버 특화 인기'], ['기능: 대상 디버프 · 시각 타이머 · 내 알림 100개', '조작: 중앙 핸들 드래그·휠']],
+    desc: '와우 포에버 전용 프록(화살 탄막·신비한 정신 집중)과 대상 디버프 추적(화염 취약성/혹한의 추위 등), 시각 타이머, 내 알림(100개) 및 TTS를 지원합니다.',
+    note: '⚡ 12/14 전 직업 시전 C_Timer.After 오류 수정 · 시각 타이머 깜빡임 수정 · 대상 디버프 추적 추가'
   },
   'addon:ForeverCombatText': {
     title: 'Forever Combat Text',
@@ -46,8 +46,8 @@ const ADDON_DB = {
     kind: '퀘스트 · 지도 핀',
     quality: 'rare',
     icon: 'inv_misc_map_01',
-    rows: [['다운로드: ~2억 2,900만+ (CurseForge)', '인기도: 클래식·포에버 절대 표준'], ['구성: Questie + DB + Trace', '기능: 호버 하이라이트 · 파티 거리 제한']],
-    desc: '와우 포에버 전역의 퀘스트 위치와 목표를 지도에 표시하며, 추적기 마우스오버 시 지도 핀 하이라이트, 파티원 거리/개수 제한 및 퀘스트 시작템 알림음을 지원합니다.',
+    rows: [['다운로드: ~2억 2,900만+ (CurseForge)', '인기도: 클래식·포에버 절대 표준'], ['구성: Questie + DB + Trace', '기능: In Demand 주간 라벨 · 핀 하이라이트']],
+    desc: '와우 포에버 전역 퀘스트 위치·목표·경험치를 표시하며, In Demand 주간(Weekly) 라벨, 추적기 호버 하이라이트, 파티 거리/개수 제한을 지원합니다.',
     note: '💡 QuestieTrace는 제보 수집용 로거이므로 기여 목적이 아니면 꺼둘 수 있습니다.'
   },
   'addon:EzWoW-MapFinder': {
@@ -106,9 +106,9 @@ const ADDON_DB = {
     kind: '던전 도감 · 공략',
     quality: 'rare',
     icon: 'inv_misc_book_07',
-    rows: [['다운로드: ~2,070만+ (CurseForge)', '인기도: 글로벌 인기 던전 도감'], ['기능: 실시간 위치 · 층 자동 전환 · 순차 공유', '한글패치: LiveKoKR 실시간 패치 복구 ✅']],
-    desc: '클래식·포에버 던전의 실시간 플레이어 위치 점·층 자동 전환, 순차 연퀘 공유, 보스·전리품·루트를 통합 조회합니다.',
-    note: '✅ 12/07 업데이트 후 로컬 Systems/LiveKoKR.lua 실시간 한국어 패치 재적용 완료'
+    rows: [['다운로드: ~2,070만+ (CurseForge)', '인기도: 글로벌 인기 던전 도감'], ['신기능: Forever Only · 런로그 · 티어1 · 처치도감', '한글패치: ❌ 12/14 업데이트로 초기화']],
+    desc: '클래식·포에버 던전의 실시간 위치 점, Forever Only 필터, 런 로그(최대 150회), 티어 1 토큰 퀘스트, 처치 도감(RPGMode) 및 신규 던전 한국어 명칭을 지원합니다.',
+    note: '⚠️ 12/14 업데이트로 로컬 LiveKoKR.lua 실시간 퀘스트 한글 패치가 초기화됨 (재적용 가능)'
   },
   'addon:Attune': {
     title: 'Attune',
@@ -116,9 +116,9 @@ const ADDON_DB = {
     kind: '입장 연퀘 추적',
     quality: 'uncommon',
     icon: 'inv_misc_key_14',
-    rows: [['다운로드: ~1,480만+ (CurseForge)', '인기도: 클래식 입장 연퀘 표준'], ['기능: 레이드 · 티어 0.5(D2) 4단계 연퀘', '한글패치: ✅ LiveKoKR 실시간 패치 복구']],
-    desc: '오닉시아·화산 심장부·검은날개 둥지와 티어 0.5(D2) 4단계 업그레이드 연퀘, 길드 완료 토스트 및 Ctrl 보상 미리보기를 단계별 트리로 보여줍니다.',
-    note: '✅ 12/08 21:34 업데이트 후 실시간 한국어 조회(Attune_InitLiveKoKRLocale · koKR.lua) 패치 재적용 완료'
+    rows: [['다운로드: ~1,480만+ (CurseForge)', '인기도: 클래식 입장 연퀘 표준'], ['기능: 레이드 · 티어 0.5 · 전장 중 스캔 정지', '한글패치: ❌ 12/14 업데이트로 초기화']],
+    desc: '오닉시아·화산 심장부·검은날개 둥지와 티어 0.5(D2) 4단계 연퀘 추적, 길드 완료 뱃지 및 전장 중 스캔 일시정지를 지원합니다.',
+    note: '⚠️ 12/14 업데이트로 로컬 Attune_InitLiveKoKRLocale 한글 패치가 초기화됨 (재적용 가능)'
   },
   'addon:ForeverLootSparkles': {
     title: 'Forever Loot Sparkles',
@@ -136,9 +136,9 @@ const ADDON_DB = {
     kind: '성장 · 장비 BiS',
     quality: 'rare',
     icon: 'inv_chest_cloth_17',
-    rows: [['다운로드: ~95.6만+ (CurseForge)', '인기도: 포에버 레벨링 필수'], ['기능: 아이템 검색 · 마부 보기 · 사용자 글꼴', '명령어: /bis']],
-    desc: '최고 장비 아이템명·던전·보스·퀘스트 검색, 부위별 마법부여 추천, 사용자 글꼴 설정, 60레벨 고정 모드(Lock Mode) 및 경매장 BoE 검색을 지원합니다.',
-    note: '💡 12/08 업데이트로 아이템 검색 & 사용자 글꼴 지원이 추가되어 던전 득템 조회 편리'
+    rows: [['다운로드: ~95.6만+ (CurseForge)', '인기도: 포에버 레벨링 필수'], ['기능: 툴팁 편집기 · Alt 점수 세부 · 지형 보너스', '명령어: /bis']],
+    desc: '툴팁 편집기(항목별 실시간 미리보기), Alt 키 능력치/효과 점수 분해, 지형·낮/밤 보너스 반영, 아이템 검색 및 부위별 마법부여 추천을 지원합니다.',
+    note: '💡 12/14 툴팁 편집기·Alt 점수 분해·지형 보너스·레이드 필터/프리셋 추가'
   },
   'addon:CharExport': {
     title: 'CharExport (로컬 커스텀)',
@@ -166,9 +166,9 @@ const ADDON_DB = {
     kind: '전문기술 · 수익 분석',
     quality: 'rare',
     icon: 'trade_engraving',
-    rows: [['다운로드: ~120만+ (CurseForge)', '인기도: 포에버 전문기술 종합 1순위'], ['기능: 동적 체크리스트 · 미습득 도안 · 실시간 TSM', '명령어: /mc']],
-    desc: '가방·은행·우편·부캐 동적 수량 체크리스트, 재료 툴팁 미습득 도안 표시, 실시간 TSM 시세 연동, Auctionator 통합 및 낚시·전문화 가이드를 제공합니다.',
-    note: '💡 툴팁의 Auctionator 1d 표시를 숨기려면 /mc → 설정 → 툴팁 → 경매장 가격 끄기'
+    rows: [['다운로드: ~120만+ (CurseForge)', '인기도: 포에버 전문기술 종합 1순위'], ['기능: 마추 기본해제 · 상인핀 10곳 · 주문 추적', '명령어: /mc']],
+    desc: '마력 추출(Disenchant) 기본 체크 해제, 세계지도 상인 도안 핀(최대 10곳), 재료 총합/내보내기 추적, 제작자 주문 추적기 및 Dedicated Study 쿨다운을 지원합니다.',
+    note: '💡 12/14 마력 추출 오작동 방지(기본 해제) 및 상인 도안 핀 표시 추가'
   },
   'addon:Baganator': {
     title: 'Baganator',
@@ -186,7 +186,7 @@ const ADDON_DB = {
     kind: '계정 재고 추적 엔진',
     quality: 'uncommon',
     icon: 'inv_box_01',
-    rows: [['다운로드: ~3,250만+ (CurseForge)', '인기도: Baganator 필수 동반 애드온'], ['역할: 부캐·은행·우편 재고 DB', '연동: Baganator 백엔드']],
+    rows: [['다운로드: ~3,250만+ (CurseForge)', '인기도: Baganator 필수 동반 애드온'], ['기능: 주문 학파(비전·화염·냉기) 키워드 검색', '연동: Baganator 백엔드']],
     desc: '계정 내 모든 캐릭터의 가방·은행·우편함에 보유한 아이템 수량을 실시간으로 추적해 툴팁과 Baganator 검색에 공급합니다.',
     note: '📦 Baganator와 동일 제작자의 핵심 백엔드 애드온'
   },
@@ -196,9 +196,9 @@ const ADDON_DB = {
     kind: '마법책 · 스킬 미리보기',
     quality: 'uncommon',
     icon: 'inv_misc_book_11',
-    rows: [['다운로드: ~1,100만+ (CurseForge)', '인기도: 클래식 레벨링 필수'], ['위치: 마법책(P) 하단 탭', '기능: 레벨별 스킬·골드 비용']],
-    desc: '마법책(P)에서 앞으로 레벨이 오르면 직업 교관에게 배울 수 있는 스킬·등급과 학습 골드 비용을 레벨별로 미리 보여줍니다.',
-    note: '📘 다음 레벨업 시 귀환/방문할 스킬 비용 미리 계산 가능'
+    rows: [['다운로드: ~1,100만+ (CurseForge)', '인기도: 클래식 레벨링 필수'], ['구성: 본체 + RecipeSources (도안 출처 DB)', '위치: 마법책(P) 하단 · 전문기술 탭']],
+    desc: '마법책(P)에서 향후 배울 직업 스킬·비용은 물론, 포에버(Camelot) 전문기술 탭과 동반 애드온 RecipeSources를 통해 도안 획득처·모두 배우기까지 지원합니다.',
+    note: '📘 12/14 WhatsTraining_RecipeSources 추가 — 마법부여/요리 도안 출처 확인 및 Ctrl+클릭 핀 제거'
   },
   'addon:LayerSwap': {
     title: 'LayerSwap',
@@ -276,9 +276,9 @@ const ADDON_DB = {
     kind: '소통 · 귓속말 메신저',
     quality: 'uncommon',
     icon: 'inv_letter_09',
-    rows: [['다운로드: ~57.2만+ (CurseForge)', '인기도: 포에버/클래식 메신저 인기'], ['기능: 오프라인 즉시 표시 · 컨트롤러 초대', '유형: 귓속말 분리창']],
-    desc: '귓속말을 상대별 메신저 창으로 분리해 대화 기록·안 읽음 뱃지·오프라인 상태 즉시 표시 및 포에버 컨트롤러 초대 메뉴를 안정적으로 지원합니다.',
-    note: '💬 거래·파티·길드 귓속말 누락 방지'
+    rows: [['다운로드: ~57.2만+ (CurseForge)', '인기도: 포에버/클래식 메신저 인기'], ['기능: Questie 추적기 링크 · 화면 모서리 슬라이드', '편의: 모두 삭제 · 상대 레벨 표시']],
+    desc: '귓속말 입력 중 Questie 추적기 Shift+클릭 링크 연동, BNet 친구 아이템 등급 색상, 화면 모서리 슬라이드, 모두 삭제 버튼 및 상대 레벨 표시를 지원합니다.',
+    note: '💬 12/14 Questie 추적기 링크 충돌 해결 및 화면 모서리 숨김 추가'
   },
   'addon:Spoken': {
     title: 'Spoken (한국어 음성팩)',
