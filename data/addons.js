@@ -16,9 +16,9 @@ const ADDON_DB = {
     kind: '전투 · 프록 알림',
     quality: 'spell',
     icon: 'spell_arcane_arcane04',
-    rows: [['다운로드: ~5.88만+ (CurseForge)', '인기도: 와우 포에버 특화 인기'], ['기능: 대상 디버프 · 시각 타이머 · 내 알림 100개', '조작: 중앙 핸들 드래그·휠']],
-    desc: '와우 포에버 전용 프록(화살 탄막·신비한 정신 집중)과 대상 디버프 추적(화염 취약성/혹한의 추위 등), 시각 타이머, 내 알림(100개) 및 TTS를 지원합니다.',
-    note: '⚡ 12/14 전 직업 시전 C_Timer.After 오류 수정 · 시각 타이머 깜빡임 수정 · 대상 디버프 추적 추가'
+    rows: [['다운로드: ~5.88만+ (CurseForge)', '인기도: 와우 포에버 특화 인기'], ['기능: 버프 바 빌더 · 비전투 내 알림 · 대상 디버프', '조작: 중앙 핸들 드래그·휠']],
+    desc: '와우 포에버 전용 프록(화살 탄막·신비한 정신 집중)과 대상 디버프 추적, 버프 바 빌더(Icon only·Modern glow), 내 알림 및 TTS를 지원합니다.',
+    note: '⚡ 12/21 My alerts ID 버프 비전투 기본 표시 · 받는 버프 ID 안내 · 무기 섹션 통합 · Insight 전투 표시 수정'
   },
   'addon:ForeverCombatText': {
     title: 'Forever Combat Text',
@@ -46,19 +46,19 @@ const ADDON_DB = {
     kind: '퀘스트 · 지도 핀',
     quality: 'rare',
     icon: 'inv_misc_map_01',
-    rows: [['다운로드: ~2억 2,900만+ (CurseForge)', '인기도: 클래식·포에버 절대 표준'], ['구성: Questie + DB + Trace', '기능: In Demand 주간 라벨 · 핀 하이라이트']],
+    rows: [['다운로드: ~2억 2,900만+ (CurseForge)', '인기도: 클래식·포에버 절대 표준'], ['구성: Questie + DB + Trace', '기능: 하이잘·도서관의 위대한 친구 양 진영 개방']],
     desc: '와우 포에버 전역 퀘스트 위치·목표·경험치를 표시하며, In Demand 주간(Weekly) 라벨, 추적기 호버 하이라이트, 파티 거리/개수 제한을 지원합니다.',
-    note: '💡 QuestieTrace는 제보 수집용 로거이므로 기여 목적이 아니면 꺼둘 수 있습니다.'
+    note: '💡 12/21 하이잘·겔키스 마을·도서관의 위대한 친구 양 진영 개방 · 마그람 얼라 개방 · XP/목표 최신화'
   },
-  'addon:EzWoW-MapFinder': {
-    title: 'EzWoW - Map Finder',
-    en: 'by qqhrqqhr2 · CurseForge #1755566',
+  'addon:BayzUI-MapFinder': {
+    title: 'BayzUI - Map Finder (구 EzWoW)',
+    en: 'by BayzUI / qqhrqqhr2 · CurseForge #1797865',
     kind: '오프라인 위치 검색',
     quality: 'uncommon',
     icon: 'inv_misc_spyglass_03',
-    rows: [['다운로드: CurseForge 호스팅 (신규)', '인기도: 포에버 통합 DB 지도'], ['구성: 본체 + Data 21폴더', '최적화: 본가 6개 외국어 자동 드랍 ✅']],
-    desc: '월드맵에서 몬스터, NPC, 오브젝트, 희귀몹, 퀘스트 및 아이템 드랍 위치를 오프라인 DB로 검색해 지도 핀과 웨이포인트로 안내합니다.',
-    note: '✅ Core/SharedData.lua의 dropUnusedBuiltInNames가 EzWoW-Data 활성 시 미사용 6개국어(~11MB)를 자동 드랍'
+    rows: [['다운로드: CurseForge 호스팅', '인기도: 포에버 통합 DB 지도'], ['구성: 본체 + BayzUI-Data (2폴더 통합!)', '최적화: 6개 외국어 자동 드랍 본가 내장 ✅']],
+    desc: '구 EzWoW-MapFinder(22폴더)가 BayzUI(2폴더)로 통합·경량화되었으며, 월드맵에서 몬스터·NPC·오브젝트·퀘스트·아이템 위치를 오프라인 DB로 검색합니다.',
+    note: '✅ Core/SharedData.lua에 dropUnusedBuiltInNames() 본가 기본 내장 (-20폴더 경량화)'
   },
   'addon:Books_on_map_Forever': {
     title: 'Books on map (Forever)',
@@ -66,9 +66,9 @@ const ADDON_DB = {
     kind: '도서관 책 수집',
     quality: 'uncommon',
     icon: 'inv_misc_book_09',
-    rows: [['다운로드: ~60.4만+ (CurseForge)', '인기도: 포에버 수집 필수 1순위'], ['연동: Baganator 반납 회색 표시 ✅', '명령어: /bom · /bom version off']],
-    desc: '와우 포에버 전용 도서관 책 위치를 세계 지도·미니맵에 표시하고, Baganator 가방 아이콘(반납 완료 회색)·수집 이력(History)·Shift 채팅 링크를 지원합니다.',
-    note: '📚 12/08 업데이트로 Baganator 가방 연동 및 수집 이력·채팅 공유 대폭 강화'
+    rows: [['다운로드: ~60.4만+ (CurseForge)', '인기도: 포에버 수집 필수 1순위'], ['기능: 탐험 동반자 탭 · 내장 화살표 가이드', '명령어: /bom · /bom version off']],
+    desc: '와우 포에버 도서관 책 핀·Baganator 가방 회색 표시는 물론, 지역별 미탐험 구역과 진행률을 보여주는 탐험 동반자 탭 및 내장 화살표 가이드를 지원합니다.',
+    note: '📚 12/21 탐험 탭·내장 화살표·지도 미탐험 구역 표시·전투/인던 시스템 메시지 오류 수정 추가'
   },
   'addon:OpenMap': {
     title: 'OpenMap',
@@ -76,9 +76,9 @@ const ADDON_DB = {
     kind: '통합 세계 지도',
     quality: 'uncommon',
     icon: 'inv_misc_map02',
-    rows: [['다운로드: CurseForge 호스팅 (오픈소스)', '인기도: 포에버 지도 인기 애드온'], ['기능: 창 잠금 · 추적 모드 · 동굴·지형 보기', '연동: OpenMap_NoDungeonMap']],
-    desc: '대륙·지역·동굴·전장 지도를 이어붙이고 창 잠금, /openmap follow 추적 모드, 전문기술 교관 12종·탄약 상인, 탐험 업적 연동 및 귀환석 버튼을 제공합니다.',
-    note: '🗺️ OpenMap_NoDungeonMap 패치로 FDJ와 연동 · 클래식/모던 상급자 아이콘 선택 지원'
+    rows: [['다운로드: CurseForge 호스팅 (오픈소스)', '인기도: 포에버 지도 인기 애드온'], ['기능: 신규 레이드 입구 · 멈춤 수정 · 휠 줌 복구', '연동: OpenMap_NoDungeonMap']],
+    desc: '대륙·지역·동굴·전장 지도를 이어붙이고 신규 레이드 입구 핀(하이잘 정상·무덤 지하), 창 잠금, /openmap follow, 전문기술 교관 12종 및 귀환석 버튼을 제공합니다.',
+    note: '🗺️ 12/21 지도 열 때 수 초 멈춤 수정(깊은굴 지하철) · Questie 미니맵 아이콘 사라짐 수정 및 다음 버전 API 호환 준비'
   },
   'addon:SquareMinimap': {
     title: 'Square Minimap by Foofi',
@@ -136,9 +136,9 @@ const ADDON_DB = {
     kind: '성장 · 장비 BiS',
     quality: 'rare',
     icon: 'inv_chest_cloth_17',
-    rows: [['다운로드: ~95.6만+ (CurseForge)', '인기도: 포에버 레벨링 필수'], ['기능: 툴팁 편집기 · Alt 점수 세부 · 지형 보너스', '명령어: /bis']],
-    desc: '툴팁 편집기(항목별 실시간 미리보기), Alt 키 능력치/효과 점수 분해, 지형·낮/밤 보너스 반영, 아이템 검색 및 부위별 마법부여 추천을 지원합니다.',
-    note: '💡 12/14 툴팁 편집기·Alt 점수 분해·지형 보너스·레이드 필터/프리셋 추가'
+    rows: [['다운로드: ~95.6만+ (CurseForge)', '인기도: 포에버 레벨링 필수'], ['기능: 툴팁 편집기 · Alt 점수 · 도움말 검색 · PvP 빌드', '명령어: /bis']],
+    desc: '툴팁 편집기, Alt 키 점수 분해, 도움말 창 검색(설정 위치 하이라이트), PvP 빌드 27종·PvP 계급 필터 및 부위별 마법부여 추천을 지원합니다.',
+    note: '💡 12/21 도움말 창 검색·PvP 빌드 27종(체력 가중치)·PvP 계급 필터 추가'
   },
   'addon:CharExport': {
     title: 'CharExport (로컬 커스텀)',
@@ -156,9 +156,9 @@ const ADDON_DB = {
     kind: '경제 · 경매장',
     quality: 'rare',
     icon: 'inv_misc_coin_02',
-    rows: [['다운로드: ~2억 1,600만+ (CurseForge)', '인기도: 최상위 경매장 표준'], ['기능: 경매장 스캔·시세 툴팁', '수정: 전문기술 도안 검색 오류 해결']],
+    rows: [['다운로드: ~2억 1,600만+ (CurseForge)', '인기도: 최상위 경매장 표준'], ['기능: 경매장 스캔·시세 툴팁', '수정: 초기화 오류·DB 저장 타임아웃 방지']],
     desc: '빠른 경매장 전체 스캔, 일괄 판매/언더컷 출품, 쇼핑 리스트 및 아이템 툴팁 시세/상점가 표시를 제공합니다.',
-    note: '✅ 12/08 전문기술 도안(레시피) 경매장 검색 off-by-one 및 일자 키 DB 오류 수정 반영'
+    note: '✅ 12/21 첫 초기화 오류 수정 · 닫기 시 시세 DB 저장으로 타임아웃 방지 · 언더컷 코퍼 표시 수정'
   },
   'addon:Mastercraft': {
     title: 'Mastercraft',
@@ -166,9 +166,9 @@ const ADDON_DB = {
     kind: '전문기술 · 수익 분석',
     quality: 'rare',
     icon: 'trade_engraving',
-    rows: [['다운로드: ~120만+ (CurseForge)', '인기도: 포에버 전문기술 종합 1순위'], ['기능: 마추 기본해제 · 상인핀 10곳 · 주문 추적', '명령어: /mc']],
-    desc: '마력 추출(Disenchant) 기본 체크 해제, 세계지도 상인 도안 핀(최대 10곳), 재료 총합/내보내기 추적, 제작자 주문 추적기 및 Dedicated Study 쿨다운을 지원합니다.',
-    note: '💡 12/14 마력 추출 오작동 방지(기본 해제) 및 상인 도안 핀 표시 추가'
+    rows: [['다운로드: ~120만+ (CurseForge)', '인기도: 포에버 전문기술 종합 1순위'], ['기능: 지도 채집 핀 복구 · 반짝임 3단 · 즐겨찾기 스캔', '명령어: /mc']],
+    desc: '세계지도 채집 포인트 복구, 노드 반짝임 3단 선택(ForeverLootSparkles 보호), 즐겨찾기 도안 시세 스캔, 마력 추출 기본 해제 및 상인 도안 핀을 지원합니다.',
+    note: '💡 12/21 200+ 제조법 재료 현행화(Crystal Vial 등) · 계정 은행 행 분리 · 언어별 글꼴 개선'
   },
   'addon:Baganator': {
     title: 'Baganator',
@@ -176,9 +176,9 @@ const ADDON_DB = {
     kind: '통합 가방 UI',
     quality: 'rare',
     icon: 'inv_misc_bag_08',
-    rows: [['다운로드: ~4,600만+ (CurseForge)', '인기도: 차세대 통합 가방 대세'], ['연동: Syndicator · ItemRack · Books', '기능: 카테고리 정렬·우편 폴백']],
+    rows: [['다운로드: ~4,600만+ (CurseForge)', '인기도: 차세대 통합 가방 대세'], ['연동: Syndicator · ItemRack · Books', '수정: 정렬 시작 슬롯 무시 오류 해결']],
     desc: '모든 가방과 은행을 하나의 깔끔한 창으로 통합하고 카테고리 자동 정렬, 실시간 검색, 포에버 ItemRack 세트 연동 및 Books 도서관 책 표시를 지원합니다.',
-    note: '🎒 12/08 우편 전송 폴백 · 다크 스킨 우측 여백 · 은행 세트 스캔 수정 반영'
+    note: '🎒 12/21 정렬 시 시작 무시 슬롯이 깨지던 오타 수정 반영'
   },
   'addon:Syndicator': {
     title: 'Syndicator',
@@ -186,9 +186,9 @@ const ADDON_DB = {
     kind: '계정 재고 추적 엔진',
     quality: 'uncommon',
     icon: 'inv_box_01',
-    rows: [['다운로드: ~3,250만+ (CurseForge)', '인기도: Baganator 필수 동반 애드온'], ['기능: 주문 학파(비전·화염·냉기) 키워드 검색', '연동: Baganator 백엔드']],
+    rows: [['다운로드: ~3,250만+ (CurseForge)', '인기도: Baganator 필수 동반 애드온'], ['기능: library book · 주문 학파 검색', '연동: Baganator 백엔드']],
     desc: '계정 내 모든 캐릭터의 가방·은행·우편함에 보유한 아이템 수량을 실시간으로 추적해 툴팁과 Baganator 검색에 공급합니다.',
-    note: '📦 Baganator와 동일 제작자의 핵심 백엔드 애드온'
+    note: '📦 12/21 마법사 전용 "library book"(도서관 책) 검색 키워드 추가!'
   },
   'addon:WhatsTraining': {
     title: "What's Training?",
@@ -197,8 +197,8 @@ const ADDON_DB = {
     quality: 'uncommon',
     icon: 'inv_misc_book_11',
     rows: [['다운로드: ~1,100만+ (CurseForge)', '인기도: 클래식 레벨링 필수'], ['구성: 본체 + RecipeSources (도안 출처 DB)', '위치: 마법책(P) 하단 · 전문기술 탭']],
-    desc: '마법책(P)에서 향후 배울 직업 스킬·비용은 물론, 포에버(Camelot) 전문기술 탭과 동반 애드온 RecipeSources를 통해 도안 획득처·모두 배우기까지 지원합니다.',
-    note: '📘 12/14 WhatsTraining_RecipeSources 추가 — 마법부여/요리 도안 출처 확인 및 Ctrl+클릭 핀 제거'
+    desc: '마법책(P)에서 향후 배울 직업 스킬·비용은 물론, 포에버 전문기술 탭과 도안 획득처(RecipeSources)·주문/무기 숙련 접기까지 지원합니다.',
+    note: '📘 12/21 전투 중 일부 창이 닫히지 않던 오류 수정 · 도안 출처·툴팁 보정'
   },
   'addon:LayerSwap': {
     title: 'LayerSwap',
@@ -276,9 +276,9 @@ const ADDON_DB = {
     kind: '소통 · 귓속말 메신저',
     quality: 'uncommon',
     icon: 'inv_letter_09',
-    rows: [['다운로드: ~57.2만+ (CurseForge)', '인기도: 포에버/클래식 메신저 인기'], ['기능: Questie 추적기 링크 · 화면 모서리 슬라이드', '편의: 모두 삭제 · 상대 레벨 표시']],
-    desc: '귓속말 입력 중 Questie 추적기 Shift+클릭 링크 연동, BNet 친구 아이템 등급 색상, 화면 모서리 슬라이드, 모두 삭제 버튼 및 상대 레벨 표시를 지원합니다.',
-    note: '💬 12/14 Questie 추적기 링크 충돌 해결 및 화면 모서리 숨김 추가'
+    rows: [['다운로드: ~57.2만+ (CurseForge)', '인기도: 포에버/클래식 메신저 인기'], ['기능: 설정 창 분리/검색 · 실시간 미리보기', '수정: 빈 귓말탭 누적 · 같은 진영 오표기']],
+    desc: '설정 창 분리·검색, 외형/위젯 미리보기, 새 귓속말 빈 탭 강제 이동 방지, 빠른 답장 즉시 전송 및 같은 진영 Wrong Faction 오표기 수정을 지원합니다.',
+    note: '💬 12/21 포에버 호환 불가 오인 수정 · BNet 아이템 등급 색 미리보기 반영'
   },
   'addon:Spoken': {
     title: 'Spoken (한국어 음성팩)',

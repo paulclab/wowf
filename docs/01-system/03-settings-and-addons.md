@@ -22,79 +22,84 @@
 
 ---
 
-## 2. 로컬 실측 설치 애드온 관리부 (`2026-12-14 22:41` 스캔 · `폴-최` 영향 기준 ✅)
+## 2. 로컬 실측 설치 애드온 관리부 (`2026-12-21 20:53` 스캔 · `폴-최` 영향 기준 ✅)
 - **스캔 경로 (영구 등록)**: `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns`
 - **캐릭터 활성 설정**: `C:\Program Files (x86)\World of Warcraft\_forever_\WTF\Account\1524025208#1\92\폴-최\AddOns.txt`
-- **진단 요약**: **총 28개 스위트 (74개 폴더 — `WhatsTraining_RecipeSources` 1폴더 추가)** · **27/28 스위트 `Interface: 16001` (`1.60.1`) 네이티브 지원 ✅** (`BetterBlizzFrames`만 `120107`) · **정면 충돌 `0건` ✅**
+- **진단 요약**: **총 28개 스위트 (54개 폴더 — 구 `EzWoW` 22폴더 → `BayzUI` 2폴더 통합으로 `-20폴더` 경량화!)** · **27/28 스위트 `Interface: 16001` (`1.60.1`) 네이티브 지원 ✅** (`BetterBlizzFrames`만 `120107`) · **정면 충돌 `0건` ✅**
 
-### A. 로컬 패치 유지 여부 & 업데이트 요약 (`2026-12-14 22:41` 기준)
+### A. 로컬 패치 유지 여부 & 업데이트 요약 (`2026-12-21 20:53` 기준)
 #### 🔒 1. 최상단 로컬 패치 유지 여부
-- **✅ 유지됨 (4종)**: **`RangeDisplay`** (`12/10` 인던 Secret/nil 3상태 스캔·`401502`·`rangeLimit 45`) · **`EzWoW-MapFinder`** (본가 6국어 자동 드랍 `12/14` 데이터 갱신 후 유지 ✅) · **`CharExport`** · **`ShortTooltip`**
-- **❌ 초기화됨 (3종 · `12/14` 업데이트로 덮어쓰임)**: **`ForeverDungeonJournal`** (`LiveKoKR.lua` 실시간 한글) · **`Details!`** (한글 메뉴 글꼴) · **`Attune`** (`Attune_InitLiveKoKRLocale`·`koKR.lua` 실시간 한국어) *(원할 시 즉시 재적용 가능)*
+- **✅ 유지됨 (3종)**: **`RangeDisplay`** (`12/10` 인던 Secret/nil 3상태 스캔·`401502`·`rangeLimit 45`) · **`CharExport`** · **`ShortTooltip`**
+- **🔄 본가 내장 완료 (1종)**: **`BayzUI-MapFinder`** (구 `EzWoW-MapFinder` 22폴더 → `BayzUI` 2폴더 통합 교체 · `dropUnusedBuiltInNames()` 본가 기본 내장 ✅)
+- **❌ 초기화 상태 지속 (3종 · 재적용 전)**: **`ForeverDungeonJournal`** (`LiveKoKR.lua` 미적용) · **`Details!`** (한글 메뉴 글꼴 `LocalFix` 미적용) · **`Attune`** (`LiveKoKR` 미적용) *(원할 시 즉시 재적용 가능)*
 
-#### 🎯 2. `12/09 ~ 12/14 22:41` 업데이트 애드온별 `폴-최` 영향 핵심 요약 (15개 스위트 · 58폴더)
+#### 🎯 2. `12/14 ~ 12/21` 업데이트 애드온별 `폴-최` 영향 핵심 요약 (15개 스위트 · 31폴더)
 - **⭐ 체감 영향 높음**
-  - **`ForeverLevelingBiS`**: **툴팁 편집기**(아이템 툴팁 항목별 실시간 미리보기 선택) · **`Alt` 키 장비 점수 세부 표시**(능력치·무기·효과 분해) · **지형/낮·밤 조건 장비 보너스 반영** 및 만렙 레이드 필터/프리셋 추가 *(거래 가능 장비 부캐 향상치 표시 포함)*.
-  - **`Shadowflare`**: **`My alerts` 대상 디버프 추적** 추가(화염 취약성·혹한의 추위 등 주문 ID 등록 후 `대상 디버프` 선택 시 남은 시간·중첩 표시, `내 디버프만` 필터 가능) + **전 직업 시전 Lua 오류(`C_Timer.After`) 수정** 및 시각 타이머 잔여 소모 깜빡임 수정.
-  - **`Mastercraft`** *(마부·요리 등)*: **마력 추출(`Disenchant`) 기본 체크 해제**(원하는 장비만 선택 추출해 실수 방지) · **세계지도 상인 도안 핀**(최대 10곳, 습득 시 자동 해제) · **재료 총합/내보내기 추적** · 제작자 주문 추적기 및 신규 쿨다운(`Dedicated Study`) 추가.
-  - **`WhatsTraining` + `WhatsTraining_RecipeSources` *(🆕 추가)***: 포에버(`Camelot`) 환경에서 직업 스킬 외 **전문기술 탭(`마법부여`·`요리` 등) 및 도안 획득처 DB(`RecipeSources`, 온디맨드 로드 · `<Ctrl+클릭>` 핀 제거)**·모두 배우기 지원.
-  - **`ForeverDungeonJournal`** *(⚠️ `LiveKoKR` 초기화)*: **`Forever Only` 필터**, **런 로그(`RunLog` 최대 150회)**, 티어 1 토큰 퀘스트, 처치 도감(`RPGMode`) 및 신규 던전(`크롤도크 보루` 등 5종) 한글명·기본 한국어(`Content_NewDungeons`) 보강. *(단, 크롤도크 등 세부 퀘스트 실시간 한글 패치는 초기화됨)*
+  - **`Syndicator` + `Baganator`**: `Syndicator`에 마법사 전용 **`"library book"`(도서관 책) 검색 키워드 추가** + `Baganator` 정렬 시작 슬롯 무시 오류 수정.
+  - **`OpenMap`**: **신규 레이드 입구 지도 핀**(하이잘 정상 · 무덤 지하 2곳 + 검은아귀 요새 막넴 뒤 3번째 입구 안내) · **지도 열 때 수 초 멈춤 현상 수정**(깊은굴 지하철 등) · 마우스 휠 줌 복구 · 퀘스트 로그 열 때 창 크기 유지 · `Questie` 미니맵 아이콘 사라짐 수정 및 다음 버전 API 호환 준비 *(전투 중/컨트롤러 지도에선 추후 `Questie` 확장 전까지 미표시 가능)*.
+  - **`Mastercraft`** *(마부·요리 등)*: **세계지도 채집 포인트 정상 표시 복구**(OpenMap 등 모든 지도 환경) · **노드 반짝임 3단 선택**(끄기 / 전문기술 / +퀘스트 · `ForeverLootSparkles` 보호) · **즐겨찾기 도안 경매장 시세 스캔 포함** · 200+ 제조법 재료 현행화(`Crystal Vial` 등) · 계정 은행 행 분리 · 번역 글꼴 개선.
+  - **`Shadowflare`**: **`My alerts` ID 등록 버프 기본 비전투에도 표시**(주문 ID 대신 **받는 버프 ID 입력 안내**) · **버프 바 빌더(`Edit buff bar`) & `Icon only`/`Modern glow` 스타일** · 무기 섹션 `My alerts`로 통합 · 전투 중 `Insight` 무기 마부 표시 수정.
+  - **`Books_on_map_Forever`**: **탐험 동반자(`Exploration`) 탭 신설**(미탐험 구역·진행률) · **내장 화살표/거리 가이드** · 지도 위 미탐험 구역 표시 · 전투·인던 중 시스템 메시지 오류 수정.
+  - **`BayzUI-MapFinder` + `BayzUI-Data`** *(구 `EzWoW` 대체 · `-20폴더`)*: 오프라인 지도 DB가 22개 폴더에서 2개 폴더로 대폭 경량화되고 미사용 외국어 자동 드랍(`dropUnusedBuiltInNames`) 기본 내장.
 - **✅ 실용/편의 개선**
-  - **`Questie` + `QuestieDB` + `QuestieTrace`**: `[Forever]` **`In Demand` 퀘스트 주간(`Weekly`) 라벨** 추가 및 포에버 퀘스트 경험치·목표·NPC·오브젝트·아이템·번역 최신화.
-  - **`Syndicator` + `Baganator`**: `Syndicator` **주문 학파(`비전`·`화염`·`냉기`) 키워드 검색 지원** + `Baganator` 이벤트 스팸 시 창 열기/닫기 오류 수정.
-  - **`WhisperMessenger`**: **`Questie` 추적기 `Shift+클릭` 링크 연동 수정**(귓말 중 클릭 시 귓속말 창에 링크), Battle.net 친구 아이템 등급 색상 정상화, `/w 이름`·`/ginvite` 편의 개선, 화면 모서리 슬라이드·**모두 삭제**·**상대 레벨 표시** 추가.
-  - **`Attune`** *(⚠️ `LiveKoKR` 초기화)*: 연퀘 추적 오류 수정 · 길드 완료 뱃지 복원 · **전장 중 스캔 일시정지** 추가.
+  - **`WhisperMessenger`**: 포에버 호환 불가 오인 수정 · **설정 창 분리** + **설정 검색창** · 외형/위젯 실시간 미리보기 · **새 귓속말 빈 탭 누적/강제 이동 수정** · 빠른 답장 즉시 전송 옵션 · **같은 진영 `Wrong Faction` 오표기 수정** · BNet 아이템 등급 색 미리보기 반영.
+  - **`Questie` + `QuestieDB` + `QuestieTrace`**: `[Forever]` **하이잘·겔키스 마을·`도서관의 위대한 친구` 양 진영 개방** · 마그람 켄타우로스 연퀘 얼라 개방 · 퀘스트 XP·목표·달라란 구덩이 지역 분류·번역 최신화.
+  - **`ForeverLevelingBiS`**: **도움말 창 검색**(설정 위치 하이라이트) · **PvP 빌드 27종(체력 가중치)·PvP 계급 필터** 추가 *(PvP 미참여 시 영향 적음)*.
+  - **`WhatsTraining` + `RecipeSources`**: **전투 중 창이 안 닫히던 오류 수정** · 도안 획득처/툴팁 수정 · 포에버 주문/무기 숙련 섹션 접기 지원.
+  - **`Auctionator`**: 경매장 첫 초기화 오류 수정 · **닫을 때 시세 DB 저장(타임아웃 방지)** · 언더컷 코퍼 표시 수정.
 - **🔧 유지보수 · 데이터 갱신**
-  - **`Books_on_map_Forever`**: 게임패드(D-pad) 지원 추가 *(일반 마우스 플레이 시 영향 미미)*.
-  - **`Details!`** *(⚠️ 한글 글꼴 초기화)*: 포에버 환경에서 불필요한 `RaidCheck` 로드 중단 및 특성 아이콘 Secret 검증 추가.
-  - **`EzWoW-MapFinder` (+21 `EzWoW-Data*`) · `SquareMinimap` · `LayerSwap` · `Spoken` 본체 & 한국어 음성팩 5종**: 오프라인 DB·UI·음성팩 안정화 및 최신화 *(`SpokenQuestsAudioHorde_koKR`은 얼라 전용 시 비활성화 유지 권장)*.
+  - **`ForeverDungeonJournal`** *(⚠️ `LiveKoKR` 미적용)*: `Content_Verified` 검증 DB 및 신규 던전 기본 한국어 데이터 보강.
+  - **`FindParty`**: 포에버 신규 던전(`크롤도크`·`알카즈`·`검은아귀`·`구체자`·`가라앉은`·`달라란`·`영주`·`발굴`·`로데론` 등) 한글 키워드 포함 최신화.
+  - **`ForeverMove` · `LayerSwap` · `SquareMinimap` · `Spoken`(+음성팩 4종)**: 안정화 및 음성팩 갱신 *(`SpokenQuestsAudioHorde_koKR`은 얼라 전용 시 비활성화 유지 권장)*.
 
-#### 🗂️ 3. 이전 업데이트 요약 히스토리 (`11/25 ~ 12/10`)
+#### 🗂️ 3. 이전 업데이트 요약 히스토리 (`11/25 ~ 12/14`)
+- **12/09~14**: `ForeverLevelingBiS` 툴팁 편집기·`Alt` 점수 분해·지형 보너스 / `Shadowflare` 대상 디버프 추적·`C_Timer.After` 수정 / `Mastercraft` 마력 추출 기본 해제·상인 도안 핀 10곳 / `WhatsTraining_RecipeSources` 도안 출처 추가 / `FDJ` `Forever Only`·런 로그(150회)·티어1·처치도감 / `Questie` `In Demand` 주간 라벨 / `Syndicator` 주문 학파 검색 / `WhisperMessenger` Questie 추적기 링크·모두 삭제·레벨 표시.
 - **12/10**: `RangeDisplay` 던전 Secret/`nil` 무시 3상태 선형 스캔 · `safeBool` 가드 · 마법사 주문(`2136`/`400574`/`133`/`401502`) `Shoot` 앞순위 배치.
-- **12/08**: `ForeverLevelingBiS` 아이템 검색·사용자 글꼴 / `Shadowflare` 시각 타이머(모래시계/게이지/축소) / `Books_on_map_Forever` `Baganator` 가방 반납 회색 표시·수집 이력 / `Auctionator` 전문기술 도안 검색 오류 수정 / `Baganator` 우편 폴백.
-- **12/07**: `RangeDisplay` 적대 아이템 선요청·`401502`·`rangeLimit 45` / `ForeverLevelingBiS` 마법부여(`Enchants`) 보기·12월 밸런스 / `BetterBlizzFrames` 브론즈 버프·가방바 페이드·차단 체크 / `QuestieDB` 티어 0.5 연퀘·수도원·순찰 / `LayerSwap` `Send.guard()`.
-- **12/05**: `OpenMap` 창 잠금·클래식 교관 아이콘 복원·`/openmap follow`·동굴·지형 보기 / `Shadowflare` `My alerts` 100개(장신구 67/무기 6) / `TomTom` 보라 화살표.
-- **11/25 ~ 12/01**: `EzWoW-MapFinder` 본가 6국어 자동 드랍 / `FindParty` 신규 설치 / `Mastercraft` 1~300·다국어 검색 / `FDJ` 다크 모드·BRD 루트 / `ShortTooltip`(`/st`) 로컬 신설.
+- **12/08**: `ForeverLevelingBiS` 아이템 검색·사용자 글꼴 / `Shadowflare` 시각 타이머 / `Books_on_map_Forever` `Baganator` 가방 반납 회색 표시·수집 이력 / `Auctionator` 도안 검색 수정 / `Baganator` 우편 폴백.
+- **12/07**: `RangeDisplay` `401502`·`rangeLimit 45` / `ForeverLevelingBiS` 마법부여(`Enchants`) 보기 / `BetterBlizzFrames` 브론즈 버프·가방바 페이드·차단 체크 / `QuestieDB` 티어 0.5 연퀘 / `LayerSwap` `Send.guard()`.
+- **12/05**: `OpenMap` 창 잠금·클래식 교관 아이콘·`/openmap follow`·동굴·지형 보기 / `Shadowflare` `My alerts` 100개 / `TomTom` 보라 화살표.
+- **11/25 ~ 12/01**: `EzWoW-MapFinder` 본가 6국어 자동 드랍 / `FindParty` 신규 설치 / `Mastercraft` 1~300 / `FDJ` 다크 모드·BRD 루트 / `ShortTooltip`(`/st`) 로컬 신설.
 
 #### ✅ 4. 로컬 패치 & 경량화 체크
-- **유지 중**: `RangeDisplay` (`12/10` 3상태 스캔 ✅) · `EzWoW-MapFinder` ✅ · `CharExport`(`/ce`·`/cea`·`/ceall`) ✅ · `ShortTooltip`(`/st`) ✅
-- **재적용 대상 (`12/14` 초기화)**: `ForeverDungeonJournal` (`LiveKoKR`) ❌ · `Details!` 한글 메뉴 글꼴 ❌ · `Attune` `LiveKoKR` ❌
+- **유지 중**: `RangeDisplay` (`12/10` 3상태 스캔 ✅) · `CharExport`(`/ce`·`/cea`·`/ceall`) ✅ · `ShortTooltip`(`/st`) ✅
+- **본가 내장 완료**: `BayzUI-MapFinder` (`dropUnusedBuiltInNames()` 기본 내장 · `-20폴더` 경량화 ✅)
+- **재적용 대상 (`12/14` 이후 미적용)**: `ForeverDungeonJournal` (`LiveKoKR`) ❌ · `Details!` 한글 메뉴 글꼴 ❌ · `Attune` `LiveKoKR` ❌
 - **🟡 메모리·로딩 경량화 선택 정리 대상**:
-   - `EzWoW-Data-Names-*` (`deDE`·`esES`·`frFR`·`ruRU`·`zhCN`·`zhTW` 6종): `koKR`·`enUS` 외 언어팩 비활성화 가능.
    - `SpokenQuestsAudioHorde_koKR`: 얼라이언스(`폴-최`) 전용이므로 비활성화 권장.
    - `QuestieTrace` & `SpokenContributions` & `Details_Streamer`/`Vanguard`: 기여/방송/탱커 전용이라 필요 시 비활성화 가능.
+   - 비활성 유지 확인(`AddOns.txt`): `SpellActivationOverlay`, `OpenMap_MiniMap`, `ForeverMinimap` (`disabled`).
 
-### B. 전체 설치 애드온 28종 (74폴더) 실측 목록 (`2026-12-14 22:41` 기준 · 버전 표기 제외)
+### B. 전체 설치 애드온 28종 (54폴더) 실측 목록 (`2026-12-21 20:53` 기준 · 버전 표기 제외)
 
 | 분류 | 스위트 / 폴더명 | `16001` | 상태 및 핵심 역할 |
 | :--- | :--- | :---: | :--- |
-| **전투 · 프록 · 딜미터** (4종 / 12폴더) | **`Details!`** (+7 플러그인: `Compare2`, `DataStorage`, `EncounterDetails`, `RaidCheck`, `Streamer`, `TinyThreat`, `Vanguard`) | ✅ | 실시간 DPS·주문별 비중·어그로(`TinyThreat`)·차단 분석 *(⚠️ `12/14` 업데이트로 한글 패치 초기화)* |
-| | **`Shadowflare`** | ✅ | **활성** · 포에버 프록 · **대상 디버프 추적 · 시각 타이머** · `My alerts` 100개 · 93종 사운드/TTS |
+| **전투 · 프록 · 딜미터** (4종 / 12폴더) | **`Details!`** (+7 플러그인: `Compare2`, `DataStorage`, `EncounterDetails`, `RaidCheck`, `Streamer`, `TinyThreat`, `Vanguard`) | ✅ | 실시간 DPS·주문별 비중·어그로(`TinyThreat`)·차단 분석 *(⚠️ 한글 패치 미적용)* |
+| | **`Shadowflare`** | ✅ | **활성** · 포에버 프록 · **버프 바 빌더 · 비전투 `My alerts` · 대상 디버프 추적** · 93종 사운드/TTS |
 | | **`ForeverCombatText`** | ✅ | **활성** · 네임플레이트 주문 학파 피해 + 치명타 색·파티 시 숨김 옵션 |
 | | **`RangeDisplay`** (+`_Options`) | ✅ | **활성** · 대상 5m~45m 사거리 표시 *(`12/10` 인던 3상태 스캔·`401502`·`rangeLimit 45` 유지 ✅)* |
-| **지도 · 퀘스트 · 던전 · 도서관** (9종 / 33폴더) | **`Questie`** + **`QuestieDB`** + **`QuestieTrace`** | ✅ | **활성** · 포에버 퀘스트 핀/추적 + **`In Demand` 주간 라벨** · DB 최신화 |
-| | **`EzWoW-MapFinder`** (+`EzWoW-Data*` 21폴더) | ✅ | **활성** · 오프라인 위치 검색 & 웨이포인트 *(본가 6국어 자동 드랍 유지 ✅)* |
-| | **`Books_on_map_Forever`** | ✅ | **활성** · 도서관 책 지도 핀 · `Baganator` 가방 회색 표시 · 수집 이력 · 게임패드 지원 |
-| | **`OpenMap`** + **`OpenMap_NoDungeonMap`** | ✅ | **활성** · 통합 세계 지도 (**창 잠금 · 추적 모드 · 동굴 · 교관 12종 · 지형 보기 · 탐험 업적 연동**) |
+| **지도 · 퀘스트 · 던전 · 도서관** (9종 / 13폴더) | **`Questie`** + **`QuestieDB`** + **`QuestieTrace`** | ✅ | **활성** · 포에버 퀘스트 핀/추적 + **`도서관의 위대한 친구`/하이잘 양 진영 개방** · 주간 라벨 |
+| | **`BayzUI-MapFinder`** (+`BayzUI-Data` · 구 `EzWoW`) | ✅ | **활성** · 오프라인 위치 검색 & 웨이포인트 *(2폴더 통합 경량화 · 6국어 자동 드랍 내장 ✅)* |
+| | **`Books_on_map_Forever`** | ✅ | **활성** · 도서관 책 지도 핀 · **탐험 동반자 탭 · 내장 가이드 · 인던 오류 수정** · `Baganator` 연동 |
+| | **`OpenMap`** + **`OpenMap_NoDungeonMap`** | ✅ | **활성** · 통합 세계 지도 (**신규 레이드 입구 · 멈춤 수정 · 휠 줌 복구 · `Questie` API 호환**) |
 | | **`SquareMinimap`** | ✅ | **활성** · 포에버 사각 브론즈 프레임 미니맵 (`FoofiMinimap` 버튼 허브 통합) |
 | | **`TomTom`** | ✅ | **활성** · `/way` 좌표 화살표 내비게이션 (`Modern purple` 테마 · 전투 중 숨김) |
-| | **`ForeverDungeonJournal`** | ✅ | **활성** · **`Forever Only` · 런 로그(150회) · 티어1 · 처치도감** *(⚠️ `12/14` 업데이트로 `LiveKoKR` 초기화)* |
-| | **`Attune`** | ✅ | **활성** · 던전·공격대·티어 0.5 연퀘 추적 · 전장 중 스캔 일시정지 *(⚠️ `12/14` 업데이트로 `LiveKoKR` 초기화)* |
+| | **`ForeverDungeonJournal`** | ✅ | **활성** · **`Forever Only` · 런 로그(150회) · 검증 DB** *(⚠️ `LiveKoKR` 미적용)* |
+| | **`Attune`** | ✅ | **활성** · 던전·공격대·티어 0.5 연퀘 추적 · 전장 중 스캔 일시정지 *(⚠️ `LiveKoKR` 미적용)* |
 | | **`ForeverLootSparkles`** | ✅ | **활성** · 루팅·퀘스트 오브젝트 반짝임 효과 상시 유지 |
-| **경제 · 가방 · 전문기술 · 성장** (6종 / 8폴더) | **`ForeverLevelingBiS`** | ✅ | **활성** · **툴팁 편집기 · `Alt` 점수 분해 · 지형 보너스** · 아이템 검색 · 마부 추천 |
+| **경제 · 가방 · 전문기술 · 성장** (6종 / 8폴더) | **`ForeverLevelingBiS`** | ✅ | **활성** · **툴팁 편집기 · `Alt` 점수 분해 · 도움말 검색 · PvP 빌드/계급 필터** · 마부 추천 |
 | | **`CharExport`** *(로컬 커스텀 ✅)* | ✅ | **활성** · **`/ce` 캐릭터 전용 + `/cea` 시세 전용 + `/ceall` 전체 출력 (114종)** |
-| | **`Auctionator`** | ✅ | **활성** · 경매장 스캔·시세 툴팁 (**전문기술 도안 검색 오류 수정 ✅**) |
-| | **`Mastercraft`** | ✅ | **활성** · **마력 추출 기본 해제 · 상인 도안 핀 10곳 · 재료 총합/내보내기 · 주문 추적기** |
-| | **`Baganator`** + **`Syndicator`** | ✅ | **활성** · 통합 가방 UI(**주문 학파 키워드 검색** · `ItemRack`/`Books` 연동 · 우편 폴백) |
-| | **`WhatsTraining`** + **`RecipeSources`** *(🆕)* | ✅ | **활성** · 마법책 레벨별 스킬 + **전문기술 탭 & 도안 획득처(`RecipeSources`)** |
+| | **`Auctionator`** | ✅ | **활성** · 경매장 스캔·시세 툴팁 (**초기화 오류·닫기 시 저장 타임아웃 수정 ✅**) |
+| | **`Mastercraft`** | ✅ | **활성** · **지도 채집 핀 복구 · 반짝임 3단 · 즐겨찾기 시세 스캔 · 마추 기본 해제** · 주문 추적기 |
+| | **`Baganator`** + **`Syndicator`** | ✅ | **활성** · 통합 가방 UI(**`library book` · 주문 학파 검색 · 정렬 버그 수정** · `Books` 연동) |
+| | **`WhatsTraining`** + **`RecipeSources`** | ✅ | **활성** · 마법책 스킬 + **전문기술 탭 · 도안 획득처 · 전투 중 창 닫기 수정** |
 | **UI · 편의 · 위상 · 파티 · 음성** (9종 / 21폴더) | **`LayerSwap`** | ✅ | **활성** · 위상 확인 · 언어/지역 쌍 매칭 · 자동 탈퇴 6초 · 메시지 접두사 보호 (`/ls`) |
-| | **`FindParty`** | ✅ | **활성** · 파티찾기 채널 던전·키워드 필터링 · 귓말 신청 (`/fp`) |
+| | **`FindParty`** | ✅ | **활성** · 파티찾기 채널 포에버 신규 던전 포함 키워드 필터링 · 귓말 신청 (`/fp`) |
 | | **`ShortTooltip`** *(로컬 커스텀 ✅)* | ✅ | **활성** · **아이템 착용 효과 서술형 축약 · `Alt` 키 원문 보기 (`/st`)** |
 | | **`DialogueUI`** | ✅ | **활성** · 몰입형 카드 퀘스트 대화창 & 키보드 단축 선택 |
 | | **`ForeverMove`** | ✅ | **활성** · 블리자드 UI 창·주사위·툴팁 핀 고정 자유 드래그 이동 (`/fm`) |
 | | **`ForeverMouseTooltip`** | ✅ | **활성** · 기본 게임 툴팁을 마우스 커서 위치에 고정 |
 | | **`BetterBlizzFrames`** | `120107` | 블리자드 기본 프레임 **플레이어 버프 브론즈 · 가방바 페이드 · 차단 녹색 틱**·버프 필터 |
-| | **`WhisperMessenger`** | ✅ | **활성** · **Questie 추적기 링크 연동 · 화면 모서리 슬라이드 · 모두 삭제 · 레벨 표시** |
+| | **`WhisperMessenger`** | ✅ | **활성** · **설정 창 분리/검색 · 빈 귓말탭 누적 수정 · 같은 진영 오표기 수정** · 추적기 링크 |
 | | **`Spoken`** (`Bosses`·`Places`·`Quests`·`Readables`·`Contributions` + 한국어 음성팩 7종) | ✅ | **활성** · 퀘스트/책/지역/보스 한국어 음성 내레이션 (`Horde` 팩은 선택 해제 가능) |
 
 ### C. 추가 추천 애드온 (`1.60.1` — 미설치 항목 중심)
