@@ -6,9 +6,9 @@ const ADDON_DB = {
     kind: '전투 · 딜미터',
     quality: 'rare',
     icon: 'inv_misc_pocketwatch_01',
-    rows: [['다운로드: ~3억 7,700만+ (CurseForge)', '인기도: 최상위 글로벌 필수'], ['구성: 본체 + 7 플러그인 (Camelot 16001)', '한글패치: ❌ 12/14 업데이트로 초기화']],
+    rows: [['다운로드: ~3억 7,700만+ (CurseForge)', '인기도: 최상위 글로벌 필수'], ['구성: 본체 + 7 플러그인 (Camelot 16001)', '한글패치: ✅ 12/22 복구 완료']],
     desc: '실시간 DPS·HPS, 주문별 피해 비중, TinyThreat 어그로 미터기, 마법 차단 기록 및 보스 페이즈 분석을 제공합니다.',
-    note: '⚠️ 12/14 업데이트(특성 아이콘 Secret 검증·RaidCheck 비로드)로 한글 메뉴 글꼴 패치 초기화됨 (재적용 가능)'
+    note: '✅ 12/22 cooltip·languages·windows 한글 메뉴 글꼴 패치 재적용 완료'
   },
   'addon:Shadowflare': {
     title: 'Shadowflare',
@@ -106,9 +106,9 @@ const ADDON_DB = {
     kind: '던전 도감 · 공략',
     quality: 'rare',
     icon: 'inv_misc_book_07',
-    rows: [['다운로드: ~2,070만+ (CurseForge)', '인기도: 글로벌 인기 던전 도감'], ['신기능: Forever Only · 런로그 · 티어1 · 처치도감', '한글패치: ❌ 12/14 업데이트로 초기화']],
+    rows: [['다운로드: ~2,070만+ (CurseForge)', '인기도: 글로벌 인기 던전 도감'], ['신기능: Forever Only · 런로그 · 티어1 · 처치도감', '한글패치: ✅ 12/22 LiveKoKR 복구']],
     desc: '클래식·포에버 던전의 실시간 위치 점, Forever Only 필터, 런 로그(최대 150회), 티어 1 토큰 퀘스트, 처치 도감(RPGMode) 및 신규 던전 한국어 명칭을 지원합니다.',
-    note: '⚠️ 12/14 업데이트로 로컬 LiveKoKR.lua 실시간 퀘스트 한글 패치가 초기화됨 (재적용 가능)'
+    note: '✅ 12/22 Systems/LiveKoKR.lua 및 .toc 재적용 완료'
   },
   'addon:Attune': {
     title: 'Attune',
@@ -116,9 +116,9 @@ const ADDON_DB = {
     kind: '입장 연퀘 추적',
     quality: 'uncommon',
     icon: 'inv_misc_key_14',
-    rows: [['다운로드: ~1,480만+ (CurseForge)', '인기도: 클래식 입장 연퀘 표준'], ['기능: 레이드 · 티어 0.5 · 전장 중 스캔 정지', '한글패치: ❌ 12/14 업데이트로 초기화']],
+    rows: [['다운로드: ~1,480만+ (CurseForge)', '인기도: 클래식 입장 연퀘 표준'], ['기능: 레이드 · 티어 0.5 · 전장 중 스캔 정지', '한글패치: ✅ 12/22 LiveKoKR 복구']],
     desc: '오닉시아·화산 심장부·검은날개 둥지와 티어 0.5(D2) 4단계 연퀘 추적, 길드 완료 뱃지 및 전장 중 스캔 일시정지를 지원합니다.',
-    note: '⚠️ 12/14 업데이트로 로컬 Attune_InitLiveKoKRLocale 한글 패치가 초기화됨 (재적용 가능)'
+    note: '✅ 12/22 koKR.lua 지역명 + Attune_InitLiveKoKRLocale 재적용 완료'
   },
   'addon:ForeverLootSparkles': {
     title: 'Forever Loot Sparkles',
@@ -266,9 +266,9 @@ const ADDON_DB = {
     kind: 'UI · 기본 프레임 확장',
     quality: 'rare',
     icon: 'spell_holy_blessingofstrength',
-    rows: [['다운로드: ~970만+ (CurseForge)', '인기도: 기본 프레임 커스텀 1순위'], ['주의: 구버전 애드온 허용 체크', '기능: 브론즈 버프 · 가방바 페이드 · 차단 녹색 틱']],
+    rows: [['다운로드: ~970만+ (CurseForge)', '인기도: 기본 프레임 커스텀 1순위'], ['지원: Camelot 16001 네이티브 ✅', '기능: 브론즈 버프 · 가방바 페이드 · 차단 녹색 틱']],
     desc: '블리자드 순정 개체창 외형을 유지하면서 플레이어 버프 브론즈 테두리, 가방바 분리 페이드, 차단 쿨다운 녹색 틱 및 버프/디버프 필터링을 제공합니다.',
-    note: '🟡 .toc Interface가 본섭 기준이라 접속 시 "구버전 애드온 불러오기" 체크 필요'
+    note: '✅ BetterBlizzFrames_Camelot.toc 기준 Interface 16001 네이티브 지원 확인'
   },
   'addon:WhisperMessenger': {
     title: 'Whisper Messenger',

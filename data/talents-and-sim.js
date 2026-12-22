@@ -441,8 +441,8 @@ const RECENTLY_UPDATED_TABS = {
     text: '12/02 대륙 지도 및 NPC 사전에 동부 벌목지 [랜들 헌터 / 케이티 헌터](84.3, 64.9) Lv.40 말 타기 핀 추가'
   },
   'tab-addons': {
-    v: '2026-12-21-v1',
-    text: '12/21 20:53 애드온 15종(31폴더) 업데이트 반영 — EzWoW→BayzUI(-20폴더) · Syndicator library book 검색 · OpenMap 레이드 입구/멈춤 수정 · Mastercraft 채집 핀 복구 · WhisperMessenger 설정 분리'
+    v: '2026-12-22-v1',
+    text: '12/22 22:40 로컬 한글 패치 3종 전체 복구 완료 (Details! 한글 메뉴 글꼴 · Attune LiveKoKR · FDJ LiveKoKR) + BetterBlizzFrames 16001 네이티브 실측 정정'
   },
   'tab-patches': {
     v: '2026-12-02-v1',
