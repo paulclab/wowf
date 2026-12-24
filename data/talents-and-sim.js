@@ -441,8 +441,8 @@ const RECENTLY_UPDATED_TABS = {
     text: '12/02 대륙 지도 및 NPC 사전에 동부 벌목지 [랜들 헌터 / 케이티 헌터](84.3, 64.9) Lv.40 말 타기 핀 추가'
   },
   'tab-addons': {
-    v: '2026-12-22-v1',
-    text: '12/22 22:40 로컬 한글 패치 3종 전체 복구 완료 (Details! 한글 메뉴 글꼴 · Attune LiveKoKR · FDJ LiveKoKR) + BetterBlizzFrames 16001 네이티브 실측 정정'
+    v: '2026-12-24-v1',
+    text: '12/24 14:00 RangeDisplay 로컬 패치 보강 — 다중 아이템 폴백 체커(구간당 최대 3개) · 주문/아이템/상호작용 pcall+Secret 가드 · UnitCanAttack secret 시 harmRC 우선 조회 · /rddiag 추가'
   },
   'tab-patches': {
     v: '2026-12-02-v1',
