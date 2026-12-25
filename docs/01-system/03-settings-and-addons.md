@@ -27,10 +27,10 @@
 - **캐릭터 활성 설정**: `C:\Program Files (x86)\World of Warcraft\_forever_\WTF\Account\1524025208#1\92\폴-최\AddOns.txt`
 - **진단 요약**: **총 28개 스위트 (54개 폴더 — 구 `EzWoW` 22폴더 → `BayzUI` 2폴더 통합으로 `-20폴더` 경량화!)** · **28/28 스위트 `Interface: 16001` (`1.60.1`) 네이티브 지원 ✅** (`BetterBlizzFrames_Camelot.toc` 기준) · **정면 충돌 `0건` ✅**
 
-### A. 로컬 패치 유지 여부 & 업데이트 요약 (`2026-12-24 14:00` `RangeDisplay` 패치 보강 ✅)
+### A. 로컬 패치 유지 여부 & 업데이트 요약 (`2026-12-26 00:53` `RangeDisplay` 병렬 프리로드·우선판정 수정 ✅)
 #### 🔒 1. 최상단 로컬 패치 유지 여부
 - **✅ 유지·복구 완료 (6종 + 본가 내장 1종 — 전체 정상 ✅)**:
-  - **`12/24` 보강 완료 ✅**: **`RangeDisplay`** (다중 아이템 폴백 체커 · `checkers_Spell`/`Item`/`Interact` `pcall`+`isSecret` 가드 · `UnitCanAttack`/`UnitExists`/`UnitIsVisible` Secret 대응 · `/rddiag` 진단 명령어 추가 · `rangeLimit 45` 유지)
+  - **`12/26` 수정 완료 ✅**: **`RangeDisplay`** (병렬 아이템 프리로드로 로그인 30~60초 지연 제거 · `multiChecker` `true > false > nil` 우선 판정 · Secret/`pcall` 가드 · `/rddiag` 보강 · `rangeLimit 45` 유지)
   - 기존 유지: **`CharExport`** · **`ShortTooltip`**
   - 본가 내장: **`BayzUI-MapFinder`** (구 `EzWoW-MapFinder` 22폴더 → `BayzUI` 2폴더 통합 교체 · `dropUnusedBuiltInNames()` 본가 기본 내장 ✅)
   - **`12/22` 재적용 완료 ✅**: **`ForeverDungeonJournal`** (`Systems/LiveKoKR.lua` + `.toc`) · **`Details!`** (`cooltip.lua`·`languages.lua`·`windows.lua` 한글 메뉴 글꼴) · **`Attune`** (`koKR.lua` 지역명 + `Attune_InitLiveKoKRLocale`)
@@ -77,7 +77,7 @@
 | **전투 · 프록 · 딜미터** (4종 / 12폴더) | **`Details!`** (+7 플러그인: `Compare2`, `DataStorage`, `EncounterDetails`, `RaidCheck`, `Streamer`, `TinyThreat`, `Vanguard`) | ✅ | 실시간 DPS·주문별 비중·어그로(`TinyThreat`)·차단 분석 *(`12/22` 한글 메뉴 글꼴 패치 복구 ✅)* |
 | | **`Shadowflare`** | ✅ | **활성** · 포에버 프록 · **버프 바 빌더 · 비전투 `My alerts` · 대상 디버프 추적** · 93종 사운드/TTS |
 | | **`ForeverCombatText`** | ✅ | **활성** · 네임플레이트 주문 학파 피해 + 치명타 색·파티 시 숨김 옵션 |
-| | **`RangeDisplay`** (+`_Options`) | ✅ | **활성** · 대상 5m~45m 사거리 표시 *(`12/24` 다중 아이템 폴백·`pcall`+Secret 가드·`/rddiag` 보강 ✅)* |
+| | **`RangeDisplay`** (+`_Options`) | ✅ | **활성** · 대상 5m~45m 사거리 표시 *(`12/26` 병렬 프리로드·`true` 우선 다중 폴백·`/rddiag` ✅)* |
 | **지도 · 퀘스트 · 던전 · 도서관** (9종 / 13폴더) | **`Questie`** + **`QuestieDB`** + **`QuestieTrace`** | ✅ | **활성** · 포에버 퀘스트 핀/추적 + **`도서관의 위대한 친구`/하이잘 양 진영 개방** · 주간 라벨 |
 | | **`BayzUI-MapFinder`** (+`BayzUI-Data` · 구 `EzWoW`) | ✅ | **활성** · 오프라인 위치 검색 & 웨이포인트 *(2폴더 통합 경량화 · 6국어 자동 드랍 내장 ✅)* |
 | | **`Books_on_map_Forever`** | ✅ | **활성** · 도서관 책 지도 핀 · **탐험 동반자 탭 · 내장 가이드 · 인던 오류 수정** · `Baganator` 연동 |
