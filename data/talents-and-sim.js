@@ -441,8 +441,8 @@ const RECENTLY_UPDATED_TABS = {
     text: '12/02 대륙 지도 및 NPC 사전에 동부 벌목지 [랜들 헌터 / 케이티 헌터](84.3, 64.9) Lv.40 말 타기 핀 추가'
   },
   'tab-addons': {
-    v: '2026-12-26-v1',
-    text: '12/26 00:53 RangeDisplay 수정 — 12/24 순차 3개 대기 지연(30~60초) 제거 및 병렬 프리로드 전환 · multiChecker true>false>nil 우선 판정 · /rddiag 빌드/noItem 진단 보강'
+    v: '2026-12-27-v1',
+    text: '12/27 15:30 RangeDisplay /rddiag 실측 수정 — 20m 가짜 true(15~20 오표시) 차단 · multiChecker false 우선 + Deprecated 제외 + 단조성 이상치 제거 · 컴팩트 /rddiag'
   },
   'tab-patches': {
     v: '2026-12-02-v1',

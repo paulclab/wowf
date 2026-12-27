@@ -36,9 +36,9 @@ const ADDON_DB = {
     kind: '전투 · 사거리 측정',
     quality: 'rare',
     icon: 'ability_hunter_snipershot',
-    rows: [['다운로드: ~400만+ (CurseForge)', '인기도: 장수 원거리 표준'], ['패치: 병렬 프리로드 + true 우선 폴백 + 5~45m ✅', '명령어: /rangedisplay · /rddiag']],
+    rows: [['다운로드: ~400만+ (CurseForge)', '인기도: 장수 원거리 표준'], ['패치: false 우선 + 이상치 제거 + 5~45m ✅', '명령어: /rangedisplay · /rddiag']],
     desc: '대상·주시·마우스오버까지의 예상 거리를 5m 단위로 실시간 표시하며(/rangedisplay), 거리 제한(rangeLimit 45)으로 45~100m 구간을 숨깁니다.',
-    note: '✅ 12/26 병렬 아이템 프리로드(30~60초 순차 지연 해소)·multiChecker true 우선 판정·pcall/Secret 가드·/rddiag 빌드/noItem 비교 추가'
+    note: '✅ 12/27 /rddiag 실측 수정 — 20m Deprecated/SoD 가짜 true 차단(false 우선 + Deprecated 9종 제외 + 단조성 이상치 제거) + 컴팩트 /rddiag'
   },
   'addon:Questie': {
     title: 'Questie',
