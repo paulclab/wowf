@@ -16,9 +16,9 @@ const ADDON_DB = {
     kind: '전투 · 프록 알림',
     quality: 'spell',
     icon: 'spell_arcane_arcane04',
-    rows: [['다운로드: ~5.88만+ (CurseForge)', '인기도: 와우 포에버 특화 인기'], ['기능: 버프 바 빌더 · 비전투 내 알림 · 대상 디버프', '조작: 중앙 핸들 드래그·휠']],
-    desc: '와우 포에버 전용 프록(화살 탄막·신비한 정신 집중)과 대상 디버프 추적, 버프 바 빌더(Icon only·Modern glow), 내 알림 및 TTS를 지원합니다.',
-    note: '⚡ 12/21 My alerts ID 버프 비전투 기본 표시 · 받는 버프 ID 안내 · 무기 섹션 통합 · Insight 전투 표시 수정'
+    rows: [['다운로드: ~5.88만+ (CurseForge)', '인기도: 와우 포에버 특화 인기'], ['기능: 마법사 My buffs · 공통 오일/음식/영약 · 캐릭터별 분리', '조작: 중앙 핸들 드래그·휠']],
+    desc: '마법사 전용 My buffs(갑옷·지능·마나보석·물/빵·불가사의한 가루 부족 알림·얼음 방벽), 공통 오일/음식/영약/미끼, 대상 디버프 및 TTS를 지원합니다.',
+    note: '⚡ 12/29 마법사 My buffs 신설 · 캐릭터별 독립 저장 · 다른 직업 숨기기 · My alerts 막대 타이머 감소 수정'
   },
   'addon:ForeverCombatText': {
     title: 'Forever Combat Text',
@@ -36,9 +36,9 @@ const ADDON_DB = {
     kind: '전투 · 사거리 측정',
     quality: 'rare',
     icon: 'ability_hunter_snipershot',
-    rows: [['다운로드: ~400만+ (CurseForge)', '인기도: 장수 원거리 표준'], ['패치: 자동 격리 + 8-28 차단 + 5~45m ✅', '명령어: /rangedisplay · /rddiag items']],
-    desc: '대상·주시·마우스오버까지의 예상 거리를 5m 단위로 실시간 표시하며(/rangedisplay), 거리 제한(rangeLimit 45)으로 45~100m 구간을 숨깁니다.',
-    note: '✅ 12/28 이상 아이템 자동 격리(_quarantinedItems)·Deprecated 9종/테스트 4종 제외·초기화 전 8-28 노출 차단·/rddiag items 개별 ID 점검 추가'
+    rows: [['다운로드: ~400만+ (CurseForge)', '인기도: 장수 원거리 표준'], ['패치: ⚠️ 12/29 업데이트로 전체 초기화', '명령어: /rangedisplay']],
+    desc: '대상·주시·마우스오버까지의 예상 거리를 5m 단위로 실시간 표시합니다. 본가 업데이트로 기존 포에버 로컬 패치가 모두 초기화되었습니다.',
+    note: '⚠️ 12/29 LibRangeCheck-3.0 본가 갱신으로 자동 격리·401502·rangeLimit 45·/rddiag 패치 소실 (재적용 권장)'
   },
   'addon:Questie': {
     title: 'Questie',
@@ -66,9 +66,9 @@ const ADDON_DB = {
     kind: '도서관 책 수집',
     quality: 'uncommon',
     icon: 'inv_misc_book_09',
-    rows: [['다운로드: ~60.4만+ (CurseForge)', '인기도: 포에버 수집 필수 1순위'], ['기능: 탐험 동반자 탭 · 내장 화살표 가이드', '명령어: /bom · /bom version off']],
-    desc: '와우 포에버 도서관 책 핀·Baganator 가방 회색 표시는 물론, 지역별 미탐험 구역과 진행률을 보여주는 탐험 동반자 탭 및 내장 화살표 가이드를 지원합니다.',
-    note: '📚 12/21 탐험 탭·내장 화살표·지도 미탐험 구역 표시·전투/인던 시스템 메시지 오류 수정 추가'
+    rows: [['다운로드: ~60.4만+ (CurseForge)', '인기도: 포에버 수집 필수 1순위'], ['기능: 새 UI(메뉴·카드·검색) · 종족별 가이드 · 하드코어', '명령어: /bom · /bom intro']],
+    desc: '메뉴·카드형 책 목록·검색·효과 끄기가 적용된 새 UI, 얼라/호드 종족별 시작 책 및 순서 가이드, 탐험 동반자 탭 및 하드코어 모드를 지원합니다.',
+    note: '📚 12/29 UI 전면 개편 · 종족별 추천 가이드 · 하드코어 모드 추가'
   },
   'addon:OpenMap': {
     title: 'OpenMap',
@@ -106,9 +106,9 @@ const ADDON_DB = {
     kind: '던전 도감 · 공략',
     quality: 'rare',
     icon: 'inv_misc_book_07',
-    rows: [['다운로드: ~2,070만+ (CurseForge)', '인기도: 글로벌 인기 던전 도감'], ['신기능: Forever Only · 런로그 · 티어1 · 처치도감', '한글패치: ✅ 12/22 LiveKoKR 복구']],
-    desc: '클래식·포에버 던전의 실시간 위치 점, Forever Only 필터, 런 로그(최대 150회), 티어 1 토큰 퀘스트, 처치 도감(RPGMode) 및 신규 던전 한국어 명칭을 지원합니다.',
-    note: '✅ 12/22 Systems/LiveKoKR.lua 및 .toc 재적용 완료'
+    rows: [['다운로드: ~2,070만+ (CurseForge)', '인기도: 글로벌 인기 던전 도감'], ['신기능: RouteAuto · RouteReady · 아이템 비교 UI', '한글패치: ❌ 12/29 LiveKoKR 초기화']],
+    desc: '클래식·포에버 던전의 실시간 위치 점, Forever Only 필터, 런 로그(최대 150회), RouteAuto/RouteReady 및 신규 던전 한국어 명칭을 지원합니다.',
+    note: '⚠️ 12/29 업데이트로 Systems/LiveKoKR.lua 및 .toc 등록 초기화됨 (재적용 권장)'
   },
   'addon:Attune': {
     title: 'Attune',
@@ -116,9 +116,9 @@ const ADDON_DB = {
     kind: '입장 연퀘 추적',
     quality: 'uncommon',
     icon: 'inv_misc_key_14',
-    rows: [['다운로드: ~1,480만+ (CurseForge)', '인기도: 클래식 입장 연퀘 표준'], ['기능: 레이드 · 티어 0.5 · 전장 중 스캔 정지', '한글패치: ✅ 12/22 LiveKoKR 복구']],
+    rows: [['다운로드: ~1,480만+ (CurseForge)', '인기도: 클래식 입장 연퀘 표준'], ['기능: 레이드 · 티어 0.5 · 전장 중 스캔 정지', '한글패치: ⚠️ 12/29 InitLiveKoKR 초기화']],
     desc: '오닉시아·화산 심장부·검은날개 둥지와 티어 0.5(D2) 4단계 연퀘 추적, 길드 완료 뱃지 및 전장 중 스캔 일시정지를 지원합니다.',
-    note: '✅ 12/22 koKR.lua 지역명 + Attune_InitLiveKoKRLocale 재적용 완료'
+    note: '⚠️ 12/29 Attune.lua 내 Attune_InitLiveKoKRLocale 초기화됨 (koKR.lua 지역 한글명은 유지)'
   },
   'addon:ForeverLootSparkles': {
     title: 'Forever Loot Sparkles',
@@ -126,9 +126,9 @@ const ADDON_DB = {
     kind: '편의 · 루팅 반짝임',
     quality: 'uncommon',
     icon: 'spell_holy_flashheal',
-    rows: [['다운로드: ~160만+ (CurseForge)', '인기도: 포에버 편의 필수'], ['동작: 로그인·옵션 변경 시 자동 복구', '대상: 루팅·퀘스트 오브젝트']],
-    desc: '그래픽 프리셋 변경 등으로 꺼지기 쉬운 루팅 시체·퀘스트 오브젝트의 반짝임 효과를 항상 켜진 상태로 유지해 주며 다국어 로컬라이징이 추가됐습니다.',
-    note: '✨ 필드 오브젝트 및 무두질 대상 시인성 확보'
+    rows: [['다운로드: ~160만+ (CurseForge)', '인기도: 포에버 편의 필수'], ['동작: 퀘스트 아이템 반짝임 전용 롤백', '수정: 소프트 타게팅 오작동 해소']],
+    desc: '퀘스트 아이템 반짝임만 켜 두도록 롤백되었습니다. 광석/약초/시체 반짝임을 제거해 아군 오시전·죽은 몹 빈 이름표 문제를 해소합니다.',
+    note: '✨ 12/29 첫 접속 시 기존에 변경됐던 소프트 타게팅 CVar를 이전 값으로 자동 복구'
   },
   'addon:ForeverLevelingBiS': {
     title: 'Forever Leveling BiS',
@@ -136,9 +136,9 @@ const ADDON_DB = {
     kind: '성장 · 장비 BiS',
     quality: 'rare',
     icon: 'inv_chest_cloth_17',
-    rows: [['다운로드: ~95.6만+ (CurseForge)', '인기도: 포에버 레벨링 필수'], ['기능: 툴팁 편집기 · Alt 점수 · 도움말 검색 · PvP 빌드', '명령어: /bis']],
-    desc: '툴팁 편집기, Alt 키 점수 분해, 도움말 창 검색(설정 위치 하이라이트), PvP 빌드 27종·PvP 계급 필터 및 부위별 마법부여 추천을 지원합니다.',
-    note: '💡 12/21 도움말 창 검색·PvP 빌드 27종(체력 가중치)·PvP 계급 필터 추가'
+    rows: [['다운로드: ~95.6만+ (CurseForge)', '인기도: 포에버 레벨링 필수'], ['신기능: 경매장 추천 구매 탭 · 마부 반영 비교', '명령어: /bis']],
+    desc: '신규 ForeverLevelingBiS_Auction으로 경매장에서 상승치·골드당 효율 순 업그레이드를 추천하며, 툴팁·가방 화살표에 마법부여까지 반영합니다.',
+    note: '💡 12/29 경매장 추천 구매 탭(_Auction) 신설 + 툴팁·가방 화살표 마법부여 반영'
   },
   'addon:CharExport': {
     title: 'CharExport (로컬 커스텀)',
@@ -166,9 +166,9 @@ const ADDON_DB = {
     kind: '전문기술 · 수익 분석',
     quality: 'rare',
     icon: 'trade_engraving',
-    rows: [['다운로드: ~120만+ (CurseForge)', '인기도: 포에버 전문기술 종합 1순위'], ['기능: 지도 채집 핀 복구 · 반짝임 3단 · 즐겨찾기 스캔', '명령어: /mc']],
-    desc: '세계지도 채집 포인트 복구, 노드 반짝임 3단 선택(ForeverLootSparkles 보호), 즐겨찾기 도안 시세 스캔, 마력 추출 기본 해제 및 상인 도안 핀을 지원합니다.',
-    note: '💡 12/21 200+ 제조법 재료 현행화(Crystal Vial 등) · 계정 은행 행 분리 · 언어별 글꼴 개선'
+    rows: [['다운로드: ~120만+ (CurseForge)', '인기도: 포에버 전문기술 종합 1순위'], ['기능: 마부 장비 판매 보호 · 중복 방지 · 끊김 완화', '명령어: /mc']],
+    desc: '에픽·장신구·마법부여된 장비 일괄 판매 보호, 부캐 보유 도안 중복 구매 방지, 상급자/상인 포함 실제 비용 계산, 제작자 끊김 완화 및 전문화 페이지를 지원합니다.',
+    note: '💡 12/29 제작자 시작 페이지 개편(재료 미리보기·주간 랭킹) 및 끊김 완화 반영'
   },
   'addon:Baganator': {
     title: 'Baganator',
@@ -266,9 +266,9 @@ const ADDON_DB = {
     kind: 'UI · 기본 프레임 확장',
     quality: 'rare',
     icon: 'spell_holy_blessingofstrength',
-    rows: [['다운로드: ~970만+ (CurseForge)', '인기도: 기본 프레임 커스텀 1순위'], ['지원: Camelot 16001 네이티브 ✅', '기능: 브론즈 버프 · 가방바 페이드 · 차단 녹색 틱']],
-    desc: '블리자드 순정 개체창 외형을 유지하면서 플레이어 버프 브론즈 테두리, 가방바 분리 페이드, 차단 쿨다운 녹색 틱 및 버프/디버프 필터링을 제공합니다.',
-    note: '✅ BetterBlizzFrames_Camelot.toc 기준 Interface 16001 네이티브 지원 확인'
+    rows: [['다운로드: ~970만+ (CurseForge)', '인기도: 기본 프레임 커스텀 1순위'], ['신기능: Fast Loot · Shorten Keybinds · Raise Strata', '지원: Camelot 16001 네이티브 ✅']],
+    desc: 'Fast Loot(빠른 자동 루팅), Shorten Keybinds, Raise Strata(플레이어 버프 높게 뜨던 오류 수정), 설정 검색 바로가기, 길드 색 및 차단 타이머 커스텀을 제공합니다.',
+    note: '✅ 12/29 Fast Loot·Raise Strata·검색 바로 이동 화살표 추가'
   },
   'addon:WhisperMessenger': {
     title: 'Whisper Messenger',
@@ -276,9 +276,9 @@ const ADDON_DB = {
     kind: '소통 · 귓속말 메신저',
     quality: 'uncommon',
     icon: 'inv_letter_09',
-    rows: [['다운로드: ~57.2만+ (CurseForge)', '인기도: 포에버/클래식 메신저 인기'], ['기능: 설정 창 분리/검색 · 실시간 미리보기', '수정: 빈 귓말탭 누적 · 같은 진영 오표기']],
-    desc: '설정 창 분리·검색, 외형/위젯 미리보기, 새 귓속말 빈 탭 강제 이동 방지, 빠른 답장 즉시 전송 및 같은 진영 Wrong Faction 오표기 수정을 지원합니다.',
-    note: '💬 12/21 포에버 호환 불가 오인 수정 · BNet 아이템 등급 색 미리보기 반영'
+    rows: [['다운로드: ~57.2만+ (CurseForge)', '인기도: 포에버/클래식 메신저 인기'], ['기능: 알림 세부 설정 · 창 잠금 · 주변 채팅', '수정: 안 읽음 처리 버그 대거 해결']],
+    desc: '귓말/길드/파티/커뮤니티 안 읽음 배지 위치 세부 설정, 창 위치 잠금, 배지 색상, 주변 채팅(일반 대화/외침 모아보기, 기본 켜짐)을 지원합니다.',
+    note: '💬 12/29 안 읽음 상태가 잘못 풀리던 다수 버그 수정 및 주변 채팅 추가'
   },
   'addon:Spoken': {
     title: 'Spoken (한국어 음성팩)',

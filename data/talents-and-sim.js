@@ -445,8 +445,8 @@ const RECENTLY_UPDATED_TABS = {
     text: '12/02 대륙 지도 및 NPC 사전에 동부 벌목지 [랜들 헌터 / 케이티 헌터](84.3, 64.9) Lv.40 말 타기 핀 추가'
   },
   'tab-addons': {
-    v: '2026-12-28-v1',
-    text: '12/28 00:35 RangeDisplay 전수 점검 — 이상 아이템 자동 격리(_quarantinedItems) · Deprecated 9종/테스트 4종 제외 · 초기화 전 8-28 노출 차단 · /rddiag items 추가'
+    v: '2026-12-29-v1',
+    text: '12/29 22:32 애드온 20종(30폴더) 업데이트 반영 — Shadowflare 마법사 My buffs · ForeverLevelingBiS 경매장 추천 구매/마부 반영 · Mastercraft 판매 보호 · 로컬 패치 3종 초기화 주의'
   },
   'tab-patches': {
     v: '2026-12-02-v1',
