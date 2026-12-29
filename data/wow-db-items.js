@@ -3868,6 +3868,25 @@ const WOW_DB_ITEMS = {
     source: '아이언포지 [술리 베리피즈](66.2, 54.5) 조제법 / 경매장 (ID: 13445)',
     ahPrice: '26s (12/29 20:35 Auctionator 실측)'
   },
+  '하급 돌방패 물약': {
+    en: 'Lesser Stoneshield Potion', kind: '방어 물약 · 연금 215 · Lv.33+', quality: 'consumable', icon: 'inv_potion_67',
+    rows: [['사용 요구 Lv.33', '90초 지속 · 물약 2분 쿨 공유'], ['재료: 미스릴 광석1 + 황금가시1 + 가연약병1']],
+    effects: ['사용 효과: 90초 동안 방어도가 1,000만큼 증가합니다.'],
+    note: '✅ 방어 비약(+250/+450)과 동시 중첩 가능! 광역 풀링·물리 정예전 비상 방어용 (12/29 7s · 매물 6개)',
+    bind: '비귀속 (거래·경매 가능)',
+    source: '연금술(215) 조제법 / 경매장 (ID: 4623)',
+    ahPrice: '7s (12/29 20:35 Auctionator 실측)'
+  },
+  '돌방패 물약': { alias: '하급 돌방패 물약' },
+  '상급 돌방패 물약': {
+    en: 'Greater Stoneshield Potion', kind: '방어 물약 · 연금 280 · Lv.46+', quality: 'consumable', icon: 'inv_potion_69',
+    rows: [['사용 요구 Lv.46', '2분 지속 · 물약 2분 쿨 공유'], ['재료: 돌비늘오일3 + 토륨 광석1 + 수정약병1']],
+    effects: ['사용 효과: 2분 동안 방어도가 2,000만큼 증가합니다.'],
+    note: '⏳ Lv.46 해금 — 방어 비약과 동시 중첩 가능 · 만렙 던전/광역 생존 핵심 물약 (12/29 34.9s · 매물 836개)',
+    bind: '비귀속 (거래·경매 가능)',
+    source: '연금술(280) 조제법 / 경매장 (ID: 13455)',
+    ahPrice: '34.9s (12/29 20:35 Auctionator 실측)'
+  },
   '최하급 신비의 비약': {
     en: 'Minor Arcane Elixir', kind: '주문력 비약 · 연금 1', quality: 'consumable', icon: 'inv_potion_106',
     rows: [['사용 요구 Lv.1', '30분 지속 · 포에버 신규'], ['재료: 평온초1 + 유리약병1']],
