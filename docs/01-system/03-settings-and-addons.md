@@ -30,7 +30,7 @@
 ### A. 로컬 패치 유지 여부 & 업데이트 요약 (`2026-12-30 02:15` 기준)
 #### 🔒 1. 최상단 로컬 패치 유지 여부
 - **✅ 유지·영구화 완료 (4종 + 본가 내장 1종)**:
-  - **`RangeDisplay_ForeverFix` *(12/30 신설 · 업데이트 면역 ✅)***: `RangeDisplay` 내부를 건드리지 않고 독립 폴더에서 런타임으로 `LibRangeCheck-3.0`·`rangeLimit 45`·`401502`·자동 격리·병렬 프리로드·`/rddiag`·`/rdfix`를 영구 덮어씌움 *(추가 버그 `GetSpellInfo(spellIdx)`도 원천 차단!)*
+  - **`RangeDisplay_ForeverFix` *(12/30 신설 · 업데이트 면역 ✅)***: `RangeDisplay` 내부를 건드리지 않고 독립 폴더에서 런타임으로 `LibRangeCheck-3.0`·`rangeLimit 45`·`401502`·자동 격리·병렬 프리로드·`/rd`를 영구 덮어씌움 *(추가 버그 `GetSpellInfo(spellIdx)`도 원천 차단!)*
   - **`Details!`** (한글 메뉴 글꼴 `cooltip.lua`·`languages.lua`·`windows.lua` 유지 ✅) · **`CharExport`** · **`ShortTooltip`**
   - **`BayzUI-MapFinder`**: `dropUnusedBuiltInNames()` 본가 내장 유지 ✅ *(현재 `AddOns.txt`에서 `BayzUI-MapFinder`·`BayzUI-Data`·`QuestieTrace` 비활성화 상태)*
 - **❌ 초기화됨 (2종 · `12/29` 업데이트로 덮어쓰임)**:
@@ -43,7 +43,7 @@
   - **`ForeverLevelingBiS` + `ForeverLevelingBiS_Auction` *(🆕)***: **경매장 `추천 구매` 탭 신설**(판매 중인 장비 중 `폴-최`·부캐에게 **가장 큰 상승치** 또는 **골드당 상승 효율** 순 추천) + **툴팁·가방 화살표에 마법부여 반영**(현재 마부된 장비와 실제 비교!).
   - **`Mastercraft`** *(마부·무두질·요리)*: **일괄 판매 보호**(`Sell all` 시 에픽·장신구·**마법부여된 장비**·내 레벨대 귀속 장비 자동 제외) · **도안 중복 구매 방지**(부캐 보유 시 우편 안내) · **실제 총비용 현실화**(상급자·상인 도안 가격 포함) · **접속 제작자 끊김 대폭 개선** · 제작자 시작 페이지 개편(재료 툴팁 미리보기·주간 랭킹) · 전문화 페이지 복구.
   - **`Books_on_map_Forever`**: **UI 전면 개편**(메뉴·카드형 책 목록·검색·빛 효과 끄기) + **종족별 추천 가이드**(얼라이언스/호드 종족별 시작 책 및 순서) · 하드코어 모드 · 첫 실행 창 개편.
-  - **`RangeDisplay` + `RangeDisplay_ForeverFix` *(12/30 영구 해결 ✅)***: 본가 업데이트로 덮어쓰이지 않도록 **독립 폴더 로컬 애드온으로 전면 분리** (`RangeDisplay` 본체는 100% 순정 유지). `GetSpellInfo(spellIdx)` 오판 버그 수정, 디버거 모자/폐기/테스트 아이템 제거, 병렬 프리로드, 자동 격리(`_quarantinedItems`), `rangeLimit 45` 자동 고정, `/rddiag`·`/rdfix reset` 지원.
+  - **`RangeDisplay` + `RangeDisplay_ForeverFix` *(12/30 영구 해결 ✅)***: 본가 업데이트로 덮어쓰이지 않도록 **독립 폴더 로컬 애드온으로 전면 분리** (`RangeDisplay` 본체는 100% 순정 유지). `GetSpellInfo(spellIdx)` 오판 버그 수정, 디버거 모자/폐기/테스트 아이템 제거, 병렬 프리로드, 자동 격리(`_quarantinedItems`), `rangeLimit 45` 자동 고정, `/rd` · `/rd items` · `/rd status` · `/rd reset` 지원.
 - **✅ 실용/편의 개선**
   - **`WhisperMessenger`**: **알림 세부 설정**(귓말/길드/파티/커뮤니티 안 읽음 배지 위치) · **창 위치 잠금** · 배지 색상 · **`주변 채팅`(일반 대화/외침 모아보기, 기본 켜짐)** · 안 읽음 처리 오류 대거 수정.
   - **`BetterBlizzFrames`**: **`Fast Loot`(빠른 자동 루팅 — 무두질/파밍 속도 향상)** · **`Shorten Keybinds`**(`S1` 축약) · **`Raise Strata`**(플레이어 버프/디버프 프레임 위로 올리기 & 높게 뜨던 오류 수정) · 설정 검색 바로 이동 화살표 · 툴팁 길드 색상 · 대상/주시 직업 아이콘 · 차단 아이콘 타이머 커스텀.

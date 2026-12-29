@@ -36,7 +36,7 @@ const ADDON_DB = {
     kind: '전투 · 사거리 측정',
     quality: 'rare',
     icon: 'ability_hunter_snipershot',
-    rows: [['다운로드: ~400만+ (CurseForge)', '인기도: 장수 원거리 표준'], ['영구 패치: RangeDisplay_ForeverFix ✅', '명령어: /rangedisplay · /rddiag · /rdfix']],
+    rows: [['다운로드: ~400만+ (CurseForge)', '인기도: 장수 원거리 표준'], ['영구 패치: RangeDisplay_ForeverFix ✅', '명령어: /rangedisplay · /rd']],
     desc: '대상·주시·마우스오버까지의 예상 거리를 5m 단위(5~45m)로 표시하며, 분리형 로컬 애드온 RangeDisplay_ForeverFix가 본가 업데이트 시에도 모든 포에버 수정을 영구 유지합니다.',
     note: '✅ 12/30 분리형 RangeDisplay_ForeverFix 신설 — CurseForge 업데이트 면역 · GetSpellInfo(spellIdx) 버그 수정 · 병렬 프리로드 · 자동 격리'
   },
