@@ -2845,14 +2845,142 @@ function renderPriceChartsInto(mountId, historyArr) {
       <svg class="pchart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-label="${m.name} 시세 추이">
         ${yTicks}
         ${xAxisLabels}
+        <line class="pchart-hover-line" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" style="display:none"/>
         <polyline class="pchart-line" stroke="${m.color}" points="${poly}"/>
-        ${dots}
         ${valLabelItems.join('')}
+        ${dots}
+        <circle class="pchart-hover-ring" cx="0" cy="0" r="${(dotR + 3.2).toFixed(1)}" stroke="${m.color}" style="display:none"/>
       </svg>
     </div>`;
   }).join('');
 
+  // Attach interactive nearest-point hover/tap tooltip on every rendered SVG chart
+  const svgs = mount.querySelectorAll('svg.pchart-svg');
+  svgs.forEach((svg, idx) => {
+    const m = historyArr[idx];
+    if (!m || !m.points || !m.points.length) return;
+    const pts = m.points;
+    const n = pts.length;
+    const vals = pts.map(p => p.v);
+    let minV = Math.min(...vals), maxV = Math.max(...vals);
+    if (maxV - minV < 0.2) { minV = Math.max(0, minV - 0.5); maxV = maxV + 0.5; }
+    else {
+      const margin = (maxV - minV) * 0.28;
+      minV = Math.max(0, minV - margin);
+      maxV = maxV + margin;
+    }
+    const coords = pts.map((p, i) => {
+      const x = n === 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+      const y = padT + plotH - ((p.v - minV) / (maxV - minV)) * plotH;
+      const prevV = i > 0 ? pts[i - 1].v : p.v;
+      const diff = p.v - prevV;
+      const pct = prevV > 0 ? (diff / prevV) * 100 : 0;
+      const dCls = i === 0 ? 'flat' : (diff < -0.005 ? 'down' : (diff > 0.005 ? 'up' : 'flat'));
+      const dTxt = i === 0 ? '시작' : (Math.abs(diff) < 0.005 ? '보합' : `${diff > 0 ? '▲' : '▼'}${Math.abs(pct).toFixed(0)}%`);
+      return { x, y, d: p.d, v: p.v, fmt: formatChartSilver(p.v, false), dCls, dTxt };
+    });
+    svg._pchart = { name: m.name, W, H, padL, padR, coords };
+    bindPriceChartHover(svg);
+  });
+
   if (typeof hydrateWowTooltipsIn === 'function') hydrateWowTooltipsIn(mount);
+}
+
+let _pchartTipEl = null;
+let _pchartActiveSvg = null;
+function ensurePriceChartTip() {
+  if (_pchartTipEl) return _pchartTipEl;
+  const el = document.createElement('div');
+  el.className = 'pchart-float-tip';
+  el.hidden = true;
+  document.body.appendChild(el);
+  window.addEventListener('scroll', hidePriceChartTip, { passive: true });
+  document.addEventListener('pointerdown', (ev) => {
+    if (_pchartActiveSvg && !ev.target.closest('svg.pchart-svg')) hidePriceChartTip();
+  });
+  _pchartTipEl = el;
+  return el;
+}
+
+function hidePriceChartTip() {
+  if (_pchartActiveSvg) {
+    const ln = _pchartActiveSvg.querySelector('.pchart-hover-line');
+    const rg = _pchartActiveSvg.querySelector('.pchart-hover-ring');
+    if (ln) ln.style.display = 'none';
+    if (rg) rg.style.display = 'none';
+    _pchartActiveSvg = null;
+  }
+  if (_pchartTipEl) _pchartTipEl.hidden = true;
+}
+
+function showPriceChartPoint(svg, clientX) {
+  const data = svg._pchart;
+  if (!data || !data.coords.length) return;
+  const rect = svg.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return;
+
+  // Map clientX into SVG viewBox coordinates (accounting for preserveAspectRatio="xMidYMid meet")
+  const scale = Math.min(rect.width / data.W, rect.height / data.H);
+  const drawnW = data.W * scale;
+  const drawnH = data.H * scale;
+  const offX = rect.left + (rect.width - drawnW) / 2;
+  const offY = rect.top + (rect.height - drawnH) / 2;
+  const svgX = (clientX - offX) / scale;
+
+  let best = data.coords[0];
+  let bestDist = Math.abs(best.x - svgX);
+  for (let i = 1; i < data.coords.length; i++) {
+    const dist = Math.abs(data.coords[i].x - svgX);
+    if (dist < bestDist) {
+      bestDist = dist;
+      best = data.coords[i];
+    }
+  }
+
+  if (_pchartActiveSvg && _pchartActiveSvg !== svg) hidePriceChartTip();
+  _pchartActiveSvg = svg;
+
+  const ln = svg.querySelector('.pchart-hover-line');
+  const rg = svg.querySelector('.pchart-hover-ring');
+  if (ln) {
+    ln.setAttribute('x1', best.x.toFixed(1));
+    ln.setAttribute('x2', best.x.toFixed(1));
+    ln.style.display = '';
+  }
+  if (rg) {
+    rg.setAttribute('cx', best.x.toFixed(1));
+    rg.setAttribute('cy', best.y.toFixed(1));
+    rg.style.display = '';
+  }
+
+  const tip = ensurePriceChartTip();
+  tip.innerHTML = `<span class="pct-sub">${data.name} &middot; ${best.d}</span><span class="pct-val"><span>${best.fmt}</span><span class="pct-diff ${best.dCls}">${best.dTxt}</span></span>`;
+  tip.hidden = false;
+
+  const pxX = offX + best.x * scale;
+  const pxY = offY + best.y * scale;
+  const tipW = tip.offsetWidth || 120;
+  const tipH = tip.offsetHeight || 42;
+  const clampedX = Math.max(tipW / 2 + 8, Math.min(window.innerWidth - tipW / 2 - 8, pxX));
+  let topY = pxY - 12;
+  if (topY - tipH < 8) {
+    topY = pxY + tipH + 14;
+  }
+  tip.style.left = `${clampedX.toFixed(1)}px`;
+  tip.style.top = `${topY.toFixed(1)}px`;
+}
+
+function bindPriceChartHover(svg) {
+  svg.addEventListener('pointermove', (ev) => {
+    if (ev.pointerType === 'touch') return;
+    showPriceChartPoint(svg, ev.clientX);
+  });
+  svg.addEventListener('pointerleave', () => {
+    if (_pchartActiveSvg === svg) hidePriceChartTip();
+  });
+  svg.addEventListener('click', (ev) => {
+    showPriceChartPoint(svg, ev.clientX);
+  });
 }
 
 function renderMatPriceCharts() {

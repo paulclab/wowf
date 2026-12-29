@@ -3278,13 +3278,37 @@
     height: 128px;
     display: block;
     overflow: hidden;
+    cursor: crosshair;
+    touch-action: pan-y;
+  }
+  .pchart-gridline,
+  .pchart-xtick,
+  .pchart-axis-lbl,
+  .pchart-line,
+  .pchart-dot,
+  .pchart-val-lbl,
+  .pchart-hover-line,
+  .pchart-hover-ring {
+    pointer-events: none;
   }
   .pchart-gridline { stroke: var(--rd-line-2, rgba(148,163,184,0.32)); stroke-dasharray: 2 3; stroke-width: 1; }
   .pchart-xtick { stroke: var(--rd-line-2, rgba(148,163,184,0.65)); stroke-width: 1.2; }
   .pchart-axis-lbl { fill: currentColor; opacity: 0.78; font-size: 11px; font-family: var(--font-mono); }
   .pchart-line { fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
-  .pchart-dot { stroke: var(--rd-paper, #fff); stroke-width: 1.8; cursor: pointer; }
+  .pchart-dot { stroke: var(--rd-paper, #fff); stroke-width: 1.8; }
   html[data-theme="dark"] .pchart-dot { stroke: #0f172a; }
+  .pchart-hover-line {
+    stroke: var(--rd-ink-3, #64748b);
+    stroke-width: 1.2;
+    stroke-dasharray: 3 3;
+    opacity: 0.75;
+  }
+  .pchart-hover-ring {
+    fill: var(--rd-paper, #fff);
+    fill-opacity: 0.28;
+    stroke-width: 2.2;
+  }
+  html[data-theme="dark"] .pchart-hover-ring { fill: #0f172a; }
   .pchart-val-lbl {
     fill: currentColor;
     font-size: 11px;
@@ -3296,6 +3320,52 @@
     stroke-linejoin: round;
   }
   html[data-theme="dark"] .pchart-val-lbl { stroke: #0f172a; }
+  .pchart-float-tip {
+    position: fixed;
+    z-index: 9600;
+    pointer-events: none;
+    background: var(--rd-ink, #111827);
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    border-radius: 9px;
+    padding: 6px 9px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.28);
+    font-size: 12px;
+    line-height: 1.35;
+    white-space: nowrap;
+    transform: translate(-50%, -100%);
+    transition: opacity 0.08s ease;
+  }
+  html[data-theme="dark"] .pchart-float-tip {
+    background: #0f172a;
+    color: #f8fafc;
+    border-color: rgba(148, 163, 184, 0.48);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  }
+  .pchart-float-tip .pct-sub {
+    display: block;
+    font-size: 11px;
+    color: #cbd5e1;
+    font-weight: 600;
+    margin-bottom: 1px;
+  }
+  .pchart-float-tip .pct-val {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .pchart-float-tip .pct-diff {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 5px;
+  }
+  .pchart-float-tip .pct-diff.down { background: rgba(16, 185, 129, 0.24); color: #6ee7b7; }
+  .pchart-float-tip .pct-diff.up   { background: rgba(239, 68, 68, 0.26); color: #fca5a5; }
+  .pchart-float-tip .pct-diff.flat { background: rgba(148, 163, 184, 0.24); color: #e2e8f0; }
 
   /* ===== HORIZONTAL INTERACTIVE TAILORING TIMELINE & COMPARISON CARDS (v4.1) ===== */
   .tailor-stepper-wrap {
