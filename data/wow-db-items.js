@@ -3851,22 +3851,22 @@ const WOW_DB_ITEMS = {
     ahPrice: '30.9s (12/02 Auctionator 실측)'
   },
   '방어의 비약': {
-    en: 'Elixir of Defense', kind: '방어 비약 · 연금 195 · Lv.39 강추!', quality: 'consumable', icon: 'inv_potion_65',
+    en: 'Elixir of Defense', kind: '방어 비약 · 연금 195 · 일상 가성비', quality: 'consumable', icon: 'inv_potion_65',
     rows: [['사용 요구 Lv.29', '1시간 지속'], ['재료: 야생철쭉1 + 황금가시1 + 가연약병1']],
     effects: ['사용 효과: 1시간 동안 방어도가 250만큼 증가합니다.'],
-    note: '✅ Lv.39 폴 솔플 1순위! 방어도 454 → 704 (+250) 상승 · 12/02 기준 3.4s로 하급보다 압도적 가성비 (보호의 두루마리와 비중첩)',
+    note: '✅ 12/29 기준 5.5s 초가성비 (매물 339개) · 방어도 488 → 738 (상급 방어의 비약과 비중첩)',
     bind: '비귀속 (거래·경매 가능)',
     source: '연금술(195) 교관 / 경매장 (ID: 8951)',
-    ahPrice: '26.1s (12/07 23:58 Auctionator 실측)'
+    ahPrice: '5.5s (12/29 20:35 Auctionator 실측)'
   },
   '상급 방어의 비약': {
-    en: 'Elixir of Greater Defense', kind: '방어 비약 · 연금 265 · Lv.43+', quality: 'consumable', icon: 'inv_potion_66',
+    en: 'Elixir of Greater Defense', kind: '방어 비약 · 연금 265 · Lv.43 해금 ✅', quality: 'consumable', icon: 'inv_potion_66',
     rows: [['사용 요구 Lv.43', '1시간 지속'], ['재료: 돌비늘오일2 + 태양풀1 + 수정약병1']],
     effects: ['사용 효과: 1시간 동안 방어도가 450만큼 증가합니다.'],
-    note: '⏳ Lv.43 해금 — 4레벨 뒤 [방어의 비약] 대체용 최강 방어 비약',
+    note: '✅ Lv.43 즉시 사용 가능! 방어도 488 → 938 (+450) · 12/29 26s (매물 1,294개 · 광역/정예 던전 강추!)',
     bind: '비귀속 (거래·경매 가능)',
     source: '아이언포지 [술리 베리피즈](66.2, 54.5) 조제법 / 경매장 (ID: 13445)',
-    ahPrice: '10.4s (12/02 Auctionator 실측)'
+    ahPrice: '26s (12/29 20:35 Auctionator 실측)'
   },
   '최하급 신비의 비약': {
     en: 'Minor Arcane Elixir', kind: '주문력 비약 · 연금 1', quality: 'consumable', icon: 'inv_potion_106',
