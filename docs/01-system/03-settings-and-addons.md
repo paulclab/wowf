@@ -22,18 +22,18 @@
 
 ---
 
-## 2. 로컬 실측 설치 애드온 관리부 (`2026-12-29 22:32` 스캔 · `폴-최` 영향 기준 ✅)
+## 2. 로컬 실측 설치 애드온 관리부 (`2026-12-30 02:15` 스캔 · `RangeDisplay_ForeverFix` 영구 분리 ✅)
 - **스캔 경로 (영구 등록)**: `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns`
 - **캐릭터 활성 설정**: `C:\Program Files (x86)\World of Warcraft\_forever_\WTF\Account\1524025208#1\92\폴-최\AddOns.txt`
-- **진단 요약**: **총 28개 스위트 (55개 폴더 — 신규 `ForeverLevelingBiS_Auction` 추가!)** · **28/28 스위트 `Interface: 16001` (`1.60.1`) 네이티브 지원 ✅** · **정면 충돌 `0건` ✅**
+- **진단 요약**: **총 28개 스위트 (56개 폴더 — `RangeDisplay_ForeverFix` 분리형 영구 애드온 추가!)** · **28/28 스위트 `Interface: 16001` (`1.60.1`) 네이티브 지원 ✅** · **정면 충돌 `0건` ✅**
 
-### A. 로컬 패치 유지 여부 & 업데이트 요약 (`2026-12-29 22:32` 기준)
+### A. 로컬 패치 유지 여부 & 업데이트 요약 (`2026-12-30 02:15` 기준)
 #### 🔒 1. 최상단 로컬 패치 유지 여부
-- **✅ 유지됨 (3종 + 본가 내장 1종)**:
+- **✅ 유지·영구화 완료 (4종 + 본가 내장 1종)**:
+  - **`RangeDisplay_ForeverFix` *(12/30 신설 · 업데이트 면역 ✅)***: `RangeDisplay` 내부를 건드리지 않고 독립 폴더에서 런타임으로 `LibRangeCheck-3.0`·`rangeLimit 45`·`401502`·자동 격리·병렬 프리로드·`/rddiag`·`/rdfix`를 영구 덮어씌움 *(추가 버그 `GetSpellInfo(spellIdx)`도 원천 차단!)*
   - **`Details!`** (한글 메뉴 글꼴 `cooltip.lua`·`languages.lua`·`windows.lua` 유지 ✅) · **`CharExport`** · **`ShortTooltip`**
   - **`BayzUI-MapFinder`**: `dropUnusedBuiltInNames()` 본가 내장 유지 ✅ *(현재 `AddOns.txt`에서 `BayzUI-MapFinder`·`BayzUI-Data`·`QuestieTrace` 비활성화 상태)*
-- **❌ 초기화됨 (3종 · `12/29` 업데이트로 덮어쓰임)**:
-  - **`RangeDisplay`**: **로컬 패치 전체 초기화** (`EXCLUDED_ITEMS`·`_quarantinedItems`·병렬 프리로드·`401502`·`rangeLimit 45`·`/rddiag`·`8-28` 차단 전부 소실 · 본가 업데이트에도 포에버용 `issecretvalue`/`401502` 없음!)
+- **❌ 초기화됨 (2종 · `12/29` 업데이트로 덮어쓰임)**:
   - **`ForeverDungeonJournal`**: `Systems/LiveKoKR.lua` 및 `.toc` 등록 초기화
   - **`Attune`**: `Attune_InitLiveKoKRLocale` 초기화 *(※ `koKR.lua` 지역 한글명은 유지됨 ✅)*
 
@@ -43,7 +43,7 @@
   - **`ForeverLevelingBiS` + `ForeverLevelingBiS_Auction` *(🆕)***: **경매장 `추천 구매` 탭 신설**(판매 중인 장비 중 `폴-최`·부캐에게 **가장 큰 상승치** 또는 **골드당 상승 효율** 순 추천) + **툴팁·가방 화살표에 마법부여 반영**(현재 마부된 장비와 실제 비교!).
   - **`Mastercraft`** *(마부·무두질·요리)*: **일괄 판매 보호**(`Sell all` 시 에픽·장신구·**마법부여된 장비**·내 레벨대 귀속 장비 자동 제외) · **도안 중복 구매 방지**(부캐 보유 시 우편 안내) · **실제 총비용 현실화**(상급자·상인 도안 가격 포함) · **접속 제작자 끊김 대폭 개선** · 제작자 시작 페이지 개편(재료 툴팁 미리보기·주간 랭킹) · 전문화 페이지 복구.
   - **`Books_on_map_Forever`**: **UI 전면 개편**(메뉴·카드형 책 목록·검색·빛 효과 끄기) + **종족별 추천 가이드**(얼라이언스/호드 종족별 시작 책 및 순서) · 하드코어 모드 · 첫 실행 창 개편.
-  - **`RangeDisplay`** *(⚠️ 패치 전체 초기화)*: 본가 업데이트로 기존 포에버 로컬 패치가 전부 덮어쓰여 인던·전투 사거리 오작동 재발 위험 있음 *(재적용 강력 권장)*.
+  - **`RangeDisplay` + `RangeDisplay_ForeverFix` *(12/30 영구 해결 ✅)***: 본가 업데이트로 덮어쓰이지 않도록 **독립 폴더 로컬 애드온으로 전면 분리** (`RangeDisplay` 본체는 100% 순정 유지). `GetSpellInfo(spellIdx)` 오판 버그 수정, 디버거 모자/폐기/테스트 아이템 제거, 병렬 프리로드, 자동 격리(`_quarantinedItems`), `rangeLimit 45` 자동 고정, `/rddiag`·`/rdfix reset` 지원.
 - **✅ 실용/편의 개선**
   - **`WhisperMessenger`**: **알림 세부 설정**(귓말/길드/파티/커뮤니티 안 읽음 배지 위치) · **창 위치 잠금** · 배지 색상 · **`주변 채팅`(일반 대화/외침 모아보기, 기본 켜짐)** · 안 읽음 처리 오류 대거 수정.
   - **`BetterBlizzFrames`**: **`Fast Loot`(빠른 자동 루팅 — 무두질/파밍 속도 향상)** · **`Shorten Keybinds`**(`S1` 축약) · **`Raise Strata`**(플레이어 버프/디버프 프레임 위로 올리기 & 높게 뜨던 오류 수정) · 설정 검색 바로 이동 화살표 · 툴팁 길드 색상 · 대상/주시 직업 아이콘 · 차단 아이콘 타이머 커스텀.
@@ -63,8 +63,8 @@
 - **11/25 ~ 12/01**: `FindParty` 신규 설치 / `Mastercraft` 1~300 / `FDJ` 다크 모드·BRD 루트 / `ShortTooltip`(`/st`) 로컬 신설.
 
 #### ✅ 4. 로컬 패치 & 경량화 체크
-- **유지 중**: `Details!` 한글 메뉴 글꼴 ✅ · `CharExport`(`/ce`·`/cea`·`/ceall`) ✅ · `ShortTooltip`(`/st`) ✅ · `BayzUI-MapFinder`(본가 드랍 내장, 현재 비활성)
-- **재적용 대상 (`12/29` 초기화)**: `RangeDisplay` 전체 패치 ❌ · `ForeverDungeonJournal` `LiveKoKR` ❌ · `Attune` `Attune_InitLiveKoKRLocale` ❌
+- **유지 중**: `RangeDisplay_ForeverFix`(업데이트 면역 ✅) · `Details!` 한글 메뉴 글꼴 ✅ · `CharExport`(`/ce`·`/cea`·`/ceall`) ✅ · `ShortTooltip`(`/st`) ✅ · `BayzUI-MapFinder`(본가 드랍 내장, 현재 비활성)
+- **재적용 대상 (`12/29` 초기화)**: `ForeverDungeonJournal` `LiveKoKR` ❌ · `Attune` `Attune_InitLiveKoKRLocale` ❌
 - **🟡 비활성 확인 (`AddOns.txt`)**: `BayzUI-MapFinder`, `BayzUI-Data`, `QuestieTrace`, `SpellActivationOverlay`, `OpenMap_MiniMap`, `ForeverMinimap` (`disabled`).
 
 ### B. 전체 설치 애드온 28종 (55폴더) 실측 목록 (`2026-12-29 22:32` 기준 · 버전 표기 제외)
@@ -74,7 +74,7 @@
 | **전투 · 프록 · 딜미터** (4종 / 12폴더) | **`Details!`** (+7 플러그인: `Compare2`, `DataStorage`, `EncounterDetails`, `RaidCheck`, `Streamer`, `TinyThreat`, `Vanguard`) | ✅ | 실시간 DPS·주문별 비중·어그로(`TinyThreat`)·차단 분석 *(한글 메뉴 글꼴 패치 유지 ✅)* |
 | | **`Shadowflare`** | ✅ | **활성** · **마법사 `My buffs`(갑옷·지능·마나보석·물/빵·가루·얼음방벽) · 공통 오일/음식/영약 · 캐릭터별 분리** |
 | | **`ForeverCombatText`** | ✅ | **활성** · 네임플레이트 주문 학파 피해 + 치명타 색·불필요한 `0` 억제 |
-| | **`RangeDisplay`** (+`_Options`) | ✅ | **활성** · 대상 사거리 표시 *(⚠️ `12/29` 업데이트로 로컬 패치 전체 초기화 — 재적용 권장)* |
+| | **`RangeDisplay`** (+`_Options` + **`_ForeverFix` ✅**) | ✅ | **활성** · 대상 사거리 5~45m 표시 *(**12/30 분리형 영구 패치 — 업데이트 면역 ✅**)* |
 | **지도 · 퀘스트 · 던전 · 도서관** (9종 / 13폴더) | **`Questie`** + **`QuestieDB`** + `QuestieTrace` *(비활성)* | ✅ | **활성** · 포에버 퀘스트 핀/추적 · 종족/직업 시작 평판 API · 주간 라벨 |
 | | `BayzUI-MapFinder` + `BayzUI-Data` *(비활성)* | ✅ | **비활성** · 오프라인 위치 검색 *(본가 6국어 자동 드랍 내장 유지 ✅)* |
 | | **`Books_on_map_Forever`** | ✅ | **활성** · **새 UI(메뉴·카드·검색) · 종족별 추천 가이드 · 하드코어 모드** · 탐험 탭 |

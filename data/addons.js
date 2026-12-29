@@ -31,14 +31,14 @@ const ADDON_DB = {
     note: '✨ 비전·화염·냉기 주문 학파 색 구분에 최적화 (Questie NPC 제목·파티 숨김은 기본 꺼짐)'
   },
   'addon:RangeDisplay': {
-    title: 'RangeDisplay',
-    en: 'by mitch0 · CurseForge #14570',
+    title: 'RangeDisplay (+ RangeDisplay_ForeverFix)',
+    en: 'by mitch0 · CurseForge #14570 + Local Companion',
     kind: '전투 · 사거리 측정',
     quality: 'rare',
     icon: 'ability_hunter_snipershot',
-    rows: [['다운로드: ~400만+ (CurseForge)', '인기도: 장수 원거리 표준'], ['패치: ⚠️ 12/29 업데이트로 전체 초기화', '명령어: /rangedisplay']],
-    desc: '대상·주시·마우스오버까지의 예상 거리를 5m 단위로 실시간 표시합니다. 본가 업데이트로 기존 포에버 로컬 패치가 모두 초기화되었습니다.',
-    note: '⚠️ 12/29 LibRangeCheck-3.0 본가 갱신으로 자동 격리·401502·rangeLimit 45·/rddiag 패치 소실 (재적용 권장)'
+    rows: [['다운로드: ~400만+ (CurseForge)', '인기도: 장수 원거리 표준'], ['영구 패치: RangeDisplay_ForeverFix ✅', '명령어: /rangedisplay · /rddiag · /rdfix']],
+    desc: '대상·주시·마우스오버까지의 예상 거리를 5m 단위(5~45m)로 표시하며, 분리형 로컬 애드온 RangeDisplay_ForeverFix가 본가 업데이트 시에도 모든 포에버 수정을 영구 유지합니다.',
+    note: '✅ 12/30 분리형 RangeDisplay_ForeverFix 신설 — CurseForge 업데이트 면역 · GetSpellInfo(spellIdx) 버그 수정 · 병렬 프리로드 · 자동 격리'
   },
   'addon:Questie': {
     title: 'Questie',
