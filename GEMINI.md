@@ -23,9 +23,14 @@
    - 본섭(리테일), 타 확장팩(불타는 성전, 리치 왕의 분노 등), 일반 클래식(1.12), 디스커버리 시즌(SoD), 터틀 와우(Turtle WoW)의 상이한 데이터를 검증 없이 혼용하지 않습니다.
 3. **교차 검증 필수 출처 (단일 커뮤니티 편향 금지)**:
    - `Reddit` 하나에만 의존하지 않고, 반드시 아래 한국어/영문 와우 포에버 전용 출처를 교차 검증하고 모든 수치·주장에 **클릭 가능한 마크다운 출처 링크(`[출처명](URL)`)**와 **검증 상태(`✅ 인게임 실측`, `📘 공식/DB 확인`, `⚠️ 미확인/추정 금지`)**를 표기합니다.
-   - **한국어 우선 출처**: [WOWF.IO](https://wowf.io/ko) (**스킬북/주문 도감에 랭크별 기본 피해량·마나·시전시간·해금 레벨이 전부 수록되어 있으므로 신규 스킬/등급 수치 확인 시 최우선 조회! 웹검색 미노출 시 브라우저로 직접 확인**), [와우 인벤 포에버 게시판](https://www.inven.co.kr/board/wow/6567), [와우 인벤 포에버 정보 게시판](https://www.inven.co.kr/board/wow/1896), `forg.gg` (`https://forg.gg/forever/dungeons`)
+   - **한국어 우선 출처**: [WOWF.IO](https://wowf.io/ko) (**스킬북/주문 도감 및 아이템/퀘스트 DB 최우선 조회** — *단, 에이전트 브라우저는 토큰 소모로 인해 **사용자 사전 승인 없이 절대 사용 금지**!*), [와우 인벤 포에버 게시판](https://www.inven.co.kr/board/wow/6567), [와우 인벤 포에버 정보 게시판](https://www.inven.co.kr/board/wow/1896), `forg.gg` (`https://forg.gg/forever/dungeons`)
    - **영문 및 DB 출처**: [Blizzard 공식 포럼](https://us.forums.blizzard.com/en/wow/), [Icy Veins WoW Forever DB](https://db.icy-veins.com/wow-forever/), [ConquestCapped](https://conquestcapped.com/guides/wow-forever/), [ForeverGuide](https://foreverguide.net/), [Zockify](https://www.zockify.com/forever/), [StillSixty](https://www.stillsixty.com/), [Method](https://www.method.gg/wow-forever), [Mobalytics](https://mobalytics.gg/wow-forever), [ClassicWoWForever](https://classicwowforever.com/)
-4. **미확인 영역 추측 금지, KST 시간대 & 패치노트 최상단 요약 규칙**:
+4. **🚨 공식 한글 명칭 100% 강제 · 영문 명칭 출력 금지 · 직역 절대 금지 (`2026-12-29` 전면 강화 · `암흑석`→`음영석` / `납 약병`→`가연 약병` 등 오역 영구 차단)**:
+   - ① **영문 명칭 출력 절대 금지**: 사용자 답변·대시보드·가이드 문서 본문에서 아이템·스킬·레시피·퀘스트·NPC·지역·던전을 언급할 때 **영문 이름을 그대로 내보내지 않고 반드시 인게임 공식 한글 명칭만 사용**합니다. *(영문 원명은 오직 내부 DB 조회·검색 키로만 사용합니다.)*
+   - ② **머리속 직역 절대 금지 → `python tools/lookup-kokr.py` 선조회 의무**: 영문 DB나 기억에서 가져온 명칭을 임의로 직역하면(`Shadowgem`→`암흑석` ❌ / 정답: `음영석`, `Gyrochronatom`→`자이로회전장치` ❌ / 정답: `태엽장치`, `Leaded Vial`→`납 약병` ❌ / 정답: `가연 약병`) 반드시 오역이 발생합니다. **1%라도 불확실하거나 영문 자료를 참고한 모든 명칭은 답변·편집 전에 반드시 `python tools/lookup-kokr.py <영문명|ID|한글>`을 실행**해 로컬 `1.60.1` 공식 한글 DB(`BayzUI-Data`: 아이템 24,311·레시피 2,145·NPC 8,083·오브젝트 10,770·퀘스트 6,185)에서 공식 한글 명칭을 확인합니다.
+   - ③ **로컬 DB 미수록 초신규 항목 조회 규칙**: `lookup-kokr.py`에 없는 최신 포에버 전용 항목은 추측 한글 번역어를 쿼리에 절대 넣지 않고 `site:wowf.io/ko` + `영문 원명`/`숫자 ID`로만 조회해 공식 한글 명칭을 확정한 뒤 한글 명칭만 출력합니다.
+   - ④ **대시보드 자동 검증 게이트**: `python tools/verify-dashboard.py`가 `tools/lookup-kokr.py --audit --strict`를 자동 실행해 `data/wow-db-items.js`·`data/prices.js`의 공식 한글 명칭 불일치를 배포 전에 원천 차단합니다.
+5. **미확인 영역 추측 금지, KST 시간대 & 패치노트 최상단 요약 규칙**:
    - 출처나 인게임에서 확인되지 않은 내부 메커니즘은 임의로 추측해 단정 짓지 않고 즉시 미확인 영역으로 분리합니다.
    - 모든 패치노트 및 핫픽스 일시는 **한국 시간(KST)**으로 변환해 표기하며, **항상 패치노트 최상단에 현재 캐릭터에 직·간접적으로 영향을 미치는 중요사항 요약**을 먼저 배치합니다.
 

@@ -77,6 +77,23 @@ def main():
     if conflicts:
         errors.append(f"vendorPrice + ahPrice conflict in: {conflicts}")
 
+    # 3.5. Official WoW Forever 1.60.1 koKR name audit (blocks direct-translation bugs)
+    lookup_script = os.path.join(ROOT, "tools", "lookup-kokr.py")
+    if os.path.exists(lookup_script):
+        ares = subprocess.run(
+            [sys.executable, lookup_script, "--audit", "--strict"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="ignore",
+            timeout=20,
+        )
+        if ares.stdout.strip():
+            for line in ares.stdout.strip().splitlines():
+                print(line)
+        if ares.returncode != 0:
+            errors.append("Official 1.60.1 koKR naming mismatch detected (fix with tools/lookup-kokr.py)")
+
     # 4. Headless Edge E2E check on file:///dashboard.html (validates real V8 syntax + DOM hydration)
     edge_candidates = [
         r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",

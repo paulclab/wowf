@@ -1278,7 +1278,7 @@ const WOW_DB_ITEMS = {
     source: '대도시 시약 상인 (스톰윈드 마법사 지구·상업 지구)',
     vendorPrice: '2실버 (우호 1.8s)'
   },
-  '가시덤불 씨앗': {
+  '가시덩굴 씨앗': {
     en: 'Stranglethorn Seed', kind: '상인 판매 재료 · 상점가 4s', quality: 'common', icon: 'inv_misc_food_63',
     rows: [['용도', '하급 마술사 오일 (2개)']],
     note: '📍 획득처: 대도시 시약 상인 직구',
@@ -1294,7 +1294,7 @@ const WOW_DB_ITEMS = {
     source: '스톰윈드 마법부여 상인 [예사라 코르델](52.8, 74.3) / 연금·잡화 상인',
     vendorPrice: '0코퍼/개 (5개 묶음 20코퍼)'
   },
-  '납 약병': {
+  '가연 약병': {
     en: 'Leaded Vial', kind: '상인 판매 재료 · 상점가 40c/개', quality: 'common', icon: 'inv_potion_98',
     rows: [['용도', '최하급 마나 오일 (1개) · 하급 마술사 오일 (1개)']],
     note: '📍 획득처: 스톰윈드 마법부여용품 상인 [예사라 코르델] (52.8, 74.3) / 연금술 용품 상인 직구',
@@ -1374,7 +1374,7 @@ const WOW_DB_ITEMS = {
     source: 'iLv 46~55 녹템 무기(75%)·방어구(20%) 마력 추출 / 경매장',
     ahPrice: '1.9G (12/29 20:18 실측)'
   },
-  '큰 찬란한 결정': {
+  '찬란하게 빛나는 큰 결정': {
     en: 'Large Radiant Shard', kind: '마법부여 결정 (후반) · 시세 85.5s', quality: 'rare', icon: 'inv_enchant_shardradientlarge',
     rows: [['현재 시세 (12/29 20:18)', '85.5s (매물 905개)'], ['용도', '목걸이 - 주문력 (3개)']],
     note: '📍 획득처: iLv 46~55 희귀(파템) 장비 100% 마력 추출 / 경매장 구매',
@@ -1382,7 +1382,6 @@ const WOW_DB_ITEMS = {
     source: 'iLv 46~55 희귀(파템) 장비 100% 마력 추출 / 경매장',
     ahPrice: '85.5s (12/29 20:18 실측)'
   },
-  '찬란하게 빛나는 큰 결정': { alias: '큰 찬란한 결정' },
   '환영 가루': {
     en: 'Illusion Dust', kind: '마법부여 재료 (만렙) · 시세 28.3s', quality: 'common', icon: 'inv_enchant_dustillusion',
     rows: [['현재 시세 (12/29 20:18)', '28.3s (매물 6,218개)'], ['용도', '마술사 오일 · 250~300 만렙 마법부여 핵심 가루']],
@@ -1399,7 +1398,7 @@ const WOW_DB_ITEMS = {
     source: 'iLv 56+ 녹템 무기(75%)·방어구(20%) 마력 추출 / 경매장',
     ahPrice: '4.4G (12/29 20:18 실측)'
   },
-  '큰 눈부신 결정': {
+  '눈부신 큰 결정': {
     en: 'Large Brilliant Shard', kind: '마법부여 결정 (만렙) · 시세 2.3G', quality: 'rare', icon: 'inv_enchant_shardbrilliantlarge',
     rows: [['현재 시세 (12/29 20:18)', '2.3G (매물 643개)'], ['용도', '보조장비 - 지혜 (6개) · 대마법사의 허리띠(4) · 무기 주문력']],
     note: '📍 획득처: iLv 56+ 만렙 5인 던전/레이드 희귀 장비 마력 추출 / 경매장 구매',
@@ -1407,7 +1406,6 @@ const WOW_DB_ITEMS = {
     source: 'iLv 56+ 만렙 5인 던전/레이드 희귀 장비 마력 추출 / 경매장',
     ahPrice: '2.3G (12/29 20:18 실측)'
   },
-  '눈부신 큰 결정': { alias: '큰 눈부신 결정' },
   '손목 - 최하급 정신력': {
     en: 'Enchant Bracer - Minor Spirit', kind: '마법부여 레시피 · 숙련 60', quality: 'spell', icon: 'inv_bracer_07',
     rows: [['요구 숙련: 60', '재료: 하급 마법의 정수 1 (1s)'], ['효과', '정신력 +3']],
@@ -1463,7 +1461,7 @@ const WOW_DB_ITEMS = {
   },
   '망토 - 미묘함': {
     en: 'Enchant Cloak - Subtlety', kind: '마법부여 레시피 · 숙련 300', quality: 'rare', icon: 'inv_misc_cape_02',
-    rows: [['요구 숙련: 300', '재료: 큰 눈부신 결정 6 + 마력의 결정체 4 + 검은 다이아몬드 2']],
+    rows: [['요구 숙련: 300', '재료: 눈부신 큰 결정 6 + 마력의 결정체 4 + 검은 다이아몬드 2']],
     effects: ['착용자의 위협 수준을 2%만큼 감소시킵니다.'],
     note: '📍 획득처: 안퀴라즈 사원 우두머리 [제왕 베클로어] 드랍 (레이드 비전 폭딜 어그로 관리 종결)',
     bind: '착용/사용 전 거래 가능 (레이드 드랍 주문식)',
@@ -1675,7 +1673,7 @@ const WOW_DB_ITEMS = {
     bind: '획득 시 귀속 (BoP)',
     source: '서부 몰락지대→돌발톱→모단 호수→가시덤불 포에버 전용 연퀘 완료 보상'
   },
-  '야영 텐트': {
+  '캠핑 텐트': {
     en: 'Camp Tent', kind: '가죽세공 캠핑 아이템', quality: 'consumable', icon: 'inv_misc_pelt_bear_01',
     rows: [['휴식 경험치 최대 5% 충전', '1시간 쿨타임 디버프']],
     desc: '현재 휴식 경험치가 5%(1칸) 미만일 때 사용하면 최대 5%까지 휴식 경험치를 채워줍니다.',
@@ -2005,7 +2003,7 @@ const WOW_DB_ITEMS = {
     source: 'Lv.41~50 야수 무두질 (질긴 가죽 2.2s / 튼튼한 가죽 11.9s) / 경매장',
     ahPrice: '6.7s (12/05 12:24 Auctionator 실측)'
   },
-  '두꺼운 리넨 장갑': {
+  '질긴 리넨 장갑': {
     en: 'Heavy Linen Gloves', kind: '재봉술 육성품 · 숙련 45→70', quality: 'common', icon: 'inv_gauntlets_05',
     rows: [['재료', '리넨 두루마리 2 + 굵은 실타래 1'], ['육성 수량', '35개 제작 (45→70)']],
     desc: '리넨 구간 최고 효율 숙련작 아이템입니다.',
@@ -2014,7 +2012,7 @@ const WOW_DB_ITEMS = {
     source: '재봉술 45 제작 — 스톰윈드 [셀란두스](42.0, 76.2) 학습',
     craftCost: '약 1.8s (리넨 두루마리 2 @20c옷감 + 굵은 실타래 1 · 11/26 00:24 · 10c 매입 시 1.7s)'
   },
-  '강화 리넨 망토': {
+  '질긴 리넨 단망토': {
     en: 'Reinforced Linen Cape', kind: '재봉술 육성품 · 숙련 70→75', quality: 'common', icon: 'inv_misc_cape_07',
     rows: [['재료', '리넨 두루마리 2 + 굵은 실타래 3'], ['육성 수량', '5개 제작 (70→75)']],
     desc: '양모 두루마리 구간(75) 진입 전 5포인트를 채우는 용도입니다.',
@@ -2462,7 +2460,7 @@ const WOW_DB_ITEMS = {
     source: '재봉술 300 제작 — 하이잘 산 신규 도안 ([베틀] 필요 · 마법사 착용 불가!)',
     enchantable: '망토 마부 가능'
   },
-  '유령매듭 요대': {
+  '유령매듭 장식끈': {
     en: 'Ghostweave Cord', kind: '허리 · 천 · 방어도 38', quality: 'uncommon', icon: 'inv_belt_25',
     rows: [['요구 레벨 47', '착용 시 귀속 (BoE · 재봉 215)']],
     stats: ['정신력 +11'],
@@ -2496,7 +2494,7 @@ const WOW_DB_ITEMS = {
     source: '재봉술 250 제작 — 하이잘 산 [Pexmit] 도안 판매 (10G)',
     enchantable: '손목 마부 가능'
   },
-  '유령매듭 어깨보호구': {
+  '유령매듭 어깨덧옷': {
     en: 'Ghostweave Mantle', kind: '어깨 · 천 · 방어도 57', quality: 'uncommon', icon: 'inv_shoulder_13',
     rows: [['요구 레벨 54', '착용 시 귀속 (BoE · 재봉 250)']],
     stats: ['정신력 +12'],
@@ -2705,7 +2703,7 @@ const WOW_DB_ITEMS = {
     bind: '와우 포에버 야영 설비 (숙련 140)',
     source: '달라란 몬스터 드랍 도안 학습 후 모닥불 옆 설치'
   },
-  '도안: 물레': {
+  '도면: 물레': {
     en: 'Blueprint: Spinning Wheel', kind: '야영 설비 도안 · 시세 15.9G', quality: 'rare', icon: 'inv_scroll_03',
     rows: [['현재 시세 (11/26 00:24)', '15.9G (매물 5개)'], ['완제품 물레 시세', '69.9s (매물 49개 — 23배 저렴!)']],
     desc: '알터랙 산맥 정예 [불안정한 파수병]이 10% 확률로 드랍하는 도안입니다. (제작 재료: 단순한 나무 2 + 비단 두루마리 5 + 가는 실타래 3 = ~34.3s)',
@@ -2806,7 +2804,7 @@ const WOW_DB_ITEMS = {
     craftCost: '11.2G (11/26 00:24)',
     enchantable: '방어구 키트 가능'
   },
-  '황천광채 팔목보호대': {
+  '황천광채 소매장식': {
     en: 'Nethershine Cuffs', kind: '손목 · 천 · 방어도 31', quality: 'rare', icon: 'inv_bracer_07',
     rows: [['요구 레벨 45', '획득 시 귀속 (BoP · 재봉 205 · 물레 필요)']],
     stats: ['체력 +7', '지능 +7', '정신력 +5'],
@@ -2825,7 +2823,7 @@ const WOW_DB_ITEMS = {
     craftCost: '47.8G (11/26 00:24)',
     enchantable: '손목 마부 가능'
   },
-  '황금 허리끈': {
+  '황금 허리줄': {
     en: 'Golden Waistcord', kind: '허리 · 천 · 방어도 42', quality: 'rare', icon: 'inv_belt_06',
     rows: [['요구 레벨 47', '획득 시 귀속 (BoP · 재봉 215 · 물레 필요)']],
     stats: ['체력 +12', '지능 +9'],
@@ -2926,7 +2924,7 @@ const WOW_DB_ITEMS = {
   '현인 장갑': { alias: '성난 비전의 현인 장갑' },
   '현인 장화': { alias: '성난 비전의 현인 장화' },
   '녹색 비단 어깨 보호구': { alias: '녹색 비단 어깨보호구' },
-  '유령매듭 어깨': { alias: '유령매듭 어깨보호구' },
+  '유령매듭 어깨': { alias: '유령매듭 어깨덧옷' },
   '황천광채 어깨': { alias: '황천광채 어깨보호구' },
   '붉은덩굴 의복': { alias: '붉은덩굴 의복 3셋' },
   '인간사냥꾼 망토': { alias: '성난 비전의 인간사냥꾼 망토' },
@@ -2945,7 +2943,7 @@ const WOW_DB_ITEMS = {
     source: '마법부여 교관 학습 (재료: 하급 황천 정수 1 + 남옥 1 + 하급 찬란 결정 1)',
     enchantable: '장화 이동 속도 +8% (방어구 키트 대체 가능)'
   },
-  '따끈따끈한 거북이 수프': {
+  '독특한 거북이 비스크': {
     en: 'Soothing Turtle Bisque', kind: '요리 소비템 · 숙련 175', quality: 'common', icon: 'inv_misc_food_63',
     rows: [['요구 요리: 175', '획득: 사우스쇼어 요리 퀘스트 보상 도안'], ['효과', '체력·정신력 포만감 버프 + 처치 XP +5%']],
     desc: '체력/정신력 회복과 포만감 전투 버프(처치 경험치 +5% 포함)를 함께 제공하는 중반 요리입니다.',
@@ -2953,7 +2951,7 @@ const WOW_DB_ITEMS = {
     bind: '비귀속 (요리 175 제작 · 경매 가능)',
     source: '동부왕국 > 힐스브래드 구릉지 사우스쇼어 요리 퀘스트 보상 도안'
   },
-  '미스릴송어': {
+  '미스릴송어 구이': {
     en: 'Mithril Head Trout', kind: '낚시·요리 어류 · 숙련 175', quality: 'common', icon: 'inv_misc_food_63',
     rows: [['낚시 수급: 50~150+', '스톰윈드 운하·저습지·힐스브래드 물가'], ['용도', '요리 175 숙련업 & 포만감 버프 요리']],
     desc: '저습지와 힐스브래드 등 중반 물가에서 낚아 요리 숙련과 포만감 버프 식량으로 활용하는 물고기입니다.',
@@ -3439,14 +3437,14 @@ const WOW_DB_ITEMS = {
   '현인 팔보호구': { alias: '성난 비전의 현인 팔보호구' },
   '잘못 놓인 보급품: 수습 원단': {
     en: 'Waylaid Crate: Journeyman Fabrics', kind: '보급품 상자 · 고급 (보유 2개 ✅)', quality: 'uncommon', icon: 'inv_crate_03',
-    rows: [['획득 호의: +20개 · 반납 +10s', '직접 반납 사용용'], ['택 1 재료', '경화된 일반 가죽 2 (8s ⭐) / 양모 두루 6 (18s) / 비단 두루 10']],
-    note: '✅ 보유 2개 — 경화된 일반 가죽 2개(8s)로 채우면 반납 10s 회수해 오히려 +2s 순이득!',
+    rows: [['획득 호의: +20개 · 반납 +10s', '직접 반납 사용용'], ['택 1 재료', '일반 경화 가죽 2 (8s ⭐) / 양모 두루 6 (18s) / 비단 두루 10']],
+    note: '✅ 보유 2개 — 일반 경화 가죽 2개(8s)로 채우면 반납 10s 회수해 오히려 +2s 순이득!',
     bind: '비귀속 (봉인 시 귀속)',
     source: '필드·던전 드랍 (ID: 248705)'
   },
   '잘못 놓인 보급품: 수습 부품': {
     en: 'Waylaid Crate: Journeyman Parts', kind: '보급품 상자 · 고급 (보유 1개 ✅)', quality: 'uncommon', icon: 'inv_crate_03',
-    rows: [['획득 호의: +20개 · 반납 +10s', '직접 반납 사용용'], ['택 1 재료', '청동 골격 4 (43.1s ⭐) / 청동관 8 (50.8s) / 청동 회전장치 7 / 황금 동력핵 45']],
+    rows: [['획득 호의: +20개 · 반납 +10s', '직접 반납 사용용'], ['택 1 재료', '청동 골격 4 (43.1s ⭐) / 청동관 8 (50.8s) / 청동 회전 장치 7 / 황금 동력핵 45']],
     note: '✅ 보유 1개 — 청동 골격 4개(43.1s)가 최저가 (반납 10s 차감 시 순비용 33.1s)',
     bind: '비귀속 (봉인 시 귀속)',
     source: '필드·던전 드랍 (ID: 248707)'
@@ -3476,7 +3474,7 @@ const WOW_DB_ITEMS = {
     bind: '획득 시 귀속 (BoP)',
     source: '초급 보급품 상자 봉인 완료품'
   },
-  '위조된 배송 영수증': {
+  '위조된 배달 영수증': {
     en: 'Forged Delivery Receipt', kind: '상업 관리국 평판 변환품', quality: 'uncommon', icon: 'inv_scroll_07',
     rows: [['구매 조건: 약간 우호적+', '비용: 상인의 호의 15개'], ['효과', '빈 보급품 상자와 조합 → 반납 시 +50 평판 (무제한 반복!)']],
     note: '⭐ 약간 우호적 이후 계약서 이동 없이 제자리 무한 평판작 핵심 아이템',
@@ -3507,7 +3505,7 @@ const WOW_DB_ITEMS = {
     source: '기계공학 제작 / 경매장 (ID: 4371)',
     ahPrice: '6.5s (12/05 12:24 Auctionator 실측)'
   },
-  '청동 회전장치': {
+  '청동 회전 장치': {
     en: 'Whirring Bronze Gizmo', kind: '기계공학 부품 · 수습 부품 7개 필요', quality: 'common', icon: 'inv_gizmo_02',
     rows: [['현재 시세 (11/26 00:24)', '13.9s (7개 = 97.9s)']],
     note: '수습 부품 상자 선택지 (현재 고가 — 청동 골격 추천)',
@@ -3523,7 +3521,7 @@ const WOW_DB_ITEMS = {
     source: '기계공학 제작 / 경매장 (ID: 10558)',
     ahPrice: '8.1s (12/05 12:24 Auctionator 실측)'
   },
-  '경화된 일반 가죽': {
+  '일반 경화 가죽': {
     en: 'Cured Medium Hide', kind: '가죽세공 원단 · 수습 원단 2개 필요', quality: 'common', icon: 'inv_misc_pelt_bear_02',
     rows: [['현재 시세 (11/26 00:24)', '4s (2개 = 8s ⭐ 압도적 최저가)']],
     note: '⭐ 수습 원단 상자(+20 호의 + 10s) 초가성비 1위 재료!',
@@ -3531,7 +3529,7 @@ const WOW_DB_ITEMS = {
     source: '가죽세공 제작(일반 가죽통+소금) / 경매장 (ID: 4233)',
     ahPrice: '3.9s (12/05 12:24 Auctionator 실측)'
   },
-  '경화된 얇은 가죽': {
+  '얇은 경화 가죽': {
     en: 'Cured Light Hide', kind: '가죽세공 원단 · 초급 원단 2개 필요', quality: 'common', icon: 'inv_misc_pelt_wolf_01',
     rows: [['현재 시세 (11/26 00:24)', '3.3s (2개 = 6.6s ⭐ 최저가)']],
     note: '초급 원단 상자(+10 호의) 최저가 재료',
@@ -3587,7 +3585,7 @@ const WOW_DB_ITEMS = {
     source: '무두질(Lv.15~28 야수) / 경매장 (ID: 2319)',
     ahPrice: '1.1s (12/05 12:24 Auctionator 실측)'
   },
-  '은엽수 잎': {
+  '은엽수잎': {
     en: 'Silverleaf', kind: '약초 · 초급 약초 20개 필요', quality: 'common', icon: 'inv_misc_herb_10',
     rows: [['현재 시세 (11/26 00:24)', '10c (20개 = 3.8s ⭐ 최저가)']],
     note: '초급 약초 상자(+5 호의) 최저가 재료',
@@ -3782,7 +3780,7 @@ const WOW_DB_ITEMS = {
   },
   '얇은 통가죽': {
     en: 'Light Hide', kind: '무두질 초급 통가죽 · 시세 2s', quality: 'common', icon: 'inv_misc_pelt_wolf_ruin_02',
-    rows: [['현재 시세 (11/30 15:39)', '2s'], ['활용', '소금 가공 시 경화된 얇은 가죽']],
+    rows: [['현재 시세 (11/30 15:39)', '2s'], ['활용', '소금 가공 시 얇은 경화 가죽']],
     note: '저레벨 야수 무두질 시 희귀 확률 드랍',
     bind: '비귀속 (거래·경매 가능)',
     source: 'Lv.10~20 야수 무두질 / 경매장 (ID: 783)',
@@ -3790,8 +3788,8 @@ const WOW_DB_ITEMS = {
   },
   '일반 통가죽': {
     en: 'Medium Hide', kind: '무두질 중급 통가죽 · 시세 3s', quality: 'common', icon: 'inv_misc_pelt_boar_ruin_02',
-    rows: [['현재 시세 (11/30 15:39)', '3s'], ['활용', '경화된 일반 가죽(수습 원단 상자)']],
-    note: '소금 1개와 조합해 경화된 일반 가죽으로 가공 가능',
+    rows: [['현재 시세 (11/30 15:39)', '3s'], ['활용', '일반 경화 가죽(수습 원단 상자)']],
+    note: '소금 1개와 조합해 일반 경화 가죽으로 가공 가능',
     bind: '비귀속 (거래·경매 가능)',
     source: 'Lv.18~30 야수 무두질 / 경매장 (ID: 4232)',
     ahPrice: '1.7s (12/05 12:24 Auctionator 실측)'
