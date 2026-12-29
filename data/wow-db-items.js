@@ -1326,46 +1326,88 @@ const WOW_DB_ITEMS = {
     source: '와우 포에버 약초·필드 특수 채집 / 경매장',
     ahPrice: '40.6s (11/24 실측)'
   },
+  '하급 별의 정수': {
+    en: 'Lesser Astral Essence', kind: '마법부여 정수 · 시세 17.6s', quality: 'uncommon', icon: 'inv_enchant_essenceastralsmall',
+    rows: [['현재 시세 (12/29 20:18)', '17.6s (매물 412개)'], ['변환', '3개 합치기 → 상급 별의 정수 1개']],
+    note: '📍 획득처: iLv 16~25 녹템 무기(75%)·방어구(20%) 마력 추출 / 상급 별의 정수 분해 / 경매장',
+    bind: '비귀속 (거래·경매 가능)',
+    source: 'iLv 16~25 녹템 마력 추출 / 상급 별의 정수 분해 / 경매장',
+    ahPrice: '17.6s (12/29 20:18 실측)'
+  },
   '환상 가루': {
-    en: 'Vision Dust', kind: '마법부여 재료 · 시세 19.4s', quality: 'common', icon: 'inv_enchant_dustvision',
-    rows: [['현재 시세 (11/26 00:24)', '19.4s (▲ 반등)'], ['용도', '하급 마술사 오일 (1개) · 175~225 마부']],
+    en: 'Vision Dust', kind: '마법부여 재료 · 시세 8.6s', quality: 'common', icon: 'inv_enchant_dustvision',
+    rows: [['현재 시세 (12/29 20:18)', '8.6s (매물 701개)'], ['용도', '하급 마술사 오일 (1개) · 175~225 마부']],
     note: '📍 획득처: iLv 36~45 녹템 방어구(75%) 마력 추출 (수도원·울다만·줄파락) / 경매장 구매',
     bind: '비귀속 (거래·경매 가능)',
     source: 'iLv 36~45 녹템 방어구(75%) 마력 추출 (수도원·울다만·줄파락) / 경매장',
-    ahPrice: '19.4s (11/26 00:24 실측)'
+    ahPrice: '8.6s (12/29 20:18 실측)'
+  },
+  '상급 신비의 정수': {
+    en: 'Greater Mystic Essence', kind: '마법부여 정수 · 시세 26.2s', quality: 'uncommon', icon: 'inv_enchant_essencemysticallarge',
+    rows: [['현재 시세 (12/29 20:18)', '26.2s (매물 748개)'], ['용도', '175~225 마법부여 육성 · 중반 장비 마부']],
+    note: '📍 획득처: iLv 36~45 녹템 무기(75%)·방어구(20%) 마력 추출 (울다만·줄파락) / 경매장',
+    bind: '비귀속 (거래·경매 가능)',
+    source: 'iLv 36~45 녹템 무기(75%)·방어구(20%) 마력 추출 / 경매장',
+    ahPrice: '26.2s (12/29 20:18 실측)'
+  },
+  '붉게 빛나는 큰 결정': {
+    en: 'Large Glowing Shard', kind: '마법부여 결정 · 시세 30.5s', quality: 'rare', icon: 'inv_enchant_shardglowinglarge',
+    rows: [['현재 시세 (12/29 20:18)', '30.5s (매물 172개)'], ['용도', '중반 특수 마법부여 재료']],
+    note: '📍 획득처: iLv 36~45 희귀(파템) 장비 마력 추출 (수도원·울다만·줄파락) / 경매장',
+    bind: '비귀속 (거래·경매 가능)',
+    source: 'iLv 36~45 희귀(파템) 장비 마력 추출 / 경매장',
+    ahPrice: '30.5s (12/29 20:18 실측)'
   },
   '꿈가루': {
-    en: 'Dream Dust', kind: '마법부여 재료 · 시세 27s', quality: 'common', icon: 'inv_enchant_dustdream',
-    rows: [['현재 시세 (11/26 00:24)', '27s (▼ 하락)'], ['용도', '목걸이 - 주문력 (8개) · 마술매듭 로브 (2개)']],
+    en: 'Dream Dust', kind: '마법부여 재료 · 시세 33.2s', quality: 'common', icon: 'inv_enchant_dustdream',
+    rows: [['현재 시세 (12/29 20:18)', '33.2s (매물 4,740개)'], ['용도', '목걸이 - 주문력 (8개) · 마술매듭 로브 (2개)']],
     note: '📍 획득처: iLv 46~55 녹템 방어구(75%) 마력 추출 (마라우돈·가라앉은 사원·나락) / 경매장 구매',
     bind: '비귀속 (거래·경매 가능)',
     source: 'iLv 46~55 녹템 방어구(75%) 마력 추출 (마라우돈·가라앉은 사원) / 경매장',
-    ahPrice: '27s (11/26 00:24 실측)'
+    ahPrice: '33.2s (12/29 20:18 실측)'
   },
   '상급 황천의 정수': {
-    en: 'Greater Nether Essence', kind: '마법부여·재봉 공용 정수 · 시세 3G', quality: 'uncommon', icon: 'inv_enchant_essencenetherlarge',
-    rows: [['현재 시세 (11/26 00:24)', '3G (▲ 상승)'], ['용도', '목걸이 - 주문력 (5개) · 황천광채 어깨/팔목 (2~4개)']],
+    en: 'Greater Nether Essence', kind: '마법부여·재봉 공용 정수 · 시세 1.9G', quality: 'uncommon', icon: 'inv_enchant_essencenetherlarge',
+    rows: [['현재 시세 (12/29 20:18)', '1.9G (매물 769개)'], ['용도', '목걸이 - 주문력 (5개) · 황천광채 어깨/팔목 (2~4개)']],
     note: '📍 획득처: iLv 46~55 녹템 무기(75%) · 방어구(20%) 마력 추출 / 경매장 구매',
     bind: '비귀속 (거래·경매 가능)',
     source: 'iLv 46~55 녹템 무기(75%)·방어구(20%) 마력 추출 / 경매장',
-    ahPrice: '3G (11/26 00:24 실측)'
+    ahPrice: '1.9G (12/29 20:18 실측)'
   },
   '큰 찬란한 결정': {
-    en: 'Large Radiant Shard', kind: '마법부여 결정 (후반) · 시세 1.8G', quality: 'rare', icon: 'inv_enchant_shardradientlarge',
-    rows: [['현재 시세 (11/26 00:24)', '1.8G (▼ 43% 급락!)'], ['용도', '목걸이 - 주문력 (3개)']],
+    en: 'Large Radiant Shard', kind: '마법부여 결정 (후반) · 시세 85.5s', quality: 'rare', icon: 'inv_enchant_shardradientlarge',
+    rows: [['현재 시세 (12/29 20:18)', '85.5s (매물 905개)'], ['용도', '목걸이 - 주문력 (3개)']],
     note: '📍 획득처: iLv 46~55 희귀(파템) 장비 100% 마력 추출 / 경매장 구매',
     bind: '비귀속 (거래·경매 가능)',
     source: 'iLv 46~55 희귀(파템) 장비 100% 마력 추출 / 경매장',
-    ahPrice: '1.8G (11/26 00:24 · ▼43% 급락!)'
+    ahPrice: '85.5s (12/29 20:18 실측)'
+  },
+  '찬란하게 빛나는 큰 결정': { alias: '큰 찬란한 결정' },
+  '환영 가루': {
+    en: 'Illusion Dust', kind: '마법부여 재료 (만렙) · 시세 28.3s', quality: 'common', icon: 'inv_enchant_dustillusion',
+    rows: [['현재 시세 (12/29 20:18)', '28.3s (매물 6,218개)'], ['용도', '마술사 오일 · 250~300 만렙 마법부여 핵심 가루']],
+    note: '📍 획득처: iLv 56+ 녹템 방어구(75%) 마력 추출 / 경매장 구매',
+    bind: '비귀속 (거래·경매 가능)',
+    source: 'iLv 56+ 녹템 방어구(75%) 마력 추출 / 경매장',
+    ahPrice: '28.3s (12/29 20:18 실측)'
+  },
+  '상급 영원의 정수': {
+    en: 'Greater Eternal Essence', kind: '마법부여 정수 (만렙) · 시세 4.4G', quality: 'uncommon', icon: 'inv_enchant_essenceeternallarge',
+    rows: [['현재 시세 (12/29 20:18)', '4.4G (매물 1,380개)'], ['용도', '만렙 종결 마법부여 · 우클릭 분해 시 하급 영원의 정수 3개']],
+    note: '📍 획득처: iLv 56+ 녹템 무기(75%)·방어구(20%) 마력 추출 / 경매장 구매',
+    bind: '비귀속 (거래·경매 가능)',
+    source: 'iLv 56+ 녹템 무기(75%)·방어구(20%) 마력 추출 / 경매장',
+    ahPrice: '4.4G (12/29 20:18 실측)'
   },
   '큰 눈부신 결정': {
-    en: 'Large Brilliant Shard', kind: '마법부여 결정 (만렙) · 시세 2G', quality: 'rare', icon: 'inv_enchant_shardbrilliantlarge',
-    rows: [['현재 시세 (11/26 00:24)', '2G (▼ 39% 급락!)'], ['용도', '보조장비 - 지혜 (6개) · 대마법사의 허리띠(4) · 무기 주문력']],
+    en: 'Large Brilliant Shard', kind: '마법부여 결정 (만렙) · 시세 2.3G', quality: 'rare', icon: 'inv_enchant_shardbrilliantlarge',
+    rows: [['현재 시세 (12/29 20:18)', '2.3G (매물 643개)'], ['용도', '보조장비 - 지혜 (6개) · 대마법사의 허리띠(4) · 무기 주문력']],
     note: '📍 획득처: iLv 56+ 만렙 5인 던전/레이드 희귀 장비 마력 추출 / 경매장 구매',
     bind: '비귀속 (거래·경매 가능)',
     source: 'iLv 56+ 만렙 5인 던전/레이드 희귀 장비 마력 추출 / 경매장',
-    ahPrice: '2G (11/26 00:24 · ▼39% 급락!)'
+    ahPrice: '2.3G (12/29 20:18 실측)'
   },
+  '눈부신 큰 결정': { alias: '큰 눈부신 결정' },
   '손목 - 최하급 정신력': {
     en: 'Enchant Bracer - Minor Spirit', kind: '마법부여 레시피 · 숙련 60', quality: 'spell', icon: 'inv_bracer_07',
     rows: [['요구 숙련: 60', '재료: 하급 마법의 정수 1 (1s)'], ['효과', '정신력 +3']],
@@ -1482,14 +1524,14 @@ const WOW_DB_ITEMS = {
     craftCost: '12.8s (영혼 가루 1개, 11/26 00:24 시세)'
   },
   '무기 - 계시': {
-    en: 'Enchant Weapon - Revelation', kind: '무기 마법부여 · 숙련 110 / 은막대 130+ · 획귀', quality: 'rare', icon: 'spell_nature_enchantarmor',
-    rows: [['요구 숙련: 110 (노랑 140 · 은마법막대 필요)', '주문식: 획득 시 귀속'], ['재료: 영혼8+큰결정6+상급별2+감청염료4+유황산4', '11/26 00:24 원가: ~11G']],
+    en: 'Enchant Weapon - Revelation', kind: '무기 마법부여 · 숙련 140 · 획귀', quality: 'rare', icon: 'spell_nature_enchantarmor',
+    rows: [['요구 숙련: 140 (은마법막대 필요)', '주문식: 획득 시 귀속'], ['재료: 영혼8+큰결정6+상급별2+감청염료2+유황산4', '12/29 20:18 원가: ~22.4G']],
     effects: ['비주기적 직접 피해 주문이 치명타로 적중하지 않을 때 확률 발동 → 다음 직접 피해 주문의 치명타 확률 +100% 증가.'],
     note: '📍 획득처: 동부왕국 붉은마루 산맥 삼거리 (11.2, 71.5) 상인 [알린시아]에게 [상인의 호의] 45개로 구매 (하단 호의 가이드 참고)',
     bind: '획득 시 귀속 (BoP 주문식)',
     source: '동부왕국 > 붉은마루 삼거리 [알린시아](11.2, 71.5) 구매',
     favorPrice: '상인의 호의 45개',
-    craftCost: '약 11G (11/26 00:24 실측 · 큰결정 75s + 감청염료 1.1G + 영혼 12.8s)'
+    craftCost: '약 22.4G (12/29 20:18 실측 · 영혼8 + 큰결정6 + 상급별2 + 감청염료2 + 유황산4)'
   },
   '무기 마법부여 - 계시': { alias: '무기 - 계시' },
   '무기 - 통찰': {

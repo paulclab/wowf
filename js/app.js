@@ -2857,11 +2857,33 @@ function renderPriceChartsInto(mountId, historyArr) {
 
 function renderMatPriceCharts() {
   renderPriceChartsInto('matPriceChartGrid', MAT_PRICE_HISTORY);
-  if (typeof REVELATION_PRICE_HISTORY !== 'undefined') renderPriceChartsInto('revelationPriceChartGrid', REVELATION_PRICE_HISTORY);
+  renderPriceChartsInto('ahMatPriceChartGrid', MAT_PRICE_HISTORY);
+  if (typeof REVELATION_PRICE_HISTORY !== 'undefined') {
+    renderPriceChartsInto('revelationPriceChartGrid', REVELATION_PRICE_HISTORY);
+    renderPriceChartsInto('ahRevelationPriceChartGrid', REVELATION_PRICE_HISTORY);
+  }
   renderPriceChartsInto('tailoringPriceChartGrid', TAILORING_PRICE_HISTORY);
-  if (typeof SKINNING_PRICE_HISTORY !== 'undefined') renderPriceChartsInto('skinningPriceChartGrid', SKINNING_PRICE_HISTORY);
-  if (typeof FAVOR_MAT_PRICE_HISTORY !== 'undefined') renderPriceChartsInto('favorMatPriceChartGrid', FAVOR_MAT_PRICE_HISTORY);
-  if (typeof CONSUMABLE_PRICE_HISTORY !== 'undefined') renderPriceChartsInto('consumablePriceChartGrid', CONSUMABLE_PRICE_HISTORY);
+  renderPriceChartsInto('ahTailoringPriceChartGrid', TAILORING_PRICE_HISTORY);
+  if (typeof SKINNING_PRICE_HISTORY !== 'undefined') {
+    renderPriceChartsInto('skinningPriceChartGrid', SKINNING_PRICE_HISTORY);
+    renderPriceChartsInto('ahSkinningPriceChartGrid', SKINNING_PRICE_HISTORY);
+  }
+  if (typeof FAVOR_MAT_PRICE_HISTORY !== 'undefined') {
+    renderPriceChartsInto('favorMatPriceChartGrid', FAVOR_MAT_PRICE_HISTORY);
+    renderPriceChartsInto('ahFavorMatPriceChartGrid', FAVOR_MAT_PRICE_HISTORY);
+  }
+  if (typeof CONSUMABLE_PRICE_HISTORY !== 'undefined') {
+    renderPriceChartsInto('consumablePriceChartGrid', CONSUMABLE_PRICE_HISTORY);
+    renderPriceChartsInto('ahConsumablePriceChartGrid', CONSUMABLE_PRICE_HISTORY);
+  }
+}
+
+function toggleAllAhFolds(expand) {
+  const stack = document.getElementById('ahFoldStack');
+  if (!stack) return;
+  stack.querySelectorAll('details.fold-card').forEach(el => {
+    el.open = !!expand;
+  });
 }
 
 /* ===== DISMISSIBLE INSTANCE Q&A / MEMO TOGGLES (v4.1) ===== */
