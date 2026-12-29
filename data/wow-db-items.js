@@ -1198,22 +1198,22 @@ const WOW_DB_ITEMS = {
     ahPrice: '2s (12/05 12:24 Auctionator 실측)'
   },
   '영혼 가루': {
-    en: 'Soul Dust', kind: '마법부여 재료 · 시세 12.8s', quality: 'common', icon: 'inv_enchant_dustsoul',
-    rows: [['현재 시세 (11/26 00:24)', '12.8실버 (▲ 반등! 매물 2,571개)'], ['주요 용도', '131→175 손목 하급 체력 · 최하급 마나 오일 · 무기 계시']],
+    en: 'Soul Dust', kind: '마법부여 재료 · 시세 5.6s', quality: 'common', icon: 'inv_enchant_dustsoul',
+    rows: [['현재 시세 (12/29 17:33)', '5.6s (매물 1,953개)'], ['주요 용도', '131→175 손목 하급 체력 · 최하급 마나 오일 · 무기 계시(8)']],
     desc: '중반 마법부여 육성(131→175)과 무기 계시·마나 오일에 쓰이는 핵심 가루입니다.',
     note: '📍 획득처: iLv 26~35 녹템 방어구(75%) 마력 추출 (지하감옥·놈리건·30대 퀘템) / 경매장 구매',
     bind: '비귀속 (거래·경매 가능)',
     source: 'iLv 26~35 녹템 방어구(75%) 마력 추출 (지하감옥·저습지·놈리건) / 경매장',
-    ahPrice: '6s (12/05 12:24 Auctionator 실측)'
+    ahPrice: '5.6s (12/29 17:33 Auctionator 실측)'
   },
   '희미하게 빛나는 큰 결정': {
-    en: 'Large Glimmering Shard', kind: '마법부여 결정 · 시세 75s', quality: 'rare', icon: 'inv_enchant_shardglimmeringlarge',
-    rows: [['현재 시세 (11/26 00:24)', '75실버 0코퍼 (매물 281개)'], ['주요 용도', '무기 - 계시 (6개) · 무기 - 통찰 (4개)']],
+    en: 'Large Glimmering Shard', kind: '마법부여 결정 · 시세 60.8s', quality: 'rare', icon: 'inv_enchant_shardglimmeringlarge',
+    rows: [['현재 시세 (12/29 17:33)', '60.8s (매물 662개)'], ['주요 용도', '무기 - 계시 (6개) · 무기 - 통찰 (4개)']],
     desc: '무기 특수 마법부여(계시·통찰·회복)에 대량 소모되는 희귀 결정입니다.',
     note: '📍 획득처: iLv 26~35 희귀(파템) 장비 100% 마력 추출 (지하감옥·놈리건 파템) / 경매장 구매',
     bind: '비귀속 (거래·경매 가능)',
     source: 'iLv 26~35 희귀(파템) 장비 100% 마력 추출 / 경매장',
-    ahPrice: '98.3s (12/05 12:24 Auctionator 실측)'
+    ahPrice: '60.8s (12/29 17:33 Auctionator 실측)'
   },
   '희미하게 빛나는 작은 결정': {
     en: 'Small Glimmering Shard', kind: '마법부여 결정 · 시세 24s', quality: 'rare', icon: 'inv_enchant_shardglimmeringsmall',
@@ -1225,22 +1225,22 @@ const WOW_DB_ITEMS = {
     ahPrice: '24s (11/26 00:24 실측)'
   },
   '상급 별의 정수': {
-    en: 'Greater Astral Essence', kind: '마법부여·재봉 공용 정수 · 시세 19.9s', quality: 'uncommon', icon: 'inv_enchant_essenceastrallarge',
-    rows: [['현재 시세 (11/26 00:24)', '19.9실버 (3분해 6.6s)'], ['용도', '무기 계시(2) · 통찰(4) · 손목 하급 지능(2)']],
+    en: 'Greater Astral Essence', kind: '마법부여·재봉 공용 정수 · 시세 54.9s', quality: 'uncommon', icon: 'inv_enchant_essenceastrallarge',
+    rows: [['현재 시세 (12/29 17:33)', '54.9s (매물 447개)'], ['용도', '무기 계시(2) · 통찰(4) · 손목 하급 지능(2)']],
     desc: '무기 마부(계시·통찰)와 손목 하급 지능에 함께 쓰이는 중급 정수입니다.',
     note: '📍 획득처: iLv 31~35 녹템 무기(75%) · 방어구(20%) 마력 추출 / 경매장 구매',
     bind: '비귀속 (거래·경매 가능)',
     source: 'iLv 31~35 녹템 무기(75%)·방어구(20%) 마력 추출 / 경매장',
-    ahPrice: '24s (12/05 12:24 Auctionator 실측)'
+    ahPrice: '54.9s (12/29 17:33 Auctionator 실측)'
   },
   '감청색 염료': {
-    en: 'Cerulean Dye', kind: '포에버 특수 염료 · 시세 1.1G', quality: 'uncommon', icon: 'inv_potion_15',
-    rows: [['현재 시세 (11/26 00:24)', '1.1G (매물 256개)'], ['주요 용도', '무기 계시(4) · 진줏빛 머리장식(2) · 목걸이 주문력(4)']],
+    en: 'Cerulean Dye', kind: '포에버 특수 염료 · 시세 3.4G', quality: 'uncommon', icon: 'inv_potion_15',
+    rows: [['현재 시세 (12/29 17:33)', '3.4G (매물 284개)'], ['주요 용도', '무기 계시(2) · 진줏빛 머리장식(2) · 목걸이 주문력(4)']],
     desc: '와우 포에버 신규 도안(무기 계시·목걸이 주문력·진줏빛 재봉 세트)에 쓰이는 염료입니다.',
     note: '📍 획득처: 연금술(숙련 35: 주름진 이끼 2 + 유리 약병 1) / 경매장 구매',
     bind: '비귀속 (거래·경매 가능)',
     source: '연금술(35: 주름진 이끼 2 + 유리 약병 1) 제조 / 경매장',
-    ahPrice: '1.1G (12/05 12:24 Auctionator 실측)'
+    ahPrice: '3.4G (12/29 17:33 Auctionator 실측)'
   },
   '자홍색 염료': {
     en: 'Magenta Dye', kind: '포에버 특수 염료 · 시세 99s', quality: 'uncommon', icon: 'inv_potion_11',
@@ -1303,12 +1303,12 @@ const WOW_DB_ITEMS = {
     vendorPrice: '40코퍼/개 (5개 묶음 2실버)'
   },
   '유황산': {
-    en: 'Vitriol / Sulfuric Acid', kind: '포에버 특수 재료 · 시세 10s', quality: 'uncommon', icon: 'inv_potion_103',
-    rows: [['현재 시세 (11/26 00:24)', '10s (▲ 상승)'], ['용도', '무기 - 계시 (4개)']],
+    en: 'Vitriol / Sulfuric Acid', kind: '포에버 특수 재료 · 시세 2.5G', quality: 'uncommon', icon: 'inv_potion_103',
+    rows: [['현재 시세 (12/29 17:33)', '2.5G (매물 151개)'], ['용도', '무기 - 계시 (4개)']],
     note: '📍 획득처: 경매장 구매 / 연금술·포에버 채집 및 던전 재료',
     bind: '비귀속 (거래·경매 가능)',
     source: '와우 포에버 특수 채집·던전·연금 재료 / 경매장',
-    ahPrice: '10s (11/26 00:24 실측)'
+    ahPrice: '2.5G (12/29 17:33 Auctionator 실측)'
   },
   '황철석': {
     en: 'Pyrite', kind: '포에버 광물 재료 · 시세 3.4s', quality: 'uncommon', icon: 'inv_misc_gem_emerald_01',

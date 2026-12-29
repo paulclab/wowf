@@ -2857,6 +2857,7 @@ function renderPriceChartsInto(mountId, historyArr) {
 
 function renderMatPriceCharts() {
   renderPriceChartsInto('matPriceChartGrid', MAT_PRICE_HISTORY);
+  if (typeof REVELATION_PRICE_HISTORY !== 'undefined') renderPriceChartsInto('revelationPriceChartGrid', REVELATION_PRICE_HISTORY);
   renderPriceChartsInto('tailoringPriceChartGrid', TAILORING_PRICE_HISTORY);
   if (typeof SKINNING_PRICE_HISTORY !== 'undefined') renderPriceChartsInto('skinningPriceChartGrid', SKINNING_PRICE_HISTORY);
   if (typeof FAVOR_MAT_PRICE_HISTORY !== 'undefined') renderPriceChartsInto('favorMatPriceChartGrid', FAVOR_MAT_PRICE_HISTORY);
