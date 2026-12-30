@@ -3014,6 +3014,14 @@ function toggleAllAhFolds(expand) {
   });
 }
 
+function toggleAllQuestFolds(expand) {
+  const stack = document.getElementById('questArchiveStack');
+  if (!stack) return;
+  stack.querySelectorAll('details.fold-card').forEach(el => {
+    el.open = !!expand;
+  });
+}
+
 /* ===== DISMISSIBLE INSTANCE Q&A / MEMO TOGGLES (v4.1) ===== */
 function getDismissedNotesMap() {
   try {
