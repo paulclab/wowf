@@ -576,7 +576,7 @@ function renderHubQuickList() {
 function selectMapNode(node) {
   mapState.selectedId = node.id;
   document.getElementById('inspType').textContent = node.badge;
-  document.getElementById('inspTitle').textContent = `${node.name} (${node.eng})`;
+  document.getElementById('inspTitle').textContent = node.name;
   document.getElementById('inspRegion').textContent = node.region;
   document.getElementById('inspSummary').innerHTML = `<strong>어떤 곳인가:</strong><br>${node.summary}`;
   document.getElementById('inspRoute').innerHTML = `<strong>가는 방법 &amp; 위치:</strong><br>${node.route}`;
@@ -591,6 +591,7 @@ function selectMapNode(node) {
       microBtn.style.display = 'none';
     }
   }
+  if (typeof syncInspectorActions === 'function') syncInspectorActions('macro', node);
   renderMapMarkers();
   renderHubQuickList();
 }
@@ -801,11 +802,12 @@ function renderMicroQuickList() {
 
 function updateMicroInspector(item) {
   document.getElementById('microInspType').textContent = item.badge;
-  document.getElementById('microInspTitle').textContent = `${item.name} (${item.eng})`;
+  document.getElementById('microInspTitle').textContent = item.name;
   document.getElementById('microInspCoord').textContent = `인게임 좌표: (${item.cx.toFixed(1)}, ${item.cy.toFixed(1)})`;
   document.getElementById('microInspRole').innerHTML = `<strong>어떤 곳 / 누구인가:</strong><br>${item.role}`;
   document.getElementById('microInspDetail').innerHTML = `<strong>수행 목표 / 기능:</strong><br>${item.detail}`;
   document.getElementById('microInspReward').innerHTML = `<strong>보상 / 마법사 팁:</strong><br>${item.reward}`;
+  if (typeof syncInspectorActions === 'function') syncInspectorActions('micro', item);
 }
 
 function selectMicroItem(item) {
@@ -1662,7 +1664,453 @@ function jumpToMicroItem(cityId, itemId) {
 function jumpToMacroNode(nodeId) {
   openTab('tab-maps');
   switchMapMode('macro');
-  setTimeout(() => focusMapNode(nodeId), 40);
+  setTimeout(() => {
+    focusMapNode(nodeId);
+    const vp = document.getElementById('mapViewport');
+    if (vp) vp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 40);
+}
+
+function jumpAtlasMicroItem(cityId, itemId) {
+  openTab('tab-maps');
+  if (!MICRO_MAPS[cityId]) return;
+  openMicroMap(cityId);
+  setTimeout(() => {
+    focusMicroItem(itemId);
+    const vp = document.getElementById('microViewport');
+    if (vp) vp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 40);
+}
+
+/* ===== UNIFIED ATLAS SEARCH, /WAY COPY & FAVORITES (2026-12-30) ===== */
+let atlasIndex = [];
+let atlasSearchState = { query: '', cat: 'all', cont: 'all', showAll: false };
+
+const ATLAS_SYNONYMS = {
+  '마부': '마법부여 안노라 키타 코델',
+  '마법부여': '마부 안노라 키타 코델',
+  '무두': '무두질 마리스 드라크',
+  '무두질': '무두 마리스 드라크',
+  '응급': '응급치료 데네브 쇼이나',
+  '요리': '산드리나 스티븐',
+  '낚시': '헤밍 리랜드',
+  '오염': '오염된 식물 세나리온 등불 고약 노래꽃 채찍뿌리 어둠용풀 바람꽃 아라탄드리스 에메랄드 성소 악령의 숲',
+  '노래꽃': '오염된 식물 에메랄드 성소 아라탄드리스 악령의 숲',
+  '채찍뿌리': '오염된 식물 에메랄드 성소 아라탄드리스 악령의 숲',
+  '어둠용': '오염된 식물 에메랄드 성소 아라탄드리스 악령의 숲',
+  '배': '부두 항구 선착장 선박 정기선',
+  '항구': '배 부두 선착장 선박',
+  '인던': '던전',
+  '포탈': '차원문 지하철',
+  '책': '도서관 사서 가리온',
+  '경매': '경매장 은행',
+  '말': '탈것 수습 타기 벌목지 랜들 케이티'
+};
+
+function extractFirstCoord(text) {
+  if (!text) return '';
+  const m = String(text).match(/(\d{1,2}(?:\.\d)?)\s*[,\s]\s*(\d{1,2}(?:\.\d)?)/);
+  if (!m) return '';
+  const x = parseFloat(m[1]), y = parseFloat(m[2]);
+  if (isNaN(x) || isNaN(y) || x > 100 || y > 100) return '';
+  return `${m[1]} ${m[2]}`;
+}
+
+function getAtlasFavs() {
+  try {
+    const arr = JSON.parse(safeStorageGet('wowf_map_favs_v1', '[]') || '[]');
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+
+function saveAtlasFavs(arr) {
+  safeStorageSet('wowf_map_favs_v1', JSON.stringify(arr));
+}
+
+function copyWayText(coordStr, btnEl) {
+  if (!coordStr) return;
+  const cmd = `/way ${coordStr.replace(/,/g, ' ').replace(/\s+/g, ' ').trim()}`;
+  const done = () => {
+    if (!btnEl) return;
+    const prev = btnEl.dataset.prevLabel || btnEl.textContent;
+    btnEl.dataset.prevLabel = prev;
+    btnEl.textContent = '✅ 복사됨!';
+    btnEl.classList.add('copied');
+    clearTimeout(btnEl._copyTimer);
+    btnEl._copyTimer = setTimeout(() => {
+      btnEl.textContent = btnEl.dataset.prevLabel || '📋 /way';
+      btnEl.classList.remove('copied');
+    }, 1400);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(cmd).then(done).catch(() => fallbackCopyText(cmd, done));
+  } else {
+    fallbackCopyText(cmd, done);
+  }
+}
+
+function fallbackCopyText(text, cb) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    if (cb) cb();
+  } catch (e) {}
+}
+
+function buildAtlasSearchIndex() {
+  const list = [];
+  const kalIds = new Set(['ruttheran', 'auberdine', 'stonetalon', 'nijel', 'ratchet']);
+  const catColors = { transit: '#37d655', dungeon: '#b589ff', npc: '#39d0d8', quest: '#f0b449', book: '#f59e0b', hunting: '#ef4444' };
+  const catLabels = { transit: '비행·선박', dungeon: '던전', npc: '교관·상인', quest: '퀘스트', book: '도서관 책', hunting: '사냥터' };
+
+  if (typeof MAP_NODES !== 'undefined') {
+    MAP_NODES.forEach(n => {
+      const cont = (n.region && n.region.includes('칼림도어')) || n.layer === 'kalimdor' || kalIds.has(n.id) ? 'kalimdor' : 'ek';
+      let cat = 'npc';
+      if (n.layer === 'flight' || n.layer === 'ekhub' || n.layer === 'kalimdor') cat = 'transit';
+      else if (n.layer === 'dungeon') cat = 'dungeon';
+      else if (n.layer === 'book') cat = 'book';
+      else if (n.layer === 'npc') cat = 'npc';
+      const coord = extractFirstCoord(n.region) || extractFirstCoord(n.route) || extractFirstCoord(n.memo);
+      list.push({
+        uid: `macro:${n.id}`,
+        kind: 'macro',
+        nodeId: n.id,
+        name: n.name,
+        cat,
+        catLabel: catLabels[cat],
+        color: catColors[cat],
+        cont,
+        contLabel: cont === 'kalimdor' ? '칼림도어' : '동부왕국',
+        zone: n.region || '',
+        coord,
+        coordDisp: coord ? coord.replace(' ', ', ') : '',
+        desc: n.summary || n.memo || '',
+        extra: `${n.badge || ''} ${n.route || ''} ${n.memo || ''}`,
+        searchBlob: `${n.name} ${n.eng || ''} ${n.region || ''} ${n.badge || ''} ${n.summary || ''} ${n.route || ''} ${n.memo || ''}`.toLowerCase()
+      });
+    });
+  }
+
+  if (typeof MICRO_MAPS !== 'undefined') {
+    Object.keys(MICRO_MAPS).forEach(cityId => {
+      const city = MICRO_MAPS[cityId];
+      const cont = city.continent === 'kalimdor' ? 'kalimdor' : 'ek';
+      (city.items || []).forEach(it => {
+        let cat = 'npc';
+        if (it.layer === 'transit') cat = 'transit';
+        else if (it.layer === 'quest') cat = 'quest';
+        else if (it.layer === 'poi') {
+          cat = (it.name.includes('책') || (it.badge && it.badge.includes('도서관'))) ? 'book' : 'dungeon';
+        }
+        const coord = `${it.cx.toFixed(1)} ${it.cy.toFixed(1)}`;
+        list.push({
+          uid: `micro:${cityId}:${it.id}`,
+          kind: 'micro',
+          cityId,
+          itemId: it.id,
+          name: it.name,
+          cat,
+          catLabel: catLabels[cat],
+          color: catColors[cat],
+          cont,
+          contLabel: cont === 'kalimdor' ? '칼림도어' : '동부왕국',
+          zone: `${city.name} (${it.cx.toFixed(1)}, ${it.cy.toFixed(1)})`,
+          coord,
+          coordDisp: `${it.cx.toFixed(1)}, ${it.cy.toFixed(1)}`,
+          desc: it.role || it.detail || '',
+          extra: `${it.badge || ''} ${it.detail || ''} ${it.reward || ''}`,
+          searchBlob: `${it.name} ${it.eng || ''} ${city.name} ${city.zone || ''} ${it.badge || ''} ${it.role || ''} ${it.detail || ''} ${it.reward || ''}`.toLowerCase()
+        });
+      });
+    });
+  }
+
+  if (typeof MICRO_HUNTING_ZONES !== 'undefined') {
+    Object.keys(MICRO_HUNTING_ZONES).forEach(cityId => {
+      const city = (typeof MICRO_MAPS !== 'undefined' && MICRO_MAPS[cityId]) ? MICRO_MAPS[cityId] : null;
+      const cont = city && city.continent === 'kalimdor' ? 'kalimdor' : 'ek';
+      (MICRO_HUNTING_ZONES[cityId] || []).forEach(hz => {
+        const coord = `${Number(hz.cx).toFixed(1)} ${Number(hz.cy).toFixed(1)}`;
+        list.push({
+          uid: `hunt:${cityId}:${hz.id}`,
+          kind: 'hunt',
+          cityId,
+          zoneId: hz.id,
+          name: `${hz.name} (${hz.lv})`,
+          cat: 'hunting',
+          catLabel: '사냥터',
+          color: catColors.hunting,
+          cont,
+          contLabel: cont === 'kalimdor' ? '칼림도어' : '동부왕국',
+          zone: `${city ? city.name : cityId} 인근 (${Number(hz.cx).toFixed(1)}, ${Number(hz.cy).toFixed(1)})`,
+          coord,
+          coordDisp: `${Number(hz.cx).toFixed(1)}, ${Number(hz.cy).toFixed(1)}`,
+          desc: hz.role || hz.detail || '',
+          extra: `${hz.detail || ''} ${hz.reward || ''}`,
+          searchBlob: `${hz.name} ${hz.lv || ''} ${city ? city.name : ''} ${hz.role || ''} ${hz.detail || ''} ${hz.reward || ''}`.toLowerCase()
+        });
+      });
+    });
+  }
+
+  atlasIndex = list;
+  const cntBadge = document.getElementById('atlasIndexCount');
+  if (cntBadge) cntBadge.textContent = `총 ${list.length}개 위치·NPC 인덱싱 ✅`;
+}
+
+function escapeHtmlSafe(str) {
+  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function matchesAtlasQuery(entry, q) {
+  if (!q) return true;
+  const tokens = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  return tokens.every(tok => {
+    if (entry.searchBlob.includes(tok)) return true;
+    const syn = ATLAS_SYNONYMS[tok];
+    if (syn) {
+      return syn.split(/\s+/).some(s => entry.searchBlob.includes(s));
+    }
+    return false;
+  });
+}
+
+function renderAtlasSearchResults() {
+  const wrap = document.getElementById('atlasSearchResults');
+  const sum = document.getElementById('atlasResultsSummary');
+  const dirBtn = document.getElementById('atlasDirToggleBtn');
+  if (!wrap || !sum) return;
+
+  const { query, cat, cont, showAll } = atlasSearchState;
+  const isActive = Boolean(query.trim()) || cat !== 'all' || cont !== 'all' || showAll;
+
+  if (dirBtn) {
+    dirBtn.textContent = showAll ? '📁 전체 목록 접기' : `📋 전체 목록 펼치기 (${atlasIndex.length})`;
+  }
+
+  if (!isActive) {
+    wrap.hidden = true;
+    wrap.innerHTML = '';
+    sum.textContent = `총 ${atlasIndex.length}개 거점·던전·NPC·사냥터 인덱싱 완료 — 검색어 또는 필터를 선택하세요.`;
+    return;
+  }
+
+  const matched = atlasIndex.filter(e => {
+    if (cat !== 'all' && e.cat !== cat) return false;
+    if (cont !== 'all' && e.cont !== cont) return false;
+    return matchesAtlasQuery(e, query);
+  });
+
+  const favSet = new Set(getAtlasFavs());
+  // Prioritize favorites, then name match over body match
+  const qLow = query.trim().toLowerCase();
+  matched.sort((a, b) => {
+    const af = favSet.has(a.uid) ? 1 : 0;
+    const bf = favSet.has(b.uid) ? 1 : 0;
+    if (af !== bf) return bf - af;
+    if (qLow) {
+      const an = a.name.toLowerCase().includes(qLow) ? 1 : 0;
+      const bn = b.name.toLowerCase().includes(qLow) ? 1 : 0;
+      if (an !== bn) return bn - an;
+    }
+    return 0;
+  });
+
+  sum.innerHTML = `검색 결과 <strong>${matched.length}건</strong>` + (matched.length > 36 ? ' <span style="opacity:0.78;">(상위 36건 표시 · 검색어로 좁혀보세요)</span>' : '');
+  wrap.hidden = false;
+
+  if (matched.length === 0) {
+    wrap.innerHTML = `<div class="atlas-empty">일치하는 위치나 NPC가 없습니다. 다른 키워드(예: <strong>마부</strong>, <strong>오염된 식물</strong>, <strong>알카즈</strong>, <strong>배</strong>)로 검색해 보세요.</div>`;
+    return;
+  }
+
+  wrap.innerHTML = matched.slice(0, 36).map(e => {
+    const isFav = favSet.has(e.uid);
+    const wayBtn = e.coord
+      ? `<button type="button" class="atlas-way-btn" onclick="copyWayText('${e.coord}', this)" title="/way ${e.coord} 복사">📋 /way</button>`
+      : '';
+    return `<div class="atlas-res-card">
+      <div class="atlas-res-head">
+        <span class="atlas-res-title"><span class="atlas-dot" style="background:${e.color};"></span><strong>${escapeHtmlSafe(e.name)}</strong></span>
+        <span class="atlas-res-badges">
+          <span class="atlas-mini-badge">${e.contLabel} · ${e.catLabel}</span>
+          ${e.coordDisp ? `<span class="atlas-coord-pill">${e.coordDisp}</span>` : ''}
+        </span>
+      </div>
+      <div class="atlas-res-zone">${escapeHtmlSafe(e.zone)}</div>
+      <div class="atlas-res-desc">${escapeHtmlSafe(e.desc)}</div>
+      <div class="atlas-res-actions">
+        <button type="button" class="atlas-jump-btn" onclick="jumpAtlasEntry('${e.uid}')">🗺️ 지도에서 보기</button>
+        ${wayBtn}
+        <button type="button" class="atlas-fav-btn ${isFav ? 'active' : ''}" onclick="toggleAtlasFav('${e.uid}')" title="즐겨찾기 고정">${isFav ? '★' : '☆'}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderAtlasFavBar() {
+  const bar = document.getElementById('atlasFavBar');
+  if (!bar) return;
+  const favs = getAtlasFavs().map(uid => atlasIndex.find(e => e.uid === uid)).filter(Boolean);
+  if (favs.length === 0) {
+    bar.hidden = true;
+    bar.innerHTML = '';
+    return;
+  }
+  bar.hidden = false;
+  bar.innerHTML = `<span class="atlas-tag-lbl">★ 즐겨찾기 (${favs.length})</span>` + favs.map(e =>
+    `<span class="atlas-fav-chip"><button type="button" class="atlas-fav-jump" onclick="jumpAtlasEntry('${e.uid}')">${escapeHtmlSafe(e.name)}${e.coordDisp ? ` (${e.coordDisp})` : ''}</button><button type="button" class="atlas-fav-del" onclick="toggleAtlasFav('${e.uid}')" title="즐겨찾기 해제">&times;</button></span>`
+  ).join('');
+}
+
+function jumpAtlasEntry(uid) {
+  const entry = atlasIndex.find(e => e.uid === uid);
+  if (!entry) return;
+  if (entry.kind === 'macro') {
+    switchMapMode('macro');
+    setTimeout(() => {
+      focusMapNode(entry.nodeId);
+      const vp = document.getElementById('mapViewport');
+      if (vp) vp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 30);
+  } else if (entry.kind === 'micro') {
+    jumpAtlasMicroItem(entry.cityId, entry.itemId);
+  } else if (entry.kind === 'hunt') {
+    jumpToMicroZone(entry.cityId, entry.zoneId);
+    setTimeout(() => {
+      const vp = document.getElementById('microViewport');
+      if (vp) vp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 60);
+  }
+}
+
+function toggleAtlasFav(uid) {
+  const favs = getAtlasFavs();
+  const idx = favs.indexOf(uid);
+  if (idx >= 0) favs.splice(idx, 1);
+  else favs.unshift(uid);
+  saveAtlasFavs(favs);
+  renderAtlasFavBar();
+  renderAtlasSearchResults();
+  // Sync inspector star buttons if visible
+  if (mapState.selectedId) {
+    const n = MAP_NODES.find(x => x.id === mapState.selectedId);
+    if (n) syncInspectorActions('macro', n);
+  }
+  const city = MICRO_MAPS[microState.cityId];
+  if (city && microState.selectedId) {
+    const it = city.items.find(x => x.id === microState.selectedId);
+    if (it) syncInspectorActions('micro', it);
+  }
+}
+
+function syncInspectorActions(mode, obj) {
+  const favSet = new Set(getAtlasFavs());
+  if (mode === 'macro') {
+    const uid = `macro:${obj.id}`;
+    const coord = extractFirstCoord(obj.region) || extractFirstCoord(obj.route) || extractFirstCoord(obj.memo);
+    const wBtn = document.getElementById('inspWayBtn');
+    const fBtn = document.getElementById('inspFavBtn');
+    if (wBtn) {
+      wBtn.hidden = !coord;
+      wBtn.dataset.coord = coord || '';
+      wBtn.textContent = '📋 /way';
+      wBtn.classList.remove('copied');
+    }
+    if (fBtn) {
+      fBtn.dataset.uid = uid;
+      const isF = favSet.has(uid);
+      fBtn.textContent = isF ? '★' : '☆';
+      fBtn.classList.toggle('active', isF);
+    }
+  } else if (mode === 'micro') {
+    const uid = `micro:${microState.cityId}:${obj.id}`;
+    const coord = `${obj.cx.toFixed(1)} ${obj.cy.toFixed(1)}`;
+    const wBtn = document.getElementById('microInspWayBtn');
+    const fBtn = document.getElementById('microInspFavBtn');
+    if (wBtn) {
+      wBtn.hidden = false;
+      wBtn.dataset.coord = coord;
+      wBtn.textContent = '📋 /way';
+      wBtn.classList.remove('copied');
+    }
+    if (fBtn) {
+      fBtn.dataset.uid = uid;
+      const isF = favSet.has(uid);
+      fBtn.textContent = isF ? '★' : '☆';
+      fBtn.classList.toggle('active', isF);
+    }
+  }
+}
+
+function copyCurrentInspectorWay(mode) {
+  const btn = document.getElementById(mode === 'macro' ? 'inspWayBtn' : 'microInspWayBtn');
+  if (btn && btn.dataset.coord) copyWayText(btn.dataset.coord, btn);
+}
+
+function toggleCurrentInspectorFav(mode) {
+  const btn = document.getElementById(mode === 'macro' ? 'inspFavBtn' : 'microInspFavBtn');
+  if (btn && btn.dataset.uid) toggleAtlasFav(btn.dataset.uid);
+}
+
+function onAtlasSearchInput(val) {
+  atlasSearchState.query = val || '';
+  const clr = document.getElementById('atlasSearchClear');
+  if (clr) clr.hidden = !atlasSearchState.query.trim();
+  renderAtlasSearchResults();
+}
+
+function clearAtlasSearch() {
+  const inp = document.getElementById('atlasSearchInput');
+  if (inp) { inp.value = ''; inp.focus(); }
+  atlasSearchState.query = '';
+  const clr = document.getElementById('atlasSearchClear');
+  if (clr) clr.hidden = true;
+  renderAtlasSearchResults();
+}
+
+function quickAtlasSearch(term) {
+  const inp = document.getElementById('atlasSearchInput');
+  if (inp) inp.value = term;
+  atlasSearchState.cat = 'all';
+  atlasSearchState.cont = 'all';
+  document.querySelectorAll('#atlasCatPills .atlas-fpill').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+  document.querySelectorAll('#atlasContPills .atlas-cpill').forEach(b => b.classList.toggle('active', b.dataset.cont === 'all'));
+  onAtlasSearchInput(term);
+}
+
+function setAtlasCatFilter(cat, btn) {
+  atlasSearchState.cat = cat;
+  document.querySelectorAll('#atlasCatPills .atlas-fpill').forEach(b => b.classList.toggle('active', b === btn));
+  renderAtlasSearchResults();
+}
+
+function setAtlasContFilter(cont, btn) {
+  atlasSearchState.cont = cont;
+  document.querySelectorAll('#atlasContPills .atlas-cpill').forEach(b => b.classList.toggle('active', b === btn));
+  renderAtlasSearchResults();
+}
+
+function toggleAtlasAllResults() {
+  atlasSearchState.showAll = !atlasSearchState.showAll;
+  renderAtlasSearchResults();
+}
+
+function initAtlasSearch() {
+  buildAtlasSearchIndex();
+  renderAtlasFavBar();
+  renderAtlasSearchResults();
+  const defNode = MAP_NODES.find(n => n.id === 'alcaz') || MAP_NODES[0];
+  if (defNode && !mapState.selectedId) {
+    selectMapNode(defNode);
+  }
 }
 
 
@@ -3215,6 +3663,7 @@ function bootDashboard() {
   runSafe('updateStatCalc', updateStatCalc);
   runSafe('initInteractiveMap', initInteractiveMap);
   runSafe('initMicroMap', initMicroMap);
+  runSafe('initAtlasSearch', initAtlasSearch);
   runSafe('initQuestChecks', initQuestChecks);
   runSafe('renderMatPriceCharts', renderMatPriceCharts);
   runSafe('initDismissibleFolds', initDismissibleFolds);
