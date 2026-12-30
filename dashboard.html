@@ -66,7 +66,7 @@
         <button class="nav-btn" data-tab="tab-prof" data-group="모험" data-title="전문기술" onclick="openTab('tab-prof', this)">
           <span>전문기술</span><span class="pill">마부 128</span>
         </button>
-        <button class="nav-btn" data-tab="tab-quests" data-group="모험" data-title="던전 &amp; 퀘스트 (울다만 · 줄파락 · 가시덩굴 구릉)" onclick="openTab('tab-quests', this)">
+        <button class="nav-btn" data-tab="tab-quests" data-group="모험" data-title="던전 &amp; 퀘스트 (알카즈 감옥 · 가라앉은 사원)" onclick="openTab('tab-quests', this)">
           <span>던전 &amp; 퀘스트</span><span class="pill">7곳 졸업 ✅</span>
         </button>
         <button class="nav-btn" data-tab="tab-books" data-group="모험" data-title="도서관 책 찾기 &amp; 연구/두루마리" onclick="openTab('tab-books', this)">
@@ -185,7 +185,7 @@
             </div>
             <div class="hero-actions">
               <button class="action-chip" onclick="openTab('tab-gear')"><strong>3부위 대폭 업글 🔥</strong> 자선가의 반지 · 검은안개 장갑(+14) · 영롱한 망토 (+12.75 EP)</button>
-              <button class="action-chip" onclick="openTab('tab-quests')"><strong>7대 던전 졸업 ✅</strong> 다음 목표: 울다만 · 줄파락 · 마라우돈!</button>
+              <button class="action-chip" onclick="openTab('tab-quests')"><strong>FDJ 16던전 기록 · Lv.50</strong> 다음 목표: 알카즈 감옥 연퀘 · 가라앉은 사원!</button>
               <button class="action-chip" onclick="openTab('tab-skills')"><strong>⚡ 일반 주문력 +152!</strong> 비전 +181 · 비작 +22.1/중 · 비격 554</button>
             </div>
           </div>
@@ -2448,10 +2448,11 @@
       <section id="tab-quests" class="tab">
         <!-- 1. NEXT TARGETS & FULL 5-MAN DUNGEON ROADMAP -->
         <div class="card">
-          <h2>🎯 다음 목표 &amp; 핵심 5인 던전 로드맵 (Lv.41+ 진행 현황) <span class="badge arcane">7대 던전 졸업 ✅</span></h2>
+          <h2>🎯 다음 목표 &amp; 핵심 5인 던전 로드맵 (Lv.50 실측 현황) <span class="badge arcane">FDJ 16던전 · 연퀘 2곳 ⭐</span></h2>
           <div class="callout verified" style="margin-top:0;">
-            <strong>✅ 2026-12-04~05 가시덩굴 우리 &amp; 달라란 도시 완전 졸업 완료!</strong> (<code>담녹색 어깨보호대</code> 장착 ✅ · 가시덩굴 구릉 <code>정화된 반지</code> 장착 ✅)<br>
-            &bull; <strong>다음 핵심 목표:</strong> <strong>울다만 (Lv.35~45)</strong> — 마부 대가 안노라(225&rarr;300) · <strong>마법사 Lv.40 천공의 힘</strong> (<code>천공의 보주</code>) · <strong>가시덩굴 구릉 (RFD)</strong> &rarr; <strong>줄파락 (Lv.44~50)</strong>
+            <strong>✅ 2026-12-30 로컬 실측 반영 (Lv.50 · 보유 골드 77.2G · <code>ForeverDungeonJournal.lua</code> &amp; <code>Attune.lua</code>):</strong><br>
+            &bull; <strong>졸업 완료:</strong> 울다만(7/7) · 줄파락(10/10) · 크롤도크 보루(6/6) · 마라우돈(8/8 · 부패와 회한 완료) · 가시덩굴 구릉(기본 4/4) · 그림자송곳니 성채(8/8) 포함 <strong>15개 인던·날개 보스 기록!</strong><br>
+            &bull; <strong>다음 핵심 목표:</strong> <strong>알카즈 감옥</strong>(5/5 1회 클리어 기록 · <strong>얼라 본 연퀘 남음</strong>) &rarr; <strong>가라앉은 사원</strong>(0/8 미진입 · 아탈학카르 신전으로 선행 보유)
           </div>
           <div class="table-wrap" style="margin-bottom:0;">
             <table>
@@ -2460,81 +2461,310 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>울다만 (Uldaman)</strong><br><button class="map-jump-btn macro" onclick="jumpToMacroNode('ulda')">🌍 대륙 맵</button></td>
-                  <td><strong>Lv.35~45</strong><br><span class="badge arcane">다음 목표 ⭐</span></td>
-                  <td>동부왕국 &gt; 황야의 땅 정문 발굴지(<code>/way 42.6 12.2</code>) 지하 동굴 / 비밀 후문 동쪽 바위 틈(<code>/way 65.3 42.6</code>, 마부 안노라 근접)</td>
-                  <td>내부 <strong>대가 <code>마법부여</code> 교관 안노라(225&rarr;300)</strong> 승급 &middot; 울다만 얼라 연퀘 일괄 정리</td>
+                  <td><strong>알카즈 감옥</strong></td>
+                  <td><strong>Lv.48~53</strong><br><span class="badge arcane">연퀘 남음 ⭐</span></td>
+                  <td>칼림도어 &gt; 먼지진흙 습지대 북동쪽 <strong>알카즈 섬</strong>(<code>/way 75.3 14.1</code>) 본관 지하 복도 포탈 (지상 Lv.60 정예 주의)</td>
+                  <td>FDJ 보스 5/5 기록 · <strong>자라의 간식 주머니</strong>(주문력+11·새끼용) &middot; <strong>야수결속 로브</strong> &middot; 얼라 본 연퀘 마무리</td>
+                </tr>
+                <tr>
+                  <td><strong>가라앉은 사원</strong></td>
+                  <td><strong>Lv.50~60</strong><br><span class="badge db">다음 메인 ⭐</span></td>
+                  <td>동부왕국 &gt; 슬픔의 늪 <strong>눈물의 연못</strong> 중앙 수중 유적(<code>/way 69.6 53.2</code>) &rarr; 계단 하강 후 내부 포탈</td>
+                  <td>0/8 미진입 &middot; <strong>학카르의 뾰족지팡이</strong> &middot; <strong>아탈라이 예언자</strong> 천 세트 &middot; <strong>금은보석 머리장식</strong>(학카르 보상)</td>
+                </tr>
+                <tr>
+                  <td><strong>마라우돈</strong></td>
+                  <td><strong>Lv.46~55</strong><br><span class="badge verified">8/8 · 9퀘 완료 ✅</span></td>
+                  <td>칼림도어 &gt; 잊혀진 땅 서부 지상 동굴(<code>/way 29.2 61.2</code>) 중앙 통로 화로 제단(셀레브라스의 홀 직행)</td>
+                  <td>전 보스·9개 퀘스트(부패와 회한·생명의 씨앗 포함) 완료 ✅ &middot; 산공아기 추가 파밍 시 <strong>영원한 암흑의 칼날</strong>·<strong>썩은아귀 어깨보호대</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>줄파락</strong></td>
+                  <td><strong>Lv.44~50</strong><br><span class="badge verified">10/10 졸업 ✅</span></td>
+                  <td>칼림도어 &gt; 타나리스 북서부 사막 트롤 유적(<code>/way 39.0 20.0</code>)</td>
+                  <td><strong>파라키 크리스</strong>(주문력+54) · <strong>당근 달린 지팡이</strong> 장착 완료 ✅ &middot; 8퀘 FDJ 기록</td>
+                </tr>
+                <tr>
+                  <td><strong>울다만</strong><br><button class="map-jump-btn macro" onclick="jumpToMacroNode('ulda')">🌍 대륙 맵</button></td>
+                  <td><strong>Lv.35~45</strong><br><span class="badge verified">7/7 · 32/32 ✅</span></td>
+                  <td>동부왕국 &gt; 황야의 땅 정문(<code>/way 42.6 12.2</code>) / 후문 먼지바람 협곡(<code>/way 65.8 43.7</code>)</td>
+                  <td>Attune 32/32 · FDJ 7/7 전량 완료 ✅ &middot; 추후 <strong>마법부여</strong> 225&rarr;300 승급 시 후문 안노라 직행</td>
+                </tr>
+                <tr>
+                  <td><strong>크롤도크 보루</strong></td>
+                  <td><strong>Lv.40~45</strong><br><span class="badge verified">6/6 졸업 ✅</span></td>
+                  <td>동부왕국 &gt; 강물터 북서쪽 산자락 동굴</td>
+                  <td>FDJ 6/6 보스 · 핵심 재료 · 머그의 눈 · 황혼의 고서 · 호기심을 부르는 장신구 완료 ✅</td>
                 </tr>
                 <tr id="q-sec-mage-chain">
                   <td><strong>마법사 직업 연퀘 (Lv.40)</strong></td>
-                  <td><strong>Lv.40+</strong><br><span class="badge db">다음 단계 ⭐</span></td>
-                  <td>칼림도어 &gt; 먼지진흙 습지대 <code>타베사</code> (<code>/way 46.0 57.0</code>) — Lv.30 마법봉 연퀘 완료 후 <strong>천공의 힘</strong> 연계</td>
-                  <td>Lv.30 <strong><code>황천의 마법봉</code></strong> 장착 완료 ✅ &rarr; 다음 보상 <strong><code>천공의 보주</code></strong>(지3·모든 주문+13)</td>
+                  <td><strong>Lv.40+</strong><br><span class="badge verified">보주 완료 ✅</span></td>
+                  <td>칼림도어 &gt; 먼지진흙 습지대 타베사 (<code>/way 46.0 57.0</code>)</td>
+                  <td><strong>황천의 마법봉</strong> + <strong>천공의 보주</strong>(지3·모든 주문+13) 모두 획득·장착 완료 ✅</td>
                 </tr>
                 <tr>
                   <td><strong>가시덩굴 구릉 (RFD)</strong><br><button class="map-jump-btn macro" onclick="jumpToMacroNode('rfk')">🌍 대륙 맵</button></td>
-                  <td><strong>Lv.37~46</strong><br><span class="badge db">반지 획득 ✅</span></td>
-                  <td>칼림도어 &gt; 불모의 땅 최남단 가시덩굴 우리 동쪽(<code>/way 49.0 93.8</code>) 가시 언덕 내부 포탈</td>
-                  <td><code>[빛의 도래]</code> 보상 <strong><code>정화된 반지</code></strong>(지12·모든 주문+5) 장착 완료 ✅ &middot; 잔여 보스/퀘스트 선택</td>
-                </tr>
-                <tr>
-                  <td><strong>줄파락 (Zul'Farrak)</strong></td>
-                  <td><strong>Lv.44~50</strong><br><span class="badge">예정</span></td>
-                  <td>칼림도어 &gt; 타나리스 북서부 사막 트롤 유적(<code>/way 39.0 20.0</code>)</td>
-                  <td><code>당근이 달린 지팡이</code>(탈것 이속 +3%) · 40대 중후반 최고 경험치 광역 던전</td>
+                  <td><strong>Lv.37~46</strong><br><span class="badge">잔여 1퀘</span></td>
+                  <td>칼림도어 &gt; 불모의 땅 최남단(<code>/way 50.0 92.0</code>) 가시 언덕 내부 포탈</td>
+                  <td>기본 4/4 완료 ✅(<strong>정화된 반지</strong> 장착) &middot; 셴드랄라스 연퀘 <strong>아감마간의 피</strong>(입구 다리 건너 왼쪽 가마솥)만 남음</td>
                 </tr>
                 <tr>
                   <td><strong>가시덩굴 우리 (RFK)</strong><br><button class="map-jump-btn macro" onclick="jumpToMacroNode('rfk')">🌍 대륙 맵</button></td>
                   <td>Lv.29~38<br><span class="badge verified">완전 졸업 ✅</span></td>
                   <td>칼림도어 &gt; 불모의 땅 최남단 가시 통로 끝(<code>/way 42.9 90.2</code>)</td>
-                  <td>전 퀘스트 완료 ✅ (12/04) &middot; <strong><code>담녹색 어깨보호대</code></strong>(체5/지10/주7) &middot; <code>뱀고리</code> 획득</td>
+                  <td>FDJ 7/7 · 전 퀘스트 완료 ✅ (12/04) &middot; <strong>담녹색 어깨보호대</strong> 장착 중</td>
                 </tr>
                 <tr>
                   <td><strong>달라란 도시 (Dalaran)</strong><br><button class="map-jump-btn macro" onclick="jumpToMacroNode('dalaran')">🌍 대륙 맵</button></td>
                   <td>Lv.28~35<br><span class="badge verified">완전 졸업 ✅</span></td>
-                  <td>동부왕국 북부 &gt; 로다미어 호숫가 서쪽 하수구(<code>/way 68.6 45.2</code> · 알터랙 <code>/way 8.5 59.2</code>)</td>
-                  <td>전 퀘스트 완료 ✅ (12/04) &middot; <strong><code>역병잎 밧줄</code></strong>(지10/주문+7/HP5+5) 장착 중</td>
+                  <td>동부왕국 북부 &gt; 로다미어 호숫가 서쪽 하수구(<code>/way 68.6 45.2</code>)</td>
+                  <td>FDJ 8/8 · 전 퀘스트 완료 ✅ (12/04)</td>
                 </tr>
                 <tr>
                   <td><strong>가라앉은 도시 (Drowned)</strong><br><button class="map-jump-btn macro" onclick="jumpToMacroNode('drowned')">🌍 대륙 맵</button></td>
                   <td>Lv.35~42<br><span class="badge verified">완전 졸업 ✅</span></td>
-                  <td>동부왕국 &gt; 가시덤불 서쪽 썩은 산호초 너머 물의 정령 섬 옆 잠수(<code>/way 21.4 27.9</code>)</td>
-                  <td>전 퀘스트 완료 ✅ (12/02) &middot; <strong><code>혈기가시 지팡이</code></strong>(+46) &middot; <strong><code>반란의 소매장식</code></strong> 장착 중</td>
+                  <td>동부왕국 &gt; 가시덤불 서쪽 물의 정령 섬 옆 잠수(<code>/way 21.4 27.9</code>)</td>
+                  <td>FDJ 6/6 · 전 퀘스트 완료 ✅ (12/02) &middot; <strong>혈기가시 지팡이</strong> 보유</td>
                 </tr>
                 <tr>
                   <td><strong>붉은십자군 수도원 (SM)</strong><br><button class="map-jump-btn macro" onclick="jumpToMacroNode('sm')">🌍 대륙 맵</button></td>
                   <td>Lv.30~42<br><span class="badge verified">완전 졸업 ✅</span></td>
-                  <td>동부왕국 북부 &gt; 티리스팔 숲 북동부(<code>/way 84.8 32.9</code>) 4개 날개(묘지·도서관·무기고·예배당)</td>
-                  <td>전 퀘스트 완료 ✅ (12/02) &middot; 3종 연퀘 총 30,950 XP 완주</td>
+                  <td>동부왕국 북부 &gt; 티리스팔 숲 북동부(<code>/way 84.8 32.9</code>)</td>
+                  <td>도서관 2/2 · 무기고 1/1 · 예배당 3/3 · 3종 연퀘 완주 ✅ (12/02)</td>
+                </tr>
+                <tr>
+                  <td><strong>그림자송곳니 성채 (SFK)</strong></td>
+                  <td>Lv.22~30<br><span class="badge verified">8/8 기록 ✅</span></td>
+                  <td>동부왕국 북부 &gt; 은빛소나무 숲 남쪽 언덕</td>
+                  <td>FDJ 8/8 보스 처치 기록 확인 ✅</td>
                 </tr>
                 <tr>
                   <td><strong>놈리건 (Gnomeregan)</strong><br><button class="map-jump-btn macro" onclick="jumpToMacroNode('gnomer')">🌍 대륙 맵</button></td>
                   <td>Lv.29~38<br><span class="badge verified">완전 졸업 ✅</span></td>
-                  <td>동부왕국 &gt; 던 모로 서부 지상 승강기(<code>/way 24.4 39.6</code>) 지하 하강 &rarr; 비인던 통로 통과</td>
-                  <td>전 퀘스트 완료 ✅ (11/26) &middot; <strong><code>기가볼트 전자반응기</code></strong>(지8/정9/주8) 장착 중</td>
+                  <td>동부왕국 &gt; 던 모로 서부 지상 승강기(<code>/way 24.4 39.6</code>)</td>
+                  <td>FDJ 6/6 · 전 퀘스트 완료 ✅ (11/26)</td>
                 </tr>
                 <tr>
                   <td><strong>발굴 현장: 저습지</strong><br><button class="map-jump-btn" onclick="jumpToMicroZone('menethil','hz_wet_raptors')">🗺️ 저습지 맵</button></td>
                   <td>Lv.26~33<br><span class="badge verified">완전 졸업 ✅</span></td>
-                  <td>동부왕국 &gt; 저습지 텔겐 바위(<code>/way 53.2 65.8</code>) &rarr; 언덕 나무 아래 푸른 안개 포탈(<code>/way 47.7 56.2</code>)</td>
-                  <td>5/5 퀘스트 완료 ✅ (11/24) &middot; <strong><code>물약 가방</code></strong>(장신구) &middot; <code>타락한 용의 홀</code> 획득</td>
+                  <td>동부왕국 &gt; 저습지 텔겐 바위(<code>/way 53.2 65.8</code>) &rarr; 푸른 안개 포탈(<code>/way 47.7 56.2</code>)</td>
+                  <td>FDJ 3/3 · 5/5 퀘스트 완료 ✅ (11/24)</td>
                 </tr>
                 <tr>
                   <td><strong>스톰윈드 지하감옥</strong><br><button class="map-jump-btn" onclick="jumpToMicroItem('sw','sw_stock')">🗺️ 스톰윈드 맵</button></td>
                   <td>Lv.24~32<br><span class="badge verified">완전 졸업 ✅</span></td>
-                  <td>동부왕국 &gt; 스톰윈드 운하변(<code>/way 41.2 58.0</code>) 정문 진입 &rarr; 복도 직진</td>
-                  <td>6종 퀘스트 + <code>국왕 알현</code> 완료 ✅ (11/21) &middot; <strong><code>암흑 호드 고리</code></strong> 장착 중</td>
+                  <td>동부왕국 &gt; 스톰윈드 운하변(<code>/way 41.2 58.0</code>)</td>
+                  <td>FDJ 5/5 · 6종 퀘스트 + 국왕 알현 완료 ✅ (11/21)</td>
                 </tr>
                 <tr>
                   <td><strong>검은심연의 나락 (BFD)</strong><br><button class="map-jump-btn macro" onclick="jumpToMacroNode('bfd')">🌍 대륙 맵</button></td>
                   <td>Lv.24~32<br><span class="badge verified">완전 졸업 ✅</span></td>
-                  <td>칼림도어 &gt; 잿빛골짜기 조람 해안 신전(<code>/way 14.2 14.1</code>) &rarr; 수중 터널 잠수 &rarr; 포탈(<code>/way 13.4 12.8</code>)</td>
-                  <td>전 퀘스트 완료 ✅ (11/19) &middot; 보상 마법봉 <code>묘비의 홀</code> 획득</td>
+                  <td>칼림도어 &gt; 잿빛골짜기 조람 해안 신전(<code>/way 14.2 14.1</code>) &rarr; 수중 터널(<code>/way 13.4 12.8</code>)</td>
+                  <td>전 퀘스트 완료 ✅ (11/19)</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
+
+        <!-- 1-B. ALCAZ PRISON + SUNKEN TEMPLE UNIFIED ROUTE -->
+        <details class="fold-card" id="q-sec-alcaz-st-route" open>
+          <summary><span>🧭 <strong>알카즈 감옥 + 가라앉은 사원 통합 연퀘 최단 동선</strong> <span class="badge arcane">왕복 최소화 ⭐</span></span></summary>
+          <div class="fold-body">
+            <p class="prose-note">
+              두 던전의 선행 연퀘가 <strong>스톰윈드 · 동부 내륙지 · 슬픔의 늪 · 페랄라스 · 타나리스</strong>를 공유합니다.<br>
+              대륙을 한 바퀴씩만 돌도록 <strong>동부 왕국 &rarr; 칼림도어 남부(알카즈 감옥) &rarr; 가라앉은 사원 1회 풀클리어</strong> 순서로 묶었습니다.
+            </p>
+
+            <h3>동부 왕국 선행 수락 &amp; 반납 한 바퀴</h3>
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table>
+                <thead>
+                  <tr><th>순서 · 거점</th><th>연계 퀘스트 (공식 한글명)</th><th>대상 던전 · 핵심 메모</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. 스톰윈드</strong><br>SI:7 (<code>/way 78.4 70.7</code>)</td>
+                    <td><strong>테라모어의 요원</strong> 수락</td>
+                    <td>알카즈 감옥 본 연퀘 시작 (Attune <code>355-920</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. 슬픔의 늪</strong></td>
+                    <td><strong>신전을 찾아서</strong> 수락</td>
+                    <td>가라앉은 사원 연퀘 A 시작 &rarr; 동부 내륙지로 연결</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. 동부 내륙지</strong><br>(<code>/way 33.6 75.2</code> 등)</td>
+                    <td><strong>동부 내륙지로</strong> &rarr; <strong>그리핀 조련사 탈론액스</strong> &rarr; <strong>랩소디 신디거</strong><br>+ <strong>예언자 잠말란</strong> 수락</td>
+                    <td>사원 연퀘 A·B 동시 확보 &middot; 이후 <strong>고대의 알</strong> 회수 시 재방문</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. 알터랙 산맥</strong></td>
+                    <td><strong>용의 일지</strong> 반납</td>
+                    <td>FDJ 완료 기록 보유 · Attune 미체크(<code>355-700</code>) 확인만!</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>칼림도어 남부 순회 + 알카즈 감옥 클리어</h3>
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table>
+                <thead>
+                  <tr><th>순서 · 거점</th><th>연계 퀘스트 (공식 한글명)</th><th>핵심 동선 팁</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>5. 먼지진흙 습지대</strong><br>테라모어 (<code>/way 66.2 45.1</code> &rarr; <code>/way 63.5 42.4</code>)</td>
+                    <td><strong>테라모어의 요원</strong> &rarr; <strong>등 뒤를 조심해</strong> &rarr; <strong>왕의 귀환?</strong> &rarr; <strong>비밀 감옥</strong> + <strong>약간의 지저분한 일</strong> 동시 수락</td>
+                    <td>여관 1차 대화 후 공동묘지 뒤 비밀 접선 지점(<code>63.5, 42.4</code>)에서 연계 수락</td>
+                  </tr>
+                  <tr>
+                    <td><strong>6. 알카즈 감옥</strong><br>알카즈 섬 (<code>/way 75.3 14.1</code>)</td>
+                    <td><strong>비밀 감옥</strong> · <strong>약간의 지저분한 일</strong> 진행 &rarr; 완료 후 테라모어 <strong>비보</strong></td>
+                    <td><strong>주의:</strong> 히든 연퀘(<strong>쇠사슬에 묶인 남자</strong> &rarr; <strong>금보다 귀한 것</strong>) 미완료 시 심문관보다 <strong>불길포효 먼저</strong> 처치!</td>
+                  </tr>
+                  <tr>
+                    <td><strong>7. 불모의 땅 · 타나리스</strong><br>톱니항 (<code>/way 62.5 38.5</code>) / 타나리스 (<code>/way 52.7 45.9</code>)</td>
+                    <td><strong>가라앉은 사원</strong> &rarr; 톱니항 <strong>돌무리</strong> &rarr; 타나리스 <strong>심연의 늪</strong> · <strong>돌무리의 비밀</strong> 동시 수락</td>
+                    <td>타나리스(<code>52.7, 45.9</code>)에서 한 번에 2종 챙기면 사원 안쪽 퍼즐·지하 한 방 해결</td>
+                  </tr>
+                  <tr>
+                    <td><strong>8. 페랄라스 · 운고로</strong><br>페랄라스 (<code>/way 45.1 25.5</code>)</td>
+                    <td><strong>랩소디의 칼림도어 칵테일</strong> · <strong>계곡천둥매의 영혼</strong> · <strong>무이긴과 라리온</strong> &rarr; <strong>그레간 방문</strong></td>
+                    <td><strong>계곡천둥매의 영혼</strong>은 크롤도크 보루와 공용 퀘스트! 완료 후 타나리스 <strong>모쉬아루의 예언</strong> 연계</td>
+                  </tr>
+                  <tr>
+                    <td><strong>9. 타나리스 &rarr; 동부 내륙지 &rarr; 스톰윈드</strong></td>
+                    <td>타나리스 <strong>고대의 알</strong> &rarr; 동부 내륙지 알 회수 &rarr; 타나리스 <strong>학카르의 화신</strong> 수락<br>스톰윈드 <strong>랩소디의 이야기</strong> &rarr; <strong>아탈학카르 신전으로</strong> 확인</td>
+                    <td><strong>순간이동: 스톰윈드</strong>로 복귀하며 <strong>쇼가 알아야 할 일</strong>(알카즈)까지 함께 보고!</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>가라앉은 사원 1회 풀클리어 &amp; 일괄 반납</h3>
+            <p class="prose-note">
+              동부 왕국 &gt; 슬픔의 늪 <strong>눈물의 연못</strong>(<code>/way 69.6 53.2</code>) 수중 계단으로 입장하면, 1회 완주로 아래 <strong>7개 목표</strong>가 전부 끝납니다.<br>
+              &bull; <strong>인던 내 일괄:</strong> 아탈라이 서판 · 잠말란의 머리카락 · 충만한 학카르의 알 · 심연의 늪 · 돌무리의 비밀 · 악의 아지랑이 · 에라니쿠스의 정수<br>
+              &bull; <strong>반납 순서:</strong> 스톰윈드(<strong>아탈학카르 신전으로</strong>) &rarr; 동부 내륙지(<strong>예언자 잠말란</strong>) &rarr; 타나리스(<strong>학카르의 화신</strong> · 머리 보상) &rarr; 운고로 분화구(<strong>붉은꽃잎 씨앗</strong>)
+            </p>
+          </div>
+        </details>
+
+        <!-- 1-C. ALCAZ PRISON DETAILS -->
+        <details class="fold-card" id="q-sec-alcaz">
+          <summary><span>🔓 <strong>진행 중 &mdash; 알카즈 감옥 (Lv.48~53)</strong> <span class="badge arcane">FDJ 5/5 · 본 연퀘 잔여</span></span></summary>
+          <div class="fold-body">
+            <div class="callout verified" style="margin-top:0;">
+              <strong>현황 요약:</strong> <code>ForeverDungeonJournal.lua</code> 기준 보스 5/5 처치·<strong>용의 일지</strong>·<strong>금보다 귀한 것</strong> 완료 기록 확인 ✅<br>
+              <strong>Attune(폴 최):</strong> 얼라이언스 본 연퀘(<strong>테라모어의 요원</strong> &rarr; <strong>비밀 감옥</strong> &rarr; <strong>쇼가 알아야 할 일</strong>) 미완료 표시 — 인게임 퀘스트 로그(<strong>L</strong>)와 교차 확인하세요.
+            </div>
+            <h3>알카즈 감옥 얼라이언스 연퀘 체크리스트</h3>
+            <label class="quest-check">
+              <input type="checkbox" data-qcheck="alcaz-1" onchange="toggleQuestCheck(this)">
+              <span class="q-body">
+                <span class="q-title">테라모어의 요원 &rarr; 등 뒤를 조심해 &rarr; 왕의 귀환?</span>
+                스톰윈드 SI:7(<code>/way 78.4 70.7</code>) &rarr; 테라모어 여관(<code>/way 66.2 45.1</code>) &rarr; 공동묘지 뒤(<code>/way 63.5 42.4</code>)
+              </span>
+            </label>
+            <label class="quest-check">
+              <input type="checkbox" data-qcheck="alcaz-2" onchange="toggleQuestCheck(this)">
+              <span class="q-body">
+                <span class="q-title">비밀 감옥 &middot; 약간의 지저분한 일 &rarr; 비보 &rarr; 쇼가 알아야 할 일</span>
+                알카즈 감옥 내부 완료 &rarr; 테라모어 &rarr; 스톰윈드 마티아스 쇼 보고
+              </span>
+            </label>
+            <label class="quest-check done">
+              <input type="checkbox" data-qcheck="alcaz-3" checked onchange="toggleQuestCheck(this)">
+              <span class="q-body">
+                <span class="q-title">[FDJ 기록 ✅] 용의 일지 &middot; 쇠사슬에 묶인 남자 &rarr; 금보다 귀한 것</span>
+                알터랙 산맥 반납 여부만 Attune(<code>355-700</code>)에서 최종 체크!
+              </span>
+            </label>
+            <h3>마법사용 핵심 득템 리스트</h3>
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table>
+                <thead>
+                  <tr><th>보스 · 아이템</th><th>부위 / 핵심 스탯</th><th>현재 Lv.50 장비 대비</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>불길포효 · 자라의 간식 주머니</strong></td><td>장신구 &middot; <strong>주문력 +11</strong> · 자연저항 +13 · 새끼용 소환</td><td>선택받은 자의 징표 · 데카의 마지막 숨결 대비 <strong>종결급 업글!</strong></td></tr>
+                  <tr><td><strong>불길포효 · 야수결속 로브</strong></td><td>천 가슴 &middot; 지능 +16 · 정신력 +16 · <strong>저항 관통 +5</strong></td><td>마도사의 로브 대비 교체 후보</td></tr>
+                  <tr><td><strong>해일여제 카자스 · 파도의 노래 지팡이</strong></td><td>원거리 무기 (⚠️ 한글 부위·세부 스탯 인게임 확인 필요)</td><td>황천의 마법봉 대비 비교 후보</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <!-- 1-D. SUNKEN TEMPLE DETAILS -->
+        <details class="fold-card" id="q-sec-st">
+          <summary><span>🐉 <strong>다음 목표 &mdash; 가라앉은 사원 (Lv.50~60)</strong> <span class="badge db">0/8 미진입 · 5대 연퀘</span></span></summary>
+          <div class="fold-body">
+            <div class="callout" style="margin-top:0;">
+              <strong>입구 동선:</strong> 동부왕국 &gt; 슬픔의 늪 <strong>눈물의 연못</strong> 중앙 수중 유적(<code>/way 69.6 53.2</code>) &rarr; 계단 하강 후 내부 포탈<br>
+              <strong>Attune(폴 최) 현황:</strong> <strong>아탈학카르 신전으로</strong>(FDJ 기록 보유) 외 4개 선행 줄기(<strong>신전을 찾아서</strong> · <strong>예언자 잠말란</strong> · <strong>계곡천둥매의 영혼</strong> · <strong>가라앉은 사원</strong> · <strong>무이긴과 라리온</strong>) 즉시 시작 가능!
+            </div>
+            <h3>가라앉은 사원 얼라이언스 체크리스트</h3>
+            <label class="quest-check">
+              <input type="checkbox" data-qcheck="st-1" onchange="toggleQuestCheck(this)">
+              <span class="q-body">
+                <span class="q-title">신전을 찾아서 &rarr; 동부 내륙지로 &rarr; 랩소디의 칼림도어 칵테일 &rarr; 아탈학카르 신전으로</span>
+                슬픔의 늪 &rarr; 동부 내륙지 &rarr; 페랄라스 &rarr; 스톰윈드 &rarr; 사원 내 아탈라이 서판 수집
+              </span>
+            </label>
+            <label class="quest-check">
+              <input type="checkbox" data-qcheck="st-2" onchange="toggleQuestCheck(this)">
+              <span class="q-body">
+                <span class="q-title">예언자 잠말란 (동부 내륙지 <code>/way 33.6 75.2</code>)</span>
+                사원 내 예언자 잠말란 처치 &rarr; 잠말란의 머리카락 회수 &rarr; 동부 내륙지 반납
+              </span>
+            </label>
+            <label class="quest-check">
+              <input type="checkbox" data-qcheck="st-3" onchange="toggleQuestCheck(this)">
+              <span class="q-body">
+                <span class="q-title">계곡천둥매의 영혼 &rarr; 모쉬아루의 예언 &rarr; 고대의 알 &rarr; 학카르의 화신</span>
+                페랄라스 &rarr; 타나리스(<code>/way 67.0 22.4</code>) &rarr; 동부 내륙지 알 회수 &rarr; 사원 내 충만한 학카르의 알
+              </span>
+            </label>
+            <label class="quest-check">
+              <input type="checkbox" data-qcheck="st-4" onchange="toggleQuestCheck(this)">
+              <span class="q-body">
+                <span class="q-title">가라앉은 사원 &rarr; 돌무리 &rarr; 심연의 늪 &middot; 돌무리의 비밀</span>
+                타나리스(<code>/way 52.7 45.9</code>) &rarr; 톱니항(<code>/way 62.5 38.5</code>) &rarr; 사원 상층 석상 퍼즐 &amp; 하층
+              </span>
+            </label>
+            <label class="quest-check">
+              <input type="checkbox" data-qcheck="st-5" onchange="toggleQuestCheck(this)">
+              <span class="q-body">
+                <span class="q-title">무이긴과 라리온 &rarr; 그레간 방문 &rarr; 악의 아지랑이 &rarr; 붉은꽃잎 씨앗</span>
+                운고로 분화구 &rarr; 페랄라스(<code>/way 45.1 25.5</code>) &rarr; 사원 지하 &rarr; 운고로 반납
+              </span>
+            </label>
+            <label class="quest-check">
+              <input type="checkbox" data-qcheck="st-6" onchange="toggleQuestCheck(this)">
+              <span class="q-body">
+                <span class="q-title">에라니쿠스의 정수 (던전 내부 막보스)</span>
+                에라니쿠스의 사령 처치 후 <strong>속박된 에라니쿠스의 정수</strong> 획득
+              </span>
+            </label>
+            <h3>마법사용 핵심 득템 리스트</h3>
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table>
+                <thead>
+                  <tr><th>획득처 · 아이템</th><th>부위 / 핵심 특징</th><th>비교 · 메모</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>학카르의 화신 · 학카르의 뾰족지팡이</strong></td><td>양손 지팡이 (포에버 고주문력 캐스터 무기 · 약 14.1%)</td><td>파라키 크리스 + 천공의 보주 조합과 스탯 비교</td></tr>
+                  <tr><td><strong>예언자 잠말란 · 아탈라이 예언자의 의복 · 장갑 · 킬트</strong></td><td>천 가슴 · 손 · 다리 (정신력 · 주문력 · 저항 관통)</td><td>마도사의 로브 · 수감자의 손등싸개 · 배반자 바지 대비 업글 후보</td></tr>
+                  <tr><td><strong>학카르의 화신 보상 · 금은보석 머리장식</strong></td><td>퀘스트 선택 보상 (⚠️ 한글 정식 명칭 및 세부 스탯 인게임 확인 필요)</td><td>학카르의 화신 완료 시 우선 확인</td></tr>
+                  <tr><td><strong>녹색 용족 보스 · 땅거미 망토</strong></td><td>천 망토 (캐스터 공용)</td><td>십자군 망토 대비 비교 후보</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
 
         <!-- 2. ALL 7 GRADUATED DUNGEONS — UNIFORM COLLAPSIBLE FOLD-CARDS ("완료 — 던전명") -->
         <details class="fold-card" id="q-sec-rfk">
@@ -2880,6 +3110,13 @@
                 <tr><th>퀘스트 / 연퀘</th><th>관련 지역</th><th>확인 근거 및 결과</th></tr>
               </thead>
               <tbody>
+                <tr><td><strong>마라우돈 8/8 보스 · 9종 퀘스트 완전 완료 ✅</strong></td><td>칼림도어 &gt; 잊혀진 땅 서부 (<code>/way 29.2 61.2</code>)</td><td><strong>2026-12-30 FDJ 실측:</strong> 셀레브라스의 홀 · 생명의 씨앗 · 부패와 회한 등 전량 완료 ✅</td></tr>
+                <tr><td><strong>줄파락 10/10 보스 · 8종 퀘스트 완전 완료 ✅</strong></td><td>칼림도어 &gt; 타나리스 북서부 (<code>/way 39.0 20.0</code>)</td><td><strong>2026-12-30 FDJ 실측:</strong> 가즈릴라 · 심연의 티아라 · 의술사의 머리카락 · 명가의 복수 · <strong>파라키 크리스</strong> 장착 ✅</td></tr>
+                <tr><td><strong>울다만 7/7 보스 · Attune 32/32 완전 졸업 ✅</strong></td><td>동부왕국 &gt; 황야의 땅 북쪽</td><td><strong>2026-12-30 실측:</strong> 멸망의 해결책 · 보물 찾기 · 백금 원반 · 비밀 석실 전량 완료 ✅</td></tr>
+                <tr><td><strong>크롤도크 보루 6/6 보스 완료 ✅</strong></td><td>동부왕국 &gt; 강물터 북서쪽</td><td><strong>2026-12-30 FDJ 실측:</strong> 핵심 재료 · 머그의 눈 · 황혼의 고서 · 호기심을 부르는 장신구 완료 ✅</td></tr>
+                <tr><td><strong>가시덩굴 구릉 (RFD) 기본 4/4 완료 ✅</strong></td><td>칼림도어 &gt; 불모의 땅 남단 (<code>/way 50.0 92.0</code>)</td><td><strong>2026-12-30 FDJ 실측:</strong> 우상 진화 · 악의 무리 · 빛의 힘(<strong>정화된 반지</strong>) · 혹한의 눈 완료 · 잔여 <strong>아감마간의 피</strong> 1개</td></tr>
+                <tr><td><strong>알카즈 감옥 5/5 보스 1회 기록 ✅</strong></td><td>칼림도어 &gt; 먼지진흙 습지대 알카즈 섬</td><td><strong>2026-12-30 FDJ 실측:</strong> 용의 일지 · 금보다 귀한 것 기록 · 얼라 본 연퀘(<strong>테라모어의 요원</strong>~) 남음</td></tr>
+                <tr><td><strong>그림자송곳니 성채 8/8 보스 기록 ✅</strong></td><td>동부왕국 북부 &gt; 은빛소나무 숲</td><td><strong>2026-12-30 FDJ 실측:</strong> 전 보스 처치 기록 확인 ✅</td></tr>
                 <tr><td><strong>가시덩굴 우리 (RFK) 전 퀘스트 완전 졸업 ✅</strong></td><td>칼림도어 &gt; 불모의 땅 남단 (<code>/way 42.9 90.2</code>)</td><td><strong>2026-12-04 완전 졸업:</strong> <code>청엽수 줄기</code> · <code>가시덩굴 우리의 대모</code>(<strong><code>담녹색 어깨보호대</code></strong> 장착 ✅) · <code>수입업자 윌릭스</code> 전량 완료</td></tr>
                 <tr><td><strong>달라란 도시 전 퀘스트 완전 졸업 ✅</strong></td><td>동부왕국 북부 &gt; 로다미어 호수 서쪽 하수구 (<code>/way 68.6 45.2</code>)</td><td><strong>2026-12-04 완전 졸업:</strong> 잔여 <code>비전에 굶주린 자들</code>까지 5/5 완료 ✅ &middot; <strong><code>역병잎 밧줄</code></strong> 장착 중</td></tr>
                 <tr><td><strong>가시덩굴 구릉 <code>[빛의 도래]</code> 보상 획득 ✅</strong></td><td>스톰윈드 대성당 &rarr; 칼림도어 가시덩굴 구릉 (<code>/way 49.0 93.8</code>)</td><td><strong>2026-12-05 실측:</strong> 희귀 반지 <strong><code>정화된 반지</code></strong>(지12·모든 주문+5) 획득·장착 완료 ✅</td></tr>
