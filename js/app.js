@@ -2209,7 +2209,7 @@ function renderSingleSpellTable() {
     if (env.oil > 0) buffs.push('오일+16');
     if (env.food > 0) buffs.push('놀래기+22');
     const bStr = buffs.length ? ` (${buffs.join('+')})` : ' (바닐라)';
-    pill.textContent = `${hStr}비전 SP +${181 + env.extraSp}${bStr} · 일반 +${152 + env.extraSp} (비작3 +22.1/중 · 불안정 3%)`;
+    pill.textContent = `${hStr}전학파 SP +${263 + env.extraSp}${bStr} · Lv.52 장비 실측 (신규 스킬 등급·43pt 특성 /ce 대기)`;
   }
 
   const mkToggle = (key) => {
@@ -2227,41 +2227,41 @@ function renderSingleSpellTable() {
   const stFb1 = ROW_AB_STACKS.fb1 || 0;
 
   const abMana = 104 * (1 + stAb);
-  const abDmg = Math.round(183.9 + (env.extraSp + stAb * env.abStepSp) * 0.4415);
-  const awDmg = Math.round(553.9 + (env.extraSp + stAw * env.abStepSp) * 1.03);
-  const amDmg = 789.0 + (env.extraSp + stAm * env.abStepSp) * 1.03;
-  const ambDmg = 789.0 + (env.extraSp + stAmb * env.abStepSp) * 1.03;
-  const fblDmg = Math.round(321.5 + (env.extraSp + stFbl * env.abStepSp) * 0.4415);
-  const ffbDmg = Math.round(265.0 + (env.extraSp + stFfb * env.abStepSp) * 0.8827);
-  const aeDmg = Math.round(176.0 + (env.extraSp + stAe * env.abStepSp) * 0.1472);
-  const fb1Dmg = Math.round(71.7 + (env.extraSp + stFb1 * env.abStepSp) * 0.3399);
+  const abDmg = Math.round(220.1 + (env.extraSp + stAb * env.abStepSp) * 0.4415);
+  const awDmg = Math.round(638.4 + (env.extraSp + stAw * env.abStepSp) * 1.03);
+  const amDmg = 873.5 + (env.extraSp + stAm * env.abStepSp) * 1.03;
+  const ambDmg = 873.5 + (env.extraSp + stAmb * env.abStepSp) * 1.03;
+  const fblDmg = Math.round(370.5 + (env.extraSp + stFbl * env.abStepSp) * 0.4415);
+  const ffbDmg = Math.round(363.0 + (env.extraSp + stFfb * env.abStepSp) * 0.8827);
+  const aeDmg = Math.round(188.1 + (env.extraSp + stAe * env.abStepSp) * 0.1472);
+  const fb1Dmg = Math.round(109.4 + (env.extraSp + stFb1 * env.abStepSp) * 0.3399);
 
-  // Exact order: 비작3 -> 비격2 -> 신화5 -> 신화5(탄막) -> 화작5 -> 황천법봉 (+ 신폭4 · 냉화1 · 얼화1)
+  // Exact order: 비작 -> 비격 -> 신화 -> 신화(탄막) -> 화작 -> 샛별 마법봉 (+ 신폭 · 냉화 · 얼화1)
   const rows = [
     {
-      name: `<code>비전 작렬</code> <em>(3 레벨 ✅)</em> ${mkToggle('ab')}`,
+      name: `<code>비전 작렬</code> <em>(SP +263 반영)</em> ${mkToggle('ab')}`,
       mana: `<strong>~${abMana}</strong>` + (stAb > 0 ? ` <em>(${stAb}중 &times;${1+stAb})</em>` : ' <em>(기본마나 15%)</em>'),
       time: (1.5 / env.haste).toFixed(2) + '초',
       coeff: '<span class="coeff-pill">42.9%</span> <em style="font-size:11px;">전학파 +22.1 SP/중</em>',
-      dmg: `<strong>~${abDmg}</strong>` + (stAb > 0 ? ` <em>(+${Math.round(stAb * env.abStepSp * 0.4415)})</em>` : ' <em>(시전 시 중첩 +1)</em>'),
+      dmg: `<strong>~${abDmg}</strong>` + (stAb > 0 ? ` <em>(+${Math.round(stAb * env.abStepSp * 0.4415)})</em>` : ' <em>(50레벨 4등급 /ce 반영 대기)</em>'),
       dps: `<strong>${(abDmg / (1.5 / env.haste)).toFixed(1)} DPS</strong>`,
       dpm: formatSpellDpm(abDmg, abMana)
     },
     {
-      name: `<code>비전 격노</code> <em>(2 레벨 · 6초 쿨)</em> ${mkToggle('aw')}`,
+      name: `<code>비전 격노</code> <em>(SP +263 반영)</em> ${mkToggle('aw')}`,
       mana: '220',
       time: (3.5 / env.haste).toFixed(2) + '초',
-      coeff: '<span class="coeff-pill">100%</span> <em style="font-size:11px;">비전+일반 (+10/10SP)</em>',
-      dmg: `<strong>~${awDmg}</strong> <em>(기본 187 + 비전 181 + 마나5% 170 × 1.03${stAw > 0 ? ' +중첩' + Math.round(stAw * env.abStepSp * 1.03) : ''})</em>`,
+      coeff: '<span class="coeff-pill">100%</span> <em style="font-size:11px;">전학파 +263 (+마나5%)</em>',
+      dmg: `<strong>~${awDmg}</strong> <em>(전학파 SP +263 반영 · 48레벨 3등급 /ce 대기${stAw > 0 ? ' · +중첩' + Math.round(stAw * env.abStepSp * 1.03) : ''})</em>`,
       dps: `<strong>${(awDmg / (3.5 / env.haste)).toFixed(1)} DPS</strong>`,
       dpm: formatSpellDpm(awDmg, 220)
     },
     {
-      name: `<code>신비한 화살(5 레벨)</code> ${mkToggle('am')}`,
+      name: `<code>신비한 화살(5 레벨)</code> <em>(SP +263)</em> ${mkToggle('am')}`,
       mana: '410',
       time: (5.0 / env.haste).toFixed(2) + '초',
-      coeff: '<span class="coeff-pill">100%</span> <em style="font-size:11px;">비전+일반 (발당 20%)</em>',
-      dmg: `<strong>${Math.round(amDmg)}</strong> <em>(발당 ~${(amDmg/5).toFixed(1)} &times; 5${stAm > 0 ? ' · +' + Math.round(stAm * env.abStepSp * 1.03) : ''})</em>`,
+      coeff: '<span class="coeff-pill">100%</span> <em style="font-size:11px;">전학파 +263 (발당 20%)</em>',
+      dmg: `<strong>${Math.round(amDmg)}</strong> <em>(발당 ~${(amDmg/5).toFixed(1)} &times; 5 · 48레벨 6등급 /ce 대기${stAm > 0 ? ' · +' + Math.round(stAm * env.abStepSp * 1.03) : ''})</em>`,
       dps: `<strong>${(amDmg / (5.0 / env.haste)).toFixed(1)} DPS</strong>`,
       dpm: formatSpellDpm(amDmg, 410)
     },
@@ -2269,28 +2269,28 @@ function renderSingleSpellTable() {
       name: `<code>신비한 화살(5 레벨)</code> <em>(<code>화살 탄막</code>)</em> ${mkToggle('amb')}`,
       mana: '<strong style="color:var(--verified);">0 (무료)</strong>',
       time: `<strong>${(2.5 / env.haste).toFixed(2)}초</strong>`,
-      coeff: '<span class="coeff-pill">100%</span> <em style="font-size:11px;">비전+일반 (발당 20%)</em>',
+      coeff: '<span class="coeff-pill">100%</span> <em style="font-size:11px;">전학파 +263 (발당 20%)</em>',
       dmg: `<strong>${Math.round(ambDmg)}</strong> <em>(발당 ~${(ambDmg/5).toFixed(1)} &times; 5 · 시간 절반!)</em>`,
       dps: `<strong style="color:var(--arcane);">${(ambDmg / (2.5 / env.haste)).toFixed(1)} DPS 🔥</strong>`,
       dpm: formatSpellDpm(ambDmg, 0)
     },
     {
-      name: `<code>화염 작렬</code> <em>(5 레벨 · 8초 쿨)</em> ${mkToggle('fbl')}`,
+      name: `<code>화염 작렬</code> <em>(SP +263 · 8초 쿨)</em> ${mkToggle('fbl')}`,
       mana: '220',
       time: '즉시 (' + (1.5 / env.haste).toFixed(2) + 's GCD)',
-      coeff: '<span class="coeff-pill gen-only">42.9%</span> <em style="font-size:11px;">일반+비작 버프 적용 ✅</em>',
-      dmg: `<strong>~${fblDmg}</strong>` + (stFbl > 0 ? ` <em>(+${Math.round(stFbl * env.abStepSp * 0.4415)})</em>` : ' <em>(5레벨 마무리 즉발)</em>'),
+      coeff: '<span class="coeff-pill gen-only">42.9%</span> <em style="font-size:11px;">전학파 +263 (+111 SP↑)</em>',
+      dmg: `<strong>~${fblDmg}</strong>` + (stFbl > 0 ? ` <em>(+${Math.round(stFbl * env.abStepSp * 0.4415)})</em>` : ' <em>(46레벨 6등급 /ce 반영 대기)</em>'),
       dps: `<strong>${(fblDmg / (1.5 / env.haste)).toFixed(1)} DPS</strong>`,
       dpm: formatSpellDpm(fblDmg, 220)
     },
     {
-      name: '<code>황천의 마법봉</code> <em>(전문화 2/2 ✅)</em>',
+      name: '<code>마법의 샛별 마법봉</code> <em>(전문화 2/2 ✅)</em>',
       mana: '<strong>0</strong> <em>(5SR 유지)</em>',
       time: (1.5 / env.haste).toFixed(2) + '초',
-      coeff: '<span class="coeff-pill gen-only">0%</span> <em style="font-size:11px;">기본 39-73 &times; 1.25 = 49-91</em>',
-      dmg: '<strong>~70.0 / 발</strong> <em>(지+3 · 비전+9 포함)</em>',
-      dps: `<strong>${(70.0 / (1.5 / env.haste)).toFixed(1)} DPS 🔥</strong>`,
-      dpm: formatSpellDpm(70.0, 0)
+      coeff: '<span class="coeff-pill gen-only">0%</span> <em style="font-size:11px;">기본 52-98 &times; 1.25 = 65-123</em>',
+      dmg: '<strong>~93.8 / 발</strong> <em>(전학파 주문력 +9 포함 · Lv.52 신규!)</em>',
+      dps: `<strong>${(93.75 / (1.5 / env.haste)).toFixed(1)} DPS 🔥</strong>`,
+      dpm: formatSpellDpm(93.75, 0)
     },
     {
       name: `<code>신비한 폭발</code> <em>(4 레벨 · 10m 광역)</em> ${mkToggle('ae')}`,
@@ -2466,8 +2466,8 @@ function getScorchEnv() {
     food: base.food,
     extraSp: base.extraSp,
     abStackGlobal: base.abStackGlobal,
-    fireSp: 152 + base.extraSp,
-    arcaneSp: 181 + base.extraSp,
+    fireSp: 263 + base.extraSp,
+    arcaneSp: 263 + base.extraSp,
     abStepSp: base.abStepSp,
     vulnOn,
     fpOn,
@@ -3633,6 +3633,273 @@ function toggleAllRuleMenus() {
   folds.forEach(d => { d.open = anyClosed; });
 }
 
+/* ===== CHARACTER GROWTH LINE CHARTS (Lv.26 -> Lv.52 INTERACTIVE MULTI-LINE SVG) ===== */
+function renderGrowthMultiChart(cfg, history) {
+  const W = 440, H = 205, padL = 48, padR = 18, padT = 18, padB = 30;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = history.length;
+
+  let allVals = [];
+  cfg.series.forEach(s => {
+    history.forEach(row => {
+      const v = row[s.key];
+      if (typeof v === 'number' && !isNaN(v)) allVals.push(v);
+    });
+  });
+  if (!allVals.length) return '';
+
+  let minV = cfg.zeroBase ? 0 : Math.min(...allVals);
+  let maxV = Math.max(...allVals);
+  const padVal = Math.max((maxV - minV) * 0.14, 10);
+  if (!cfg.zeroBase) minV = Math.max(0, Math.floor((minV - padVal * 0.6) / 10) * 10);
+  maxV = Math.ceil((maxV + padVal) / 10) * 10;
+  const span = Math.max(maxV - minV, 1);
+
+  const xAt = i => padL + (n === 1 ? plotW / 2 : (i / (n - 1)) * plotW);
+  const yAt = v => padT + (1 - (v - minV) / span) * plotH;
+
+  const yTicks = [maxV, Math.round((maxV + minV) / 2), minV];
+  const gridSvg = yTicks.map(tv => {
+    const yy = yAt(tv);
+    return `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="3,3"/>` +
+           `<text x="${padL - 7}" y="${(yy + 4).toFixed(1)}" font-size="11" font-weight="700" text-anchor="end" fill="currentColor" fill-opacity="0.65">${cfg.fmtAxis ? cfg.fmtAxis(tv) : tv.toLocaleString()}</text>`;
+  }).join('');
+
+  const xLabelsSvg = history.map((row, i) => {
+    const xx = xAt(i);
+    const isLast = i === n - 1;
+    return `<text x="${xx.toFixed(1)}" y="${H - 9}" font-size="11" font-weight="${isLast ? '850' : '700'}" text-anchor="middle" fill="${isLast ? 'var(--arcane)' : 'currentColor'}" fill-opacity="${isLast ? '1' : '0.68'}">${row.lv}</text>`;
+  }).join('');
+
+  const seriesSvg = cfg.series.map(s => {
+    const validPts = [];
+    history.forEach((row, i) => {
+      const v = row[s.key];
+      if (typeof v === 'number' && !isNaN(v)) {
+        validPts.push({ i, x: xAt(i), y: yAt(v), v, pending: !!(row.pendingCe && s.ceDependent) });
+      }
+    });
+    if (!validPts.length) return '';
+
+    // Solid segments vs dashed pending segment
+    let segSvg = '';
+    for (let k = 0; k < validPts.length - 1; k++) {
+      const a = validPts[k], b = validPts[k + 1];
+      const dashed = b.pending ? 'stroke-dasharray="5,4"' : '';
+      segSvg += `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${s.color}" stroke-width="2.6" stroke-linecap="round" ${dashed} pointer-events="none"/>`;
+    }
+
+    // Soft area fill for primary series
+    let areaSvg = '';
+    if (s.area && validPts.length > 1) {
+      const polyPts = validPts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const firstX = validPts[0].x.toFixed(1), lastX = validPts[validPts.length - 1].x.toFixed(1);
+      const baseY = (padT + plotH).toFixed(1);
+      areaSvg = `<polygon points="${firstX},${baseY} ${polyPts} ${lastX},${baseY}" fill="${s.color}" fill-opacity="0.09" pointer-events="none"/>`;
+    }
+
+    const dotsSvg = validPts.map((p, idx) => {
+      const isLast = idx === validPts.length - 1;
+      const r = isLast ? 4.6 : 3.4;
+      const fill = p.pending ? 'var(--rd-paper, #fff)' : s.color;
+      return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${fill}" stroke="${s.color}" stroke-width="${p.pending ? '2.2' : '1.5'}" pointer-events="none"/>`;
+    }).join('');
+
+    return areaSvg + segSvg + dotsSvg;
+  }).join('');
+
+  // Compute headline delta for first series (first valid -> last valid)
+  const primary = cfg.series[0];
+  const pVals = history.map(r => r[primary.key]).filter(v => typeof v === 'number' && !isNaN(v));
+  const firstVal = pVals[0], lastVal = pVals[pVals.length - 1];
+  const pct = firstVal > 0 ? Math.round(((lastVal - firstVal) / firstVal) * 100) : 0;
+
+  const legendHtml = cfg.series.map(s => {
+    const vals = history.map(r => r[s.key]).filter(v => typeof v === 'number' && !isNaN(v));
+    const cur = vals.length ? vals[vals.length - 1] : null;
+    const isPending = history[n - 1].pendingCe && (history[n - 1][s.key] === null || s.ceDependent);
+    const valText = cur !== null ? `${cfg.fmtVal ? cfg.fmtVal(cur) : cur.toLocaleString()}${isPending && history[n - 1][s.key] !== null ? '+' : ''}` : '대기';
+    return `<span class="gchart-leg-item"><span class="gchart-leg-dot" style="background:${s.color};"></span>${s.label} <strong>${valText}</strong></span>`;
+  }).join('');
+
+  return `<div class="gchart-card" data-chart-id="${cfg.id}">
+    <div class="gchart-head">
+      <div class="gchart-title-block">
+        <strong>${cfg.title}</strong>
+        <span class="gchart-sub">${cfg.subtitle}</span>
+      </div>
+      <span class="badge ${cfg.hasPending ? 'warn' : 'verified'}">${cfg.badgeText || `+${pct}% 성장`}</span>
+    </div>
+    <div class="gchart-legend">${legendHtml}</div>
+    <div class="gchart-svg-wrap" onpointermove="onGrowthChartMove(event, '${cfg.id}')" onpointerleave="onGrowthChartLeave('${cfg.id}')" onclick="onGrowthChartMove(event, '${cfg.id}')">
+      <svg class="gchart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+        ${gridSvg}
+        ${xLabelsSvg}
+        ${seriesSvg}
+        <line class="gchart-xhair" id="gxh_${cfg.id}" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="var(--arcane)" stroke-width="1.3" stroke-dasharray="3,3" style="display:none;" pointer-events="none"/>
+        <g class="gchart-focus-dots" id="gfd_${cfg.id}" pointer-events="none"></g>
+      </svg>
+      <div class="gchart-float-tip" id="gtip_${cfg.id}" hidden></div>
+    </div>
+  </div>`;
+}
+
+const GROWTH_CHART_CONFIGS = [
+  {
+    id: 'sp',
+    title: '① 주문력 성장 추이 (Lv.26 → Lv.52)',
+    subtitle: '일반 주문력 +73% 급등 · Lv.52 전학파 100% 통합 완료 ✅',
+    badgeText: '일반 +111 SP 🔥',
+    zeroBase: true,
+    hasPending: false,
+    series: [
+      { key: 'genSp', label: '일반 주문력(전학파)', color: '#7c3aed', area: true, ceDependent: false },
+      { key: 'arcSp', label: '비전 유효 주문력', color: '#2563eb', area: false, ceDependent: false }
+    ]
+  },
+  {
+    id: 'dmg',
+    title: '② 기대 딜 · 콤보 DPS 성장',
+    subtitle: '신화·비격 1타 & 보스 콤보 DPS (Lv.52 SP+263 하한 반영)',
+    badgeText: 'Lv.52 205+ DPS',
+    zeroBase: true,
+    hasPending: true,
+    series: [
+      { key: 'amDmg', label: '신비한 화살', color: '#7c3aed', area: true, ceDependent: true },
+      { key: 'awDmg', label: '비전 격노', color: '#db2777', area: false, ceDependent: true },
+      { key: 'comboDps', label: '보스 콤보 DPS', color: '#059669', area: false, ceDependent: true }
+    ]
+  },
+  {
+    id: 'hpmp',
+    title: '③ 생존 · 자원 성장 (노버프 HP / MP)',
+    subtitle: '12/02 체력 +50% 패치 점프 반영 · Lv.52 노버프 /ce 대기',
+    badgeText: 'Lv.52 /ce 대기',
+    zeroBase: true,
+    hasPending: true,
+    series: [
+      { key: 'mp', label: '최대 마나 MP', color: '#2563eb', area: true, ceDependent: true },
+      { key: 'hp', label: '최대 생명력 HP', color: '#ef4444', area: false, ceDependent: true }
+    ]
+  },
+  {
+    id: 'stats',
+    title: '④ 핵심 스탯 & 방어도 · 마법봉 DPS',
+    subtitle: '방어도 350→550(+57%) · 마법봉 DPS 29→62.5(+116% ✅)',
+    badgeText: '방어 550 · 법봉 62.5',
+    zeroBase: true,
+    hasPending: false,
+    series: [
+      { key: 'armor', label: '방어도', color: '#d97706', area: true, ceDependent: false },
+      { key: 'intel', label: '지능', color: '#2563eb', area: false, ceDependent: true },
+      { key: 'sta', label: '체력', color: '#ef4444', area: false, ceDependent: true },
+      { key: 'wandDps', label: '마법봉 DPS', color: '#059669', area: false, ceDependent: false }
+    ]
+  }
+];
+
+function onGrowthChartMove(ev, chartId) {
+  if (typeof CHARACTER_GROWTH_HISTORY === 'undefined') return;
+  const baseId = chartId.startsWith('sk_') ? chartId.slice(3) : chartId;
+  const cfg = GROWTH_CHART_CONFIGS.find(c => c.id === baseId);
+  if (!cfg) return;
+  const wrap = ev.currentTarget;
+  const svg = wrap.querySelector('svg');
+  const tip = document.getElementById(`gtip_${chartId}`);
+  const xh = document.getElementById(`gxh_${chartId}`);
+  const fd = document.getElementById(`gfd_${chartId}`);
+  if (!svg || !tip) return;
+
+  const rect = svg.getBoundingClientRect();
+  const W = 440, H = 205, padL = 48, padR = 18, padT = 18, padB = 30;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const relX = ((ev.clientX - rect.left) / Math.max(rect.width, 1)) * W;
+  const n = CHARACTER_GROWTH_HISTORY.length;
+  let idx = Math.round(((relX - padL) / plotW) * (n - 1));
+  idx = Math.max(0, Math.min(n - 1, idx));
+
+  const row = CHARACTER_GROWTH_HISTORY[idx];
+  const prevRow = idx > 0 ? CHARACTER_GROWTH_HISTORY[idx - 1] : null;
+  const xPos = padL + (idx / (n - 1)) * plotW;
+
+  // Recompute y scale to position highlight rings
+  let allVals = [];
+  cfg.series.forEach(s => {
+    CHARACTER_GROWTH_HISTORY.forEach(r => {
+      if (typeof r[s.key] === 'number' && !isNaN(r[s.key])) allVals.push(r[s.key]);
+    });
+  });
+  let minV = cfg.zeroBase ? 0 : Math.min(...allVals);
+  let maxV = Math.max(...allVals);
+  const padVal = Math.max((maxV - minV) * 0.14, 10);
+  if (!cfg.zeroBase) minV = Math.max(0, Math.floor((minV - padVal * 0.6) / 10) * 10);
+  maxV = Math.ceil((maxV + padVal) / 10) * 10;
+  const span = Math.max(maxV - minV, 1);
+  const yAt = v => padT + (1 - (v - minV) / span) * plotH;
+
+  if (xh) {
+    xh.setAttribute('x1', xPos.toFixed(1));
+    xh.setAttribute('x2', xPos.toFixed(1));
+    xh.style.display = 'block';
+  }
+  if (fd) {
+    fd.innerHTML = cfg.series.map(s => {
+      const v = row[s.key];
+      if (typeof v !== 'number' || isNaN(v)) return '';
+      const yy = yAt(v);
+      return `<circle cx="${xPos.toFixed(1)}" cy="${yy.toFixed(1)}" r="6.2" fill="none" stroke="${s.color}" stroke-width="2.2"/>`;
+    }).join('');
+  }
+
+  const rowsHtml = cfg.series.map(s => {
+    const v = row[s.key];
+    if (v === null || typeof v !== 'number') {
+      return `<div class="gtip-row"><span class="gchart-leg-dot" style="background:${s.color};"></span><span>${s.label}</span><strong>⏳ /ce 대기</strong></div>`;
+    }
+    let deltaHtml = '';
+    if (prevRow && typeof prevRow[s.key] === 'number' && prevRow[s.key] > 0) {
+      const d = v - prevRow[s.key];
+      const sign = d >= 0 ? '+' : '';
+      deltaHtml = ` <em class="${d >= 0 ? 'up' : 'dn'}">(${sign}${Number.isInteger(d) ? d : d.toFixed(1)})</em>`;
+    }
+    const suffix = (row.pendingCe && s.ceDependent) ? '+ (하한)' : '';
+    return `<div class="gtip-row"><span class="gchart-leg-dot" style="background:${s.color};"></span><span>${s.label}</span><strong>${v.toLocaleString()}${suffix}${deltaHtml}</strong></div>`;
+  }).join('');
+
+  tip.innerHTML = `<div class="gtip-head"><strong>${row.lv}</strong> · ${row.date} · ${row.weapon}</div>` +
+    `<div class="gtip-event">${row.event}</div>` + rowsHtml;
+  tip.hidden = false;
+
+  const pctX = (xPos / W) * 100;
+  tip.style.left = pctX > 56 ? 'auto' : `${Math.min(pctX + 3, 55)}%`;
+  tip.style.right = pctX > 56 ? `${Math.min(100 - pctX + 3, 55)}%` : 'auto';
+}
+
+function onGrowthChartLeave(chartId) {
+  const tip = document.getElementById(`gtip_${chartId}`);
+  const xh = document.getElementById(`gxh_${chartId}`);
+  const fd = document.getElementById(`gfd_${chartId}`);
+  if (tip) tip.hidden = true;
+  if (xh) xh.style.display = 'none';
+  if (fd) fd.innerHTML = '';
+}
+
+function renderGrowthCharts() {
+  if (typeof CHARACTER_GROWTH_HISTORY === 'undefined') return;
+  const grid = document.getElementById('growthChartGrid');
+  if (grid) {
+    grid.innerHTML = GROWTH_CHART_CONFIGS.map(cfg => renderGrowthMultiChart(cfg, CHARACTER_GROWTH_HISTORY)).join('');
+  }
+  const skillMini = document.getElementById('skillsGrowthMiniChart');
+  if (skillMini) {
+    const miniCfgs = [
+      { ...GROWTH_CHART_CONFIGS[0], id: 'sk_sp' },
+      { ...GROWTH_CHART_CONFIGS[1], id: 'sk_dmg' }
+    ];
+    skillMini.innerHTML = miniCfgs.map(cfg => renderGrowthMultiChart(cfg, CHARACTER_GROWTH_HISTORY)).join('');
+  }
+}
+
 function bootDashboard() {
   if (window.__wowfBooted) return;
   window.__wowfBooted = true;
@@ -3666,6 +3933,7 @@ function bootDashboard() {
   runSafe('initAtlasSearch', initAtlasSearch);
   runSafe('initQuestChecks', initQuestChecks);
   runSafe('renderMatPriceCharts', renderMatPriceCharts);
+  runSafe('renderGrowthCharts', renderGrowthCharts);
   runSafe('initDismissibleFolds', initDismissibleFolds);
 
   const saved = safeStorageGet('wowf_active_tab_v2', null);

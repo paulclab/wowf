@@ -241,39 +241,39 @@ const TALENT_PRESETS = {
 
 const SIM_SPELLS = {
   aw: {
-    id: 'aw', short: '비격2', name: '비전 격노(2 레벨)', wowKey: '비전 격노', icon: 'ability_mage_arcanebarrage',
-    mana: 220, cast: 3.5, baseDmg: 553.9, coeff: 1.03, school: 'arcane',
-    note: 'Lv.43 2레벨 (기본 187 + 비전 181 + 마나5% 169.8 × 불안정 1.03 = ~554 · 신마강 +30% 시 ~720!)'
+    id: 'aw', short: '비격', name: '비전 격노(Lv.52 SP 반영)', wowKey: '비전 격노', icon: 'ability_mage_arcanebarrage',
+    mana: 220, cast: 3.5, baseDmg: 638.4, coeff: 1.03, school: 'arcane',
+    note: 'Lv.52 전학파 SP +263 반영 하한 ~638 (48레벨 3등급·최대 마나 5% /ce 확정 시 추가 상승!)'
   },
   ab: {
-    id: 'ab', short: '비작3', name: '비전 작렬(3 레벨)', wowKey: '비전 작렬', icon: 'spell_arcane_blast',
-    mana: 104, cast: 1.5, baseDmg: 183.9, coeff: 0.4415, school: 'arcane', stacksAB: true,
-    note: 'Lv.43 3레벨 (비전 +181 · 불안정 3% 반영 ~184) · 중첩당 지능 12%(+22.1 SP) 전 학파 적용'
+    id: 'ab', short: '비작', name: '비전 작렬(Lv.52 SP 반영)', wowKey: '비전 작렬', icon: 'spell_arcane_blast',
+    mana: 104, cast: 1.5, baseDmg: 220.1, coeff: 0.4415, school: 'arcane', stacksAB: true,
+    note: 'Lv.52 전학파 SP +263 반영 하한 ~220 (50레벨 4등급 /ce 확정 시 추가 상승!) · 중첩당 전학파 주문력'
   },
   am: {
-    id: 'am', short: '신화5', name: '신비한 화살(5 레벨)', wowKey: '신비한 화살(5 레벨)', icon: 'spell_nature_starfall',
-    mana: 410, cast: 5.0, baseDmg: 789.0, coeff: 1.03, school: 'arcane', isMissiles: true,
-    note: 'Lv.43 5레벨 총 ~789 (발당 ~157.8 × 5) · 화살 탄막 프록 시 2.5초 & 마나 0 (315.6 DPS · 신마강 410.3 DPS 🔥!)'
+    id: 'am', short: '신화', name: '신비한 화살(Lv.52 SP 반영)', wowKey: '신비한 화살(5 레벨)', icon: 'spell_nature_starfall',
+    mana: 410, cast: 5.0, baseDmg: 873.5, coeff: 1.03, school: 'arcane', isMissiles: true,
+    note: 'Lv.52 전학파 SP +263 반영 하한 ~874 (탄막 2.5초 349.4 DPS 🔥 · 48레벨 6등급 /ce 확정 시 추가 상승!)'
   },
   fb1: {
     id: 'fb1', short: '얼화1', name: '얼음 화살(1 레벨)', wowKey: '얼음 화살(1 레벨)', icon: 'spell_frost_frostshock',
-    mana: 25, cast: 1.5, baseDmg: 71.7, coeff: 0.3399, school: 'frost',
-    note: '마나 25 · 1.5초 감속(-40%, 5초) · 일반+152 및 비작 전학파 버프(+22.1/중) 적용!'
+    mana: 25, cast: 1.5, baseDmg: 109.4, coeff: 0.3399, school: 'frost',
+    note: '마나 25 · 1.5초 감속(-40%, 5초) · 전학파 SP +263 적용!'
   },
   fbl: {
-    id: 'fbl', short: '화작5', name: '화염 작렬(5 레벨)', wowKey: '화염 작렬', icon: 'spell_fire_fireball',
-    mana: 220, cast: 1.5, baseDmg: 321.5, coeff: 0.4415, school: 'fire',
-    note: '5레벨 (마나 220 · 기본 226~268 + 일반 152 × 1.03 = ~322!) · 즉시(On-GCD 1.5초) · 8초 쿨'
+    id: 'fbl', short: '화작', name: '화염 작렬(Lv.52 SP 반영)', wowKey: '화염 작렬', icon: 'spell_fire_fireball',
+    mana: 220, cast: 1.5, baseDmg: 370.5, coeff: 0.4415, school: 'fire',
+    note: 'Lv.52 전학파 SP +263 반영 하한 ~371 (46레벨 6등급 /ce 확정 시 추가 상승!) · 즉시(On-GCD 1.5초)'
   },
   ffb: {
-    id: 'ffb', short: '냉화1', name: '냉기화염 화살(1 레벨)', wowKey: '냉기화염 화살', icon: 'ability_mage_frostfirebolt',
-    mana: 205, cast: 3.0, baseDmg: 265.0, coeff: 0.8827, school: 'frostfire',
-    note: 'Lv.43 (마나 205 · 3초 · 35m · 즉발 92~108 + 9초 DoT 27 + 일반 152 × 85.7% × 1.03 = ~265 · 40% 감속)'
+    id: 'ffb', short: '냉화', name: '냉기화염 화살(Lv.52 SP 반영)', wowKey: '냉기화염 화살', icon: 'ability_mage_frostfirebolt',
+    mana: 205, cast: 3.0, baseDmg: 363.0, coeff: 0.8827, school: 'frostfire',
+    note: 'Lv.52 전학파 SP +263 반영 하한 ~363 (즉발+9초 DoT · 40% 감속)'
   },
   wd: {
-    id: 'wd', short: '법봉', name: '황천의 마법봉', wowKey: '황천의 마법봉', icon: 'inv_wand_07',
-    mana: 0, cast: 1.5, baseDmg: 70.0, coeff: 0, school: 'wand',
-    note: '마나 0 · 5SR 마나 회복 유지 · 기본 39-73 × 마법봉 전문화 2/2(+25%) = 49-91 (평균 70.0 · 46.7 DPS 🔥 · 지+3 · 비전+9)'
+    id: 'wd', short: '법봉', name: '마법의 샛별 마법봉', wowKey: '마법의 샛별 마법봉', icon: 'inv_wand_07',
+    mana: 0, cast: 1.5, baseDmg: 93.75, coeff: 0, school: 'wand',
+    note: '마나 0 · 5SR 유지 · 기본 52-98(50.0 DPS) × 마법봉 전문화 2/2(+25%) = 93.8/발 (62.5 DPS 🔥 · 전학파 주문력 +9!)'
   }
 };
 
@@ -403,18 +403,70 @@ const SCORCH_DEFAULT_COMBOS = [
   }
 ];
 
+/* 캐릭터 주요 마일스톤 성장 이력 (Lv.26 ~ Lv.52 실측 · 성장 꺾은선 그래프용) */
+const CHARACTER_GROWTH_HISTORY = [
+  {
+    lv: 'Lv.26', date: '11/19', spec: '17/0/0', weapon: '벌목기 칼날',
+    event: '비전 17pt 기초 세팅 · 화살 탄막/비전 작렬 입문',
+    genSp: 56, arcSp: 121, hp: 642, mp: 1380, sta: 48, intel: 82, spi: 54, armor: 350,
+    amDmg: 376, awDmg: 260, comboDps: 92, wandDps: 29.0, pendingCe: false
+  },
+  {
+    lv: 'Lv.30', date: '11/21', spec: '21/0/0', weapon: '묘비의 홀',
+    event: '신비한 명상 3/3 마스터 · 비작2 · 화작4 습득',
+    genSp: 67, arcSp: 142, hp: 905, mp: 1833, sta: 69, intel: 100, spi: 67, armor: 434,
+    amDmg: 437, awDmg: 358, comboDps: 112, wandDps: 36.3, pendingCe: false
+  },
+  {
+    lv: 'Lv.34', date: '11/25', spec: '24/0/1', weapon: '몰락한 용의 홀',
+    event: '기가볼트 · 마법사 갑옷(시전 재생 100%) · 정밀함 1/3',
+    genSp: 86, arcSp: 160, hp: 863, mp: 2262, sta: 57, intel: 122, spi: 99, armor: 466,
+    amDmg: 575, awDmg: 398, comboDps: 128, wandDps: 36.3, pendingCe: false
+  },
+  {
+    lv: 'Lv.36', date: '11/28', spec: '26/0/1', weapon: '몰락한 용의 홀',
+    event: '달라란 졸업(역병잎 밧줄) · 비전 격노(2) · 일반 SP 100 돌파',
+    genSp: 108, arcSp: 158, hp: 878, mp: 2604, sta: 54, intel: 142, spi: 102, armor: 464,
+    amDmg: 573, awDmg: 413, comboDps: 134, wandDps: 36.3, pendingCe: false
+  },
+  {
+    lv: 'Lv.40', date: '12/02', spec: '30/0/1', weapon: '혈기가시 지팡이',
+    event: '혈기가시(+46) · 황천 마법봉 · 12/02 체력 +50% 패치 · 신화5',
+    genSp: 128, arcSp: 168, hp: 1460, mp: 2973, sta: 74, intel: 160, spi: 108, armor: 436,
+    amDmg: 776, awDmg: 519, comboDps: 163, wandDps: 46.7, pendingCe: false
+  },
+  {
+    lv: 'Lv.41', date: '12/05', spec: '31/0/1', weapon: '혈기가시 지팡이',
+    event: '신비의 마법 강화(1/1) 궁극기 · 흙점쟁이+방어구 키트 4부위',
+    genSp: 139, arcSp: 179, hp: 1573, mp: 3129, sta: 80, intel: 169, spi: 111, armor: 479,
+    amDmg: 787, awDmg: 538, comboDps: 168, wandDps: 46.7, pendingCe: false
+  },
+  {
+    lv: 'Lv.43', date: '12/08', spec: '31/1/2', weapon: '혈기가시 지팡이',
+    event: '자선가의 반지 · 검은안개 장갑 · 정밀함 2/3 동렙 만적중',
+    genSp: 152, arcSp: 181, hp: 1632, mp: 3396, sta: 80, intel: 184, spi: 115, armor: 488,
+    amDmg: 789, awDmg: 554, comboDps: 174, wandDps: 46.7, pendingCe: false
+  },
+  {
+    lv: 'Lv.52', date: '12/31', spec: '43pt (/ce 대기)', weapon: '여마력사의 첨탑',
+    event: '여마력사의 첨탑(+62) · 전학파 SP +263(+73%↑) · 샛별 마법봉(62.5 DPS)',
+    genSp: 263, arcSp: 263, hp: null, mp: null, sta: null, intel: null, spi: null, armor: 550,
+    amDmg: 874, awDmg: 638, comboDps: 205, wandDps: 62.5, pendingCe: true
+  }
+];
+
 const RECENTLY_UPDATED_TABS = {
   'tab-talent': {
-    v: '2026-12-08-v1',
-    text: '12/08 Lv.43 (31/1/2) 스냅샷 반영 ✅ (노버프 HP 1,632 / MP 3,396 · 지능 184 · 일반 152 / 비전 181 · 정밀함 2/3 동렙 만적중!)'
+    v: '2026-12-31-v1',
+    text: '12/31 Lv.52 최신 착용 장비 16부위(여마력사의 첨탑 · 전학파 SP +263 · 샛별 마법봉) 반영 + Lv.26→52 성장 꺾은선 그래프 4종 신설 📈'
   },
   'tab-gear': {
     v: '2026-12-08-v1',
     text: '12/08 Lv.43 3부위 교체 완료 ✅ ([영롱한 망토] · [마법의 검은안개 장갑](+14+키트4) · [자선가의 반지](도서관 20권 · 지5/주10) · +12.75 EP!)'
   },
   'tab-skills': {
-    v: '2026-12-08-v2',
-    text: '12/08 Lv.43 반영 + 전 스킬/딜사이클 바닐라 기본화(비작중첩·화염취약·화마강 OFF 기본) + 공통 버프(가속·오일·점박이놀래기) 일괄 연동 + 스코치 메이지 명칭 통일!'
+    v: '2026-12-31-v1',
+    text: '12/31 Lv.52 여마력사의 첨탑 & 전학파 SP +263(+73%↑) · 마법의 샛별 마법봉(62.5 DPS) 시뮬레이터·비교 구조 업데이트 (/ce 특성·신규등급 대기)'
   },
   'tab-prof': {
     v: '2026-12-31-v1',

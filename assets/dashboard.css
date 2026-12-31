@@ -5184,4 +5184,181 @@
     border-color: #facc15;
   }
 
+  /* ===== CHARACTER GROWTH LINE CHARTS & LV.52 UPGRADE CARDS (2026-12-31) ===== */
+  .growth-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .gchart-card {
+    padding: 13px 14px 10px;
+    border-radius: 12px;
+    border: 2px solid var(--rd-ink);
+    background: var(--rd-paper);
+    box-shadow: var(--rd-shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .gchart-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .gchart-title-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .gchart-title-block strong {
+    font-size: 14px;
+    color: var(--rd-ink);
+  }
+  .gchart-sub {
+    font-size: 12px;
+    color: var(--rd-ink-2);
+    word-break: keep-all;
+  }
+  .gchart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    font-size: 12px;
+    color: var(--rd-ink-2);
+  }
+  .gchart-leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .gchart-leg-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1px solid rgba(23, 24, 26, 0.35);
+  }
+  .gchart-svg-wrap {
+    position: relative;
+    width: 100%;
+    cursor: crosshair;
+    touch-action: pan-y;
+    overflow: hidden;
+  }
+  .gchart-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    color: var(--rd-ink);
+  }
+  .gchart-float-tip {
+    position: absolute;
+    top: 8px;
+    z-index: 6;
+    min-width: 175px;
+    max-width: 235px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    border: 1.5px solid var(--rd-ink);
+    background: rgba(255, 253, 245, 0.96);
+    box-shadow: 3px 3px 0 rgba(23, 24, 26, 0.18);
+    font-size: 11.8px;
+    color: var(--rd-ink);
+    pointer-events: none;
+  }
+  .gtip-head {
+    font-size: 12px;
+    margin-bottom: 3px;
+    color: var(--arcane);
+  }
+  .gtip-event {
+    font-size: 11.2px;
+    color: var(--rd-ink-2);
+    line-height: 1.38;
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+    border-bottom: 1px dashed var(--rd-line-2);
+    word-break: keep-all;
+  }
+  .gtip-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+  }
+  .gtip-row strong {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .gtip-row em {
+    font-style: normal;
+    font-weight: 750;
+    font-size: 11px;
+  }
+  .gtip-row em.up { color: var(--verified); }
+  .gtip-row em.dn { color: #dc2626; }
+
+  .weapon-upgrade-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 10px;
+    margin: 12px 0 14px;
+  }
+  .weapon-up-box {
+    padding: 11px 13px;
+    border-radius: 10px;
+    border: 1.5px solid var(--rd-ink);
+    background: var(--rd-paper-2);
+    font-size: 12.8px;
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+  .weapon-up-box .up-kicker {
+    font-size: 11.5px;
+    font-weight: 850;
+    color: var(--arcane);
+    margin-bottom: 4px;
+  }
+
+  html[data-theme="dark"] .gchart-card {
+    background: #1a2030;
+    border-color: rgba(148, 163, 184, 0.35);
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+  }
+  html[data-theme="dark"] .gchart-title-block strong {
+    color: #f8fafc;
+  }
+  html[data-theme="dark"] .gchart-sub,
+  html[data-theme="dark"] .gchart-legend {
+    color: #cbd5e1;
+  }
+  html[data-theme="dark"] .gchart-svg {
+    color: #e2e8f0;
+  }
+  html[data-theme="dark"] .gchart-float-tip {
+    background: rgba(15, 23, 42, 0.96);
+    border-color: #94a3b8;
+    color: #f8fafc;
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
+  }
+  html[data-theme="dark"] .gtip-head {
+    color: #c084fc;
+  }
+  html[data-theme="dark"] .gtip-event {
+    color: #cbd5e1;
+    border-bottom-color: rgba(148, 163, 184, 0.28);
+  }
+  html[data-theme="dark"] .weapon-up-box {
+    background: #161c2c;
+    border-color: rgba(148, 163, 184, 0.32);
+    color: #e2e8f0;
+  }
+  html[data-theme="dark"] .weapon-up-box .up-kicker {
+    color: #c084fc;
+  }
+
+
 
