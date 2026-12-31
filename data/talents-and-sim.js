@@ -1,14 +1,14 @@
 /* WoW Forever Character Progression — Exact 1.60.1 3-Tree Talents, Presets, Spell Sim & Update Badges */
 const IG_TALENT_TREES = {
   arcane: {
-    name: '비전 (Arcane)', pts: 31, icon: 'spell_holy_magicalsentry', bg: 'bg-arcane',
+    name: '비전 (Arcane)', pts: 27, icon: 'spell_holy_magicalsentry', bg: 'bg-arcane',
     arrows: [
       { r1: 2, c1: 3, r2: 4, c2: 3 },  // 신비한 정신집중 -> 신비한 명상
       { r1: 3, c1: 4, r2: 4, c2: 4 },  // 비전 작렬 -> 비전 격노
       { r1: 5, c1: 2, r2: 7, c2: 2 }   // 냉정 -> 신비의 마법 강화
     ],
     nodes: [
-      { r:1, c:1, base:2, cur:2, max:2, key:'마법봉 전문화', icon:'inv_wand_01', en:'Wand Specialization',
+      { r:1, c:1, base:0, cur:0, max:2, key:'마법봉 전문화', icon:'inv_wand_01', en:'Wand Specialization',
         steps:['마법봉 피해 +13%','+25%'],
         fmt: r => `마법봉으로 입히는 피해가 ${[0,13,25][r]}% 증가합니다.` },
       { r:1, c:2, base:5, cur:5, max:5, key:'정신 집중 연마', icon:'spell_nature_starfall', en:'Improved Channeling',
@@ -32,7 +32,7 @@ const IG_TALENT_TREES = {
       { r:3, c:1, base:0, cur:0, max:2, key:'비전 기하학', icon:'spell_nature_removecurse', en:'Arcane Geometry',
         steps:['비전 사거리 +3m','+6m'],
         fmt: r => `모든 비전 주문의 유효 사거리가 ${r*3}미터 증가합니다.` },
-      { r:3, c:2, base:0, cur:0, max:3, key:'신비한 충돌', icon:'spell_nature_wispsplode', en:'Arcane Impact',
+      { r:3, c:2, base:1, cur:1, max:3, key:'신비한 충돌', icon:'spell_nature_wispsplode', en:'Arcane Impact',
         steps:['비전 치명 +2%','+4%','+6%'],
         fmt: r => `모든 비전 주문의 극대화 적중률이 ${r*2}% 증가합니다.` },
       { r:3, c:4, base:1, cur:1, max:1, key:'비전 작렬', icon:'spell_arcane_blast', en:'Arcane Blast',
@@ -51,7 +51,7 @@ const IG_TALENT_TREES = {
         fmt: r => `주문 시전 중에도 정신력 기반 마나 재생의 ${[0,17,33,50][r]}%가 계속 유지됩니다. (마법사 갑옷 +50%와 합연산 최대 100%)` },
       { r:4, c:4, base:1, cur:1, max:1, key:'비전 격노', icon:'ability_mage_arcanebarrage', en:'Arcane Wrath',
         req:{ r:3, c:4 },
-        cost: '마나 220 (2Lv) | 사거리 30m | 시전 3.5초 | 쿨 6초',
+        cost: '마나 305 (3Lv) | 사거리 30m | 시전 3.5초 | 쿨 6초',
         steps:['습득 (최대 마나 5% 추가 주문력)'],
         fmt: () => `순수한 비전 마력 투사체를 발사해 강력한 비전 피해를 입힙니다. 이 주문은 최대 마나의 5%에 해당하는 추가 주문 공격력을 얻습니다.` },
       { r:5, c:2, base:1, cur:1, max:1, key:'냉정', icon:'spell_nature_enchantarmor', en:'Presence of Mind',
@@ -61,10 +61,10 @@ const IG_TALENT_TREES = {
       { r:5, c:3, base:5, cur:5, max:5, key:'신비한 정신', icon:'spell_shadow_charm', en:'Arcane Mind',
         steps:['지능 +2% · 비전 치명피해 +20%','+4% · +40%','+6% · +60%','+8% · +80%','+10% · +100%'],
         fmt: r => `총 지능이 ${r*2}% 증가하고, 비전 주문의 극대화 피해 보너스가 ${r*20}% 증가합니다. (최종 비전 치명 배율 ${150 + r*10}%)` },
-      { r:6, c:3, base:3, cur:3, max:3, key:'신비한 불안정성', icon:'spell_shadow_teleport', en:'Arcane Instability',
+      { r:6, c:3, base:1, cur:1, max:3, key:'신비한 불안정성', icon:'spell_shadow_teleport', en:'Arcane Instability',
         steps:['모든 주문 피해 +1% · 치명 +1%','+2% · +2%','+3% · +3%'],
         fmt: r => `모든 주문의 공격력이 ${r}% 증가하고, 모든 주문의 극대화 적중률이 ${r}% 증가합니다.` },
-      { r:7, c:2, base:1, cur:1, max:1, key:'신비의 마법 강화', icon:'spell_nature_lightning', en:'Arcane Power',
+      { r:7, c:2, base:0, cur:0, max:1, key:'신비의 마법 강화', icon:'spell_nature_lightning', en:'Arcane Power',
         req:{ r:5, c:2 },
         cost: '즉시 시전 (Off-GCD) | 재사용 대기시간 3분',
         steps:['습득 (15초 주문 피해 +30% / 마나 +30%)'],
@@ -72,19 +72,19 @@ const IG_TALENT_TREES = {
     ]
   },
   fire: {
-    name: '화염 (Fire)', pts: 1, icon: 'spell_fire_firebolt02', bg: 'bg-fire',
+    name: '화염 (Fire)', pts: 16, icon: 'spell_fire_firebolt02', bg: 'bg-fire',
     arrows: [
       { r1: 3, c1: 3, r2: 4, c2: 3 }, // 불덩이 작렬 -> 열기
       { r1: 5, c1: 2, r2: 7, c2: 2 }  // 화염 결집 -> 발화
     ],
     nodes: [
-      { r:1, c:2, base:0, cur:0, max:5, key:'소각', icon:'spell_fire_flameshock', en:'Incineration',
+      { r:1, c:2, base:5, cur:5, max:5, key:'소각', icon:'spell_fire_flameshock', en:'Incineration',
         steps:['화작·얼창·비작·불태 치명 +2%','+4%','+6%','+8%','+10%'],
         fmt: r => `화염 작렬, 얼음 창, 비전 작렬, 불태우기 주문의 극대화 적중률이 ${r*2}% 증가합니다.` },
-      { r:1, c:3, base:1, cur:1, max:5, key:'촉진제', icon:'spell_fire_flamebolt', en:'Accelerant',
+      { r:1, c:3, base:0, cur:0, max:5, key:'촉진제', icon:'spell_fire_flamebolt', en:'Accelerant',
         steps:['화염구·냉화·비격 시전 -0.1초','-0.2초','-0.3초','-0.4초','-0.5초'],
         fmt: r => `화염구, 냉기화염 화살, 비전 격노의 시전 시간이 ${(r*0.1).toFixed(1)}초 단축됩니다.` },
-      { r:2, c:1, base:0, cur:0, max:5, key:'작열', icon:'spell_fire_incinerate', en:'Ignite',
+      { r:2, c:1, base:5, cur:5, max:5, key:'작열', icon:'spell_fire_incinerate', en:'Ignite',
         steps:['화염 치명 추가 DoT +8%','+16%','+24%','+32%','+40%'],
         fmt: r => `화염 공격 주문이 극대화 적중 시 대상이 4초에 걸쳐 해당 주문 피해의 ${r*8}%만큼 추가 화염 피해를 입습니다.` },
       { r:2, c:2, base:0, cur:0, max:2, key:'화염 투척', icon:'spell_fire_flare', en:'Flame Throwing',
@@ -93,17 +93,17 @@ const IG_TALENT_TREES = {
       { r:2, c:3, base:0, cur:0, max:3, key:'충돌', icon:'spell_fire_meteorstorm', en:'Impact',
         steps:['2초 기절 3%','7%','10%'],
         fmt: r => `화염 주문 적중 시 ${[0,3,7,10][r]}% 확률로 대상을 2초 동안 기절시킵니다.` },
-      { r:3, c:1, base:0, cur:0, max:3, key:'불타는 영혼', icon:'spell_fire_fire', en:'Burning Soul',
+      { r:3, c:1, base:2, cur:2, max:3, key:'불타는 영혼', icon:'spell_fire_fire', en:'Burning Soul',
         steps:['밀림 저항 23% · 위협 -10%','47% · -20%','70% · -30%'],
         fmt: r => `화염 주문 시전 중 피해를 입을 때 ${[0,23,47,70][r]}% 확률로 시전 밀림에 저항하고, 화염 주문 위협 수준이 ${r*10}% 감소합니다.` },
       { r:3, c:2, base:0, cur:0, max:3, key:'불기둥 연마', icon:'spell_fire_selfdestruct', en:'Improved Flamestrike',
         steps:['불기둥 치명 +5%','+10%','+15%'],
         fmt: r => `불기둥 주문의 극대화 적중률이 ${r*5}% 증가합니다.` },
-      { r:3, c:3, base:0, cur:0, max:1, key:'불덩이 작렬', icon:'spell_fire_fireball02', en:'Pyroblast',
-        cost: '마나 125+ | 사거리 35m | 기본 시전 6초',
+      { r:3, c:3, base:1, cur:1, max:1, key:'불덩이 작렬', icon:'spell_fire_fireball02', en:'Pyroblast',
+        cost: '마나 335 (6Lv) | 사거리 35m | 기본 시전 6초',
         steps:['습득 (거대 화염 즉발 + 12초 DoT · 열기 선행)'],
         fmt: () => `거대한 화염 바위를 던져 막대한 화염 피해와 12초 추가 지속 화염 피해를 입힙니다. (열기 3중첩 시 시전 시간 1.5초로 압축!)` },
-      { r:3, c:4, base:0, cur:0, max:2, key:'화염 작렬 연마', icon:'spell_fire_lavaspawn', en:'Improved Fire Blast',
+      { r:3, c:4, base:2, cur:2, max:2, key:'화염 작렬 연마', icon:'spell_fire_lavaspawn', en:'Improved Fire Blast',
         steps:['화작 쿨 -1초 · 사거리 +8m','쿨 -2초(6초) · 사거리 +15m(35m)'],
         fmt: r => `화염 작렬의 재사용 대기시간이 ${r}초 단축되고(8초 → ${8-r}초), 유효 사거리가 ${[0,8,15][r]}미터 증가합니다(20m → ${20+[0,8,15][r]}m).` },
       { r:4, c:1, base:0, cur:0, max:3, key:'불태우기 연마', icon:'spell_fire_soulburn', en:'Improved Scorch',
@@ -112,7 +112,7 @@ const IG_TALENT_TREES = {
       { r:4, c:2, base:0, cur:0, max:2, key:'화염계 수호 연마', icon:'spell_fire_firearmor', en:'Improved Fire Ward',
         steps:['화염 주문 반사 10%','20%'],
         fmt: r => `화염계 수호 활성화 중 ${r*10}% 확률로 적의 화염 주문을 반사합니다.` },
-      { r:4, c:3, base:0, cur:0, max:1, key:'열기', icon:'spell_fire_firebolt', en:'Heating Up',
+      { r:4, c:3, base:1, cur:1, max:1, key:'열기', icon:'spell_fire_firebolt', en:'Heating Up',
         req:{ r:3, c:3 },
         steps:['습득 (불작 시전 -25%/중 · 화작 확정 +1중)'],
         fmt: () => `화염구·냉기화염 화살·화염 작렬·불태우기의 직접 극대화 시 20초 내 다음 불덩이 작렬 시전 시간이 25% 단축됩니다(최대 3중첩 = -75%). 화염 작렬은 피해를 입힐 때마다 확정으로 1중첩을 추가 부여합니다! (화작 치명 = 2중첩)` },
@@ -137,7 +137,7 @@ const IG_TALENT_TREES = {
     ]
   },
   frost: {
-    name: '냉기 (Frost)', pts: 2, icon: 'spell_frost_frostbolt02', bg: 'bg-frost',
+    name: '냉기 (Frost)', pts: 0, icon: 'spell_frost_frostbolt02', bg: 'bg-frost',
     arrows: [
       { r1: 3, c1: 3, r2: 5, c2: 3 }, // 얼음 창 -> 서리의 손가락
       { r1: 5, c1: 2, r2: 7, c2: 2 }  // 매서운 한파 -> 얼음 보호막
@@ -149,7 +149,7 @@ const IG_TALENT_TREES = {
       { r:1, c:2, base:0, cur:0, max:5, key:'얼음 화살 연마', icon:'spell_frost_frostbolt02', en:'Improved Frostbolt',
         steps:['시전 -0.1초','-0.2초','-0.3초','-0.4초','-0.5초'],
         fmt: r => `얼음 화살의 시전 시간을 ${(r*0.1).toFixed(1)}초 단축합니다.` },
-      { r:1, c:3, base:2, cur:2, max:3, key:'정밀함', icon:'spell_ice_magicdamage', en:'Precision',
+      { r:1, c:3, base:0, cur:0, max:3, key:'정밀함', icon:'spell_ice_magicdamage', en:'Precision',
         steps:['모든 주문 적중 +2%','+4%','+6%'],
         fmt: r => `비전·화염·냉기 모든 주문의 적중률이 ${r*2}% 증가합니다. (동렙 4% / +2렙 6% 만적중)` },
       { r:2, c:1, base:0, cur:0, max:5, key:'얼음 파편', icon:'spell_frost_iceshard', en:'Ice Shards',
@@ -210,10 +210,21 @@ const IG_TALENT_TREES = {
 const TALENT_PRESETS = {
   actual: {
     id: 'actual',
-    label: '내 Lv.43 비전 (31/1/2)',
+    label: '🟣🔥 내 Lv.52 비화법 (27/16/0)',
     focusSpec: 'arcane',
-    note: '현재 실측 Lv.43 (34pt · 31/1/2 · 정밀함 2/3 동렙 만적중 + 화염 1pt)',
+    note: '현재 실측 Lv.52 (43pt · 27/16/0 · 비전 27 + 화염 열기/작열/화작연마 16 · 계시 마부 시너지)',
     ranks: null // restores node.base
+  },
+  arcanefire60: {
+    id: 'arcanefire60',
+    label: '⚡ Lv.60 완성 비화법 (32/16/3)',
+    focusSpec: 'arcane',
+    note: 'Lv.53~60 추천 로드맵: 정밀함 3/3(+6% 만적중) → 신비한 불안정성 3/3 + 신비의 마법 강화 1/1 → 신비한 충돌 3/3 완성!',
+    ranks: {
+      arcane: { '정신 집중 연마': 5, '신비한 미묘함': 2, '신비한 정신집중': 5, '화살 탄막': 2, '신비한 충돌': 3, '비전 작렬': 1, '신비한 명상': 3, '비전 격노': 1, '냉정': 1, '신비한 정신': 5, '신비한 불안정성': 3, '신비의 마법 강화': 1 },
+      fire: { '소각': 5, '작열': 5, '불타는 영혼': 2, '불덩이 작렬': 1, '화염 작렬 연마': 2, '열기': 1 },
+      frost: { '정밀함': 3 }
+    }
   },
   scorch60: {
     id: 'scorch60',
@@ -226,13 +237,13 @@ const TALENT_PRESETS = {
       frost: { '정밀함': 3 }
     }
   },
-  scorch41: {
-    id: 'scorch41',
-    label: '🔥 스코치 메이지 Lv.43 (1/30/3)',
+  scorch52: {
+    id: 'scorch52',
+    label: '🔥 스코치 메이지 Lv.52 (10/30/3)',
     focusSpec: 'fire',
-    note: 'Lv.43(34pt) 즉시 이중특성 체험: 화염 30pt 핵심 본체 + 정밀함 3/3(6% 만적중) + 정신 집중 연마 1/5',
+    note: 'Lv.52(43pt) 즉시 이중특성 체험: 화염 30pt 본체 + 정밀함 3/3(6% 만적중) + 정신 집중 연마 5/5 + 번뜩임 5/5',
     ranks: {
-      arcane: { '정신 집중 연마': 1 },
+      arcane: { '정신 집중 연마': 5, '신비한 정신집중': 5 },
       fire: { '소각': 5, '작열': 5, '불타는 영혼': 3, '불덩이 작렬': 1, '화염 작렬 연마': 2, '불태우기 연마': 3, '열기': 1, '원소 마법의 대가': 3, '화염 결집': 3, '화염 폭풍': 1, '화염 마법 강화': 3 },
       frost: { '정밀함': 3 }
     }
@@ -241,84 +252,94 @@ const TALENT_PRESETS = {
 
 const SIM_SPELLS = {
   aw: {
-    id: 'aw', short: '비격', name: '비전 격노(Lv.52 SP 반영)', wowKey: '비전 격노', icon: 'ability_mage_arcanebarrage',
-    mana: 220, cast: 3.5, baseDmg: 638.4, coeff: 1.03, school: 'arcane',
-    note: 'Lv.52 전학파 SP +263 반영 하한 ~638 (48레벨 3등급·최대 마나 5% /ce 확정 시 추가 상승!)'
+    id: 'aw', short: '비격3', name: '비전 격노(3 레벨)', wowKey: '비전 격노', icon: 'ability_mage_arcanebarrage',
+    mana: 305, cast: 3.5, baseDmg: 720.9, coeff: 1.01, school: 'arcane',
+    note: 'Lv.48 3등급 · 전학파 SP +263 + 최대 마나 5%(+180.8 SP) × 불안정 1.01 = ~721 (계시 200% 치명 시 ~1,442 🔥)'
   },
   ab: {
-    id: 'ab', short: '비작', name: '비전 작렬(Lv.52 SP 반영)', wowKey: '비전 작렬', icon: 'spell_arcane_blast',
-    mana: 104, cast: 1.5, baseDmg: 220.1, coeff: 0.4415, school: 'arcane', stacksAB: true,
-    note: 'Lv.52 전학파 SP +263 반영 하한 ~220 (50레벨 4등급 /ce 확정 시 추가 상승!) · 중첩당 전학파 주문력'
+    id: 'ab', short: '비작4', name: '비전 작렬(4 레벨)', wowKey: '비전 작렬', icon: 'spell_arcane_blast',
+    mana: 145, cast: 1.5, baseDmg: 260.3, coeff: 0.4329, school: 'arcane', stacksAB: true,
+    note: 'Lv.50 4등급 · 중첩당 전학파 +22.4 SP · 소각+충돌로 노버프 치명 18.0%!'
   },
   am: {
-    id: 'am', short: '신화', name: '신비한 화살(Lv.52 SP 반영)', wowKey: '신비한 화살(5 레벨)', icon: 'spell_nature_starfall',
-    mana: 410, cast: 5.0, baseDmg: 873.5, coeff: 1.03, school: 'arcane', isMissiles: true,
-    note: 'Lv.52 전학파 SP +263 반영 하한 ~874 (탄막 2.5초 349.4 DPS 🔥 · 48레벨 6등급 /ce 확정 시 추가 상승!)'
+    id: 'am', short: '신화6', name: '신비한 화살(6 레벨)', wowKey: '신비한 화살', icon: 'spell_nature_starfall',
+    mana: 500, cast: 5.0, baseDmg: 964.6, coeff: 1.01, school: 'arcane', isMissiles: true,
+    note: 'Lv.48 6등급 · 탄막 시 마나 0 · 2.5초 385.8 DPS 🔥 (주의: 계시 프록을 신화 첫 틱에 버리지 말 것!)'
+  },
+  fbl: {
+    id: 'fbl', short: '화작6', name: '화염 작렬(6 레벨)', wowKey: '화염 작렬', icon: 'spell_fire_fireball',
+    mana: 280, cast: 1.5, baseDmg: 492.6, coeff: 0.4329, school: 'fire',
+    note: 'Lv.46 6등급 · 6초 쿨 · 35m! 즉시 시전 · 열기 확정 +1중 (계시 1순위 소비: 치명+작열 ~1,035 + 열기 +2중 🔥)'
+  },
+  pyro: {
+    id: 'pyro', short: '불작6', name: '불덩이 작렬(6 레벨 · 열기3)', wowKey: '불덩이 작렬', icon: 'spell_fire_fireball02',
+    mana: 335, cast: 1.5, baseDmg: 1021.2, coeff: 1.717, school: 'fire',
+    note: 'Lv.48 6등급 · 열기 3중첩 시 6초→1.5초! 즉발 ~682 + 12초 DoT ~339 = ~1,021 (계시 치명+작열 ~1,771 🔥)'
+  },
+  sc: {
+    id: 'sc', short: '불태6', name: '불태우기(6 레벨)', wowKey: '불태우기', icon: 'spell_fire_soulburn',
+    mana: 135, cast: 1.5, baseDmg: 271.4, coeff: 0.4329, school: 'fire',
+    note: 'Lv.52 6등급 · 1.5초 · 소각 치명 +10% (열기 2중 시 불작 가속 필러)'
+  },
+  ffb: {
+    id: 'ffb', short: '냉화1', name: '냉기화염 화살(1 레벨)', wowKey: '냉기화염 화살', icon: 'ability_mage_frostfirebolt',
+    mana: 205, cast: 3.0, baseDmg: 355.9, coeff: 0.8657, school: 'frostfire',
+    note: '35m 원거리 오프닝 · 40% 감속 + DoT (열기 치명 트리거 호환)'
   },
   fb1: {
     id: 'fb1', short: '얼화1', name: '얼음 화살(1 레벨)', wowKey: '얼음 화살(1 레벨)', icon: 'spell_frost_frostshock',
-    mana: 25, cast: 1.5, baseDmg: 109.4, coeff: 0.3399, school: 'frost',
-    note: '마나 25 · 1.5초 감속(-40%, 5초) · 전학파 SP +263 적용!'
-  },
-  fbl: {
-    id: 'fbl', short: '화작', name: '화염 작렬(Lv.52 SP 반영)', wowKey: '화염 작렬', icon: 'spell_fire_fireball',
-    mana: 220, cast: 1.5, baseDmg: 370.5, coeff: 0.4415, school: 'fire',
-    note: 'Lv.52 전학파 SP +263 반영 하한 ~371 (46레벨 6등급 /ce 확정 시 추가 상승!) · 즉시(On-GCD 1.5초)'
-  },
-  ffb: {
-    id: 'ffb', short: '냉화', name: '냉기화염 화살(Lv.52 SP 반영)', wowKey: '냉기화염 화살', icon: 'ability_mage_frostfirebolt',
-    mana: 205, cast: 3.0, baseDmg: 363.0, coeff: 0.8827, school: 'frostfire',
-    note: 'Lv.52 전학파 SP +263 반영 하한 ~363 (즉발+9초 DoT · 40% 감속)'
+    mana: 25, cast: 1.5, baseDmg: 107.4, coeff: 0.3333, school: 'frost',
+    note: '마나 25 · 1.5초 감속(-40%, 5초) · 전학파 SP +263 적용'
   },
   wd: {
     id: 'wd', short: '법봉', name: '마법의 샛별 마법봉', wowKey: '마법의 샛별 마법봉', icon: 'inv_wand_07',
-    mana: 0, cast: 1.5, baseDmg: 93.75, coeff: 0, school: 'wand',
-    note: '마나 0 · 5SR 유지 · 기본 52-98(50.0 DPS) × 마법봉 전문화 2/2(+25%) = 93.8/발 (62.5 DPS 🔥 · 전학파 주문력 +9!)'
+    mana: 0, cast: 1.5, baseDmg: 75.0, coeff: 0, school: 'wand',
+    note: '마나 0 · 5SR 유지 · 전문화 0/2 실측 52-98 (평균 75.0 · 50.0 DPS · 기존 황천 46.7 DPS보다 +3.3↑)'
   }
 };
 
 const DEFAULT_COMBOS = [
   {
-    id: 'c_aw', label: '① 비격 선공',
-    tipTitle: '① 비전 격노(2) 선공 + 신화(5) · 화작(5) 마무리 (필드 정석 ⭐)',
-    tipBody: '바닐라 기본 기준: <strong>비격2(~554)</strong> → 비작3(~184) → <strong>신화5(~789)</strong> → 화작5(~322) = <strong>1,848</strong>! 비작 중첩·탄막 체크 시 증뎀/DPS 변화를 즉시 비교할 수 있습니다.',
-    seq: ['aw', 'ab', 'am', 'fbl'], barrage: false, clearcast: false, abStackOn: false, startStack: 0
+    id: 'c_boss', label: '① 비화법 핵심',
+    tipTitle: '① Lv.52 비화법(27/16/0) + 계시 정석 보스 루프 🔥',
+    tipBody: '<strong>비작4 ×2</strong>(소각 18% 치명 · 탄막 40% 노림) &rarr; <strong>화작6</strong>(6초 쿨·35m · 계시 1순위 소비 시 열기 +2중!) &rarr; <strong>신화6</strong>(탄막 무료 2.5초!) &rarr; <strong>열기 3중 불작6</strong>(1.5초 · 계시 치명+작열 ~1,771)! 바닐라 <strong>2,999 (273 DPS)</strong> / 탄막 시 <strong>353 DPS 🔥</strong>!',
+    seq: ['ab', 'ab', 'fbl', 'am', 'pyro'], barrage: false, clearcast: false, abStackOn: false, startStack: 0
   },
   {
-    id: 'c_ab', label: '② 비작3 선공',
-    tipTitle: '② 비전 작렬(3) 2연타 + 신화(5) · 화작(5) 마무리 (던전 · 속공)',
-    tipBody: '바닐라 기본 기준: 비작3 ×2 → 신화5 → 화작5 = <strong>1,478</strong>! 상단 <strong>비작 중첩 반영</strong> 체크 시 +44.2 SP 증뎀 & 마나 2배 적용, 탄막 체크 시 7.0초 폭딜!',
-    seq: ['ab', 'ab', 'am', 'fbl'], barrage: false, clearcast: false, abStackOn: false, startStack: 0
+    id: 'c_aw', label: '② 비격 선공',
+    tipTitle: '② 필드 원거리 폭딜 — 비격3 선공 + 화작6 · 신화6 마무리 ⭐',
+    tipBody: '30m에서 <strong>비전 격노(3)</strong>(~721 · 계시 치명 1,442!) 선공 후 <strong>비작4</strong> &rarr; <strong>화작6</strong>(35m) &rarr; <strong>신화6</strong>으로 정리합니다. 바닐라 <strong>2,438</strong> · 탄막 체크 시 <strong>287 DPS</strong>!',
+    seq: ['aw', 'ab', 'fbl', 'am'], barrage: false, clearcast: false, abStackOn: false, startStack: 0
   },
   {
-    id: 'c_fb1', label: '③ 얼화1 카이팅',
-    tipTitle: '③ 얼음 화살(1) 선감속 + 비작(3) · 신화(5) 마무리',
-    tipBody: '1레벨(1.5초·25마나)로 5초간 -40% 감속 후 비작3 2타 → 신화5 → 화작5 마무리. 바닐라 기본 <strong>1,550</strong> (비작 중첩·탄막 체크로 실전 비교).',
-    seq: ['fb1', 'ab', 'ab', 'am', 'fbl'], barrage: false, clearcast: false, abStackOn: false, startStack: 0
+    id: 'c_burst', label: '③ 계시 핵폭딜',
+    tipTitle: '③ 3분 쿨 냉정 + 계시 초단기 핵폭딜 (열기 3중 → 5초 컷!)',
+    tipBody: '<strong>화작6</strong>(열기+2) &rarr; <strong>열기 불작6</strong>(1.5초) &rarr; <strong>냉정 비격3</strong>(즉시!) &rarr; <strong>탄막 신화6</strong>(2.5초). 바닐라 <strong>3,199</strong> · 계시+작열 발동 시 5~7초 만에 <strong>4,500+</strong> 폭파!',
+    seq: ['fbl', 'pyro', 'aw', 'am'], barrage: false, clearcast: false, abStackOn: false, startStack: 0
   },
   {
-    id: 'c_boss', label: '④ 보스 폭딜',
-    tipTitle: '④ 던전 보스 연계 — 비작 ×2 · 신화5 · 비격2 · 화작5 (신마강 +30%!)',
-    tipBody: '바닐라 기본 <strong>2,032</strong>! 상단 <strong>비작 중첩 반영</strong> + <strong>탄막</strong> 체크 시 2중첩(+44.2 SP) 신화5·비격2·화작5가 합쳐져 <strong>~2,160+ (10.5초 · 205+ DPS)</strong>로 도약합니다.',
-    seq: ['ab', 'ab', 'am', 'aw', 'fbl'], barrage: false, clearcast: false, abStackOn: false, startStack: 0
+    id: 'c_fb1', label: '④ 필드 절약',
+    tipTitle: '④ 필드 5SR 절약 + 카이팅 (얼화1 → 비작4 → 화작6 → 법봉)',
+    tipBody: '1레벨 얼음 화살(25마나) 감속 후 <strong>비작4</strong> &rarr; <strong>화작6</strong> &rarr; <strong>샛별 마법봉</strong>(50.0 DPS · 0마나) 2타로 마나 450만 쓰고 깔끔하게 마무리합니다.',
+    seq: ['fb1', 'ab', 'fbl', 'wd', 'wd'], barrage: false, clearcast: false, abStackOn: false, startStack: 0
   }
 ];
 
 const SCORCH_SIM_SPELLS = {
   sc: {
-    id: 'sc', short: '불태4', name: '불태우기(4 레벨)', wowKey: '불태우기', icon: 'spell_fire_soulburn',
-    mana: 100, cast: 1.5, baseRaw: 97, coeff: 0.4286, school: 'fire', critBonus: 16,
-    note: '포에버 1.60.1 기본 89~105(평균 97 · 실측 검증 ✅) · 치명 +16% · 화염 취약 +15%'
+    id: 'sc', short: '불태6', name: '불태우기(6 레벨)', wowKey: '불태우기', icon: 'spell_fire_soulburn',
+    mana: 135, cast: 1.5, baseRaw: 156, coeff: 0.4286, school: 'fire', critBonus: 16,
+    note: 'Lv.52 6등급 · 기본 평균 156 · 치명 +16% · 화염 취약 +15%'
   },
   fbl: {
-    id: 'fbl', short: '화작5', name: '화염 작렬(5 레벨)', wowKey: '화염 작렬', icon: 'spell_fire_fireball',
-    mana: 220, cast: 1.5, baseRaw: 247, coeff: 0.4286, school: 'fire', critBonus: 16,
-    note: '6초 쿨 · 사거리 35m! 즉시 시전 · 열기 확정 +1중(치명 시 +2중)'
+    id: 'fbl', short: '화작6', name: '화염 작렬(6 레벨)', wowKey: '화염 작렬', icon: 'spell_fire_fireball',
+    mana: 280, cast: 1.5, baseRaw: 375, coeff: 0.4286, school: 'fire', critBonus: 16,
+    note: 'Lv.46 6등급 · 6초 쿨 · 사거리 35m! 즉시 시전 · 열기 확정 +1중 (계시 치명 +2중)'
   },
   pyro: {
-    id: 'pyro', short: '불작4', name: '불덩이 작렬(4 레벨)', wowKey: '불덩이 작렬', icon: 'spell_fire_fireball02',
-    mana: 230, cast: 1.5, baseCast: 6.0, baseRaw: 359.5, directRaw: 259.5, coeff: 1.70, directCoeff: 1.00, school: 'fire', critBonus: 6,
-    note: '포에버 1.60.1 기본 즉발 230~289 + 12초 DoT 100 (열기 3중첩 시 6초 → 1.5초!)'
+    id: 'pyro', short: '불작6', name: '불덩이 작렬(6 레벨)', wowKey: '불덩이 작렬', icon: 'spell_fire_fireball02',
+    mana: 335, cast: 1.5, baseCast: 6.0, baseRaw: 564, directRaw: 412, coeff: 1.70, directCoeff: 1.00, school: 'fire', critBonus: 6,
+    note: 'Lv.48 6등급 · 즉발 412 + 12초 DoT 152 (열기 3중첩 시 6초 → 1.5초!)'
   },
   ffb: {
     id: 'ffb', short: '냉화1', name: '냉기화염 화살(1 레벨)', wowKey: '냉기화염 화살', icon: 'ability_mage_frostfirebolt',
@@ -326,37 +347,37 @@ const SCORCH_SIM_SPELLS = {
     note: '35m 원거리 오프닝 · 40% 감속 + DoT (이중 학파라 화마강 제외)'
   },
   bw: {
-    id: 'bw', short: '화폭2', name: '화염 폭풍(2 레벨)', wowKey: '화염 폭풍', icon: 'spell_holy_excorcism_02',
-    mana: 270, cast: 1.5, baseRaw: 212, coeff: 0.1357, school: 'fire', critBonus: 6, isAoe: true,
-    note: '포에버 1.60.1 기본 193~231 · 즉시 시전(45초 쿨) · 광역 화염 + 6초 50% 감속'
+    id: 'bw', short: '화폭3', name: '화염 폭풍(3 레벨)', wowKey: '화염 폭풍', icon: 'spell_holy_excorcism_02',
+    mana: 355, cast: 1.5, baseRaw: 295, coeff: 0.1357, school: 'fire', critBonus: 6, isAoe: true,
+    note: 'Lv.44 3등급 · 즉시 시전(45초 쿨) · 광역 화염 + 6초 50% 감속'
   },
   fs: {
-    id: 'fs', short: '불기둥4', name: '불기둥(4 레벨)', wowKey: '불기둥', icon: 'spell_fire_selfdestruct',
-    mana: 650, cast: 3.0, baseRaw: 434, coeff: 0.3571, school: 'fire', critBonus: 6, isAoe: true,
-    note: '포에버 1.60.1 기본 즉발 220~272 + 8초 DoT 188 · 광역 오프닝'
+    id: 'fs', short: '불기둥5', name: '불기둥(5 레벨)', wowKey: '불기둥', icon: 'spell_fire_selfdestruct',
+    mana: 815, cast: 3.0, baseRaw: 556, coeff: 0.3571, school: 'fire', critBonus: 6, isAoe: true,
+    note: 'Lv.48 5등급 · 즉발 + 8초 DoT 광역 오프닝'
   },
   ae: {
-    id: 'ae', short: '신폭4', name: '신비한 폭발(4 레벨)', wowKey: '신비한 폭발', icon: 'spell_nature_wispsplode',
-    mana: 250, cast: 1.5, baseRaw: 145, coeff: 0.1429, school: 'arcane', critBonus: 0, isAoe: true,
-    note: '반경 10m 즉시 광역 마무리 · 비전 SP +179 적용'
+    id: 'ae', short: '신폭5', name: '신비한 폭발(5 레벨)', wowKey: '신비한 폭발', icon: 'spell_nature_wispsplode',
+    mana: 315, cast: 1.5, baseRaw: 195, coeff: 0.1429, school: 'arcane', critBonus: 0, isAoe: true,
+    note: 'Lv.46 5등급 · 반경 10m 즉시 광역 마무리 · 전학파 SP +263 적용'
   },
   ab: {
-    id: 'ab', short: '비작3', name: '비전 작렬(3 레벨)', wowKey: '비전 작렬', icon: 'spell_arcane_blast',
-    mana: 104, cast: 1.5, baseRaw: 101, coeff: 0.4286, school: 'arcane', critBonus: 10,
-    note: 'Lv.57+ 18/30/3 번뜩임(마나 0)으로 소비 · 전학파 +20.3 SP + 탄막 40% 프록'
+    id: 'ab', short: '비작4', name: '비전 작렬(4 레벨)', wowKey: '비전 작렬', icon: 'spell_arcane_blast',
+    mana: 145, cast: 1.5, baseRaw: 145, coeff: 0.4286, school: 'arcane', critBonus: 10,
+    note: 'Lv.57+ 18/30/3 번뜩임(마나 0)으로 소비 · 전학파 +22.4 SP + 탄막 40% 프록'
   },
   am: {
-    id: 'am', short: '신화5', name: '신비한 화살(5 레벨)', wowKey: '신비한 화살(5 레벨)', icon: 'spell_nature_starfall',
-    mana: 410, cast: 2.5, baseRaw: 585, coeff: 1.00, school: 'arcane', critBonus: 0,
-    note: 'Lv.55+ 화살 탄막 프록 시 마나 0 · 2.5초 고속 발사 (비전 SP +179 적용)'
+    id: 'am', short: '신화6', name: '신비한 화살(6 레벨)', wowKey: '신비한 화살', icon: 'spell_nature_starfall',
+    mana: 500, cast: 2.5, baseRaw: 692, coeff: 1.00, school: 'arcane', critBonus: 0,
+    note: 'Lv.48 6등급 · 화살 탄막 프록 시 마나 0 · 2.5초 고속 발사 (전학파 SP +263 적용)'
   }
 };
 
 const SCORCH_DEFAULT_COMBOS = [
   {
     id: 's_field', label: '① 필드 기본',
-    tipTitle: '① 필드 오프닝 + 열기 3중첩 불작 (Lv.41 0/30/2 즉시 가동)',
-    tipBody: '35m <strong>냉기화염 화살</strong>(또는 불작) 감속 선공 후 <strong>화염 작렬</strong>(열기+1) → <strong>불태우기</strong> 2연타로 치명·화염 취약 누적 → <strong>열기 3중첩 불덩이 작렬(1.5초 🔥)</strong>로 마무리합니다.',
+    tipTitle: '① 필드 오프닝 + 열기 3중첩 불작 (Lv.52 10/30/3 즉시 가동)',
+    tipBody: '35m <strong>냉기화염 화살</strong> 감속 선공 후 <strong>화염 작렬(6)</strong>(열기+1) &rarr; <strong>불태우기(6)</strong> 2연타로 치명·화염 취약 누적 &rarr; <strong>열기 3중첩 불덩이 작렬(6)</strong>(1.5초 🔥)로 마무리합니다.',
     steps: [
       { sid: 'ffb', tag: '감속 선공' },
       { sid: 'fbl', tag: '열기+1', tagKind: 'fire' },
@@ -367,8 +388,8 @@ const SCORCH_DEFAULT_COMBOS = [
   },
   {
     id: 's_boss', label: '② 보스 6초 루프',
-    tipTitle: '② 보스 표준 6초 화작 루프 (노쿨 상시 최상위 단일딜 🔥)',
-    tipBody: '<strong>화염 작렬(6초 쿨)</strong>을 쿨마다 눌러 열기 확정 +1중(치명 시 +2중)을 공급하고, 남는 구간을 1.5초 <strong>불태우기</strong>로 채워 <strong>열기 3중첩 불덩이 작렬(1.5초)</strong>을 고속 회전합니다. (계시 마부 프록 시 화작 = 2열기!)',
+    tipTitle: '② 보스 표준 6초 화작 루프 (전학파 +263 100% 풀적용 🔥)',
+    tipBody: '<strong>화염 작렬(6 · 6초 쿨)</strong>을 쿨마다 눌러 열기 확정 +1중(계시 치명 시 +2중!)을 공급하고, 남는 구간을 1.5초 <strong>불태우기(6)</strong>로 채워 <strong>열기 3중첩 불덩이 작렬(6)</strong>을 고속 회전합니다.',
     steps: [
       { sid: 'fbl', tag: '6초쿨·열기+1', tagKind: 'fire' },
       { sid: 'sc', tag: '1.5s' },
@@ -379,8 +400,8 @@ const SCORCH_DEFAULT_COMBOS = [
   },
   {
     id: 's_hybrid', label: '③ 18/30/3 완성',
-    tipTitle: '③ Lv.55~60 완성형 하이브리드 (번뜩임 비작 → 탄막 신화 연계!)',
-    tipBody: '화염 루프 중 <strong>번뜩임</strong>이 뜨면 마나 0으로 <strong>비전 작렬</strong>(+20.3 SP 전학파 증뎀 + 40% 탄막 프록)을 꽂고, <strong>화살 탄막</strong> 발동 시 2.5초 무료 <strong>신비한 화살</strong>까지 털어 화력과 연비를 동시에 끌어올립니다.',
+    tipTitle: '③ Lv.55~60 완성형 하이브리드 (번뜩임 비작4 → 탄막 신화6 연계!)',
+    tipBody: '화염 루프 중 <strong>번뜩임</strong>이 뜨면 마나 0으로 <strong>비전 작렬(4)</strong>(+22.4 SP 전학파 증뎀 + 40% 탄막 프록)을 꽂고, <strong>화살 탄막</strong> 발동 시 2.5초 무료 <strong>신비한 화살(6)</strong>까지 털어 화력과 연비를 동시에 끌어올립니다.',
     steps: [
       { sid: 'fbl', tag: '열기+1', tagKind: 'fire' },
       { sid: 'sc', tag: '취약' },
@@ -392,7 +413,7 @@ const SCORCH_DEFAULT_COMBOS = [
   {
     id: 's_aoe', label: '④ 단기 광역 폭딜',
     tipTitle: '④ 던전 무리 단기 광역 폭딜 (대상당 수치 · 4마리 시 ×4 폭발!)',
-    tipBody: '탱커 풀링 직후 <strong>불기둥(3초)</strong> → 즉시 <strong>화염 폭풍</strong>(광역 + 6초 50% 감속) → <strong>신비한 폭발</strong> 2연타로 짧은 시간에 폭발적인 광역 피해를 뽑습니다. (표 수치는 1타겟 기준)',
+    tipBody: '탱커 풀링 직후 <strong>불기둥(5)</strong> &rarr; 즉시 <strong>화염 폭풍(3)</strong>(광역 + 6초 50% 감속) &rarr; <strong>신비한 폭발(5)</strong> 2연타로 짧은 시간에 폭발적인 광역 피해를 뽑습니다. (표 수치는 1타겟 기준)',
     steps: [
       { sid: 'fs', tag: '광역 선공', tagKind: 'fire' },
       { sid: 'bw', tag: '즉시·감속', tagKind: 'fire' },
@@ -448,29 +469,29 @@ const CHARACTER_GROWTH_HISTORY = [
     amDmg: 789, awDmg: 554, comboDps: 174, wandDps: 46.7, pendingCe: false
   },
   {
-    lv: 'Lv.52', date: '12/31', spec: '43pt (/ce 대기)', weapon: '여마력사의 첨탑',
-    event: '여마력사의 첨탑(+62) · 전학파 SP +263(+73%↑) · 샛별 마법봉(62.5 DPS)',
-    genSp: 263, arcSp: 263, hp: null, mp: null, sta: null, intel: null, spi: null, armor: 550,
-    amDmg: 874, awDmg: 638, comboDps: 205, wandDps: 62.5, pendingCe: true
+    lv: 'Lv.52', date: '12/31', spec: '27/16/0 (비화법)', weapon: '여마력사의 첨탑 [계시]',
+    event: '비화법(27/16/0) 전환 · 첨탑[계시] · 전학파 SP +263 · 신화6/비작4/불작6/화작6 완성!',
+    genSp: 263, arcSp: 263, hp: 1847, mp: 3615, sta: 73, intel: 187, spi: 138, armor: 614,
+    amDmg: 965, awDmg: 721, comboDps: 273, wandDps: 50.0, pendingCe: false
   }
 ];
 
 const RECENTLY_UPDATED_TABS = {
   'tab-talent': {
-    v: '2026-12-31-v1',
-    text: '12/31 Lv.52 최신 착용 장비 16부위(여마력사의 첨탑 · 전학파 SP +263 · 샛별 마법봉) 반영 + Lv.26→52 성장 꺾은선 그래프 4종 신설 📈'
+    v: '2026-12-31-v2',
+    text: '12/31 19:26 Lv.52 /ce 실측 완전 반영 ✅ (27/16/0 비화법 · 첨탑[계시] · 노버프 1,847/3,615 · 방어 614 · 전학파 +263 · 성장 그래프 4종 확정!)'
   },
   'tab-gear': {
     v: '2026-12-08-v1',
     text: '12/08 Lv.43 3부위 교체 완료 ✅ ([영롱한 망토] · [마법의 검은안개 장갑](+14+키트4) · [자선가의 반지](도서관 20권 · 지5/주10) · +12.75 EP!)'
   },
   'tab-skills': {
-    v: '2026-12-31-v1',
-    text: '12/31 Lv.52 여마력사의 첨탑 & 전학파 SP +263(+73%↑) · 마법의 샛별 마법봉(62.5 DPS) 시뮬레이터·비교 구조 업데이트 (/ce 특성·신규등급 대기)'
+    v: '2026-12-31-v2',
+    text: '12/31 19:26 Lv.52 비화법(27/16/0) + 계시 마부 최적 딜사이클·프록 1→4순위·신화6/비작4/불작6/화작6 시뮬 & Lv.53~60 8pt 로드맵 반영 🔥'
   },
   'tab-prof': {
-    v: '2026-12-31-v1',
-    text: '12/31 [오염된 식물] 노래꽃의 세레나데 직업버프 100% 중복(왕축 곱연산) 및 채찍뿌리(HP 875~1,125)·어둠용의 숨결(HP 492~570 / MP 394~456) 포에버 정확한 수치 반영!'
+    v: '2026-12-31-v2',
+    text: '12/31 19:26 /ce 전문기술 최신화 ✅ (마법부여 141/225 전문·계시 돌파 · 무두질 264/300 대가 승급 완료!) + 오염된 식물 정확한 수치'
   },
   'tab-ah': {
     v: '2026-12-30-v1',

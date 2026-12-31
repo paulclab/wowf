@@ -5360,5 +5360,125 @@
     color: #c084fc;
   }
 
+  /* ===== LV.52 ARCANE-FIRE (27/16/0) + REVELATION PRIORITY FLOW & ROADMAP ===== */
+  .rev-prio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 10px;
+    margin: 10px 0 14px;
+  }
+  .rev-step-card {
+    padding: 11px 12px;
+    border-radius: 10px;
+    border: 2px solid var(--rd-ink);
+    background: var(--rd-paper);
+    box-shadow: var(--rd-shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    word-break: keep-all;
+  }
+  .rev-step-card.prio-1 { border-left: 6px solid #dc2626; }
+  .rev-step-card.prio-2 { border-left: 6px solid #ea580c; }
+  .rev-step-card.prio-3 { border-left: 6px solid #7c3aed; }
+  .rev-step-card.prio-4 { border-left: 6px solid #2563eb; }
+  .rev-step-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 850;
+    color: var(--rd-ink);
+  }
+  .rev-rank-pill {
+    font-size: 11px;
+    font-weight: 850;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1.5px solid var(--rd-ink);
+    background: var(--rd-gold);
+    color: #17181a;
+    white-space: nowrap;
+  }
+  .rev-step-cond {
+    font-size: 12px;
+    font-weight: 750;
+    color: var(--arcane);
+  }
+  .rev-step-desc {
+    font-size: 12.2px;
+    line-height: 1.48;
+    color: var(--rd-ink-2);
+  }
+  .lv60-roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+    gap: 10px;
+    margin: 10px 0 0;
+  }
+  .lv60-step {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--rd-ink);
+    background: var(--rd-paper-2);
+    font-size: 12.4px;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .lv60-step-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 4px;
+    font-weight: 850;
+    font-size: 12.8px;
+    color: var(--rd-ink);
+  }
+  .ce-fix-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .ce-fix-item {
+    padding: 9px 11px;
+    border-radius: 9px;
+    border: 1.5px solid var(--rd-line-2);
+    background: var(--rd-paper-2);
+    font-size: 12.2px;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+
+  html[data-theme="dark"] .rev-step-card {
+    background: #1a2030;
+    border-color: rgba(148, 163, 184, 0.35);
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+  }
+  html[data-theme="dark"] .rev-step-head,
+  html[data-theme="dark"] .lv60-step-head {
+    color: #f8fafc;
+  }
+  html[data-theme="dark"] .rev-step-cond {
+    color: #c084fc;
+  }
+  html[data-theme="dark"] .rev-step-desc,
+  html[data-theme="dark"] .lv60-step,
+  html[data-theme="dark"] .ce-fix-item {
+    color: #cbd5e1;
+  }
+  html[data-theme="dark"] .lv60-step,
+  html[data-theme="dark"] .ce-fix-item {
+    background: #161c2c;
+    border-color: rgba(148, 163, 184, 0.3);
+  }
+  html[data-theme="dark"] .rev-rank-pill {
+    background: #ffd700;
+    color: #11131a;
+    border-color: #ffd700;
+  }
+
 
 

@@ -1117,50 +1117,50 @@ function renderTalentImpactSummary() {
   if (!grid || !tags) return;
 
   const m = getActiveTalentMods();
-  const baseInt = Number(document.getElementById('stInt')?.value) || 184;
-  const baseSpi = Number(document.getElementById('stSpi')?.value) || 115;
-  const baseGenSp = Number(document.getElementById('stGenSp')?.value) || 152;
-  const baseArcSp = Number(document.getElementById('stArcSp')?.value) || 29;
-  const baseCrit = Number(document.getElementById('stCrit')?.value) || 8.74;
+  const baseInt = Number(document.getElementById('stInt')?.value) || 187;
+  const baseSpi = Number(document.getElementById('stSpi')?.value) || 138;
+  const baseGenSp = Number(document.getElementById('stGenSp')?.value) || 263;
+  const baseArcSp = Number(document.getElementById('stArcSp')?.value) || 0;
+  const baseCrit = Number(document.getElementById('stCrit')?.value) || 6.00;
   const mageArmor = document.getElementById('stMageArmor')?.checked ? 0.50 : 0;
 
-  // Baseline Lv.43 (12/08 02:12 노버프 실측 확정: 기본 HP 1,632 / MP 3,396 · 체 80 · 지 184 · 정 115 · 방어 488 · 일반 152 / 비전 181 · 31/1/2)
+  // Baseline Lv.52 (12/31 19:26 /ce 노버프 실측 확정: HP 1,847 / MP 3,615 · 체 73 · 지 187 · 정 138 · 방어 614 · 전학파 SP +263 · 치명 6.00% · 27/16/0)
   const rawIntBase = baseInt / 1.10;
   const effInt = Math.round(rawIntBase * (1 + m.intPct));
   const intDelta = effInt - baseInt;
-  const effMp = 3396 + (effInt - 184) * 15;
-  const baseMp = 3396 + (baseInt - 184) * 15;
+  const effMp = 3615 + (effInt - 187) * 15;
+  const baseMp = 3615 + (baseInt - 187) * 15;
   const armorBonus = Math.round(effInt * m.armorFromIntPct);
-  const effArmor = 488 + armorBonus;
+  const effArmor = 614 + armorBonus;
 
   const outCastMp5 = Math.round(((13 + baseSpi / 4) * 2.5) * 10) / 10;
   const combatKeep = Math.min(1, m.meditation + mageArmor);
   const baseCombatKeep = Math.min(1, 0.50 + mageArmor);
-  const combatMp5 = outCastMp5 * combatKeep;
-  const baseCombatMp5 = outCastMp5 * baseCombatKeep;
+  const combatMp5 = outCastMp5 * combatKeep + 14; // 장비 고정 MP5 +14 (수도두건 8 + 데카 6)
+  const baseCombatMp5 = outCastMp5 * baseCombatKeep + 14;
 
   const critFromInt = intDelta * 0.03;
-  const effAllCrit = baseCrit + (m.allCritPct - 3.0) + critFromInt;
-  const effAbCrit = effAllCrit + m.abFblExtraCrit;
-  const effArcCritMult = 1 + m.arcaneCritBonus; // 1.50 ~ 2.00 (실제 Lv.43 기준 2.00 마스터!)
+  const effAllCrit = baseCrit + (m.allCritPct - 1.0) + critFromInt;
+  const effAbCrit = effAllCrit + m.abFblExtraCrit + m.arcaneExtraCrit;
+  const effArcCritMult = 1 + m.arcaneCritBonus; // 1.50 ~ 2.00 (실제 Lv.52 기준 2.00 마스터!)
 
   const totalArcSp = baseGenSp + baseArcSp;
-  const deltaArc = totalArcSp - 181;
-  const deltaGen = baseGenSp - 152;
+  const deltaArc = totalArcSp - 263;
+  const deltaGen = baseGenSp - 263;
   const allMul = 1 + m.allDmgPct;
   const abStep = effInt * 0.12;
-  const ab0 = (178.6 + deltaArc * 0.4286) * allMul;
-  const ab0Base = (178.6 + deltaArc * 0.4286) * 1.03;
+  const ab0 = (257.7 + deltaArc * 0.4286) * allMul;
+  const ab0Base = (257.7 + deltaArc * 0.4286) * 1.01;
   const ab0Exp = ab0 * (1 + (effAbCrit / 100) * m.arcaneCritBonus);
-  const ab0BaseExp = ab0Base * (1 + (baseCrit / 100) * 1.00);
+  const ab0BaseExp = ab0Base * (1 + ((baseCrit + 12.0) / 100) * 1.00);
 
-  const awDmg = ((368.0 + deltaArc) + effMp * 0.05) * allMul;
-  const awBase = ((368.0 + deltaArc) + baseMp * 0.05) * 1.03;
+  const awDmg = ((533.0 + deltaArc) + effMp * 0.05) * allMul;
+  const awBase = ((533.0 + deltaArc) + baseMp * 0.05) * 1.01;
   const awCast = Math.max(1.0, 3.5 - m.wrathCastReduce);
 
-  const wandAvg = 56.0 * (1 + m.wandPct / 100);
-  const fblDmg = (312.1 + deltaGen * 0.4286) * allMul * (1 + m.fireDmgPct);
-  const fblBase = (312.1 + deltaGen * 0.4286) * 1.03;
+  const wandAvg = 75.0 * (1 + m.wandPct / 100);
+  const fblDmg = (487.7 + deltaGen * 0.4286) * allMul * (1 + m.fireDmgPct);
+  const fblBase = (487.7 + deltaGen * 0.4286) * 1.01;
 
   const dBadge = (diff, unit, digits = 0) => {
     if (Math.abs(diff) < 0.05) return '';
@@ -1170,7 +1170,7 @@ function renderTalentImpactSummary() {
 
   if (badge) {
     if (!TALENT_SIM_STATE.simMode) {
-      badge.textContent = '실제 Lv.43 기준 (31/1/2)';
+      badge.textContent = '실제 Lv.52 기준 (27/16/0)';
       badge.className = 'badge verified';
     } else if (TALENT_SIM_STATE.unlimited) {
       badge.textContent = '🔓 무제한 시뮬레이션 반영 중';
@@ -1186,43 +1186,43 @@ function renderTalentImpactSummary() {
       lbl: '지능 / 최대 마나',
       val: `${effInt} 지능 · ${Math.round(effMp).toLocaleString()} MP`,
       delta: dBadge(intDelta, ' 지능'),
-      sub: `신비한 정신 +${Math.round(m.intPct*100)}% (비작 +${abStep.toFixed(1)}SP/중첩)`,
+      sub: `신비한 정신 +${Math.round(m.intPct*100)}% (비작4 +${abStep.toFixed(1)} SP/중첩)`,
       changed: intDelta !== 0
     },
     {
-      lbl: '시전 중 마나 재생 (MP5)',
+      lbl: '전투 시전 MP5 (장비 +14 포함)',
       val: `${combatMp5.toFixed(1)} MP5 (${Math.round(combatKeep*100)}%)`,
       delta: dBadge(combatMp5 - baseCombatMp5, '', 1),
-      sub: `신비한 명상 ${Math.round(m.meditation*100)}%${mageArmor ? ' + 갑옷 50%' : ''}`,
+      sub: `정신력 ${Math.round(outCastMp5 * combatKeep * 10) / 10} + 수도두건 8 + 데카 6`,
       changed: Math.abs(combatMp5 - baseCombatMp5) >= 0.05
     },
     {
-      lbl: '비전 치명타율 & 배율',
-      val: `${effAbCrit.toFixed(2)}% · ×${Math.round(effArcCritMult*100)}%`,
+      lbl: '비작 치명타율 & 비전 배율',
+      val: `${effAbCrit.toFixed(1)}% · ×${Math.round(effArcCritMult*100)}%`,
       delta: dBadge(effArcCritMult*100 - 200, '%배율'),
-      sub: `공용 ${effAllCrit.toFixed(2)}% · 비작 +${m.abFblExtraCrit}% · 충돌 +${m.arcaneExtraCrit}%`,
-      changed: Math.abs(effAbCrit - baseCrit) >= 0.05 || Math.abs(effArcCritMult - 2.0) >= 0.01
+      sub: `공용 ${effAllCrit.toFixed(2)}% · 소각 +${m.abFblExtraCrit}% · 충돌 +${m.arcaneExtraCrit}%`,
+      changed: Math.abs(effAbCrit - (baseCrit + 12.0)) >= 0.05 || Math.abs(effArcCritMult - 2.0) >= 0.01
     },
     {
-      lbl: '비전 작렬 (0중 기대값)',
+      lbl: '비전 작렬(4) (0중 기대값)',
       val: `~${Math.round(ab0)} (기대 ${Math.round(ab0Exp)})`,
       delta: dBadge(ab0Exp - ab0BaseExp, ' dmg'),
       sub: `주문 피해 +${Math.round(m.allDmgPct*100)}%${m.rAP ? ' · 신마강 ON 시 +30%' : ''}`,
       changed: Math.abs(ab0Exp - ab0BaseExp) >= 0.5
     },
     {
-      lbl: '비전 격노 (시전 · 피해)',
+      lbl: '비전 격노(3) (시전 · 피해)',
       val: `~${Math.round(awDmg)} (${awCast.toFixed(1)}초)`,
       delta: dBadge(awDmg - awBase, ' dmg'),
       sub: `최대 마나 5% (+${Math.round(effMp*0.05)} SP)${m.wrathCastReduce ? ' · 촉진제 단축!' : ''}`,
       changed: Math.abs(awDmg - awBase) >= 0.5 || m.wrathCastReduce > 0
     },
     {
-      lbl: '관통 · 방어 · 마법봉 · 화작',
+      lbl: '관통 · 방어 · 샛별 법봉 · 화작6',
       val: `관통 ${m.spellPen} · 방어 ${effArmor}`,
       delta: dBadge(armorBonus, ' 방어'),
-      sub: `법봉 ~${wandAvg.toFixed(1)}(+${m.wandPct}%) · 화작 ~${Math.round(fblDmg)}(쿨 ${m.fireBlastCd.toFixed(0)}s · ${m.fireBlastRange}m)`,
-      changed: m.spellPen !== 15 || armorBonus !== 0 || m.wandPct !== 25 || Math.abs(fblDmg - fblBase) >= 0.5 || m.fireBlastCd !== 8.0
+      sub: `법봉 ~${wandAvg.toFixed(1)}(+${m.wandPct}%) · 화작6 ~${Math.round(fblDmg)}(쿨 ${m.fireBlastCd.toFixed(0)}s · ${m.fireBlastRange}m)`,
+      changed: m.spellPen !== 15 || armorBonus !== 0 || m.wandPct !== 0 || Math.abs(fblDmg - fblBase) >= 0.5 || m.fireBlastCd !== 6.0
     }
   ];
 
@@ -1287,7 +1287,7 @@ function updateTalentChromeUI() {
   }
   if (modeBadge) {
     if (!TALENT_SIM_STATE.simMode) {
-      modeBadge.textContent = '✅ Lv.43 (34pt 투자 완료)';
+      modeBadge.textContent = '✅ Lv.52 (43pt · 27/16/0)';
       modeBadge.className = 'badge verified';
     } else if (TALENT_SIM_STATE.unlimited) {
       modeBadge.textContent = `🔓 무제한 (${total}pt)`;
@@ -1304,7 +1304,7 @@ function updateTalentChromeUI() {
   if (ptsTxt) {
     ptsTxt.innerHTML = TALENT_SIM_STATE.unlimited
       ? `무제한 투자: <strong>${total}pt</strong> <small>(트리 순서·포인트 한도 해제됨)</small>`
-      : `투자: <strong>${total}</strong> / ${TALENT_SIM_STATE.maxTotal}pt &middot; 요구 <strong>Lv.${reqLv}</strong> <small>(현재 실제 Lv.43 · 31/1/2)</small>`;
+      : `투자: <strong>${total}</strong> / ${TALENT_SIM_STATE.maxTotal}pt &middot; 요구 <strong>Lv.${reqLv}</strong> <small>(현재 실제 Lv.52 · 27/16/0 비화법)</small>`;
   }
   if (legendTip) {
     legendTip.textContent = TALENT_SIM_STATE.simMode
@@ -2124,7 +2124,7 @@ function getSimEnv() {
   const oil = document.getElementById('rotOilCb')?.checked ? 16 : 0;
   const food = document.getElementById('rotFoodCb')?.checked ? 22 : 0;
   const abStackGlobal = !!document.getElementById('rotAbStackCb')?.checked;
-  return { haste, oil, food, extraSp: oil + food, abStackGlobal, wrathMpExtra: 0, abStepSp: 22.08 };
+  return { haste, oil, food, extraSp: oil + food, abStackGlobal, wrathMpExtra: 0, abStepSp: 22.44 };
 }
 
 function calcComboMetrics(combo, env) {
@@ -2209,7 +2209,7 @@ function renderSingleSpellTable() {
     if (env.oil > 0) buffs.push('오일+16');
     if (env.food > 0) buffs.push('놀래기+22');
     const bStr = buffs.length ? ` (${buffs.join('+')})` : ' (바닐라)';
-    pill.textContent = `${hStr}전학파 SP +${263 + env.extraSp}${bStr} · Lv.52 장비 실측 (신규 스킬 등급·43pt 특성 /ce 대기)`;
+    pill.textContent = `${hStr}전학파 SP +${263 + env.extraSp}${bStr} · Lv.52 비화법(27/16/0) + 첨탑[계시] 실측 ✅`;
   }
 
   const mkToggle = (key) => {
@@ -2222,91 +2222,113 @@ function renderSingleSpellTable() {
   const stAm = ROW_AB_STACKS.am || 0;
   const stAmb = ROW_AB_STACKS.amb || 0;
   const stFbl = ROW_AB_STACKS.fbl || 0;
+  const stPyro = ROW_AB_STACKS.pyro || 0;
+  const stSc = ROW_AB_STACKS.sc || 0;
   const stFfb = ROW_AB_STACKS.ffb || 0;
   const stAe = ROW_AB_STACKS.ae || 0;
   const stFb1 = ROW_AB_STACKS.fb1 || 0;
 
-  const abMana = 104 * (1 + stAb);
-  const abDmg = Math.round(220.1 + (env.extraSp + stAb * env.abStepSp) * 0.4415);
-  const awDmg = Math.round(638.4 + (env.extraSp + stAw * env.abStepSp) * 1.03);
-  const amDmg = 873.5 + (env.extraSp + stAm * env.abStepSp) * 1.03;
-  const ambDmg = 873.5 + (env.extraSp + stAmb * env.abStepSp) * 1.03;
-  const fblDmg = Math.round(370.5 + (env.extraSp + stFbl * env.abStepSp) * 0.4415);
-  const ffbDmg = Math.round(363.0 + (env.extraSp + stFfb * env.abStepSp) * 0.8827);
-  const aeDmg = Math.round(188.1 + (env.extraSp + stAe * env.abStepSp) * 0.1472);
-  const fb1Dmg = Math.round(109.4 + (env.extraSp + stFb1 * env.abStepSp) * 0.3399);
+  const abMana = 145 * (1 + stAb);
+  const abDmg = Math.round(260.3 + (env.extraSp + stAb * env.abStepSp) * 0.4329);
+  const fblDmg = Math.round(492.6 + (env.extraSp + stFbl * env.abStepSp) * 0.4329);
+  const pyroDmg = Math.round(1021.2 + (env.extraSp + stPyro * env.abStepSp) * 1.717);
+  const pyroDirect = Math.round((675 + (env.extraSp + stPyro * env.abStepSp)) * 1.01);
+  const amDmg = 964.6 + (env.extraSp + stAm * env.abStepSp) * 1.01;
+  const ambDmg = 964.6 + (env.extraSp + stAmb * env.abStepSp) * 1.01;
+  const awDmg = Math.round(720.9 + (env.extraSp + stAw * env.abStepSp) * 1.01);
+  const scDmg = Math.round(271.4 + (env.extraSp + stSc * env.abStepSp) * 0.4329);
+  const aeDmg = Math.round(234.9 + (env.extraSp + stAe * env.abStepSp) * 0.1443);
+  const ffbDmg = Math.round(355.9 + (env.extraSp + stFfb * env.abStepSp) * 0.8657);
+  const fb1Dmg = Math.round(107.4 + (env.extraSp + stFb1 * env.abStepSp) * 0.3333);
 
-  // Exact order: 비작 -> 비격 -> 신화 -> 신화(탄막) -> 화작 -> 샛별 마법봉 (+ 신폭 · 냉화 · 얼화1)
   const rows = [
     {
-      name: `<code>비전 작렬</code> <em>(SP +263 반영)</em> ${mkToggle('ab')}`,
+      name: `<code>비전 작렬</code> <em>(4 레벨 · 주력)</em> ${mkToggle('ab')}`,
       mana: `<strong>~${abMana}</strong>` + (stAb > 0 ? ` <em>(${stAb}중 &times;${1+stAb})</em>` : ' <em>(기본마나 15%)</em>'),
       time: (1.5 / env.haste).toFixed(2) + '초',
-      coeff: '<span class="coeff-pill">42.9%</span> <em style="font-size:11px;">전학파 +22.1 SP/중</em>',
-      dmg: `<strong>~${abDmg}</strong>` + (stAb > 0 ? ` <em>(+${Math.round(stAb * env.abStepSp * 0.4415)})</em>` : ' <em>(50레벨 4등급 /ce 반영 대기)</em>'),
+      coeff: '<span class="coeff-pill">42.9%</span> <em style="font-size:11px;">전학파 +22.4 SP/중 · 치명 18%</em>',
+      dmg: `<strong>~${abDmg}</strong>` + (stAb > 0 ? ` <em>(+${Math.round(stAb * env.abStepSp * 0.4329)})</em>` : ' <em>(탄막 40% · 계시 200% 치명 ~521)</em>'),
       dps: `<strong>${(abDmg / (1.5 / env.haste)).toFixed(1)} DPS</strong>`,
       dpm: formatSpellDpm(abDmg, abMana)
     },
     {
-      name: `<code>비전 격노</code> <em>(SP +263 반영)</em> ${mkToggle('aw')}`,
-      mana: '220',
-      time: (3.5 / env.haste).toFixed(2) + '초',
-      coeff: '<span class="coeff-pill">100%</span> <em style="font-size:11px;">전학파 +263 (+마나5%)</em>',
-      dmg: `<strong>~${awDmg}</strong> <em>(전학파 SP +263 반영 · 48레벨 3등급 /ce 대기${stAw > 0 ? ' · +중첩' + Math.round(stAw * env.abStepSp * 1.03) : ''})</em>`,
-      dps: `<strong>${(awDmg / (3.5 / env.haste)).toFixed(1)} DPS</strong>`,
-      dpm: formatSpellDpm(awDmg, 220)
+      name: `<code>화염 작렬</code> <em>(6 레벨 · 6초 쿨 · 35m 🔥)</em> ${mkToggle('fbl')}`,
+      mana: '280',
+      time: '즉시 (' + (1.5 / env.haste).toFixed(2) + 's GCD)',
+      coeff: '<span class="coeff-pill fire-only">42.9%</span> <em style="font-size:11px;">소각 치명 16% · 열기 확정 +1중</em>',
+      dmg: `<strong>~${fblDmg}</strong> <em>(계시 1순위: 치명+작열 ~${Math.round(fblDmg * 2.1)} + 열기 +2중!${stFbl > 0 ? ' · +' + Math.round(stFbl * env.abStepSp * 0.4329) : ''})</em>`,
+      dps: `<strong style="color:#dc2626;">${(fblDmg / (1.5 / env.haste)).toFixed(1)} DPS</strong>`,
+      dpm: formatSpellDpm(fblDmg, 280)
     },
     {
-      name: `<code>신비한 화살(5 레벨)</code> <em>(SP +263)</em> ${mkToggle('am')}`,
-      mana: '410',
-      time: (5.0 / env.haste).toFixed(2) + '초',
-      coeff: '<span class="coeff-pill">100%</span> <em style="font-size:11px;">전학파 +263 (발당 20%)</em>',
-      dmg: `<strong>${Math.round(amDmg)}</strong> <em>(발당 ~${(amDmg/5).toFixed(1)} &times; 5 · 48레벨 6등급 /ce 대기${stAm > 0 ? ' · +' + Math.round(stAm * env.abStepSp * 1.03) : ''})</em>`,
-      dps: `<strong>${(amDmg / (5.0 / env.haste)).toFixed(1)} DPS</strong>`,
-      dpm: formatSpellDpm(amDmg, 410)
+      name: `<code>불덩이 작렬</code> <em>(6 레벨 · <code>열기</code> 3중 🔥)</em> ${mkToggle('pyro')}`,
+      mana: '335',
+      time: `<strong>${(1.5 / env.haste).toFixed(2)}초</strong> <em>(기본 6초)</em>`,
+      coeff: '<span class="coeff-pill fire-only">170%</span> <em style="font-size:11px;">즉발 100% + 12초 DoT 70%</em>',
+      dmg: `<strong>~${pyroDmg}</strong> <em>(즉발 ~${pyroDirect} + DoT ~${pyroDmg - pyroDirect} · 계시+작열 ~${Math.round(pyroDirect * 2.1 + (pyroDmg - pyroDirect))} 🔥)</em>`,
+      dps: `<strong style="color:#dc2626;">${(pyroDmg / (1.5 / env.haste)).toFixed(1)} DPS 🔥</strong>`,
+      dpm: formatSpellDpm(pyroDmg, 335)
     },
     {
-      name: `<code>신비한 화살(5 레벨)</code> <em>(<code>화살 탄막</code>)</em> ${mkToggle('amb')}`,
+      name: `<code>신비한 화살</code> <em>(6 레벨 · <code>화살 탄막</code>)</em> ${mkToggle('amb')}`,
       mana: '<strong style="color:var(--verified);">0 (무료)</strong>',
       time: `<strong>${(2.5 / env.haste).toFixed(2)}초</strong>`,
-      coeff: '<span class="coeff-pill">100%</span> <em style="font-size:11px;">전학파 +263 (발당 20%)</em>',
+      coeff: '<span class="coeff-pill">100%</span> <em style="font-size:11px;">발당 20% · 계시 선소비 후 시전!</em>',
       dmg: `<strong>${Math.round(ambDmg)}</strong> <em>(발당 ~${(ambDmg/5).toFixed(1)} &times; 5 · 시간 절반!)</em>`,
       dps: `<strong style="color:var(--arcane);">${(ambDmg / (2.5 / env.haste)).toFixed(1)} DPS 🔥</strong>`,
       dpm: formatSpellDpm(ambDmg, 0)
     },
     {
-      name: `<code>화염 작렬</code> <em>(SP +263 · 8초 쿨)</em> ${mkToggle('fbl')}`,
-      mana: '220',
-      time: '즉시 (' + (1.5 / env.haste).toFixed(2) + 's GCD)',
-      coeff: '<span class="coeff-pill gen-only">42.9%</span> <em style="font-size:11px;">전학파 +263 (+111 SP↑)</em>',
-      dmg: `<strong>~${fblDmg}</strong>` + (stFbl > 0 ? ` <em>(+${Math.round(stFbl * env.abStepSp * 0.4415)})</em>` : ' <em>(46레벨 6등급 /ce 반영 대기)</em>'),
-      dps: `<strong>${(fblDmg / (1.5 / env.haste)).toFixed(1)} DPS</strong>`,
-      dpm: formatSpellDpm(fblDmg, 220)
+      name: `<code>신비한 화살</code> <em>(6 레벨 · 일반)</em> ${mkToggle('am')}`,
+      mana: '500',
+      time: (5.0 / env.haste).toFixed(2) + '초',
+      coeff: '<span class="coeff-pill">100%</span> <em style="font-size:11px;">전학파 +263 (밀림 100% 저항)</em>',
+      dmg: `<strong>${Math.round(amDmg)}</strong> <em>(발당 ~${(amDmg/5).toFixed(1)} &times; 5${stAm > 0 ? ' · +' + Math.round(stAm * env.abStepSp * 1.01) : ''})</em>`,
+      dps: `<strong>${(amDmg / (5.0 / env.haste)).toFixed(1)} DPS</strong>`,
+      dpm: formatSpellDpm(amDmg, 500)
     },
     {
-      name: '<code>마법의 샛별 마법봉</code> <em>(전문화 2/2 ✅)</em>',
+      name: `<code>비전 격노</code> <em>(3 레벨 · 6초 쿨)</em> ${mkToggle('aw')}`,
+      mana: '305',
+      time: (3.5 / env.haste).toFixed(2) + '초',
+      coeff: '<span class="coeff-pill">100%</span> <em style="font-size:11px;">전학파 +263 (+마나5% +181 SP)</em>',
+      dmg: `<strong>~${awDmg}</strong> <em>(계시 3순위: 200% 치명 ~${(awDmg * 2).toLocaleString()}!${stAw > 0 ? ' · +' + Math.round(stAw * env.abStepSp * 1.01) : ''})</em>`,
+      dps: `<strong>${(awDmg / (3.5 / env.haste)).toFixed(1)} DPS</strong>`,
+      dpm: formatSpellDpm(awDmg, 305)
+    },
+    {
+      name: `<code>불태우기</code> <em>(6 레벨 · 열기 보조)</em> ${mkToggle('sc')}`,
+      mana: '135',
+      time: (1.5 / env.haste).toFixed(2) + '초',
+      coeff: '<span class="coeff-pill fire-only">42.9%</span> <em style="font-size:11px;">소각 치명 16% · 열기 2중 마무리</em>',
+      dmg: `<strong>~${scDmg}</strong>` + (stSc > 0 ? ` <em>(+${Math.round(stSc * env.abStepSp * 0.4329)})</em>` : ' <em>(치명 시 작열+열기 추가)</em>'),
+      dps: `${(scDmg / (1.5 / env.haste)).toFixed(1)} DPS`,
+      dpm: formatSpellDpm(scDmg, 135)
+    },
+    {
+      name: '<code>마법의 샛별 마법봉</code> <em>(전문화 0/2 실측)</em>',
       mana: '<strong>0</strong> <em>(5SR 유지)</em>',
       time: (1.5 / env.haste).toFixed(2) + '초',
-      coeff: '<span class="coeff-pill gen-only">0%</span> <em style="font-size:11px;">기본 52-98 &times; 1.25 = 65-123</em>',
-      dmg: '<strong>~93.8 / 발</strong> <em>(전학파 주문력 +9 포함 · Lv.52 신규!)</em>',
-      dps: `<strong>${(93.75 / (1.5 / env.haste)).toFixed(1)} DPS 🔥</strong>`,
-      dpm: formatSpellDpm(93.75, 0)
+      coeff: '<span class="coeff-pill gen-only">0%</span> <em style="font-size:11px;">52-98 (전학파 주문력 +9)</em>',
+      dmg: '<strong>~75.0 / 발</strong> <em>(전문화 0pt로도 기존 황천 46.7 DPS 초과!)</em>',
+      dps: `<strong>${(75.0 / (1.5 / env.haste)).toFixed(1)} DPS</strong>`,
+      dpm: formatSpellDpm(75.0, 0)
     },
     {
-      name: `<code>신비한 폭발</code> <em>(4 레벨 · 10m 광역)</em> ${mkToggle('ae')}`,
-      mana: '250',
+      name: `<code>신비한 폭발</code> <em>(5 레벨 · 10m 광역)</em> ${mkToggle('ae')}`,
+      mana: '315',
       time: '즉시 (' + (1.5 / env.haste).toFixed(2) + 's GCD)',
-      coeff: '<span class="coeff-pill">14.3%</span> <em style="font-size:11px;">광역 즉시 시전</em>',
-      dmg: `<strong>~${aeDmg} / 대상</strong>` + (stAe > 0 ? ` <em>(+${Math.round(stAe * env.abStepSp * 0.1472)})</em>` : ' <em>(반경 10m 광역)</em>'),
+      coeff: '<span class="coeff-pill">14.3%</span> <em style="font-size:11px;">반경 10m 즉시 광역</em>',
+      dmg: `<strong>~${aeDmg} / 대상</strong>` + (stAe > 0 ? ` <em>(+${Math.round(stAe * env.abStepSp * 0.1443)})</em>` : ' <em>(4마리 시 ~' + (aeDmg * 4).toLocaleString() + ')</em>'),
       dps: `${(aeDmg / (1.5 / env.haste)).toFixed(1)} DPS (단일)`,
-      dpm: formatSpellDpm(aeDmg, 250, '(단일)')
+      dpm: formatSpellDpm(aeDmg, 315, '(단일)')
     },
     {
-      name: `<code>냉기화염 화살</code> <em>(1 레벨 · 35m 신규 ✅)</em> ${mkToggle('ffb')}`,
+      name: `<code>냉기화염 화살</code> <em>(1 레벨 · 35m 감속)</em> ${mkToggle('ffb')}`,
       mana: '205',
       time: (3.0 / env.haste).toFixed(2) + '초',
-      coeff: '<span class="coeff-pill gen-only">85.7%</span> <em style="font-size:11px;">냉기·화염 이중 학파</em>',
-      dmg: `<strong>~${ffbDmg}</strong>` + (stFfb > 0 ? ` <em>(+${Math.round(stFfb * env.abStepSp * 0.8827)})</em>` : ' <em>(즉발+9초 DoT · 40% 감속)</em>'),
+      coeff: '<span class="coeff-pill gen-only">85.7%</span> <em style="font-size:11px;">이중 학파 · 40% 감속</em>',
+      dmg: `<strong>~${ffbDmg}</strong>` + (stFfb > 0 ? ` <em>(+${Math.round(stFfb * env.abStepSp * 0.8657)})</em>` : ' <em>(즉발+9초 DoT · 원거리 선공)</em>'),
       dps: `${(ffbDmg / (3.0 / env.haste)).toFixed(1)} DPS`,
       dpm: formatSpellDpm(ffbDmg, 205)
     },
@@ -2314,8 +2336,8 @@ function renderSingleSpellTable() {
       name: `<code>얼음 화살(1 레벨)</code> <em>(5초 감속 -40%)</em> ${mkToggle('fb1')}`,
       mana: '<strong>25</strong>',
       time: (1.5 / env.haste).toFixed(2) + '초',
-      coeff: '<span class="coeff-pill gen-only">~33%</span> <em style="font-size:11px;">일반+비작 버프 적용 ✅</em>',
-      dmg: `<strong>~${fb1Dmg}</strong>` + (stFb1 > 0 ? ` <em>(+${Math.round(stFb1 * env.abStepSp * 0.3399)})</em>` : ' <em>(초저마나 카이팅 유틸)</em>'),
+      coeff: '<span class="coeff-pill gen-only">~33%</span> <em style="font-size:11px;">초저마나 카이팅 유틸</em>',
+      dmg: `<strong>~${fb1Dmg}</strong>` + (stFb1 > 0 ? ` <em>(+${Math.round(stFb1 * env.abStepSp * 0.3333)})</em>` : ''),
       dps: `${(fb1Dmg / (1.5 / env.haste)).toFixed(1)} DPS`,
       dpm: formatSpellDpm(fb1Dmg, 25)
     }
@@ -2391,7 +2413,7 @@ function renderComboSimTable() {
   const tbl = document.querySelector('table.sim-table');
   if (tbl) tbl.classList.toggle('combo-editor-off', !comboEditorEnabled);
   const env = getSimEnv();
-  const addKeys = ['aw', 'ab', 'am', 'fb1', 'fbl', 'wd'];
+  const addKeys = ['ab', 'fbl', 'pyro', 'am', 'aw', 'sc', 'fb1', 'wd'];
 
   tbody.innerHTML = comboList.map((c, rIdx) => {
     const m = calcComboMetrics(c, env);
@@ -2434,7 +2456,7 @@ function renderComboSimTable() {
         <div class="seq-controls">
           <div class="seq-palette">${addBtns}</div>
           <div class="seq-opt-row">
-            <label class="seq-opt" title="비전 작렬 중첩(+22.1 SP/중 &amp; 마나 ×2) 반영 ON/OFF"><input type="checkbox" ${(env.abStackGlobal || c.abStackOn) ? 'checked' : ''} onchange="toggleComboOpt(${rIdx},'abStackOn',this.checked)">비작중첩</label>
+            <label class="seq-opt" title="비전 작렬 중첩(+22.4 SP/중 &amp; 마나 ×2) 반영 ON/OFF"><input type="checkbox" ${(env.abStackGlobal || c.abStackOn) ? 'checked' : ''} onchange="toggleComboOpt(${rIdx},'abStackOn',this.checked)">비작중첩</label>
             <label class="seq-opt" title="신비한 화살 채널링 5.0초→2.5초 & 마나 0 (피해량 동일!)"><input type="checkbox" ${c.barrage ? 'checked' : ''} onchange="toggleComboOpt(${rIdx},'barrage',this.checked)">탄막</label>
             <label class="seq-opt" title="신비한 정신 집중: 가장 마나가 큰 주문 1회 무료"><input type="checkbox" ${c.clearcast ? 'checked' : ''} onchange="toggleComboOpt(${rIdx},'clearcast',this.checked)">정집</label>
             <button class="seq-row-clear" onclick="clearComboSteps(${rIdx})" title="스킬 모두 비우기">비우기</button>
@@ -2523,8 +2545,8 @@ function renderScorchSpellTable(senv) {
 
   const rows = [
     {
-      name: '<code>불태우기</code> <em>(4 레벨 · 주력)</em>',
-      mana: '<strong>100</strong> <em>(치명 시 30% 환급)</em>',
+      name: '<code>불태우기</code> <em>(6 레벨 · 주력)</em>',
+      mana: '<strong>135</strong> <em>(치명 시 30% 환급)</em>',
       time: `${t15.toFixed(2)}초`,
       coeff: '<span class="coeff-pill fire-only">42.9%</span> <em style="font-size:11px;">치명 +16% · 취약 +15%</em>',
       dmg: `<strong>~${scDmg}</strong> <em>(비치명 · 치명+작열 별도)</em>`,
@@ -2532,17 +2554,17 @@ function renderScorchSpellTable(senv) {
       dpm: formatSpellDpm(scDmg, sc.mana)
     },
     {
-      name: '<code>화염 작렬</code> <em>(5 레벨 · 6초 쿨 · 35m)</em>',
-      mana: '220',
+      name: '<code>화염 작렬</code> <em>(6 레벨 · 6초 쿨 · 35m)</em>',
+      mana: '280',
       time: `즉시 (${t15.toFixed(2)}s GCD)`,
-      coeff: '<span class="coeff-pill fire-only">42.9%</span> <em style="font-size:11px;">열기 확정 +1중 (치명 +2)</em>',
+      coeff: '<span class="coeff-pill fire-only">42.9%</span> <em style="font-size:11px;">열기 확정 +1중 (계시 치명 +2)</em>',
       dmg: `<strong>~${fblDmg}</strong> <em>(쿨마다 최우선 시전)</em>`,
       dps: `<strong>${(fblDmg / t15).toFixed(1)} DPS</strong>`,
       dpm: formatSpellDpm(fblDmg, fbl.mana)
     },
     {
-      name: '<code>불덩이 작렬</code> <em>(4 레벨 · <code>열기</code> 3중)</em>',
-      mana: '240',
+      name: '<code>불덩이 작렬</code> <em>(6 레벨 · <code>열기</code> 3중)</em>',
+      mana: '335',
       time: `<strong>${t15.toFixed(2)}초</strong> <em>(기본 ${t60.toFixed(1)}s)</em>`,
       coeff: '<span class="coeff-pill fire-only">170%</span> <em style="font-size:11px;">즉발 100% + 12초 DoT 70%</em>',
       dmg: `<strong>~${pyroTotal}</strong> <em>(즉발 ~${pyroDirect} + DoT ~${pyroTotal - pyroDirect})</em>`,
@@ -2559,8 +2581,8 @@ function renderScorchSpellTable(senv) {
       dpm: formatSpellDpm(ffbDmg, ffb.mana)
     },
     {
-      name: '<code>화염 폭풍</code> <em>(2 레벨 · 45초 쿨 광역)</em>',
-      mana: '270',
+      name: '<code>화염 폭풍</code> <em>(3 레벨 · 45초 쿨 광역)</em>',
+      mana: '355',
       time: `즉시 (${t15.toFixed(2)}s GCD)`,
       coeff: '<span class="coeff-pill fire-only">13.6%</span> <em style="font-size:11px;">광역 + 6초 50% 감속</em>',
       dmg: `<strong>~${bwDmg} / 대상</strong> <em>(4마리 시 ~${(bwDmg * 4).toLocaleString()})</em>`,
@@ -2568,8 +2590,8 @@ function renderScorchSpellTable(senv) {
       dpm: formatSpellDpm(bwDmg, bw.mana, '(단일)')
     },
     {
-      name: '<code>불기둥</code> <em>(4 레벨 · 광역 선공)</em>',
-      mana: '650',
+      name: '<code>불기둥</code> <em>(5 레벨 · 광역 선공)</em>',
+      mana: '815',
       time: `${t30.toFixed(2)}초`,
       coeff: '<span class="coeff-pill fire-only">35.7%</span> <em style="font-size:11px;">즉발 + 8초 DoT 광역</em>',
       dmg: `<strong>~${fsDmg} / 대상</strong> <em>(4마리 시 ~${(fsDmg * 4).toLocaleString()})</em>`,
@@ -2577,11 +2599,11 @@ function renderScorchSpellTable(senv) {
       dpm: formatSpellDpm(fsDmg, fs.mana, '(단일)')
     },
     {
-      name: '<code>신비한 화살(5 레벨)</code> <em>(<code>화살 탄막</code> · Lv.55+)</em>',
+      name: '<code>신비한 화살</code> <em>(6 레벨 · <code>화살 탄막</code>)</em>',
       mana: '<strong style="color:var(--verified);">0 (무료)</strong>',
       time: `<strong>${t25.toFixed(2)}초</strong>`,
-      coeff: '<span class="coeff-pill">100%</span> <em style="font-size:11px;">18/30/3 비전 +181 풀적용!</em>',
-      dmg: `<strong>~${amDmg}</strong> <em>(번뜩임 비작 후 탄막 연계)</em>`,
+      coeff: '<span class="coeff-pill">100%</span> <em style="font-size:11px;">18/30/3 전학파 +263 풀적용!</em>',
+      dmg: `<strong>~${amDmg}</strong> <em>(번뜩임 비작4 후 탄막 연계)</em>`,
       dps: `<strong style="color:var(--arcane);">${(amDmg / t25).toFixed(1)} DPS</strong>`,
       dpm: formatSpellDpm(amDmg, 0)
     }
@@ -2668,28 +2690,28 @@ function renderSpecHeadToHeadKpi(senv, scorchMap) {
 
   el.innerHTML = `
     <div class="spec-kpi-card">
-      <div class="spec-kpi-title">🎯 현재 Lv.43 실적용 주문력</div>
-      <div class="spec-kpi-row arcane"><span class="k-lbl">🟣 비전</span><span class="k-val">+${181 + env.extraSp} (100%)</span></div>
-      <div class="spec-kpi-row fire"><span class="k-lbl">🔥 스코치 메이지</span><span class="k-val">+${senv.fireSp} (일반 84%)</span></div>
-      <div class="spec-kpi-note">비전 전용 +29(장화 20·법봉 9)만 화염 미적용 — 장갑 교체로 대폭 개선!</div>
+      <div class="spec-kpi-title">🎯 현재 Lv.52 실적용 주문력</div>
+      <div class="spec-kpi-row arcane"><span class="k-lbl">🟣🔥 비화법 (27/16/0)</span><span class="k-val">+${263 + env.extraSp} (100%)</span></div>
+      <div class="spec-kpi-row fire"><span class="k-lbl">🔥 스코치 메이지</span><span class="k-val">+${senv.fireSp} (100% 통합!)</span></div>
+      <div class="spec-kpi-note">전학파 100% 통합 장비 덕분에 어느 트리로 바꿔도 +263 풀적용 ✅</div>
     </div>
     <div class="spec-kpi-card">
       <div class="spec-kpi-title">⚔️ 대표 보스 사이클 DPS (현재 토글)</div>
-      <div class="spec-kpi-row arcane"><span class="k-lbl">🟣 비전 (④ 폭딜)</span><span class="k-val">${arcM.dps.toFixed(1)} DPS</span></div>
+      <div class="spec-kpi-row arcane"><span class="k-lbl">🟣🔥 비화법 (① 핵심)</span><span class="k-val">${arcM.dps.toFixed(1)} DPS</span></div>
       <div class="spec-kpi-row fire"><span class="k-lbl">🔥 스코치 메이지 (② 루프)</span><span class="k-val">${scBoss.dps.toFixed(1)} DPS</span></div>
-      <div class="spec-kpi-note">바닐라 기본 · 비작중첩/탄막/취약·화마강 토글로 실시간 비교</div>
+      <div class="spec-kpi-note">비화법 탄막 ON 시 ~353 DPS · 계시 프록 시 화작/불작/비격 폭발!</div>
     </div>
     <div class="spec-kpi-card">
       <div class="spec-kpi-title">💧 마나 효율 &amp; 전투 유지력</div>
-      <div class="spec-kpi-row arcane"><span class="k-lbl">🟣 비전</span><span class="k-val">${arcM.dpm.toFixed(2)} DPM · 104.4 MP5</span></div>
+      <div class="spec-kpi-row arcane"><span class="k-lbl">🟣🔥 비화법</span><span class="k-val">${arcM.dpm.toFixed(2)} DPM · 132.8 MP5</span></div>
       <div class="spec-kpi-row fire"><span class="k-lbl">🔥 스코치 메이지</span><span class="k-val">${scBoss.dpm.toFixed(2)} DPM (18/30/3 ${scHyb.dpm.toFixed(2)})</span></div>
-      <div class="spec-kpi-note">비전 시전 중 재생 100% vs 스코치 메이지 롤스로이스 연비</div>
+      <div class="spec-kpi-note">비화법은 명상+법갑(100%)+장비14 = 132.8 MP5로 압도적 지속력!</div>
     </div>
     <div class="spec-kpi-card">
-      <div class="spec-kpi-title">📈 현재 Lv.43 (34pt) 완성도</div>
-      <div class="spec-kpi-row arcane"><span class="k-lbl">🟣 비전</span><span class="k-val">100% 완성 (31/1/2)</span></div>
-      <div class="spec-kpi-row fire"><span class="k-lbl">🔥 스코치 메이지</span><span class="k-val">화염 본체 (1/30/3)</span></div>
-      <div class="spec-kpi-note">정밀함 3/3 포함 · 비전 18pt(번뜩임·탄막·명상)는 Lv.44~60 해금</div>
+      <div class="spec-kpi-title">📈 현재 Lv.52 (43pt) 완성도</div>
+      <div class="spec-kpi-row arcane"><span class="k-lbl">🟣🔥 비화법</span><span class="k-val">핵심 완성 (27/16/0)</span></div>
+      <div class="spec-kpi-row fire"><span class="k-lbl">🔥 스코치 메이지</span><span class="k-val">번뜩임 확보 (10/30/3)</span></div>
+      <div class="spec-kpi-note">비화법은 Lv.53~55 정밀함 3/3(+6% 만적중) 보강이 최우선 과제!</div>
     </div>
   `;
 }
@@ -2932,7 +2954,7 @@ function renderXpRulesSim() {
 
 
 /* ===== UPGRADE v3.0: CHARACTER STAT LAB, PER-ROW AB STACK TOGGLE & SPELL COEFFICIENTS ===== */
-const ROW_AB_STACKS = { ab: 0, aw: 0, am: 0, amb: 0, fbl: 0, ffb: 0, ae: 0, fb1: 0 };
+const ROW_AB_STACKS = { ab: 0, aw: 0, am: 0, amb: 0, fbl: 0, pyro: 0, sc: 0, ffb: 0, ae: 0, fb1: 0 };
 
 function cycleRowAbStack(rowKey) {
   ROW_AB_STACKS[rowKey] = ((ROW_AB_STACKS[rowKey] || 0) + 1) % 5; // 0 -> 1 -> 2 -> 3 -> 4 -> 0
@@ -2941,20 +2963,21 @@ function cycleRowAbStack(rowKey) {
 
 function applyCharPreset(mode) {
   const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
-  setVal('stSta', 80); setVal('stInt', 184); setVal('stSpi', 115);
-  setVal('stGenSp', 152); setVal('stArcSp', 29); setVal('stCrit', 8.74); setVal('stHaste', 0);
+  setVal('stSta', 73); setVal('stInt', 187); setVal('stSpi', 138);
+  setVal('stGenSp', 263); setVal('stArcSp', 0); setVal('stCrit', 6.00); setVal('stHaste', 0);
   const medDefault = (typeof getActiveTalentMods === 'function') ? getActiveTalentMods().meditation : 0.50;
   setVal('stMed', medDefault === 0 ? '0' : medDefault.toFixed(2));
   const ma = document.getElementById('stMageArmor'); if (ma) ma.checked = true;
 
-  if (mode === 'snap0151' || mode === 'snap2308' || mode === 'snap0124' || mode === 'snap0225' || mode === 'snap0016' || mode === 'snap1245' || mode === 'snap0026') {
-    setVal('stSta', 92); setVal('stInt', 184); setVal('stSpi', 115); setVal('stGenSp', 152); setVal('stCrit', 8.74); setVal('stHaste', 15);
+  if (mode === 'snap1926' || mode === 'snap0151' || mode === 'snap2308') {
+    // 12/31 19:26 /ce 버프 상태: 용사냥꾼(+80 SP · 치명 +10%) + 스톰윈드의 힘(+300 HP · 가속 15%)
+    setVal('stGenSp', 343); setVal('stCrit', 16.00); setVal('stHaste', 15);
   }
   else if (mode === 'haste') { setVal('stHaste', 15); }
-  else if (mode === 'intbuff') { setVal('stInt', 208); setVal('stCrit', 9.46); } // 신비한 지능 4레벨 (+22 원지능 × 1.10 → 208)
-  else if (mode === 'fullbuff') { setVal('stSta', 92); setVal('stInt', 208); setVal('stSpi', 115); setVal('stGenSp', 190); setVal('stCrit', 9.46); setVal('stHaste', 15); } // +오일16+놀래기22
-  else if (mode === 'oil') { setVal('stGenSp', 168); } // 하급 마술사 오일 +16 SP
-  else if (mode === 'sp20') { setVal('stGenSp', 174); } // 점박이놀래기 구이 +22 SP
+  else if (mode === 'intbuff') { setVal('stInt', 211); setVal('stCrit', 6.72); } // 신비한 지능 4레벨 (+22 원지능 × 1.10 → 211)
+  else if (mode === 'fullbuff') { setVal('stInt', 211); setVal('stGenSp', 381); setVal('stCrit', 16.72); setVal('stHaste', 15); } // 용사냥꾼+오일16+놀래기22+지능
+  else if (mode === 'oil') { setVal('stGenSp', 279); } // 하급 마술사 오일 +16 SP
+  else if (mode === 'sp20') { setVal('stGenSp', 285); } // 점박이놀래기 구이 +22 SP
   updateCharStatLab();
 }
 
@@ -2969,26 +2992,25 @@ function updateCharStatLab() {
   const med = Number(document.getElementById('stMed')?.value) || 0;
   const mageArmor = document.getElementById('stMageArmor')?.checked ? 0.50 : 0;
 
-  // Apply live talent modifiers from Talent Simulator (baseline Lv.41 includes 신비한 정신 5/5 = +10% Int, 불안정성 3/3 = +3%, 신비의 마법 강화 1/1)
+  // Apply live talent modifiers from Talent Simulator (baseline Lv.52 27/16/0: 신비한 정신 5/5 = +10% Int, 불안정성 1/3 = +1%, 소각 5/5, 충돌 1/3, 법봉 0/2)
   const tm = (typeof getActiveTalentMods === 'function') ? getActiveTalentMods() : {
-    intPct: 0.10, arcaneCritBonus: 1.00, frostCritBonus: 0.50, wandPct: 25,
-    allDmgPct: 0.03, allCritPct: 3.0, arcaneExtraCrit: 0, abFblExtraCrit: 0,
-    fireExtraCrit: 0, fireDmgPct: 0, wrathCastReduce: 0, frostCastReduce: 0, frostDmgPct: 0, rWand: 2
+    intPct: 0.10, arcaneCritBonus: 1.00, frostCritBonus: 0.50, wandPct: 0,
+    allDmgPct: 0.01, allCritPct: 1.0, arcaneExtraCrit: 2.0, abFblExtraCrit: 10.0,
+    fireExtraCrit: 0, fireDmgPct: 0, wrathCastReduce: 0, frostCastReduce: 0, frostDmgPct: 0, rWand: 0
   };
   const rawIntel = baseIntel / 1.10;
   const intel = Math.round(rawIntel * (1 + tm.intPct));
   const intDeltaFromTalent = intel - baseIntel;
-  const critPct = baseCritPct + (tm.allCritPct - 3.0) + (intDeltaFromTalent * 0.03);
+  const critPct = baseCritPct + (tm.allCritPct - 1.0) + (intDeltaFromTalent * 0.03);
 
   const totalArcSp = genSp + arcOnlySp;
-  const deltaArc = totalArcSp - 181;
-  const deltaGen = genSp - 152;
-  const deltaSta = sta - 80;
-  const deltaInt = intel - 184;
+  const deltaArc = totalArcSp - 263;
+  const deltaGen = genSp - 263;
+  const deltaInt = intel - 187;
   const swMightHp = hastePct >= 15 ? 300 : 0; // 스톰윈드의 힘 (+300 HP · 15% 가속)
   const staHp = (s) => s <= 20 ? s : 20 + (s - 20) * 15; // 12/02 KST 실측 공식: 20+(총체력-20)*15
-  const estMaxHp = 712 + staHp(sta) + swMightHp; // Lv.43 순수 기본 HP 712 + 체력 HP + 스톰힘 = 1,632!
-  const estMaxMp = 3396 + deltaInt * 15;
+  const estMaxHp = 1032 + staHp(sta) + swMightHp; // Lv.52 순수 기본 HP 1,032 + 체력 HP(815) = 1,847 (버프 시 2,147!)
+  const estMaxMp = 3615 + deltaInt * 15;
   const wrathMpBonus = estMaxMp * 0.05;
   const abStep = intel * 0.12;
   const hasteMul = 1 + hastePct / 100;
@@ -3002,45 +3024,47 @@ function updateCharStatLab() {
   const tickRegen = 13 + spi / 4;
   const outCastMp5 = Math.round((tickRegen * 2.5) * 10) / 10;
   const combatKeep = Math.min(1, med + mageArmor);
-  const combatMp5 = outCastMp5 * combatKeep;
+  const combatMp5 = outCastMp5 * combatKeep + 14; // 장비 고정 MP5 +14 (수도두건 8 + 데카 6)
   const effGcd = Math.max(1.0, 1.5 / hasteMul);
-  const effWand = 1.5 / hasteMul; // 황천의 마법봉 1.50초 (15% 가속 시 1.30초)
+  const effWand = 1.5 / hasteMul; // 마법의 샛별 마법봉 1.50초 (15% 가속 시 1.30초)
 
   const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
   setTxt('outStaInt', `${Math.round(estMaxHp).toLocaleString()} HP / ${Math.round(estMaxMp).toLocaleString()} MP`);
-  setTxt('outStaIntSub', `체력 ${sta}${swMightHp ? ' (+스톰힘 300)' : ''} · 지능 ${intel}${intDeltaFromTalent ? ` (특성 ${intDeltaFromTalent > 0 ? '+' : ''}${intDeltaFromTalent})` : ''} · 비전 SP +${totalArcSp}`);
+  setTxt('outStaIntSub', `체력 ${sta}${swMightHp ? ' (+스톰힘 300)' : ''} · 지능 ${intel}${intDeltaFromTalent ? ` (특성 ${intDeltaFromTalent > 0 ? '+' : ''}${intDeltaFromTalent})` : ''} · 전학파 SP +${totalArcSp}`);
   setTxt('outIntScale', `+${abStep.toFixed(1)} ~ +${(abStep*4).toFixed(1)} SP`);
-  setTxt('outIntCritSub', `비작3 1중 +${abStep.toFixed(1)}(전학파) · 비격 마나5% +${Math.round(wrathMpBonus)} SP`);
-  setTxt('outSpiRegen', `MP5 ${outCastMp5.toFixed(1)} (2s ${(outCastMp5/2.5).toFixed(1)})`);
-  setTxt('outSpiCombat', `시전 중 MP5 ${combatMp5.toFixed(1)} (${Math.round(combatKeep*100)}% 유지)`);
+  setTxt('outIntCritSub', `비작4 1중 +${abStep.toFixed(1)}(전학파) · 비격3 마나5% +${Math.round(wrathMpBonus)} SP`);
+  setTxt('outSpiRegen', `MP5 ${outCastMp5.toFixed(1)} + 장비 14`);
+  setTxt('outSpiCombat', `전투 MP5 ${combatMp5.toFixed(1)} (시전 ${Math.round(combatKeep*100)}% + 장비14)`);
   setTxt('outHasteGcd', `GCD ${effGcd.toFixed(2)}s`);
-  setTxt('outHasteCap', `황천 법봉 ${effWand.toFixed(2)}s · 하한 1.00s`);
+  setTxt('outHasteCap', `샛별 법봉 ${effWand.toFixed(2)}s · 하한 1.00s`);
 
   if (typeof renderTalentImpactSummary === 'function') renderTalentImpactSummary();
 
-  // Representative skill live damage & DPS table
+  // Representative skill live damage & DPS table (Lv.52 Rank 6/5/4/3)
   const tbody = document.getElementById('charSkillDpsBody');
   if (tbody) {
-    const ab0 = (178.6 + deltaArc * 0.4286) * allMul;
-    const ab1 = (178.6 + deltaArc * 0.4286 + abStep * 0.4286) * allMul;
-    const awDmg = ((368.0 + deltaArc) + wrathMpBonus) * allMul;
-    const amDmg = (766.0 + deltaArc) * allMul;
+    const ab0 = (257.7 + deltaArc * 0.4286) * allMul;
+    const ab1 = (257.7 + deltaArc * 0.4286 + abStep * 0.4286) * allMul;
+    const fblDmg = (487.7 + deltaGen * 0.4286) * allMul * (1 + tm.fireDmgPct);
+    const pyroDmg = (1011.1 + deltaGen * 1.70) * allMul * (1 + tm.fireDmgPct);
+    const amDmg = (955.0 + deltaArc) * allMul;
     const amPer = amDmg / 5;
-    const fblDmg = (312.1 + deltaGen * 0.4286) * allMul * (1 + tm.fireDmgPct);
-    const aeDmg = (170.9 + deltaArc * 0.1429) * allMul;
-    const wandDmg = 56.0 * (1 + tm.wandPct / 100);
-    const wandMin = Math.round(39 * (1 + tm.wandPct / 100));
-    const wandMax = Math.round(73 * (1 + tm.wandPct / 100));
-    const fb1Dmg = (69.7 + deltaGen * 0.33) * allMul * (1 + tm.frostDmgPct);
+    const awDmg = ((533.0 + deltaArc) + wrathMpBonus) * allMul;
+    const aeDmg = (232.6 + deltaArc * 0.1429) * allMul;
+    const wandDmg = 75.0 * (1 + tm.wandPct / 100);
+    const wandMin = Math.round(52 * (1 + tm.wandPct / 100));
+    const wandMax = Math.round(98 * (1 + tm.wandPct / 100));
+    const fb1Dmg = (106.3 + deltaGen * 0.33) * allMul * (1 + tm.frostDmgPct);
 
     const skills = [
-      { name: '비전 작렬 (3 레벨 · 0→1중)', cast: 1.5 / hasteMul, dmg: ab0, mul: arcCritMul(tm.abFblExtraCrit), dmgText: `<strong>~${Math.round(ab0)}</strong> → ~${Math.round(ab1)}` },
-      { name: '비전 격노 (2 레벨)', cast: Math.max(1.0, 3.5 - tm.wrathCastReduce) / hasteMul, dmg: awDmg, mul: arcCritMul(0), dmgText: `<strong>~${Math.round(awDmg)}</strong>` },
-      { name: '신비한 화살 (5 레벨)', cast: 5.0 / hasteMul, dmg: amDmg, mul: arcCritMul(0), dmgText: `<strong>${Math.round(amDmg)}</strong> <em style="font-size:11px;opacity:0.82;">(발당 ~${amPer.toFixed(1)})</em>` },
-      { name: '신비한 화살 (화살 탄막)', cast: 2.5 / hasteMul, dmg: amDmg, mul: arcCritMul(0), dmgText: `<strong>${Math.round(amDmg)}</strong> <em style="font-size:11px;opacity:0.82;">(발당 ~${amPer.toFixed(1)})</em>` },
-      { name: '화염 작렬 (5 레벨)', cast: effGcd, dmg: fblDmg, mul: fireCritMul(tm.abFblExtraCrit + tm.fireExtraCrit), dmgText: `<strong>~${Math.round(fblDmg)}</strong>` },
-      { name: '신비한 폭발 (4 레벨 · 광역)', cast: effGcd, dmg: aeDmg, mul: arcCritMul(tm.arcaneExtraCrit), dmgText: `~${Math.round(aeDmg)} <em style="font-size:11px;opacity:0.82;">/ 대상</em>` },
-      { name: `황천의 마법봉 (전문화 ${tm.rWand}/2)`, cast: 1.5 / hasteMul, dmg: wandDmg, mul: critMul, dmgText: `~${wandDmg.toFixed(1)} <em style="font-size:11px;opacity:0.82;">(${wandMin}-${wandMax})</em>` },
+      { name: '비전 작렬 (4 레벨 · 0→1중)', cast: 1.5 / hasteMul, dmg: ab0, mul: arcCritMul(tm.abFblExtraCrit + tm.arcaneExtraCrit), dmgText: `<strong>~${Math.round(ab0)}</strong> → ~${Math.round(ab1)}` },
+      { name: '화염 작렬 (6 레벨 · 6초 쿨)', cast: effGcd, dmg: fblDmg, mul: fireCritMul(tm.abFblExtraCrit + tm.fireExtraCrit), dmgText: `<strong>~${Math.round(fblDmg)}</strong>` },
+      { name: '불덩이 작렬 (6 레벨 · 열기 3중)', cast: 1.5 / hasteMul, dmg: pyroDmg, mul: fireCritMul(tm.fireExtraCrit), dmgText: `<strong>~${Math.round(pyroDmg)}</strong> <em style="font-size:11px;opacity:0.82;">(1.5초 압축 🔥)</em>` },
+      { name: '신비한 화살 (6 레벨 · 화살 탄막)', cast: 2.5 / hasteMul, dmg: amDmg, mul: arcCritMul(tm.arcaneExtraCrit), dmgText: `<strong>${Math.round(amDmg)}</strong> <em style="font-size:11px;opacity:0.82;">(발당 ~${amPer.toFixed(1)})</em>` },
+      { name: '신비한 화살 (6 레벨 · 일반)', cast: 5.0 / hasteMul, dmg: amDmg, mul: arcCritMul(tm.arcaneExtraCrit), dmgText: `<strong>${Math.round(amDmg)}</strong> <em style="font-size:11px;opacity:0.82;">(발당 ~${amPer.toFixed(1)})</em>` },
+      { name: '비전 격노 (3 레벨)', cast: Math.max(1.0, 3.5 - tm.wrathCastReduce) / hasteMul, dmg: awDmg, mul: arcCritMul(tm.arcaneExtraCrit), dmgText: `<strong>~${Math.round(awDmg)}</strong>` },
+      { name: '신비한 폭발 (5 레벨 · 광역)', cast: effGcd, dmg: aeDmg, mul: arcCritMul(tm.arcaneExtraCrit), dmgText: `~${Math.round(aeDmg)} <em style="font-size:11px;opacity:0.82;">/ 대상</em>` },
+      { name: `마법의 샛별 마법봉 (전문화 ${tm.rWand}/2)`, cast: 1.5 / hasteMul, dmg: wandDmg, mul: critMul, dmgText: `~${wandDmg.toFixed(1)} <em style="font-size:11px;opacity:0.82;">(${wandMin}-${wandMax})</em>` },
       { name: '얼음 화살 (1 레벨)', cast: Math.max(1.0, 1.5 - tm.frostCastReduce) / hasteMul, dmg: fb1Dmg, mul: frostCritMul, dmgText: `~${Math.round(fb1Dmg)}` }
     ];
     tbody.innerHTML = skills.map(s => {
@@ -3057,25 +3081,23 @@ function updateCharStatLab() {
   // Interactive Stat Insights
   const ins = document.getElementById('charInsightsMount');
   if (ins) {
-    const comboMana = 220 + 104 + 410 + 220; // 954 (비격2+비작3+신화5+화작5)
-    const comboManaBar = 220 + 104 + 0 + 220; // 544 (탄막)
+    const comboMana = 145 + 145 + 280 + 500 + 335; // 1,405 (비작4×2+화작6+신화6+불작6)
+    const comboManaBar = 145 + 145 + 280 + 0 + 335; // 905 (탄막 무료)
     const castsNormal = (estMaxMp / comboMana).toFixed(1);
     const castsBar = (estMaxMp / comboManaBar).toFixed(1);
-    const frostLossAm = Math.round(arcOnlySp * 1.0);
-    const frostLossFbl = Math.round(arcOnlySp * 0.4286);
     const critGain = ((critMul - 1) * 100).toFixed(1);
     ins.innerHTML = `
       <div class="insight-box">
-        <div class="ins-t">💡 +10 지능의 실제 복합 가치</div>
-        마나 <strong>+150</strong> · 비작 중첩당 <strong>+1.2 SP</strong>(4중 +4.8) · 비전 격노 마나 5% <strong>+7.5 SP</strong> · 치명 <strong>+0.17%</strong> 동시 상승!
+        <div class="ins-t">💡 +10 지능의 실제 복합 가치 (비화법)</div>
+        마나 <strong>+150</strong> · 비작4 중첩당 <strong>+1.2 SP</strong>(4중 +4.8) · 비전 격노(3) 마나 5% <strong>+7.5 SP</strong> · 치명 <strong>+0.17%</strong> 동시 상승!
       </div>
       <div class="insight-box">
-        <div class="ins-t">❄️ 비전 전용(+${arcOnlySp}) &rarr; 냉기/타계열 전환 시 손실</div>
-        100% 계수 주문 <strong>-${frostLossAm} 피해</strong>, 42.9% 주문 <strong>-${frostLossFbl} 피해</strong> 손실 &rarr; 일반 주문력(<strong>+${genSp}</strong>) 비중이 <strong>${Math.round((genSp/Math.max(1,totalArcSp))*100)}%</strong>로 우수!
+        <div class="ins-t">🔥 전학파 통합 SP (+${genSp}) · 계시 마부 시너지</div>
+        비전 전용 <strong>0</strong>(100% 전학파 통합 ✅)! 노버프 치명 <strong>${critPct.toFixed(1)}%</strong>로 비치명 빈도가 높아 <code>무기 - 계시</code> 발동률이 최상입니다.
       </div>
       <div class="insight-box">
-        <div class="ins-t">🔋 현재 마나(${Math.round(estMaxMp).toLocaleString()}) 콤보 지속력</div>
-        비격2+비작3+신화5+화작5 기준 일반 <strong>${castsNormal}회</strong> / 탄막 프록 <strong>${castsBar}회</strong> 연속 시전 가능 (치명 기댓값 <strong>+${critGain}%</strong>).
+        <div class="ins-t">🔋 현재 마나(${Math.round(estMaxMp).toLocaleString()}) · 전투 MP5 ${combatMp5.toFixed(1)}</div>
+        비화법 풀콤보 기준 일반 <strong>${castsNormal}회</strong> / 탄막 <strong>${castsBar}회</strong> 연속 시전 + 시전 중 132.8 MP5 지속 회복! (공용 치명 기대 <strong>+${critGain}%</strong>)
       </div>
     `;
   }
@@ -3748,8 +3770,8 @@ const GROWTH_CHART_CONFIGS = [
   {
     id: 'sp',
     title: '① 주문력 성장 추이 (Lv.26 → Lv.52)',
-    subtitle: '일반 주문력 +73% 급등 · Lv.52 전학파 100% 통합 완료 ✅',
-    badgeText: '일반 +111 SP 🔥',
+    subtitle: '일반 주문력 56→263(+370%) · Lv.52 전학파 100% 통합 ✅',
+    badgeText: '일반 +370% 🔥',
     zeroBase: true,
     hasPending: false,
     series: [
@@ -3760,39 +3782,39 @@ const GROWTH_CHART_CONFIGS = [
   {
     id: 'dmg',
     title: '② 기대 딜 · 콤보 DPS 성장',
-    subtitle: '신화·비격 1타 & 보스 콤보 DPS (Lv.52 SP+263 하한 반영)',
-    badgeText: 'Lv.52 205+ DPS',
+    subtitle: '신화6(965) · 비격3(721) · 비화법 보스 273 DPS(탄막 353 🔥)',
+    badgeText: '콤보 +197% 🔥',
     zeroBase: true,
-    hasPending: true,
+    hasPending: false,
     series: [
-      { key: 'amDmg', label: '신비한 화살', color: '#7c3aed', area: true, ceDependent: true },
-      { key: 'awDmg', label: '비전 격노', color: '#db2777', area: false, ceDependent: true },
-      { key: 'comboDps', label: '보스 콤보 DPS', color: '#059669', area: false, ceDependent: true }
+      { key: 'amDmg', label: '신비한 화살', color: '#7c3aed', area: true, ceDependent: false },
+      { key: 'awDmg', label: '비전 격노', color: '#db2777', area: false, ceDependent: false },
+      { key: 'comboDps', label: '보스 콤보 DPS', color: '#059669', area: false, ceDependent: false }
     ]
   },
   {
     id: 'hpmp',
     title: '③ 생존 · 자원 성장 (노버프 HP / MP)',
-    subtitle: '12/02 체력 +50% 패치 점프 반영 · Lv.52 노버프 /ce 대기',
-    badgeText: 'Lv.52 /ce 대기',
+    subtitle: 'HP 642→1,847(+188%) · MP 1,380→3,615(+162%) 실측 확정 ✅',
+    badgeText: 'HP 1,847 · MP 3,615',
     zeroBase: true,
-    hasPending: true,
+    hasPending: false,
     series: [
-      { key: 'mp', label: '최대 마나 MP', color: '#2563eb', area: true, ceDependent: true },
-      { key: 'hp', label: '최대 생명력 HP', color: '#ef4444', area: false, ceDependent: true }
+      { key: 'mp', label: '최대 마나 MP', color: '#2563eb', area: true, ceDependent: false },
+      { key: 'hp', label: '최대 생명력 HP', color: '#ef4444', area: false, ceDependent: false }
     ]
   },
   {
     id: 'stats',
     title: '④ 핵심 스탯 & 방어도 · 마법봉 DPS',
-    subtitle: '방어도 350→550(+57%) · 마법봉 DPS 29→62.5(+116% ✅)',
-    badgeText: '방어 550 · 법봉 62.5',
+    subtitle: '방어 350→614(+75%) · 지능 187 · 정신 138 · 법봉 50 DPS(전문화 0/2)',
+    badgeText: '방어 614 · 지 187',
     zeroBase: true,
     hasPending: false,
     series: [
       { key: 'armor', label: '방어도', color: '#d97706', area: true, ceDependent: false },
-      { key: 'intel', label: '지능', color: '#2563eb', area: false, ceDependent: true },
-      { key: 'sta', label: '체력', color: '#ef4444', area: false, ceDependent: true },
+      { key: 'intel', label: '지능', color: '#2563eb', area: false, ceDependent: false },
+      { key: 'spi', label: '정신력', color: '#0891b2', area: false, ceDependent: false },
       { key: 'wandDps', label: '마법봉 DPS', color: '#059669', area: false, ceDependent: false }
     ]
   }
