@@ -35,10 +35,10 @@
         </div>
         <button class="sidebar-close-btn" onclick="closeDrawer()" aria-label="사이드바 닫기">✕</button>
       </div>
-      <div class="brand-sub">휴먼 비화법 · Memphis Edition</div>
+      <div class="brand-sub">Lv.52 휴먼 비화법 · Memphis 2.0</div>
       <div class="char-mini">
-        <div class="stat-cell"><span class="k">레벨 / HP·MP</span><span class="v">Lv.52 · 1,847 / 3,615</span></div>
-        <div class="stat-cell"><span class="k">전학파 주문력</span><span class="v arcane">+263 (100% 통합)</span></div>
+        <div class="stat-cell"><span class="k">HP / MP</span><span class="v">1,847 / 3,615</span></div>
+        <div class="stat-cell"><span class="k">전학파 주문력</span><span class="v arcane">+263 (통합)</span></div>
         <div class="stat-cell"><span class="k">마부 / 무두</span><span class="v gold">141 / 264</span></div>
         <div class="stat-cell"><span class="k">요리·응급·낚시</span><span class="v">150 · 91 · 22</span></div>
       </div>
@@ -46,76 +46,62 @@
 
     <nav class="nav-tree" id="navTree">
       <div class="nav-group">
-        <div class="nav-group-label">01. 성장 (Growth)</div>
+        <div class="nav-group-label">01. 성장</div>
         <button class="nav-btn active" data-tab="tab-talent" data-group="성장" data-title="캐릭터" onclick="openTab('tab-talent', this)">
           <span>캐릭터</span><span class="pill">27/16/0</span>
         </button>
-        <button class="nav-btn" data-tab="tab-skills" data-group="성장" data-title="스킬" onclick="openTab('tab-skills', this)">
+        <button class="nav-btn" data-tab="tab-skills" data-group="성장" data-title="스킬 &amp; 딜 사이클" onclick="openTab('tab-skills', this)">
           <span>스킬</span><span class="pill">비화법·계시</span>
         </button>
-        <button class="nav-btn" data-tab="tab-zones" data-group="성장" data-title="레벨링 (Lv.52 ~ Lv.60)" onclick="openTab('tab-zones', this)">
-          <span>레벨링</span><span class="pill">Lv.52+</span>
+        <button class="nav-btn" data-tab="tab-gear" data-group="성장" data-title="장비 &amp; Pre-BiS" onclick="openTab('tab-gear', this)">
+          <span>장비 &amp; 득템</span><span class="pill">Lv.52 · 16/17</span>
         </button>
-        <button class="nav-btn" data-tab="tab-gear" data-group="성장" data-title="장비 &amp; 득템" onclick="openTab('tab-gear', this)">
-          <span>장비 &amp; 득템</span><span class="pill">16/17</span>
+        <button class="nav-btn" data-tab="tab-zones" data-group="성장" data-title="레벨링 (Lv.52 ~ Lv.60)" onclick="openTab('tab-zones', this)">
+          <span>레벨링</span><span class="pill">Lv.52~60</span>
         </button>
       </div>
 
       <div class="nav-group">
-        <div class="nav-group-label">02. 모험 (Adventure)</div>
-        <button class="nav-btn" data-tab="tab-prof" data-group="모험" data-title="전문기술" onclick="openTab('tab-prof', this)">
-          <span>전문기술</span><span class="pill">마부 141</span>
-        </button>
+        <div class="nav-group-label">02. 모험</div>
         <button class="nav-btn" data-tab="tab-quests" data-group="모험" data-title="던전 &amp; 퀘스트 (알카즈 감옥 · 가라앉은 사원)" onclick="openTab('tab-quests', this)">
-          <span>던전 &amp; 퀘스트</span><span class="pill">7곳 졸업 ✅</span>
+          <span>던전 &amp; 퀘스트</span><span class="pill">11졸업 ✅</span>
         </button>
-        <button class="nav-btn" data-tab="tab-books" data-group="모험" data-title="도서관 책 찾기 &amp; 연구/두루마리" onclick="openTab('tab-books', this)">
-          <span>도서관 책찾기 &amp; 연구</span><span class="pill">40권</span>
+        <button class="nav-btn" data-tab="tab-prof" data-group="모험" data-title="전문기술" onclick="openTab('tab-prof', this)">
+          <span>전문기술</span><span class="pill">141 · 264</span>
+        </button>
+        <button class="nav-btn" data-tab="tab-ah" data-group="모험" data-title="경매장 시세 트래커" onclick="openTab('tab-ah', this)">
+          <span>경매장</span><span class="pill">12/30 · 86종</span>
         </button>
         <button class="nav-btn" data-tab="tab-maps" data-group="모험" data-title="지도 &amp; NPC" onclick="openTab('tab-maps', this)">
           <span>지도 &amp; NPC</span><span class="pill">15거점</span>
         </button>
-        <button class="nav-btn" data-tab="tab-ah" data-group="모험" data-title="경매장 시세 트래커" onclick="openTab('tab-ah', this)">
-          <span>경매장</span><span class="pill">12/29 · 6종</span>
-        </button>
       </div>
 
       <div class="nav-group">
-        <div class="nav-group-label">03. 시스템 (System)</div>
-        <button class="nav-btn" data-tab="tab-mech" data-group="시스템" data-title="실측 메커니즘 &amp; 딜 계산" onclick="openTab('tab-mech', this)">
-          <span>실측 메커니즘 &amp; 딜 계산</span><span class="pill">0.96s</span>
+        <div class="nav-group-label">03. 시스템</div>
+        <button class="nav-btn" data-tab="tab-macro" data-group="시스템" data-title="매크로 &amp; 인게임 설정" onclick="openTab('tab-macro', this)">
+          <span>매크로 &amp; 설정</span><span class="pill">Lv.52</span>
         </button>
-        <button class="nav-btn" data-tab="tab-rules" data-group="시스템" data-title="인게임 규칙" onclick="openTab('tab-rules', this)">
+        <button class="nav-btn" data-tab="tab-addons" data-group="시스템" data-title="애드온 현황 &amp; 패치노트" onclick="openTab('tab-addons', this)">
+          <span>애드온</span><span class="pill">28종</span>
+        </button>
+        <button class="nav-btn" data-tab="tab-rules" data-group="시스템" data-title="인게임 규칙 &amp; 실측 공식" onclick="openTab('tab-rules', this)">
           <span>인게임 규칙</span><span class="pill">공식·XP</span>
         </button>
-        <button class="nav-btn" data-tab="tab-macro" data-group="시스템" data-title="실전 매크로 북" onclick="openTab('tab-macro', this)">
-          <span>실전 매크로 북</span><span class="pill">복사</span>
-        </button>
-        <button class="nav-btn" data-tab="tab-settings" data-group="시스템" data-title="인게임 필수 설정법" onclick="openTab('tab-settings', this)">
-          <span>인게임 설정</span><span class="pill">1.60.1</span>
-        </button>
-        <button class="nav-btn" data-tab="tab-addons" data-group="시스템" data-title="애드온 현황 · 충돌 진단 · LFG 복구" onclick="openTab('tab-addons', this)">
-          <span>애드온</span><span class="pill">24종·49</span>
-        </button>
         <button class="nav-btn" data-tab="tab-patches" data-group="시스템" data-title="패치노트 &amp; 핫픽스 (KST)" onclick="openTab('tab-patches', this)">
-          <span>패치노트 &amp; 핫픽스</span><span class="pill">12/02</span>
-        </button>
-        <button class="nav-btn" data-tab="tab-agy" data-group="시스템" data-title="로컬 파일 &amp; 출처 레지스트리" onclick="openTab('tab-agy', this)">
-          <span>워크스페이스 &amp; 출처</span><span class="pill">docs/</span>
-        </button>
-      </div>
-
-      <div class="nav-group">
-        <div class="nav-group-label">04. 확장 예정 (Future)</div>
-        <button class="nav-btn soon" data-tab="tab-bis" data-group="확장 예정" data-title="40~60레벨 &amp; 레이드 BiS" onclick="openTab('tab-bis', this)">
-          <span>40~60 BiS 플래너</span><span class="pill">예정</span>
+          <span>패치노트</span><span class="pill">12/02</span>
         </button>
       </div>
     </nav>
     <div class="sidebar-footer">
-      <button type="button" class="sidebar-refresh-btn" onclick="forceReloadDashboard()" title="캐시를 비우고 최신 대시보드를 즉시 불러옵니다">
-        <span>↻</span><span>최신 버전 새로고침</span>
-      </button>
+      <div class="sidebar-footer-row">
+        <button type="button" class="sidebar-sub-btn" id="dismissAllBadgesBtn" onclick="dismissAllNavUpdatedBadges()" title="메뉴에 표시된 모든 N 업데이트 뱃지를 읽음 처리합니다">
+          <span>✓</span><span>N 모두 읽음</span>
+        </button>
+        <button type="button" class="sidebar-refresh-btn" onclick="forceReloadDashboard()" title="캐시를 비우고 최신 대시보드를 즉시 불러옵니다">
+          <span>↻</span><span>새로고침</span>
+        </button>
+      </div>
     </div>
   </aside>
 
@@ -132,7 +118,7 @@
       </div>
       <div class="topbar-right">
         <div class="top-search">
-          <input type="search" id="globalSearch" placeholder="전체 검색 (0.96, 데네브...)" oninput="filterCards(this.value)">
+          <input type="search" id="globalSearch" placeholder="전체 검색 (단축키 /)" oninput="filterCards(this.value)">
           <span class="kbd-hint">/</span>
         </div>
         <button class="icon-btn theme-toggle-btn" id="themeToggleBtn" onclick="toggleMemphisTheme()" title="라이트 / 다크 테마 전환">
@@ -144,20 +130,20 @@
       </div>
     </header>
 
-    <!-- Half-screen / Narrow Horizontal Quick Tab Strip -->
+    <!-- Half-screen / Narrow Horizontal Quick Tab Strip (12 Streamlined Tabs) -->
     <div class="quick-strip" id="quickStrip">
       <button class="q-pill active" data-tab="tab-talent" onclick="openTab('tab-talent')">캐릭터</button>
       <button class="q-pill" data-tab="tab-skills" onclick="openTab('tab-skills')">스킬</button>
       <button class="q-pill" data-tab="tab-gear" onclick="openTab('tab-gear')">장비&amp;득템</button>
-      <button class="q-pill" data-tab="tab-patches" onclick="openTab('tab-patches')">패치노트</button>
+      <button class="q-pill" data-tab="tab-zones" onclick="openTab('tab-zones')">레벨링</button>
       <button class="q-pill" data-tab="tab-quests" onclick="openTab('tab-quests')">던전&amp;퀘스트</button>
-      <button class="q-pill" data-tab="tab-maps" onclick="openTab('tab-maps')">지도</button>
       <button class="q-pill" data-tab="tab-prof" onclick="openTab('tab-prof')">전문기술</button>
       <button class="q-pill" data-tab="tab-ah" onclick="openTab('tab-ah')">경매장</button>
-      <button class="q-pill" data-tab="tab-macro" onclick="openTab('tab-macro')">매크로</button>
-      <button class="q-pill" data-tab="tab-mech" onclick="openTab('tab-mech')">메커니즘</button>
-      <button class="q-pill" data-tab="tab-books" onclick="openTab('tab-books')">도서관</button>
-      <button class="q-pill" data-tab="tab-zones" onclick="openTab('tab-zones')">레벨링</button>
+      <button class="q-pill" data-tab="tab-maps" onclick="openTab('tab-maps')">지도</button>
+      <button class="q-pill" data-tab="tab-macro" onclick="openTab('tab-macro')">매크로&amp;설정</button>
+      <button class="q-pill" data-tab="tab-addons" onclick="openTab('tab-addons')">애드온</button>
+      <button class="q-pill" data-tab="tab-rules" onclick="openTab('tab-rules')">인게임 규칙</button>
+      <button class="q-pill" data-tab="tab-patches" onclick="openTab('tab-patches')">패치노트</button>
     </div>
     </div>
 
@@ -180,15 +166,15 @@
         <div class="hero-deck">
           <div class="hero-top">
             <div class="hero-id">
-              <h2>휴먼 비화법 (27/16/0) <span class="badge verified">✅ Lv.52 · 12/31 19:26 /ce 실측</span></h2>
-              <p>레벨 <strong>52</strong> · <strong><code>여마력사의 첨탑</code></strong>(+62 SP · <strong><code>무기 - 계시</code></strong> 부여 ✅) &amp; <strong><code>마법의 샛별 마법봉</code></strong>(50.0 DPS · 전문화 0/2) 장착!<br>
-              노버프 실측 <strong>1,847 HP / 3,615 MP</strong> (버프 2,147 / 3,615) · 체 73 / 지 187 / 정 138 · <strong>전학파 +263</strong> (버프 +343 · 오일+놀래기 +301) · 방어도 <strong>614</strong> · 전투 <strong>132.8 MP5</strong>! <em>(※ <code>정밀함</code> 0/3 상태이므로 Lv.53~55 최우선 투자 권장)</em></p>
+              <h2>휴먼 비화법 (27/16/0) <span class="badge verified">✅ Lv.52 · 12/31 /ce 실측</span></h2>
+              <p><code>여마력사의 첨탑</code>(+62 SP · <code>무기 - 계시</code>) &amp; <code>마법의 샛별 마법봉</code>(50.0 DPS) 장착 완료!<br>
+              전학파 <strong>+263 SP</strong>(100% 통합) · 전투 <strong>132.8 MP5</strong> · 방어도 <strong>614</strong> &middot; <em>다음 투자: Lv.53~55 <code>정밀함</code> 3/3 최우선!</em></p>
             </div>
-            <div class="hero-actions">
-              <button class="action-chip" onclick="document.getElementById('growthChartsCard')?.scrollIntoView({behavior:'smooth'})"><strong>📈 Lv.26&rarr;52 성장 그래프</strong> 주문력·딜·HP/MP·방어 4종 확정</button>
-              <button class="action-chip" onclick="openTab('tab-skills')"><strong>🔥 비화법 + 계시 딜사이클</strong> 1&rarr;4순위 프록 소비 · Lv.53~60 로드맵</button>
-              <button class="action-chip" onclick="openTab('tab-quests')"><strong>🏰 16던전 졸업 기록</strong> 다음 목표: 알카즈 감옥(1/10) · 가라앉은 사원</button>
-            </div>
+          </div>
+          <div class="hero-actions">
+            <button class="action-chip" onclick="document.getElementById('growthChartsCard')?.scrollIntoView({behavior:'smooth'})"><strong>📈 성장 그래프</strong><span>Lv.26&rarr;52 스탯·딜 추이 4종</span></button>
+            <button class="action-chip" onclick="openTab('tab-skills')"><strong>🔥 비화법 + 계시</strong><span>프록 1&rarr;4순위 · Lv.60 로드맵</span></button>
+            <button class="action-chip" onclick="openTab('tab-quests')"><strong>🏰 던전 진행도</strong><span>11곳 졸업 · 다음 알카즈·사원</span></button>
           </div>
           <div class="kpi-grid" style="margin-bottom:0;">
             <div class="kpi"><div class="label">노버프 HP / MP (12/31 /ce)</div><div class="val" style="color:var(--verified);">1,847 / 3,615</div><div class="sub">스톰힘 버프 2,147 / 3,615 · 체 73 · 지 187 · 정 138</div></div>
@@ -215,7 +201,7 @@
               <div class="equip-slot q-rare" data-wow="마법학자 수도두건" tabindex="0">
                 <div class="equip-ico-wrap"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_helmet_27.jpg" alt="마법학자 수도두건" loading="lazy"></div>
                 <div class="equip-meta">
-                  <div class="equip-top-row"><span class="equip-slot-lbl">머리</span><span class="equip-new-tag">NEW</span></div>
+                  <div class="equip-top-row"><span class="equip-slot-lbl">머리</span></div>
                   <div class="equip-name">마법학자 수도두건</div>
                   <div class="equip-stat">모든 주문 +18 &middot; MP5 +8 &middot; 방어 57</div>
                 </div>
@@ -223,7 +209,7 @@
               <div class="equip-slot q-rare" data-wow="급사의 죔쇠" tabindex="0">
                 <div class="equip-ico-wrap"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_necklace_14.jpg" alt="급사의 죔쇠" loading="lazy"></div>
                 <div class="equip-meta">
-                  <div class="equip-top-row"><span class="equip-slot-lbl">목</span><span class="equip-new-tag">NEW</span></div>
+                  <div class="equip-top-row"><span class="equip-slot-lbl">목</span></div>
                   <div class="equip-name">급사의 죔쇠</div>
                   <div class="equip-stat">지능 +10 &middot; 정신 +7 &middot; 모든 주문 +8</div>
                 </div>
@@ -239,7 +225,7 @@
               <div class="equip-slot q-uncommon" data-wow="마법의 십자군 망토" tabindex="0">
                 <div class="equip-ico-wrap"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_cape_02.jpg" alt="마법의 십자군 망토" loading="lazy"></div>
                 <div class="equip-meta">
-                  <div class="equip-top-row"><span class="equip-slot-lbl">등</span><span class="equip-new-tag">NEW</span></div>
+                  <div class="equip-top-row"><span class="equip-slot-lbl">등</span></div>
                   <div class="equip-name">마법의 십자군 망토</div>
                   <div class="equip-stat">모든 주문 +14 &middot; 방어 33 &middot; <span class="equip-ench">방어도 +60</span></div>
                 </div>
@@ -247,7 +233,7 @@
               <div class="equip-slot q-rare" data-wow="마도사의 로브" tabindex="0">
                 <div class="equip-ico-wrap"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_chest_cloth_17.jpg" alt="마도사의 로브" loading="lazy"></div>
                 <div class="equip-meta">
-                  <div class="equip-top-row"><span class="equip-slot-lbl">가슴</span><span class="equip-new-tag">NEW</span></div>
+                  <div class="equip-top-row"><span class="equip-slot-lbl">가슴</span></div>
                   <div class="equip-name">마도사의 로브</div>
                   <div class="equip-stat">지+6 &middot; 정+5 &middot; 모든 주문 +22 &middot; <span class="equip-ench">주문+4/방+24</span></div>
                 </div>
@@ -255,7 +241,7 @@
               <div class="equip-slot q-uncommon" data-wow="마법의 호화 팔보호구" tabindex="0">
                 <div class="equip-ico-wrap"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_bracer_07.jpg" alt="마법의 호화 팔보호구" loading="lazy"></div>
                 <div class="equip-meta">
-                  <div class="equip-top-row"><span class="equip-slot-lbl">손목</span><span class="equip-new-tag">NEW</span></div>
+                  <div class="equip-top-row"><span class="equip-slot-lbl">손목</span></div>
                   <div class="equip-name">마법의 호화 팔보호구</div>
                   <div class="equip-stat">모든 주문 +14 &middot; 방어 28 &middot; <span class="equip-ench">체력 +7</span></div>
                 </div>
@@ -266,7 +252,7 @@
               <div class="equip-slot q-rare" data-wow="수감자의 손등싸개" tabindex="0">
                 <div class="equip-ico-wrap"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_gauntlets_17.jpg" alt="수감자의 손등싸개" loading="lazy"></div>
                 <div class="equip-meta">
-                  <div class="equip-top-row"><span class="equip-slot-lbl">손</span><span class="equip-new-tag">NEW</span></div>
+                  <div class="equip-top-row"><span class="equip-slot-lbl">손</span></div>
                   <div class="equip-name">수감자의 손등싸개</div>
                   <div class="equip-stat">정신 +12 &middot; 모든 주문 +15 &middot; <span class="equip-ench">주문+4/방+24</span></div>
                 </div>
@@ -274,7 +260,7 @@
               <div class="equip-slot q-uncommon" data-wow="마법의 거미아귀 벨트" tabindex="0">
                 <div class="equip-ico-wrap"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_belt_03.jpg" alt="마법의 거미아귀 벨트" loading="lazy"></div>
                 <div class="equip-meta">
-                  <div class="equip-top-row"><span class="equip-slot-lbl">허리</span><span class="equip-new-tag">NEW</span></div>
+                  <div class="equip-top-row"><span class="equip-slot-lbl">허리</span></div>
                   <div class="equip-name">마법의 거미아귀 벨트</div>
                   <div class="equip-stat">모든 주문 +19 &middot; 방어 37 (Lv.46)</div>
                 </div>
@@ -282,7 +268,7 @@
               <div class="equip-slot q-uncommon" data-wow="마법의 배반자 바지" tabindex="0">
                 <div class="equip-ico-wrap"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_pants_06.jpg" alt="마법의 배반자 바지" loading="lazy"></div>
                 <div class="equip-meta">
-                  <div class="equip-top-row"><span class="equip-slot-lbl">다리</span><span class="equip-new-tag">NEW</span></div>
+                  <div class="equip-top-row"><span class="equip-slot-lbl">다리</span></div>
                   <div class="equip-name">마법의 배반자 바지</div>
                   <div class="equip-stat">모든 주문 +25 &middot; 방어 57 &middot; <span class="equip-ench">주문+4/방+24</span></div>
                 </div>
@@ -290,7 +276,7 @@
               <div class="equip-slot q-uncommon" data-wow="마법의 황혼매듭 장화" tabindex="0">
                 <div class="equip-ico-wrap"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_boots_05.jpg" alt="마법의 황혼매듭 장화" loading="lazy"></div>
                 <div class="equip-meta">
-                  <div class="equip-top-row"><span class="equip-slot-lbl">발</span><span class="equip-new-tag">NEW</span></div>
+                  <div class="equip-top-row"><span class="equip-slot-lbl">발</span></div>
                   <div class="equip-name">마법의 황혼매듭 장화</div>
                   <div class="equip-stat">모든 주문 +19 &middot; 방어 45 &middot; <span class="equip-ench">주문+4/방+24</span></div>
                 </div>
@@ -333,7 +319,7 @@
               <div class="equip-slot q-uncommon" data-wow="마법의 샛별 마법봉" tabindex="0">
                 <div class="equip-ico-wrap"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_wand_07.jpg" alt="마법의 샛별 마법봉" loading="lazy"></div>
                 <div class="equip-meta">
-                  <div class="equip-top-row"><span class="equip-slot-lbl">원거리</span><span class="equip-new-tag">NEW</span></div>
+                  <div class="equip-top-row"><span class="equip-slot-lbl">원거리</span></div>
                   <div class="equip-name">마법의 샛별 마법봉</div>
                   <div class="equip-stat">52-98 (<strong>50.0 DPS</strong> · 전문화 0/2) &middot; 모든 주문 +9</div>
                 </div>
@@ -341,7 +327,7 @@
               <div class="equip-slot q-uncommon" data-wow="선택받은 자의 징표" tabindex="0">
                 <div class="equip-ico-wrap"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_talisman_08.jpg" alt="선택받은 자의 징표" loading="lazy"></div>
                 <div class="equip-meta">
-                  <div class="equip-top-row"><span class="equip-slot-lbl">장신구 1</span><span class="equip-new-tag">NEW</span></div>
+                  <div class="equip-top-row"><span class="equip-slot-lbl">장신구 1</span></div>
                   <div class="equip-name">선택받은 자의 징표</div>
                   <div class="equip-stat">피격 2% 확률 1분간 모든 능력치 +25 (마라우돈 ✅)</div>
                 </div>
@@ -349,16 +335,17 @@
               <div class="equip-slot q-rare" data-wow="데카의 마지막 숨결" tabindex="0">
                 <div class="equip-ico-wrap"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_gem_pearl_05.jpg" alt="데카의 마지막 숨결" loading="lazy"></div>
                 <div class="equip-meta">
-                  <div class="equip-top-row"><span class="equip-slot-lbl">장신구 2</span><span class="equip-new-tag">NEW</span></div>
+                  <div class="equip-top-row"><span class="equip-slot-lbl">장신구 2</span></div>
                   <div class="equip-name">데카의 마지막 숨결</div>
                   <div class="equip-stat">MP5 +6 &middot; 사용: 10m 적 45% 감속 (줄파락 ✅)</div>
                 </div>
               </div>
             </div>
           </div>
-          <p style="margin:9px 0 0; font-size:12.5px; color:var(--rd-ink-2);">
-            <strong>부위 합계 100% 일치 ✅ (Lv.52 /ce 실측):</strong> 전학파 모든 주문력 <strong>+263</strong> (<code>여마력사의 첨탑</code> +62[<code>무기 - 계시</code>] · <code>마법의 배반자 바지</code> +25 · <code>마도사의 로브</code> +22 · <code>마법의 거미아귀 벨트</code> +19 · <code>마법의 황혼매듭 장화</code> +19 · <code>마법학자 수도두건</code> +18 · <code>수감자의 손등싸개</code> +15 · <code>마법의 십자군 망토</code> +14 · <code>마법의 호화 팔보호구</code> +14 · <code>자선가의 반지</code> +10 · <code>마법의 샛별 마법봉</code> +9 · <code>급사의 죔쇠</code> +8 · <code>담녹색 어깨보호대</code> +7 · <code>정화된 반지</code> +5 · 키트 4부위 +16) · 방어도 <strong>614</strong> (장비·키트·망토 550 + 민첩 64) · 전투 <strong>MP5 132.8</strong>. <button class="sim-btn" style="padding:2px 8px;font-size:12px;margin-left:4px;" onclick="openTab('tab-gear')">장비 상세 &amp; 업그레이드 로드맵 &rarr;</button>
-          </p>
+          <div class="equip-foot-bar">
+            <span><strong>16슬롯 합계 일치 ✅</strong> &middot; 장비 주문력 +247 + 키트 4부위 +16 = <strong>전학파 +263</strong> &middot; 방어 614 (장비 550 + 민첩 64) &middot; 전투 MP5 132.8</span>
+            <button type="button" class="sim-btn primary" onclick="openTab('tab-gear')">장비 상세 &amp; Lv.52~60 Pre-BiS &rarr;</button>
+          </div>
         </div>
 
         <!-- 1.8. CHARACTER GROWTH LINE CHARTS & MILESTONE COMPARISON (Lv.26 -> Lv.52) -->
@@ -951,80 +938,42 @@
         </div>
       </section>
 
-      <!-- TAB: LEVELING (Lv.42 ~ Lv.60 · Alliance Arcane Mage) -->
+      <!-- TAB: LEVELING (Lv.50 ~ Lv.60 · Alliance Arcane-Fire Mage) -->
       <section id="tab-zones" class="tab">
         <div class="card">
-          <h2>🗺️ 얼라이언스 · 비전 마법사 추천 레벨링 사냥터 (Lv.42 ~ Lv.60)</h2>
+          <h2>🗺️ 얼라이언스 · 비화법 추천 레벨링 사냥터 (Lv.50 ~ Lv.60) <span class="badge verified">현재 Lv.52 ⭐</span></h2>
           <div class="callout" style="margin-top:0;">
-            <strong>비전(31/0/1~2) 솔플 강점 극대화:</strong> <code>신비한 화살</code> 밀림 100% 저항 + 전투 재생 100%(101.9 MP5) + 단일 폭딜로 <strong>얼라이언스 전용 퀘스트 밀집 허브 &amp; 야수(무두질) 지역</strong>을 쉬지 않고 밀어주는 루트입니다.<br>
-            인던 상세 동선·득템(다음 목표: <strong>울다만 · 줄파락 · 마라우돈 ⭐</strong>)은 <strong>던전 &amp; 퀘스트</strong> 탭을 참고하세요.
+            <strong>Lv.52 비화법(27/16/0 · <code>무기 - 계시</code>) 솔플 강점:</strong> 전학파 SP <strong>+263</strong> + 전투 재생 100%(<strong>132.8 MP5</strong>) + <code>신비한 화살</code> 밀림 100% 저항으로 <strong>얼라이언스 후반 퀘스트 허브 · 오염된 식물(악령의 숲) · 고수익 무두질(264/300)</strong>을 병행합니다.<br>
+            인던 상세 동선·득템(다음 목표: <strong>알카즈 감옥 잔여 퀘 · 가라앉은 사원 ⭐</strong>)은 <strong>던전 &amp; 퀘스트</strong> 탭을 참고하세요.
             <button class="map-jump-btn" onclick="openTab('tab-quests')" style="margin-left:6px;">🏰 던전 &amp; 퀘스트 바로가기</button>
           </div>
           <div class="table-wrap" style="margin-bottom:0;">
             <table>
               <thead>
-                <tr><th>레벨 구간</th><th>1순위 얼라 추천 사냥터 (대륙 · 거점 · 좌표)</th><th>병행 지역 &amp; 인던</th><th>비전 솔플 · 무두질 포인트</th></tr>
+                <tr><th>레벨 구간</th><th>1순위 얼라 추천 사냥터 (대륙 · 거점 · 좌표)</th><th>병행 지역 &amp; 인던</th><th>비화법 솔플 · 무두질 포인트</th></tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Lv.42~45</strong><br><span class="badge verified">현재 구간 ⭐</span></td>
+                  <td><strong>Lv.50~55</strong><br><span class="badge verified">현재 구간 ⭐</span></td>
                   <td>
-                    <strong>강물터 (Riverglades) — 파홀드 성채</strong> <span class="badge arcane">포에버 신규 0순위 🔥</span><br>
-                    동부왕국 붉은마루 북쪽(불타는 평원 직전 우측 갈림길) &rarr; 남쪽 섬 얼라 거점 <strong>파홀드 성채</strong> (비행 해금)<br>
-                    동쪽 <strong>화약심지 항구</strong>에서 <strong>타나리스(스팀휘들) 직통 배편</strong> 운행!<br>
+                    <strong>악령의 숲 — 갈퀴가지 숲 &amp; 에메랄드 성소</strong> (얼라 거점 · 칼림도어 북부)<br>
+                    잿빛골짜기 북쪽 도로 &rarr; 갈퀴가지 숲(<code>62.5, 24.2</code>) · 펄볼그/사티로스 + <strong>오염된 식물</strong><br>
                     <br style="margin-bottom:4px;">
-                    <strong>페랄라스 — 페더문 요새</strong> (얼라 전용 · 칼림도어 남서부)<br>
-                    해안 선착장(<code>44.6, 43.4</code>) 배 탑승 &rarr; 섬 요새(<code>30.2, 43.2</code>) · Lv.41~48 연퀘 20개+<br>
-                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('feathermoon')">🌍 페더문</button>
-                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('gadgetzan')">🌍 타나리스(가젯잔)</button>
-                  </td>
-                  <td>
-                    <strong>신규 인던: 크롤도크 보루 (Lv.40~45 🔥)</strong><br>
-                    요새 정문(<code>43.5, 39.5</code>) 서쪽 언덕 동굴 포탈(<code>37.5, 37.2</code>)<br>
-                    <strong>보상:</strong> <strong>[황혼의 고서]</strong> 세뇌된 자의 목장식(i46 · 현 Lv.30 목걸이 최우선 업글!) · <strong>[머그의 눈]</strong> i47 지팡이<br>
-                    <strong>병행:</strong> 울다만 (<code>42.6, 12.2</code>) &middot; 무법항 후반 퀘 &middot; 슬픔의 늪
-                  </td>
-                  <td><strong>지금 Lv.43 최고 추천 루트:</strong> 강물터 40~45 연퀘 &rarr; <strong>크롤도크 보루</strong>(목걸이 업글!) &rarr; 화약심지 항구 배로 <strong>타나리스 직행</strong>!<br><em>(※ 파홀드 성채 선행 연퀘 후 입장 · 내부 숏컷 재료: 철 주괴 12 + 두꺼운 가죽 4)</em></td>
-                </tr>
-                <tr>
-                  <td><strong>Lv.45~50</strong></td>
-                  <td>
-                    <strong>동부 내륙지 — 아에리 봉우리</strong> (얼라 전용 · 동부왕국 북동부)<br>
-                    힐스브래드 동쪽 길 진입 &rarr; 아에리 봉우리(<code>14.2, 44.8</code>) · 늑대/올빼미야수/트롤<br>
-                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('aeriepeak')">🌍 아에리 봉우리 맵</button>
-                    <br style="margin-bottom:4px;">
-                    <strong>타나리스 중·남부 (가젯잔)</strong> — 칼림도어 남동부<br>
-                    강물터 화약심지 항구 배 &rarr; 스팀휘들 항구 &rarr; 가젯잔 연퀘 (<code>63.0, 31.0</code> &rarr; <code>73.0, 45.0</code>)<br>
-                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('gadgetzan')">🌍 타나리스 맵</button>
-                  </td>
-                  <td>
-                    <strong>신규 인던: 알카즈 감옥 (Lv.48~53 🔥)</strong><br>
-                    먼지진흙 습지대 알카즈 섬 (데피아즈·나가 신규 5인 인던)<br>
-                    <strong>병행:</strong> 이글거리는 협곡(<code>38.6, 27.8</code>) &middot; 줄파락(Lv.44~54) &middot; 마라우돈(Lv.46~55) &middot; 포에버 신규 지역 <strong>셴드랄라스</strong>
-                  </td>
-                  <td>아에리 봉우리는 호드 간섭 적고 야수 풍부(<code>두꺼운 가죽</code> &rarr; <code>튼튼한 가죽</code>) &middot; 줄파락 <code>당근이 달린 지팡이</code>(+3% 이속) &middot; 신규 <strong>알카즈 감옥</strong> 진입!</td>
-                </tr>
-                <tr>
-                  <td><strong>Lv.50~55</strong></td>
-                  <td>
                     <strong>운고로 분화구 — 마샬의 야영지</strong> (칼림도어 최남단)<br>
                     타나리스 서남쪽 입구(<code>27.0, 57.0</code>) &rarr; 마샬의 야영지(<code>43.6, 9.6</code>)<br>
                     <button class="map-jump-btn macro" onclick="jumpToMacroNode('gadgetzan')">🌍 운고로 방면 맵</button>
-                    <br style="margin-bottom:4px;">
-                    <strong>악령의 숲 — 갈퀴가지 숲</strong> (얼라 거점 · 칼림도어 북부)<br>
-                    잿빛골짜기 북쪽 도로 &rarr; 갈퀴가지 숲(<code>62.5, 24.2</code>) · 펄볼그/사티로스
                   </td>
                   <td>
                     <strong>서부 역병지대 (서리바람 야영지)</strong> — 얼라 전용 (<code>43.0, 85.2</code>)<br>
                     <button class="map-jump-btn macro" onclick="jumpToMacroNode('chillwind')">🌍 서리바람 맵</button><br>
-                    <strong>인던:</strong> 알카즈 감옥(Lv.48~53) &middot; 가라앉은 사원(Lv.50~60) &middot; 검은바위 나락(Lv.52~60)
+                    <strong>인던:</strong> <strong>알카즈 감옥</strong>(잔여 퀘) &middot; <strong>가라앉은 사원</strong>(Lv.50~60 ⭐) &middot; 검은바위 나락(Lv.52~60)
                   </td>
-                  <td>악령의 숲 캐스터·사티로스 상대로 <code>신화</code> 밀림 100% 저항 압승 &middot; 운고로 공룡 <code>튼튼한 가죽</code> + 마력의 수정(구체자의 정원 연계!) &middot; <code>룬매듭 옷감</code> 진입</td>
+                  <td>악령의 숲 <code>세나리온 식물 고약</code>으로 <code>채찍뿌리 줄기</code>·<code>어둠용의 숨결</code>(물약과 쿨 별도!) 확보 &middot; 운고로 공룡 <code>튼튼한 가죽</code>·<code>데빌사우루스 가죽</code> 고수익 무두질(264&rarr;300)!</td>
                 </tr>
                 <tr>
-                  <td><strong>Lv.55~60</strong></td>
+                  <td><strong>Lv.55~60</strong><br><span class="badge arcane">만렙 진입 🔥</span></td>
                   <td>
-                    <strong>하이잘 산 (Mount Hyjal)</strong> <span class="badge arcane">포에버 신규 만렙 지역 🔥</span><br>
+                    <strong>하이잘 산</strong> <span class="badge arcane">포에버 신규 만렙 지역 🔥</span><br>
                     칼림도어 북부 Lv.54~60 신규 엔드게임 지역<br>
                     <br style="margin-bottom:4px;">
                     <strong>서부·동부 역병지대 &amp; 여명의 설원</strong><br>
@@ -1039,72 +988,124 @@
                   </td>
                   <td>포에버 신규 엔드게임(<strong>하이잘 산 · 검은아귀 요새 · 구체자의 정원</strong>) + 은빛 여명회 Pre-BiS 파밍 &middot; <code>숙련 타기</code>(천골마 900G) 완성</td>
                 </tr>
+                <tr>
+                  <td><strong>Lv.45~50</strong><br><span class="badge">완료/정리</span></td>
+                  <td>
+                    <strong>동부 내륙지 — 아에리 봉우리</strong> (<code>14.2, 44.8</code>) &middot; <strong>타나리스</strong> (가젯잔)<br>
+                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('aeriepeak')">🌍 아에리 봉우리</button>
+                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('gadgetzan')">🌍 타나리스</button>
+                  </td>
+                  <td>
+                    이글거리는 협곡(<code>38.6, 27.8</code>) &middot; 포에버 신규 지역 <strong>셴드랄라스</strong><br>
+                    줄파락(6/10) &middot; 마라우돈(9/9 ✅) &middot; 알카즈 감옥(1/10)
+                  </td>
+                  <td>가라앉은 사원·알카즈 감옥 선행 퀘스트 수락 거점으로만 순회 추천.</td>
+                </tr>
               </tbody>
             </table>
           </div>
         </div>
 
         <div class="card">
-          <h2>🟣✨ 비전 마법사 전용 광사냥터 (얼라이언스 · Lv.42 ~ Lv.60)</h2>
+          <h2>🎯 Lv.52 맞춤 · -2레벨 최적 필드 사냥터 TOP 4 (49~51레벨) <span class="badge verified">12/31 업데이트</span></h2>
           <div class="callout info" style="margin-top:0;">
-            <strong>비전(31/0/1~2) 광사냥 운용법 (냉법 눈보라 15마리 몰이 ❌):</strong> <code>눈보라 연마</code>·<code>얼음 보호막</code>이 없으므로, <strong>체력 약한 근접 몹 3~5마리만 모아 <code>얼음 갑옷</code> + <code>얼음 회오리(1 레벨)</code> &rarr; <code>불기둥(4 레벨)</code> &rarr; <code>냉기 돌풍</code> 감속 + <code>신비한 폭발(4 레벨)</code> 무빙 폭파</strong>로 10초 내 정리합니다.<br>
-            비전 SP 179 풀적용 + 치명 배율 200% + 전투 MP5 101.9 덕분에 3~5마리 소규모 회전 효율이 매우 높습니다! <em>(※ 줄파락 묘지 15마리 솔플은 냉기 이중특성 전환 시에만 가능)</em>
+            <strong>-2레벨 황금 구간(50레벨 · 49~51레벨 몹):</strong> 저항 손실이 적고 사냥 속도가 빠릅니다.<br>
+            <strong>포에버 신규 지역:</strong> 셴드랄라스(Lv.38~45) 졸업 &middot; 하이잘 산(Lv.54~60)은 Lv.54 이후 진입 추천 &middot; <strong>알카즈 감옥(Lv.48~53)</strong>은 지금 적정 구간입니다.<br>
+            <strong>인던 경험치 규칙:</strong> 파티 최고 레벨이 처치 몹보다 13레벨 이상 높으면 전원 몹 처치 XP 0 (퀘스트 완료 XP는 정상 지급).
           </div>
           <div class="table-wrap" style="margin-bottom:0;">
             <table>
               <thead>
-                <tr><th>레벨 구간</th><th>비전 맞춤 광사냥터 (얼라 접근 · 좌표 · 대상)</th><th>비전 3~5마리 폭파 포인트 &amp; 주의</th><th>드랍 &amp; 시너지</th></tr>
+                <tr><th>추천 사냥터 (대륙 · 위치 · 좌표)</th><th>몹 레벨 / 대상</th><th>장점 &amp; 부수 득템</th><th>추천 대상</th></tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Lv.42~44</strong><br><span class="badge verified">지금 최적 ⭐</span></td>
                   <td>
-                    <strong>슬픔의 늪 — 동부 해안 멀록</strong> (동부왕국 남동부)<br>
-                    다크샤이어 &rarr; 죽음의 고개 동쪽 직진 &rarr; 해안가(<code>83~86, 28~50</code>) · 멀록 (Lv.40~43)<br>
-                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('nethergarde')">🌍 슬픔의 늪 방면</button>
+                    <strong>악령의 숲 남부 — 마른가지일족</strong><br>
+                    칼림도어 &middot; 악령의 숲 남쪽 (<code>48.0, 91.0</code>)
                   </td>
-                  <td><strong>비전 광사냥 1순위!</strong> 체력 낮고 100% 근접이라 3~4마리 <code>불기둥</code>+<code>신폭</code> 컷 쾌적<br><em>(주의: 빈사 도주 시 추가 애드만 <code>화염 작렬</code>로 차단)</em></td>
-                  <td>호드 간섭 적음 &middot; 진주/조개 &middot; 빠른 경험치 회전</td>
+                  <td><strong>Lv.48~50</strong><br>마른가지일족 길잡이 등 인간형</td>
+                  <td>밀집도 높고 안전 &middot; <code>마법 옷감</code> · <code>룬무늬 옷감</code> + 평판템</td>
+                  <td><span class="badge verified">안전 솔플 ⭐</span></td>
                 </tr>
                 <tr>
-                  <td><strong>Lv.42~45</strong><br><span class="badge verified">퀘스트 병행</span></td>
                   <td>
-                    <strong>타나리스 — 사막유랑단 야영지 (물의 샘 벌판)</strong> (칼림도어 남동부)<br>
-                    가젯잔 동쪽(<code>63.0, 31.0</code>) · 사막유랑단 도적/강도 (Lv.40~43)<br>
-                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('gadgetzan')">🌍 가젯잔 맵</button>
+                    <strong>악령의 숲 남서부 — 비취불꽃 사티로스</strong><br>
+                    칼림도어 &middot; 악령의 숲 남서쪽 (<code>41.0, 85.0</code> ~ <code>43.0, 87.0</code>)
                   </td>
-                  <td>천막 캠프가 딱 <strong>3~4마리 묶음</strong>이라 비전 소규모 폭파에 안성맞춤<br><em>(주의: 은신 도적 &middot; 그물 투척 개체 경계, <code>방어의 비약</code> 유지)</em></td>
-                  <td><code>마법옷감</code> &middot; 가젯잔 퀘스트 동시 클리어</td>
+                  <td><strong>Lv.50~51</strong><br>비취불꽃의 악마추종자 등 인간형</td>
+                  <td>딱 -1~-2레벨 최적 &middot; 옷감 + 희귀 연금/마부 도안</td>
+                  <td><span class="badge arcane">최적 효율 🔥</span></td>
                 </tr>
                 <tr>
-                  <td><strong>Lv.43~47</strong><br><span class="badge">얼라 거점 인근</span></td>
                   <td>
-                    <strong>페랄라스 — 분노의 흉터 설인 / 숲발톱 놀 외곽</strong> (칼림도어 남서부)<br>
-                    페더문 본토 동쪽 설인 동굴(<code>58.0, 55.0</code>) &middot; 놀 외곽(<code>70~74, 42~48</code>) (Lv.42~47)<br>
-                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('feathermoon')">🌍 페더문 맵</button>
+                    <strong>서부 역병지대 — 펠스톤 농장 · 남부 묘지</strong><br>
+                    동부 왕국 &middot; 서부 역병지대 (<code>37.3, 56.8</code> &middot; <code>53.0, 33.0</code>)
+                    <br><button class="map-jump-btn macro" onclick="jumpToMacroNode('chillwind')">🌍 서리바람 맵</button>
                   </td>
-                  <td>얼라 <code>페더문 요새</code> 바로 인근 정비 최상! 설인 3마리 근접 폭파 가능<br><em>(주의: 놀 주술사 캐스터는 <code>마법 차단</code> 후 먼저 단일 컷)</em></td>
-                  <td>설인 <code>두꺼운 가죽</code> 무두질 + <code>마법옷감</code> 동시 파밍</td>
+                  <td><strong>Lv.50~52</strong><br>언데드 근접 무리</td>
+                  <td>경험치 최고 효율 (Lv.52엔 달슨의 눈물 <code>46.2, 51.9</code> 연계)<br><em>※ 필드 경쟁 매우 심함</em></td>
+                  <td><span class="badge">광역 사냥</span></td>
                 </tr>
                 <tr>
-                  <td><strong>Lv.44~48</strong><br><span class="badge warn">근접 선별</span></td>
                   <td>
-                    <strong>타나리스 — 잊혀진 항구 남쪽바다 해적단</strong> (칼림도어 남동부)<br>
-                    해안 동굴(<code>68.5, 41.5</code>) 통과 &rarr; 해안·선박(<code>73.0, 45.0</code>) · 해적 (Lv.44~45)<br>
-                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('gadgetzan')">🌍 타나리스 맵</button>
+                    <strong>운고로 분화구 — 중앙·서부 늪지</strong><br>
+                    칼림도어 &middot; 운고로 분화구 (<code>55.0, 58.0</code> ~ <code>50.0, 60.0</code>)
+                    <br><button class="map-jump-btn macro" onclick="jumpToMacroNode('gadgetzan')">🌍 운고로 방면</button>
                   </td>
-                  <td>근접 해적 <strong>3~5마리만 선별</strong>해 <code>불기둥</code>+<code>신폭</code> 폭파<br><em>(주의: 총잡이·포수 원거리 몹은 단일 <code>신화</code>로 먼저 처리 · PvP 주의)</em></td>
-                  <td><code>마법옷감</code> 최고 밀집도 &middot; 가젯잔 해적 연퀘 병행</td>
+                  <td><strong>Lv.50~52</strong><br>송진괴물 · 송진껍질괴물</td>
+                  <td>경쟁 적음 &middot; <code>생명의 정수</code> 드랍 &middot; 주변 야수 무두질 병행</td>
+                  <td><span class="badge verified">저경쟁 파밍</span></td>
                 </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="prose-note" style="margin:12px 0 0; color: var(--rd-ink-2); font-size: 13px;">
+            <strong>병행 던전:</strong> 경쟁 피할 땐 <strong>알카즈 감옥</strong>(Lv.48~53 &middot; 먼지진흙 습지대 알카즈 섬 <code>75.3, 14.1</code> 지하 포탈 &middot; <code>여마력사의 첨탑</code>) 또는 <strong>마라우돈 내부</strong>(Lv.50~52) 솔플을 추천합니다.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>🟣✨ 비화법 전용 광사냥터 (얼라이언스 · Lv.50 ~ Lv.60)</h2>
+          <div class="callout info" style="margin-top:0;">
+            <strong>비화법(27/16/0) 광사냥 운용법:</strong> <code>눈보라 연마</code>·<code>얼음 보호막</code>이 없으므로, <strong>체력 약한 근접 몹 3~5마리만 모아 <code>얼음 갑옷(3)</code> + <code>얼음 회오리(1)</code> &rarr; <code>불기둥(5)</code> &rarr; <code>냉기 돌풍</code> 감속 + <code>신비한 폭발(5)</code> 무빙 폭파</strong>로 10초 내 정리합니다.<br>
+            전학파 SP +263 풀적용 + 전투 MP5 132.8 덕분에 소규모 회전 효율이 매우 높습니다!
+          </div>
+          <div class="table-wrap" style="margin-bottom:0;">
+            <table>
+              <thead>
+                <tr><th>레벨 구간</th><th>맞춤 광사냥터 (얼라 접근 · 좌표 · 대상)</th><th>3~5마리 폭파 포인트 &amp; 주의</th><th>드랍 &amp; 시너지</th></tr>
+              </thead>
+              <tbody>
                 <tr>
-                  <td><strong>Lv.50~55</strong><br><span class="badge arcane">얼라 최고 명당 🔥</span></td>
+                  <td><strong>Lv.50~55</strong><br><span class="badge arcane">지금 최고 명당 🔥</span></td>
                   <td>
                     <strong>서부 역병지대 — 슬픔의 언덕 &rarr; 달슨의 눈물</strong> (동부왕국 북부)<br>
                     얼라 <code>서리바람 야영지</code>(<code>43.0, 85.2</code>) 바로 북쪽! <code>51.0, 77.0</code> &rarr; <code>46.0, 51.0</code> (Lv.51~54)<br>
                     <button class="map-jump-btn macro" onclick="jumpToMacroNode('chillwind')">🌍 서리바람 맵</button>
                   </td>
-                  <td>얼라 거점에서 말 타고 1분! 순수 근접·저체력 언데드라 <strong>비전 4~5마리 <code>신폭</code> 폭파 최강 효율</strong><br><em>(주의: 로밍 정예만 피해서 순환)</em></td>
+                  <td>얼라 거점에서 말 타고 1분! 순수 근접·저체력 언데드라 <strong>4~5마리 <code>불기둥(5)</code>+<code>신폭(5)</code> 폭파 최강 효율</strong><br><em>(주의: 로밍 정예만 피해서 순환 · <code>방어의 비약</code> 유지)</em></td>
                   <td><code>룬매듭 옷감</code> &middot; 은빛 여명회 스컬지석 대량 파밍</td>
+                </tr>
+                <tr>
+                  <td><strong>Lv.51~56</strong><br><span class="badge verified">무두질 병행</span></td>
+                  <td>
+                    <strong>운고로 분화구 — 타르 야수 &amp; 공룡 평원</strong> (칼림도어 최남단)<br>
+                    마샬의 야영지 남서쪽 평원 (<code>45~58, 35~65</code>) · 근접 공룡·야수 (Lv.50~54)<br>
+                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('gadgetzan')">🌍 운고로 방면</button>
+                  </td>
+                  <td>단일 <code>비작4</code>+<code>화작6</code>+<code>열기 불작6</code> 초고속 1사이클 컷 + 2~3마리 소규모 폭파 병행<br><em>(주의: 정예 데빌사우루스 로밍 시야 확보 필수!)</em></td>
+                  <td><code>튼튼한 가죽</code>(14.7s) &middot; 마력의 수정(구체자의 정원 연계)</td>
+                </tr>
+                <tr>
+                  <td><strong>Lv.55~60</strong><br><span class="badge">후반 파밍</span></td>
+                  <td>
+                    <strong>동부 역병지대 — 코린 삼거리 / 여명의 설원 — 설인 동굴</strong><br>
+                    희망의 빛 예배당(<code>81.6, 59.2</code>) 서쪽 &middot; 눈망루 남쪽 설인(<code>66.0, 42.0</code>)<br>
+                    <button class="map-jump-btn macro" onclick="jumpToMacroNode('lightshope')">🌍 역병지대 맵</button>
+                  </td>
+                  <td>근접 언데드·설인 3~4마리 <code>얼회</code> &rarr; <code>불기둥(5)</code> &rarr; <code>신폭(5)</code> 정리</td>
+                  <td><code>룬매듭 옷감</code> &middot; <code>튼튼한 가죽</code> &middot; <code>겨울눈 펄볼그</code> 평판</td>
                 </tr>
               </tbody>
             </table>
@@ -1208,125 +1209,112 @@
         </details>
       </section>
 
-      <!-- TAB: GEAR & UPGRADES -->
-      <!-- TAB: GEAR & BIS LOOT -->
+      <!-- TAB: GEAR & PRE-BIS (LV.52 LIVE SYNC + LV.52~60 PRE-BIS ROADMAP) -->
       <section id="tab-gear" class="tab">
         <!-- 1. INTEGRATED UPGRADE SUMMARY BANNER -->
         <div class="callout verified" style="margin-top:0;">
-          <strong>✨ 최근 장비 업그레이드 요약 (15 / 17 슬롯 장착 · Lv.43 3부위 대폭 교체! +12.75 EP 🎉)</strong><br>
-          <span style="font-size:13.2px;"><strong>노버프 HP 1,632 / MP 3,396</strong> <strong>· 일반 152 + 비전 29 = 총 비전 +181</strong> (오일+놀래기 +219! · 체 80 · 지 184 · 정 115 · 방어 488)</span>
+          <strong>✨ Lv.52 착용 장비 핵심 요약 (16 / 17 슬롯 장착 · 12/31 /ce 실측 · 전학파 SP +263 🔥)</strong><br>
+          <span style="font-size:13.2px;">노버프 <strong>1,847 HP / 3,615 MP</strong> &middot; 전학파 <strong>+263 SP</strong>(100% 통합 · 비전/화염/냉기 손실 0%) &middot; 방어도 <strong>614</strong> &middot; 전투 <strong>132.8 MP5</strong></span>
           <div class="gear-summary-list">
-            <span class="gear-summary-chip">손 <code>마법의 검은안개 장갑</code> <strong>모든 주문 +14 · 방어 34 · 키트 +4/+24 (+5.75 EP 🔥)</strong></span>
-            <span class="gear-summary-chip">손가락 2 <code>자선가의 반지</code> <strong>지능 +5 · 모든 주문 +10 (도서관 20권 · +5.30 EP 🔥)</strong></span>
-            <span class="gear-summary-chip">등 <code>영롱한 망토</code> <strong>체+5 · 지+5 · 모든 주문 +6 · 방어 27 (+1.25 EP ✅)</strong></span>
-            <span class="gear-summary-chip">가슴·발 <code>마법의 흙점쟁이 웃옷</code>(+20) &middot; <code>성난 비전의 왕실 장화</code>(비전+20) <strong>풀키트 4부위 ✅</strong></span>
+            <span class="gear-summary-chip">주무기 <code>여마력사의 첨탑</code> <strong>체21·지21·주문+62 · <code>무기 - 계시</code> 🔥</strong></span>
+            <span class="gear-summary-chip">머리·목 <code>마법학자 수도두건</code>(+18·MP5+8) &middot; <code>급사의 죔쇠</code>(지10·정7·주문+8)</span>
+            <span class="gear-summary-chip">장신구 <code>선택받은 자의 징표</code> &middot; <code>데카의 마지막 숨결</code>(MP5+6)</span>
+            <span class="gear-summary-chip">방어구 키트 4부위(가슴·손·다리·발) + 망토 방어 +60 + 손목 체 +7 <strong>풀마부 완료 ✅</strong></span>
           </div>
         </div>
 
-        <!-- 2. EQUIPPED GEAR FULL TABLE (CLEAN ENCHANT/KIT STATUS, NO DATES OR NEXT GOALS) -->
+        <!-- 2. LV.52~60 CORE UPGRADE & PRE-BIS TARGETS -->
         <div class="card">
-          <h2>현재 착용 장비 <span class="badge verified">15 / 17 슬롯 · Lv.43</span></h2>
-          <div class="table-wrap">
+          <h2>🎯 Lv.52 ~ Lv.60 핵심 업그레이드 &amp; Pre-BiS 목표 <span class="badge gold">주문력 &gt; 지능 &gt; 적중 &gt; 체력</span></h2>
+          <p class="prose-note" style="margin-top:0;">
+            가중치(<strong>모든 주문 1.00</strong> &middot; <strong>지능 0.80</strong> &middot; <strong>적중 +1% = 10.0</strong> &middot; 체력 0.45 &middot; 정신력 0.25) 기준 현재 <strong>어깨·목·장신구·손</strong> 순으로 교체 효율이 가장 높습니다.<br>
+            아이템을 호버·탭하면 상세 툴팁이 열리며, 버튼으로 던전 공략으로 바로 이동합니다.
+          </p>
+          <div class="table-wrap" style="margin-bottom:0;">
             <table>
               <thead>
-                <tr><th>부위</th><th>아이템 명칭</th><th>기본 스탯</th><th>주문력 / 특수효과</th><th>마부 / 키트 상태</th></tr>
+                <tr><th>우선순위 · 부위</th><th>목표 아이템 (툴팁)</th><th>핵심 스탯 &amp; 현재 장비 대비 교체 가치</th><th>획득처 · 던전 공략</th></tr>
               </thead>
               <tbody>
-                <tr><td><strong>머리</strong></td><td><strong><code>기가볼트 전자반응기</code></strong> (희귀 · i36 · Lv.31)</td><td><strong>지능 +8 &middot; 정신 +9</strong></td><td><strong>모든 주문 +8</strong> &middot; 사용: 전방 번개 피해</td><td><span class="badge">부여 불가 (현 구간 마부·키트 없음)</span></td></tr>
-                <tr><td><strong>목</strong></td><td><strong><code>독수리의 녹옥 부적</code></strong> (고급 · Lv.30)</td><td><strong>체력 +5 &middot; 지능 +5</strong></td><td>&mdash;</td><td><span class="badge warn">부여 필요</span> 추천: <code>목걸이 - 주문력</code> (+6)</td></tr>
-                <tr><td><strong>어깨</strong></td><td><strong><code>담녹색 어깨보호대</code></strong> (희귀 · i36 · 방어 39 · 우리 보상)</td><td><strong>체력 +5 &middot; 지능 +10</strong></td><td><strong>모든 주문 +7</strong></td><td><span class="badge">부여 불가 (만렙 평판 마부 전 없음)</span></td></tr>
-                <tr><td><strong>등 (망토)</strong></td><td><strong><code>영롱한 망토</code></strong> (희귀 · i41 · 방어 27 · 히든 퀘 ✅)</td><td><strong>체력 +5 &middot; 지능 +5</strong></td><td><strong>모든 주문 +6</strong></td><td><span class="badge warn">부여 필요</span> 추천: <code>망토 - 하급 보호</code> (+20 방어)</td></tr>
-                <tr><td><strong>가슴</strong></td><td><strong><code>마법의 흙점쟁이 웃옷</code></strong> (고급 · i41 · Lv.36 · 방어 54)</td><td>&mdash;</td><td><strong>모든 주문 +20</strong></td><td><span class="badge verified">키트 적용: 주문력 +4 · 방어도 +24 ✅</span></td></tr>
-                <tr><td><strong>손목</strong></td><td><strong><code>반란의 소매장식</code></strong> (고급 · i42 · 가라앉은 도시 · 방어 24)</td><td><strong>체력 +7</strong></td><td><strong>모든 주문 +7</strong></td><td><span class="badge verified">마부 적용: 체력 +3 ✅</span> (업글 추천: <code>손목 - 하급 체력</code> +4 / <code>손목 - 체력</code> +6 / 지능 +5)</td></tr>
-                <tr><td><strong>손</strong></td><td><strong><code>마법의 검은안개 장갑</code></strong> (고급 · i41 · Lv.36 · 방어 34 ✅)</td><td>&mdash;</td><td><strong>모든 주문 +14</strong></td><td><span class="badge verified">키트 적용: 주문력 +4 · 방어도 +24 ✅</span></td></tr>
-                <tr><td><strong>허리</strong></td><td><strong><code>역병잎 밧줄</code></strong> (희귀 · i34 · Lv.29 · 방어 28)</td><td><strong>지능 +10</strong></td><td><strong>모든 주문 +7 &middot; HP5 +5</strong></td><td><span class="badge">부여 불가 (마부·키트 불가 부위)</span></td></tr>
-                <tr><td><strong>다리</strong></td><td><strong><code>마술사의 흙점쟁이 바지</code></strong> (고급 · i39 · Lv.34 · 방어 45)</td><td><strong>체력 +7 &middot; 지능 +11</strong></td><td><strong>모든 주문 +6</strong></td><td><span class="badge verified">키트 적용: 주문력 +4 · 방어도 +24 ✅</span></td></tr>
-                <tr><td><strong>발</strong></td><td><strong><code>성난 비전의 왕실 장화</code></strong> (고급 · i44 · Lv.39 · 방어 40)</td><td>&mdash;</td><td><strong>비전 +20</strong></td><td><span class="badge verified">키트 적용: 주문력 +4 · 방어도 +24 ✅</span></td></tr>
-                <tr><td><strong>손가락 1</strong></td><td><strong><code>정화된 반지</code></strong> (희귀 · i44 · 가시덩굴 구릉 보상)</td><td><strong>지능 +12</strong></td><td><strong>모든 주문 +5</strong></td><td><span class="badge">부여 불가 (마부·키트 불가 부위)</span></td></tr>
-                <tr><td><strong>손가락 2</strong></td><td><strong><code>자선가의 반지</code></strong> (희귀 · i35 · 도서관 20권 보상 ✅)</td><td><strong>지능 +5</strong></td><td><strong>모든 주문 +10</strong></td><td><span class="badge">부여 불가 (마부·키트 불가 부위)</span></td></tr>
-                <tr><td><strong>장신구 1</strong></td><td><strong><code>물약 가방</code></strong> (고급 · i33 · Lv.24)</td><td>&mdash;</td><td>사용: 무작위 물약 효과</td><td><span class="badge">부여 불가 (마부·키트 불가 부위)</span></td></tr>
-                <tr><td><strong>장신구 2</strong></td><td><em>(빈 슬롯 1칸)</em></td><td>&mdash;</td><td>&mdash;</td><td><span class="badge warn">부여 불가 · 공석 1칸</span></td></tr>
-                <tr><td><strong>주장비 (양손)</strong></td><td><strong><code>혈기가시 지팡이</code></strong> (희귀 · i41 · Lv.36 · 가라앉은 도시)</td><td><strong>체력 +12 &middot; 지능 +11 &middot; 정신 +12</strong></td><td><strong>모든 주문 +46</strong></td><td><span class="badge warn">임시 부여 추천</span> <code>하급 마술사 오일</code> (+16 · 16s) · <code>무기 - 계시</code></td></tr>
-                <tr><td><strong>보조장비</strong></td><td><em>(양손 지팡이 착용 중)</em></td><td>&mdash;</td><td>&mdash;</td><td><span class="badge">양손 무기 장착 중</span></td></tr>
-                <tr><td><strong>원거리</strong></td><td><strong><code>황천의 마법봉</code></strong> (희귀 · i40 · 속도 1.50 · 마법사 연퀘)</td><td><strong>지능 +3</strong></td><td><strong>비전 +9</strong> &middot; 49-91 (전문화 2/2 · <strong>46.7 DPS</strong>)</td><td><span class="badge verified">마법사 연퀘 완료 ✅</span></td></tr>
+                <tr>
+                  <td><strong>1순위 · 목</strong><br><span class="badge arcane">확정 보상 ⭐</span></td>
+                  <td><strong><code>신비의 수정 목걸이</code></strong> (희귀 · 마법사 직업 퀘)</td>
+                  <td><strong>지+6 &middot; 모든 주문 +16</strong> (20.8 EP)<br>현 <code>급사의 죔쇠</code>(지10·정7·주문+8 · 17.8 EP) 대비 <strong>주문력 +8↑ · 확정 획득!</strong></td>
+                  <td><strong>가라앉은 사원</strong> 마법사 직업 퀘 <code>몰파즈 처치</code> 보상<br><button type="button" class="quest-jump-btn" onclick="jumpToTabAnchor('tab-quests','q-sec-alcaz-st-route')">🔗 알카즈·사원 통합 동선</button></td>
+                </tr>
+                <tr>
+                  <td><strong>1순위 · 어깨</strong><br><span class="badge verified">최대 공백 부위</span></td>
+                  <td><strong><code>썩은아귀 어깨보호대</code></strong> (희귀 · Lv.48)<br>대안: <code>오우거 마법사의 어깨덧옷</code> (적중+1%)</td>
+                  <td><strong>지+18 &middot; 모든 주문 +13</strong> (27.4 EP!)<br>현 Lv.29 <code>담녹색 어깨보호대</code>(체5·지10·주문+7 · 17.3 EP) 대비 <strong>+10.1 EP 압도적 업글!</strong></td>
+                  <td><strong>마라우돈</strong> 썩은아귀 드랍 / 크롤도크 보루 일반 몹<br><button type="button" class="quest-jump-btn" onclick="openTab('tab-quests')">🔗 던전 &amp; 퀘스트</button></td>
+                </tr>
+                <tr>
+                  <td><strong>1순위 · 장신구</strong><br><span class="badge gold">알카즈 잔여 퀘 병행</span></td>
+                  <td><strong><code>자를라의 간식 주머니</code></strong> (희귀 · Lv.50)</td>
+                  <td><strong>모든 주문 +11</strong> + 자저 13 + 사용 효과<br>현 <code>선택받은 자의 징표</code>(피격 발동) 대비 <strong>상시 주문력 +11 &amp; 딜 장신구 완성!</strong></td>
+                  <td><strong>알카즈 감옥</strong> 불길포효 드랍 (잔여 9퀘 진행 중 병행!)<br><button type="button" class="quest-jump-btn" onclick="jumpToTabAnchor('tab-quests','q-sec-alcaz-st-route')">🔗 알카즈·사원 통합 동선</button></td>
+                </tr>
+                <tr>
+                  <td><strong>2순위 · 손</strong><br><span class="badge db">적중 보강</span></td>
+                  <td><strong><code>복합 장갑</code></strong> (희귀 · Lv.47 · 착귀)</td>
+                  <td><strong>체+15 &middot; 모든 주문 +11 &middot; 적중 +1%</strong> (27.8 EP)<br>현 <code>수감자의 손등싸개</code>(정12·주문+15 · 18.0 EP) 대비 <strong>적중+1%·체력+15 대폭 상승!</strong></td>
+                  <td><strong>알카즈 감옥</strong> 일반 몬스터 드랍 (경매장 거래 가능)</td>
+                </tr>
+                <tr>
+                  <td><strong>2순위 · 다리</strong><br><span class="badge">스탯 보강</span></td>
+                  <td><strong><code>마법충격 다리보호구</code></strong> (희귀 · Lv.45)</td>
+                  <td><strong>체+9 &middot; 지+10 &middot; 모든 주문 +23</strong> (35.1 EP)<br>현 <code>마법의 배반자 바지</code>(주문+25 · 25.0 EP) 대비 주문 -2로 <strong>체+9·지+10(+10.1 EP) 확보!</strong></td>
+                  <td><strong>줄파락</strong> 안투술 드랍 (잔여 4퀘 병행 시 노림)</td>
+                </tr>
+                <tr>
+                  <td><strong>참고 · 가슴 / 머리</strong><br><span class="badge">가라앉은 사원</span></td>
+                  <td><code>아탈라이 예언자의 의복</code> (Lv.50)<br><code>금은보석 머리장식</code> (퀘 보상)</td>
+                  <td><code>아탈라이 예언자의 의복</code>(정22·주문+13 · 방78) · <code>금은보석 머리장식</code>(체9·지17·정18·주문+4)<br>현 <code>마도사의 로브</code>(+22)·<code>마법학자 수도두건</code>(+18·MP5+8)이 순수 화력 우위 — 생존·마나 스왑 참고.</td>
+                  <td><strong>가라앉은 사원</strong> 예언자 잠말란 / [학카르의 화신] 보상</td>
+                </tr>
+                <tr>
+                  <td><strong>참고 · 무기</strong><br><span class="badge verified">현재 종결급 ✅</span></td>
+                  <td><code>발명가의 초전도검</code> (주문+60 · 치명+1%)<br><code>학카르의 뾰족지팡이</code> (체16·정16·주문+62)</td>
+                  <td>현 <strong><code>여마력사의 첨탑</code></strong>(체21·지21·주문+62 + <strong><code>무기 - 계시</code></strong>)가 Lv.58~60 만렙 던전 전까지 <strong>최종 종결급!</strong><br><em>(※ 한손검+보조장비 세팅 전환 시에만 <code>발명가의 초전도검</code> 고려)</em></td>
+                  <td><strong>마라우돈</strong> 땜장이 기즐록 / <strong>가라앉은 사원</strong> 학카르</td>
+                </tr>
+                <tr>
+                  <td><strong>Lv.55~60 진입 🔥</strong><br><span class="badge arcane">만렙 Pre-BiS</span></td>
+                  <td><strong>검은바위 나락 &middot; 검은아귀 요새 &middot; 구체자의 정원 &middot; 스칼로맨스 &middot; 스트라솔름</strong></td>
+                  <td>Lv.55+ 진입 후 <strong>주문 적중(레이드 17% 캡)</strong> · <strong>모든 주문력 + 극대화</strong> 중심 Pre-BiS 파밍 시작.<br><code>목걸이 - 주문력</code>(+6) · <code>손목 - 상급 지능</code> 등 후반 마법부여(141&rarr;290) 단계적 적용.</td>
+                  <td><button type="button" class="quest-jump-btn" onclick="openTab('tab-zones')">🔗 레벨링 (Lv.55~60)</button> <button type="button" class="quest-jump-btn" onclick="openTab('tab-prof')">🔗 전문기술 (마부 로드맵)</button></td>
+                </tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- 3. LV.30~38 BIS LOOT LIST WITH TOOLTIPS, COORDS & DIRECT LINKS TO DUNGEONS/QUESTS -->
+        <!-- 3. EQUIPPED GEAR FULL TABLE (LV.52 16/17 LIVE SYNC) -->
         <div class="card">
-          <h2>🎯 내 레벨 BiS &amp; 맞춤 가중치 업글 리스트 (Lv.30~43) <span class="badge gold">주문력 &gt; 지능 &gt; 체력 &gt; 정신력</span></h2>
-          <p class="prose-note" style="margin-top:0;">
-            가중치(<strong>모든 주문 1.00</strong> &middot; <strong>비전 0.75</strong> &middot; <strong>지능 0.80</strong> &middot; 체력 0.45 &middot; 정신력 0.25)로 냉법 전환 레버리지까지 반영했습니다.<br>
-            아이템 이름을 탭·호버하면 <strong>현 장비 대비 비교 툴팁</strong>이 열리며, 버튼으로 던전·재봉 공략으로 이동합니다.
-          </p>
-          <div class="table-wrap">
+          <h2>현재 착용 장비 상세 표 <span class="badge verified">16 / 17 슬롯 · Lv.52 (12/31 /ce 실측)</span></h2>
+          <div class="table-wrap" style="margin-bottom:0;">
             <table>
               <thead>
-                <tr><th>우선순위 · 부위</th><th>BiS 아이템 (툴팁)</th><th>핵심 스탯 &amp; 가중치(EP) 교체 가치</th><th>득템 위치 · 좌표 &amp; 연관 공략</th></tr>
+                <tr><th>부위</th><th>아이템 명칭</th><th>기본 스탯</th><th>주문력 / 특수효과</th><th>마부 / 키트 상태</th></tr>
               </thead>
               <tbody>
-                <tr>
-                  <td><strong>즉시 1순위 · 다리</strong></td>
-                  <td><strong><code>심홍색 비단 바지</code></strong> (고급 · Lv.34)</td>
-                  <td><strong>지+13 &middot; 모든 주문 +8</strong> (18.40 EP)<br>현 <code>집정관의 바지</code>(17.40 EP) 대비 <strong>지능 손실 0 &middot; 주문 +1↑</strong> (+1.00 EP &middot; 냉법 100% 유지)</td>
-                  <td><strong>재봉술 160 교관</strong> / <strong>경매장</strong> 24.7s 특가<br><button type="button" class="quest-jump-btn" onclick="openTab('tab-prof')">🔗 전문기술: 재봉 타임라인</button></td>
-                </tr>
-                <tr>
-                  <td><strong>즉시 1순위 · 가슴</strong></td>
-                  <td><strong><code>마력의 로브</code></strong> (희귀 · Lv.33)</td>
-                  <td><strong>지+12 &middot; 정+8 &middot; 모든 주문 +14</strong> (25.60 EP)<br>현 <code>성난 비전의 엉겅퀴가죽 로브</code>(15.00 EP) 대비 비전 -6 대신 <strong>+10.60 EP &amp; 냉법 전환 호환</strong></td>
-                  <td><strong>재봉술 155 교관</strong> (<code>물레</code> 경매 69.9s)<br><button type="button" class="quest-jump-btn" onclick="openTab('tab-prof')">🔗 전문기술: 재봉 타임라인</button></td>
-                </tr>
-                <tr>
-                  <td><strong>1순위 · 원거리</strong></td>
-                  <td><strong><code>황천의 마법봉</code></strong> / <code>맹위의 얼음마법봉</code> (Lv.30)</td>
-                  <td><strong>DPS 37.3 &middot; 지+3 &middot; 비전 +9</strong> (또는 냉기 +9)<br>현 <code>땅거미 마법봉</code>(모든 주문+5) 대비 비전 +4 &middot; 지+3 상위 호환</td>
-                  <td><strong>마법사 직업 연퀘</strong> <code>습지대로의 여정</code> &rarr; <code>마력의 의식</code><br>스톰윈드 <code>제니아 캐논</code>(<code>38.6, 79.4</code>) &rarr; 칼림도어 먼지진흙 <code>타베사</code>(<code>46.0, 57.0</code>)<br><button type="button" class="quest-jump-btn" onclick="jumpToTabAnchor('tab-quests','q-sec-mage-chain')">🔗 던전&amp;퀘스트: 마법사 연퀘</button></td>
-                </tr>
-                <tr>
-                  <td><strong>1순위 · 손</strong></td>
-                  <td><strong><code>덧없는 손장갑</code></strong> (Lv.27) / <strong><code>붉은 마법매듭 장갑</code></strong> (Lv.40)</td>
-                  <td><code>덧없는 손장갑</code> <strong>체+7 &middot; 지+7 &middot; 비전 +9</strong> (13.50 EP) / <code>붉은 마법매듭 장갑</code> <strong>지+10 &middot; 모든 주문 +11</strong> (19.00 EP)<br>현 <code>현인 장갑</code>(8.25 EP) 대비 지능+주문력 대폭 상승</td>
-                  <td><strong>달라란 도시</strong> 비전 변형물 (33.5% &middot; <code>/way 68.6 45.2</code>)<br><strong>재봉 190</strong> / 경매 95s<br><button type="button" class="quest-jump-btn" onclick="jumpToTabAnchor('tab-quests','q-sec-dalaran')">🔗 던전&amp;퀘스트: 달라란</button></td>
-                </tr>
-                <tr>
-                  <td><strong>1순위 · 발</strong></td>
-                  <td><strong><code>검은 마법매듭 장화</code></strong> (Lv.41) / <code>반짝눈 덧신</code></td>
-                  <td><code>검은 마법매듭 장화</code> <strong>지+7 &middot; 모든 주문 +11</strong> (16.60 EP &middot; +5.60 EP)<br>현 <code>마법의 내구력 장화</code>(11.00 EP) 대비 <strong>주문력 동일 + 지+7</strong></td>
-                  <td><strong>재봉술 190 교관</strong> (원가 1.2G) / <strong>발굴 현장</strong><br><button type="button" class="quest-jump-btn" onclick="openTab('tab-prof')">🔗 전문기술: 재봉 타임라인</button></td>
-                </tr>
-                <tr>
-                  <td><strong>참고 · 손목</strong></td>
-                  <td><strong><code>거미전차 기름걸레</code></strong> (희귀 · Lv.29)</td>
-                  <td><strong>MP5 +3 &middot; 모든 주문 +9</strong> (12.00+ EP)<br>현 <code>반란의 소매장식</code>(체7 · 주문+7 · 10.15 EP) 대비 주문+2/MP5+3 우위나 체력 -7 (놈리건 졸업으로 생략)</td>
-                  <td><strong>놈리건</strong> 기계화 문지기 6000 (39.7% &middot; <code>/way 24.4 39.6</code>)<br><button type="button" class="quest-jump-btn" onclick="jumpToTabAnchor('tab-quests','q-sec-gnomer')">🔗 던전&amp;퀘스트: 놈리건</button></td>
-                </tr>
-                <tr>
-                  <td><strong>스왑 · 어깨</strong></td>
-                  <td><strong><code>담녹색 어깨보호대</code></strong> (희귀 · 요구 Lv.29)</td>
-                  <td><strong>체+5 &middot; 지+10 &middot; 모든 주문 +7</strong> (17.25 EP)<br>현 <code>녹색 비단 어깨보호구</code>(16.80 EP) 대비 주문 -1이나 <strong>체+5 생존 스왑</strong></td>
-                  <td><strong>가시덩굴 우리</strong> 차를가 (불모의 땅 남단 <code>42.9, 90.2</code>)<br><button type="button" class="quest-jump-btn" onclick="jumpToTabAnchor('tab-quests','q-sec-rfk')">🔗 던전&amp;퀘스트: 가시덩굴 우리</button></td>
-                </tr>
-                <tr>
-                  <td><strong>2순위 · 장신구</strong></td>
-                  <td><strong><code>루구그의 절단된 머리카락</code></strong> (희귀)</td>
-                  <td><strong>정신력 +6</strong><br>현재 <strong>비어 있는 장신구 2번 슬롯</strong> 첫 확보 + 신비한 명상 시너지</td>
-                  <td><strong>가시덩굴 우리</strong> 보스 루구그 (<code>42.9, 90.2</code>)<br><button type="button" class="quest-jump-btn" onclick="jumpToTabAnchor('tab-quests','q-sec-rfk')">🔗 던전&amp;퀘스트: 가시덩굴 우리</button></td>
-                </tr>
-                <tr>
-                  <td><strong>2순위 · 반지</strong></td>
-                  <td><strong><code>자선가의 반지</code></strong> (도서관 20권 ⭐) / <strong><code>힘 조율의 반지</code></strong></td>
-                  <td><code>자선가의 반지</code> <strong>지+5 &middot; 모든 주문 +10</strong> (<strong>14.00 EP</strong> &middot; 현 <code>암흑 호드 고리</code> 8.70 EP 대비 +5.30 EP 압승!) / <code>힘 조율의 반지</code> MP5+3 &middot; 주문+6</td>
-                  <td><strong>도서관 책 20권</strong> (스톰윈드 <code>가리온 웬델</code> <code>38.0, 81.0</code>) / <strong>발굴 현장</strong><br><button type="button" class="quest-jump-btn" onclick="openTab('tab-books')">🔗 도서관 책찾기</button> <button type="button" class="quest-jump-btn" onclick="jumpToTabAnchor('tab-quests','q-sec-excav')">🔗 발굴 현장</button></td>
-                </tr>
-                <tr>
-                  <td><strong>다음 구간 (Lv.34~43) ⭐</strong></td>
-                  <td><code>최면의 단검</code> + <code>로리카의 보주</code> &middot; <code>환영의 지팡이</code> &middot; <code>화이트메인의 모자</code> &middot; <code>붉은 마법매듭 머리띠</code></td>
-                  <td><code>최면의 단검</code>(지8/정3/주문+44) + <code>로리카의 보주</code>(지10/주문+6) = <strong>주문+50!</strong> (<code>천공의 보주</code> 조합 시 <strong>+57</strong>)<br><code>환영의 지팡이</code> <strong>주문 +44 · 치명 +1%</strong>(<code>혈기가시 지팡이</code>+46보다 46.7% 고확률!) / <code>붉은 마법매듭 머리띠</code> <strong>지20 · 주문+19</strong></td>
-                  <td><strong>붉은십자군 수도원</strong> (<code>/way 84.8 32.9</code>) &middot; <strong>재봉 200</strong><br><button type="button" class="quest-jump-btn" onclick="jumpToTabAnchor('tab-quests','q-sec-sm')">🔗 던전&amp;퀘스트: 수도원</button> <button type="button" class="quest-jump-btn" onclick="jumpToTabAnchor('tab-quests','q-sec-drowned')">🔗 가라앉은 도시</button></td>
-                </tr>
+                <tr><td><strong>머리</strong></td><td><strong><code>마법학자 수도두건</code></strong> (희귀 · 방어 57 · 줄파락)</td><td>&mdash;</td><td><strong>모든 주문 +18 &middot; MP5 +8</strong></td><td><span class="badge">현 구간 마부 없음</span></td></tr>
+                <tr><td><strong>목</strong></td><td><strong><code>급사의 죔쇠</code></strong> (희귀 · i55)</td><td><strong>지능 +10 &middot; 정신 +7</strong></td><td><strong>모든 주문 +8</strong></td><td><span class="badge warn">교체 예정</span> 사원 <code>신비의 수정 목걸이</code>(+16)</td></tr>
+                <tr><td><strong>어깨</strong></td><td><strong><code>담녹색 어깨보호대</code></strong> (희귀 · 방어 39)</td><td><strong>체력 +5 &middot; 지능 +10</strong></td><td><strong>모든 주문 +7</strong></td><td><span class="badge warn">1순위 교체</span> <code>썩은아귀 어깨보호대</code>(지18·주13)</td></tr>
+                <tr><td><strong>등 (망토)</strong></td><td><strong><code>마법의 십자군 망토</code></strong> (고급 · 방어 33 · Lv.45)</td><td>&mdash;</td><td><strong>모든 주문 +14</strong></td><td><span class="badge verified">마부 적용: 방어도 +60 ✅</span></td></tr>
+                <tr><td><strong>가슴</strong></td><td><strong><code>마도사의 로브</code></strong> (희귀 · 방어 58)</td><td><strong>지능 +6 &middot; 정신 +5</strong></td><td><strong>모든 주문 +22</strong></td><td><span class="badge verified">키트 적용: 주문 +4 · 방어 +24 ✅</span></td></tr>
+                <tr><td><strong>손목</strong></td><td><strong><code>마법의 호화 팔보호구</code></strong> (고급 · 방어 28 · Lv.44)</td><td>&mdash;</td><td><strong>모든 주문 +14</strong></td><td><span class="badge verified">마부 적용: 체력 +7 ✅</span></td></tr>
+                <tr><td><strong>손</strong></td><td><strong><code>수감자의 손등싸개</code></strong> (희귀 · 방어 40)</td><td><strong>정신 +12</strong></td><td><strong>모든 주문 +15</strong></td><td><span class="badge verified">키트 적용: 주문 +4 · 방어 +24 ✅</span></td></tr>
+                <tr><td><strong>허리</strong></td><td><strong><code>마법의 거미아귀 벨트</code></strong> (고급 · 방어 37 · Lv.46)</td><td>&mdash;</td><td><strong>모든 주문 +19</strong></td><td><span class="badge">마부·키트 불가 부위</span></td></tr>
+                <tr><td><strong>다리</strong></td><td><strong><code>마법의 배반자 바지</code></strong> (고급 · 방어 57 · Lv.45)</td><td>&mdash;</td><td><strong>모든 주문 +25</strong></td><td><span class="badge verified">키트 적용: 주문 +4 · 방어 +24 ✅</span></td></tr>
+                <tr><td><strong>발</strong></td><td><strong><code>마법의 황혼매듭 장화</code></strong> (고급 · 방어 45 · Lv.45)</td><td>&mdash;</td><td><strong>모든 주문 +19</strong></td><td><span class="badge verified">키트 적용: 주문 +4 · 방어 +24 ✅</span></td></tr>
+                <tr><td><strong>손가락 1</strong></td><td><strong><code>정화된 반지</code></strong> (희귀 · 가시덩굴 구릉)</td><td><strong>지능 +12</strong></td><td><strong>모든 주문 +5</strong></td><td><span class="badge">마부·키트 불가 부위</span></td></tr>
+                <tr><td><strong>손가락 2</strong></td><td><strong><code>자선가의 반지</code></strong> (희귀 · 도서관 20권)</td><td><strong>지능 +5</strong></td><td><strong>모든 주문 +10</strong></td><td><span class="badge">마부·키트 불가 부위</span></td></tr>
+                <tr><td><strong>장신구 1</strong></td><td><strong><code>선택받은 자의 징표</code></strong> (고급 · 마라우돈 ✅)</td><td>&mdash;</td><td>피격 2% 확률 1분간 모든 능력치 +25</td><td><span class="badge warn">교체 추천</span> 알카즈 <code>자를라의 간식 주머니</code></td></tr>
+                <tr><td><strong>장신구 2</strong></td><td><strong><code>데카의 마지막 숨결</code></strong> (희귀 · 줄파락 ✅)</td><td>&mdash;</td><td><strong>MP5 +6</strong> &middot; 사용: 10m 적 45% 감속</td><td><span class="badge verified">생존·마나 핵심 ✅</span></td></tr>
+                <tr><td><strong>주장비 (양손)</strong></td><td><strong><code>여마력사의 첨탑</code></strong> (희귀 · i54 · Lv.49 · 알카즈)</td><td><strong>체력 +21 &middot; 지능 +21</strong></td><td><strong>모든 주문 +62</strong></td><td><span class="badge arcane">마부 완료: 무기 - 계시 🔥</span> (+<code>하급 마술사 오일</code>)</td></tr>
+                <tr><td><strong>보조장비</strong></td><td><em>(양손 지팡이 착용 중)</em></td><td>&mdash;</td><td>&mdash;</td><td><span class="badge">여마력사의 첨탑 장착 중</span></td></tr>
+                <tr><td><strong>원거리</strong></td><td><strong><code>마법의 샛별 마법봉</code></strong> (고급 · Lv.52 · 속도 1.50)</td><td>&mdash;</td><td><strong>모든 주문 +9</strong> &middot; 52-98 (<strong>50.0 DPS</strong>)</td><td><span class="badge verified">전문화 0/2 실측 50.0 DPS ✅</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -1408,15 +1396,27 @@
           <div class="kpi"><div class="label">재봉 전환 참고</div><div class="val" style="color: var(--gold);">양모126 · 비단33</div><div class="sub">리넨 10c 확보 · 마부 유지 vs 재봉 전환 선택 가능</div></div>
         </div>
 
+        <div class="prof-quick-jump" role="navigation" aria-label="전문기술 빠른 이동">
+          <button type="button" class="pq-chip" onclick="jumpToProfFold('prof-ench')">✨ 마법부여 141</button>
+          <button type="button" class="pq-chip" onclick="jumpToProfFold('prof-skin')">🐺 무두질 264</button>
+          <button type="button" class="pq-chip" onclick="jumpToProfFold('prof-tailor')">🧵 재봉술</button>
+          <button type="button" class="pq-chip" onclick="jumpToProfFold('prof-cook')">🍳 요리 150</button>
+          <button type="button" class="pq-chip" onclick="jumpToProfFold('prof-fa')">🩹 응급 91</button>
+          <button type="button" class="pq-chip" onclick="jumpToProfFold('prof-fish')">🎣 낚시 22</button>
+          <button type="button" class="pq-chip" onclick="jumpToProfFold('prof-favor')">🪙 상인의 호의</button>
+          <button type="button" class="pq-chip" onclick="jumpToProfFold('prof-commerce')">🏛️ 상업 관리국</button>
+          <button type="button" class="pq-chip" onclick="jumpToProfFold('prof-corrupted-plants')">🌿 오염된 식물</button>
+        </div>
+
         <div class="prof-toggle-bar">
-          <span class="hint">📂 각 전문기술 메뉴를 클릭해 상세 육성 루트·시세·승급 방법을 펼쳐보세요.</span>
+          <span class="hint">📂 위 버튼을 누르면 해당 기술이 즉시 열립니다.</span>
           <button type="button" class="quest-jump-btn" style="margin-top:0;" id="profToggleAllBtn" onclick="toggleAllProfMenus()">전체 펼치기 / 접기</button>
         </div>
 
         <div class="prof-fold-stack" id="profFoldStack">
           <!-- 1. TAILORING (TOP PRIORITY - CLEAN OVERHAUL + LV.32-60 TIMELINE) -->
-          <details class="fold-card">
-            <summary><span>🧵 <strong>재봉술 (Tailoring)</strong></span></summary>
+          <details class="fold-card" id="prof-tailor">
+            <summary><span>🧵 <strong>재봉술</strong></span></summary>
             <div class="fold-body">
               <h3>전환 적기 진단 <span class="badge verified">지금 전환 추천 ✅</span></h3>
               <p class="prose-note" style="margin:0 0 14px;">
@@ -1981,8 +1981,8 @@
           </details>
 
           <!-- 2. ENCHANTING (MOVED TO 2ND) -->
-          <details class="fold-card">
-            <summary><span>✨ <strong>마법부여 (Enchanting)</strong> <span class="badge verified">141 / 225 ✅</span></span></summary>
+          <details class="fold-card" id="prof-ench">
+            <summary><span>✨ <strong>마법부여</strong> <span class="badge verified">141 / 225 ✅</span></span></summary>
             <div class="fold-body">
               <details class="fold-card dismissible-fold" data-dismiss-id="prof-ench-switch-checklist" data-restore-scope="tab-prof" style="margin-top:0;">
                 <summary>
@@ -2126,8 +2126,8 @@
           </details>
 
           <!-- 3. SKINNING -->
-          <details class="fold-card">
-            <summary><span>🐺 <strong>무두질 (Skinning)</strong> <span class="badge verified">264 / 300 ✅ 대가 승급 완료!</span></span></summary>
+          <details class="fold-card" id="prof-skin">
+            <summary><span>🐺 <strong>무두질</strong> <span class="badge verified">264 / 300 ✅</span></span></summary>
             <div class="fold-body">
               <div class="callout verified" style="margin-top:0;">
                 <div class="callout-prose">
@@ -2159,8 +2159,8 @@
           </details>
 
           <!-- 4. COOKING -->
-          <details class="fold-card">
-            <summary><span>🍳 <strong>요리 (Cooking)</strong> <span class="badge verified">150 / 150</span></span></summary>
+          <details class="fold-card" id="prof-cook">
+            <summary><span>🍳 <strong>요리</strong> <span class="badge verified">150 / 150</span></span></summary>
             <div class="fold-body">
               <div class="callout verified" style="margin-top:0; margin-bottom:12px;">
                 <div class="callout-prose">
@@ -2202,8 +2202,8 @@
           </details>
 
           <!-- 5. FIRST AID -->
-          <details class="fold-card">
-            <summary><span>🩹 <strong>응급치료 (First Aid)</strong> <span class="badge">91 / 150</span></span></summary>
+          <details class="fold-card" id="prof-fa">
+            <summary><span>🩹 <strong>응급치료</strong> <span class="badge">91 / 150</span></span></summary>
             <div class="fold-body">
               <div class="callout" style="margin-top:0; margin-bottom:12px;">
                 <div class="callout-prose">
@@ -2227,8 +2227,8 @@
           </details>
 
           <!-- 6. FISHING -->
-          <details class="fold-card">
-            <summary><span>🎣 <strong>낚시 (Fishing)</strong> <span class="badge">22 / 75</span></span></summary>
+          <details class="fold-card" id="prof-fish">
+            <summary><span>🎣 <strong>낚시</strong> <span class="badge">22 / 75</span></span></summary>
             <div class="fold-body">
               <div class="callout gold" style="margin-top:0; margin-bottom:12px;">
                 <div class="callout-prose">
@@ -2264,7 +2264,7 @@
           </details>
 
           <!-- 7. MERCHANT'S FAVOR (OVERHAULED) -->
-          <details class="fold-card">
+          <details class="fold-card" id="prof-favor">
             <summary><span>🪙 <strong>상인의 호의</strong></span></summary>
             <div class="fold-body">
               <div class="callout" style="margin-top:0; margin-bottom:14px;">
@@ -2496,7 +2496,7 @@
           </details>
 
           <!-- 8. AZEROTH COMMERCE AUTHORITY (SEPARATE SUB-MENU) -->
-          <details class="fold-card">
+          <details class="fold-card" id="prof-commerce">
             <summary><span>🏛️ <strong>아제로스 상업 관리국</strong></span></summary>
             <div class="fold-body">
               <div class="callout" style="margin-top:0; margin-bottom:14px;">
@@ -3403,35 +3403,6 @@
         <div class="dismissed-restore-bar" data-restore-bar="tab-quests" hidden></div>
       </section>
 
-      <!-- TAB: LIBRARY BOOKS -->
-      <section id="tab-books" class="tab">
-        <div class="card">
-          <h2>도서관 책 찾기 (40권) &amp; 마법사 전용 <code>연구 / 두루마리 이해</code></h2>
-          <ul>
-            <li><strong>얼라이언스 반납 사서:</strong> 스톰윈드 마법사 성소 상층 <strong><code>가리온 웬델 (38.0, 81.0)</code></strong></li>
-            <li><strong>1권 반납:</strong> 마법사 전용 <strong><code>연구(Study)</code></strong> 해금 (대도시 도서관 내 <code>가벼운 깃털</code> 1개 소모, 1시간 쿨, <code>두루마리 묶음</code> 생성).</li>
-            <li><strong>10권 보상 (Lv.10+):</strong> <strong><code>대학자의 펜던트</code></strong>(캐스터) 또는 <code>지식인의 부적</code>(민+2·체+3).</li>
-            <li><strong>20권 보상 (Lv.20+):</strong> <strong><code>자선가의 반지</code></strong>(<strong>지+5 · 모든 주문 +10 ⭐</strong> &rarr; 현 <code>악성 뿌리</code> 즉시 대체 최강 반지!) 또는 <code>현장 연구원의 실반지</code>(민+7·체+7).</li>
-            <li><strong>25권 보상 (Lv.30+):</strong> <code>연구자의 야간등</code>(주문력 보조장비) 등.</li>
-          </ul>
-          <h3>26레벨 바로 회수 가능한 초반 책 목록</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>지역</th><th>도서 명칭</th><th>세부 위치 및 회수 상태</th></tr></thead>
-              <tbody>
-                <tr><td><strong>엘윈 숲</strong></td><td><code>대마법사 테오크리투스의 연구 일지</code></td><td>아조라의 탑 상층 (<code>65.4, 70.1</code>) — 마부 125 승급 시 동시 회수</td></tr>
-                <tr><td><strong>저습지</strong></td><td><code>고아즈 두루마리</code></td><td>웰가르 발굴현장 (<code>38.8, 74.0</code>) — 현재 26레벨 주력 사냥터</td></tr>
-                <tr><td><strong>아이언포지</strong></td><td><code>대마법사 안토니다스: 무삭제 자서전</code></td><td>탐험가의 전당 내부 책장</td></tr>
-                <tr><td><strong>서부몰락지대</strong></td><td><code>마법과 환술</code> / <code>놈리건의 루미: 전집</code></td><td>문브룩 건물 내부 / 감시의 언덕(또는 텔사마)</td></tr>
-                <tr><td><strong>어둠의 해안</strong></td><td><code>나르탈라스 연감 74권</code></td><td><span class="badge verified">✅ 회수 확인</span> 마티스트라 폐허 (<code>59.6, 22.2</code>) — <code>남작 마리노스</code> 인접</td></tr>
-                <tr><td><strong>모단 호수</strong></td><td><code>마법사 왕들의 룬</code></td><td>모그로쉬 소굴 동굴 내부 좌측 갈림길 (<code>77.5, 14.1</code>)</td></tr>
-                <tr><td><strong>불모의 땅</strong></td><td><code>백스탄: 파괴 마법</code> / <code>신비한 체계 설명서</code> / <code>꿈꾸는 자들의 비밀</code></td><td>톱니항 비행조련사 뒤 건물(<code>62.7, 36.3</code>) / 진흙늪 타워(<code>56.3, 8.8</code>) / 통곡 외부 해골 동굴(<code>46.0, 36.5 &rarr; 52.8, 54.7</code>)</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
       <!-- TAB: MAPS & NPCS -->
       <section id="tab-maps" class="tab">
         <!-- 1. UNIFIED INSTANT SEARCH & NAVIGATION HUB -->
@@ -3744,6 +3715,23 @@
           </div>
         </div>
 
+        <div class="ah-filter-bar">
+          <div class="ah-filter-input-wrap">
+            <span class="atlas-search-ico" aria-hidden="true">🔍</span>
+            <input type="search" id="ahFilterInput" class="atlas-search-input" placeholder="경매장 품목 빠른 필터 (예: 감청색, 방어, 오일, 키트, 가죽, 결정)" oninput="filterAhCharts(this.value)" autocomplete="off">
+            <button type="button" id="ahFilterClear" class="atlas-search-clear" onclick="clearAhFilter()" title="필터 초기화" hidden>&times;</button>
+          </div>
+          <div class="ah-quick-chips">
+            <button type="button" class="atlas-qtag" onclick="quickAhFilter('계시')">🔮 계시</button>
+            <button type="button" class="atlas-qtag" onclick="quickAhFilter('방어')">🛡️ 방어·돌방패</button>
+            <button type="button" class="atlas-qtag" onclick="quickAhFilter('오일')">✨ 오일</button>
+            <button type="button" class="atlas-qtag" onclick="quickAhFilter('키트')">🧵 키트</button>
+            <button type="button" class="atlas-qtag" onclick="quickAhFilter('가루')">✨ 가루</button>
+            <button type="button" class="atlas-qtag" onclick="quickAhFilter('가죽')">🐺 가죽</button>
+            <span class="ah-filter-status" id="ahFilterStatus"></span>
+          </div>
+        </div>
+
         <div class="prof-fold-stack" id="ahFoldStack">
           <!-- 1. ENCHANTING MATERIALS -->
           <details class="fold-card">
@@ -3819,89 +3807,7 @@
         </div>
       </section>
 
-      <!-- TAB: MECHANICS & DAMAGE -->
-      <section id="tab-mech" class="tab">
-        <div class="kpi-grid">
-          <div class="kpi"><div class="label">비전 유효 주문력</div><div class="val" style="color:var(--arcane);">+168 (184)</div><div class="sub">일반 128 + 비전 40 · 하급오일 184 (Lv.40)</div></div>
-          <div class="kpi"><div class="label">마법봉 속도</div><div class="val">1.50s &rarr; 1.30s</div><div class="sub">황천의 마법봉 (전문화 49-91 · 46.7 DPS 🔥)</div></div>
-          <div class="kpi"><div class="label">주문 치명타 / 적중 / 관통</div><div class="val">8.60% · +2% · 15</div><div class="sub">버프 8.95% · 배율 200% · 불안정성 3/3 마스터!</div></div>
-          <div class="kpi"><div class="label">기본 GCD / 화작</div><div class="val">1.50s (On)</div><div class="sub">Off-GCD: 마차, 냉정, 신마강</div></div>
-        </div>
-
-        <div class="card">
-          <h2>비전 작렬 · 마법봉 간이 시뮬레이터 <span class="badge arcane">실측 공식</span></h2>
-          <div class="preset-row">
-            <button class="hub-chip" onclick="applyIntPreset(160)">기본 지능 160 (신비한 정신 5/5)</button>
-            <button class="hub-chip" onclick="applyIntPreset(172)">23:08 버프 실측 (+야생5 = 172)</button>
-            <button class="hub-chip" onclick="applyIntPreset(189)">+지능3·야생5 풀버프 (189)</button>
-          </div>
-          <div class="calc-controls">
-            <label>가속 15% 버프: <input type="checkbox" id="calcHaste" checked onchange="updateCalc()"></label>
-            <label>하급 마술사 오일 (+16): <input type="checkbox" id="calcOil" onchange="updateCalc()"></label>
-            <label>비전 작렬 중첩:
-              <select id="calcStacks" onchange="updateCalc()">
-                <option value="0">0중첩 (기본)</option>
-                <option value="1">1중첩</option>
-                <option value="2">2중첩</option>
-                <option value="3">3중첩</option>
-                <option value="4">4중첩 (최대)</option>
-              </select>
-            </label>
-            <label>총 지능: <input type="number" id="calcInt" value="160" min="20" max="500" style="width:68px;" oninput="updateCalc()"></label>
-          </div>
-          <div class="kpi-grid" style="margin-bottom:0;">
-            <div class="kpi"><div class="label">비전 유효 주문력 (중첩 포함)</div><div class="val" id="outSp" style="color:var(--arcane);">168</div><div class="sub" id="outSpDetail">기본 168 + 중첩 보너스 0</div></div>
-            <div class="kpi"><div class="label">다음 비전 작렬(3) 마나</div><div class="val" id="outMana">104</div><div class="sub">기본 104 &times; (1 + 중첩 수)</div></div>
-            <div class="kpi"><div class="label">마법봉 툴팁 쿨타임</div><div class="val" id="outWand">0.96초</div><div class="sub" id="outWandDetail">1.10초 &divide; 1.15 (가속 15%)</div></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2>핵심 인게임 실측 vs 외부 가이드 교차 검증표 <span class="badge verified">✅ 실측 우선</span></h2>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>검증 항목</th><th>인게임 실측 결론 (Ground Truth)</th><th>외부 DB 대조 및 주의점</th><th>근거 / 출처</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>마법봉 쿨타임 <code>1.1초</code> &rarr; <code>0.96초</code></strong></td>
-                  <td><strong>기본: <code>1.60 - 0.50 = 1.10초</code></strong><br><strong>가속 15% 버프: <code>1.10 &divide; 1.15 &approx; 0.96초</code></strong> (1.3초 없음)</td>
-                  <td>클라이언트가 장착 마법봉 속도에서 0.5초 선딜레이를 뺀 뒤 현재 가속 버프를 반영해 표시.</td>
-                  <td><span class="badge verified">✅ 스샷 실측</span> <a href="https://wowf.io/ko/news/auto-shot-wand-cast-bug" target="_blank">WOWF.IO</a> · <a href="https://db.icy-veins.com/wow-forever/spells/5019" target="_blank">DB #5019</a></td>
-                </tr>
-                <tr>
-                  <td><strong>비전 작렬 (1 레벨) 시전 시간</strong></td>
-                  <td><strong>스샷 기준 <code>1.3초</code></strong> / 기본 GCD <strong><code>1.5초</code></strong> (마나 72, 83~88 피해, 중첩당 지능 12% 주문력 &amp; 마나 +100%)</td>
-                  <td>외부 DB는 기본 <code>1.5초</code>. 가속 15% 시 <code>1.5 &divide; 1.15 &approx; 1.3초</code>이므로 <span class="badge db">기본 1.5초 기준</span></td>
-                  <td><span class="badge verified">✅ 인게임 스샷</span> <a href="https://db.icy-veins.com/wow-forever/spells/400574" target="_blank">DB #400574</a></td>
-                </tr>
-                <tr>
-                  <td><strong>화염 작렬 GCD 여부</strong></td>
-                  <td><strong>On-GCD (1.5초 글쿨 공유)</strong> — 시전 시 <code>마법봉 발사</code> 제외 모든 주문에 1.5초 시계 회전</td>
-                  <td>일부 영문 가이드의 Off-GCD 기재는 오기. 본섭 실측 기준 On-GCD.</td>
-                  <td><span class="badge verified">✅ 인게임 실측</span></td>
-                </tr>
-                <tr>
-                  <td><strong>진짜 Off-GCD 스킬</strong></td>
-                  <td><strong>마법 차단(Lv.24), 냉정(Lv.30), 신비의 마법 강화(Lv.40), 마나석</strong> (<code>점멸</code>은 On-GCD)</td>
-                  <td><code>/stopcasting</code> + 마법 차단 칼차단 및 <code>냉정</code>·<code>신마강</code> 원버튼 결합 가능.</td>
-                  <td><a href="https://wowf.io/ko/macros/mage" target="_blank">WOWF.IO 매크로</a></td>
-                </tr>
-                <tr>
-                  <td><strong>마법봉 비대칭 GCD &amp; <code>!</code> 토글</strong></td>
-                  <td>1) 본섭 <code>!마법봉 발사</code> 정상 작동<br>2) 법봉 발사 시 자체 쿨 + 모든 주문 1.5초 GCD 동시 발동<br>3) 일반 주문 시 법봉 시계 미표시(실제 발사는 GCD 후)</td>
-                  <td><code>1번</code> 사격 중 <code>2번(신화+!법봉)</code> 입력 시 <code>신비한 화살</code>이 기존 사격을 OFF하고 아랫줄 <code>!법봉</code>은 쿨타임과 겹쳐 무효화.</td>
-                  <td><span class="badge verified">✅ 인게임 실측</span> <a href="https://us.forums.blizzard.com/en/wow/t/help-with-a-castingwand-macro/2364918" target="_blank">Blizzard 포럼</a></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB: RULES -->
-      <!-- TAB: IN-GAME RULES (TOGGLE MENUS: HIT/CRIT FORMULAS + XP + CAMPING + DUNGEON/5SR) -->
+      <!-- TAB: IN-GAME RULES (TOGGLE MENUS: HIT/CRIT + XP + CAMPING + 5SR + VERIFIED MECHANICS + CLASS COLORS) -->
       <section id="tab-rules" class="tab">
         <div class="prof-toggle-bar">
           <span class="hint">📂 각 인게임 규칙 항목을 눌러 공식·비교표·계산기를 펼쳐보세요.</span>
@@ -3982,10 +3888,11 @@
             <div class="fold-body">
               <div class="xp-sim-bar">
                 <strong>내 캐릭터 레벨:</strong>
-                <input type="number" id="xpCharLvInput" class="xp-lv-input" min="6" max="59" value="43" oninput="renderXpRulesSim()">
-                <button class="sim-btn" onclick="setXpSimLv(43)">Lv.43 (현재)</button>
-                <button class="sim-btn" onclick="setXpSimLv(45)">Lv.45</button>
-                <button class="sim-btn" onclick="setXpSimLv(50)">Lv.50</button>
+                <input type="number" id="xpCharLvInput" class="xp-lv-input" min="6" max="59" value="52" oninput="renderXpRulesSim()">
+                <button class="sim-btn" onclick="setXpSimLv(52)">Lv.52 (현재)</button>
+                <button class="sim-btn" onclick="setXpSimLv(55)">Lv.55</button>
+                <button class="sim-btn" onclick="setXpSimLv(58)">Lv.58</button>
+                <button class="sim-btn" onclick="setXpSimLv(59)">Lv.59</button>
                 <div class="xp-summary-pills" id="xpSummaryPills"></div>
               </div>
 
@@ -3993,7 +3900,7 @@
                 <div class="xp-formula-box">
                   <div class="xf-title">① 동렙 기본 경험치 (Base XP)</div>
                   <code>Base XP = 45 + 5 &times; 레벨</code><br>
-                  <span>예: Lv.43 동렙 일반 몹 = <strong>260 XP</strong> (회색 Lv.34 이하)</span>
+                  <span>예: Lv.52 동렙 일반 몹 = <strong>305 XP</strong> (회색 Lv.41 이하)</span>
                 </div>
                 <div class="xp-formula-box">
                   <div class="xf-title">② 상위 레벨 몹 (+1 ~ +4, 상한 +20%)</div>
@@ -4095,7 +4002,7 @@
               <ul style="margin-bottom:0;">
                 <li><strong>5초 규칙(5SR) &amp; <code>2초</code> 마나 틱:</strong> 마나를 실제 소모하는 주문 시전 순간부터 <strong>5초간</strong> 정신력 마나 재생이 멈추며, <code>2초</code> 서버 틱 정렬로 실제 회복 재개는 체감 <strong>5~7초</strong> 소요.</li>
                 <li><strong>무료 발동 예외:</strong> <code>신비한 정신 집중(마나 0)</code> 및 <code>화살 탄막</code> 무료 <code>신비한 화살</code>은 5초 규칙을 끊지 않습니다. 마법봉 사격 중에도 5초가 지나면 회복 재개.</li>
-                <li><strong>시전 중 마나 재생 유지:</strong> 현재 <code>신비한 명상(3/3)</code> + <code>마법사 갑옷</code>(+50%) 조합으로 <strong>시전 중 100% 유지 (전투 MP5 95.0)</strong> 완성 ✅!</li>
+                <li><strong>시전 중 마나 재생 유지:</strong> 현재 <code>신비한 명상(3/3)</code> + <code>마법사 갑옷</code>(+50%) + 장비 MP5 14 조합으로 <strong>전투 MP5 132.8</strong> 완성 ✅!</li>
                 <li><strong>시전 밀림(Pushback) 면역:</strong> <code>정신 집중 연마(5/5)</code>로 <code>신비한 화살</code> 채널링 중 피격 지연 100% 방어 중.</li>
               </ul>
             </div>
@@ -4113,18 +4020,18 @@
               <div class="table-wrap" style="margin-bottom:14px;">
                 <table>
                   <thead>
-                    <tr><th>직업 (영문)</th><th>색상 견본 &amp; 색명</th><th>Hex 코드</th><th>방어구 · 역할</th><th>색약 시 혼동 주의 &amp; 구별 팁</th></tr>
+                    <tr><th>직업</th><th>색상 견본 &amp; 색명</th><th>Hex 코드</th><th>방어구 · 역할</th><th>색약 시 혼동 주의 &amp; 구별 팁</th></tr>
                   </thead>
                   <tbody>
-                    <tr><td><strong>전사</strong> (Warrior)</td><td><span class="class-color-chip"><span class="class-swatch" style="background:#C69B6D;"></span>황갈색 (탄색)</span></td><td><span class="class-hex">#C69B6D</span></td><td>판금 · 탱 / 근딜</td><td><strong>드루이드(주황)·사냥꾼(연두)</strong>과 혼동 주의 &rarr; 빨간 분노바·방패로 구분</td></tr>
-                    <tr><td><strong>성기사</strong> (Paladin)</td><td><span class="class-color-chip"><span class="class-swatch" style="background:#F48CBA;"></span>분홍색 (연핑크)</span></td><td><span class="class-hex">#F48CBA</span></td><td>판금 · 탱 / 힐 / 근딜</td><td><strong>마법사(하늘)·사제(흰)</strong>과 명도 비슷 &rarr; 축복 버프·판금으로 구분 <em>(호드 언데드 가능)</em></td></tr>
-                    <tr><td><strong>사냥꾼</strong> (Hunter)</td><td><span class="class-color-chip"><span class="class-swatch" style="background:#AAD372;"></span>연두색 (피스타치오)</span></td><td><span class="class-hex">#AAD372</span></td><td>사슬 · 원거리 물리</td><td><strong>전사(황갈)·드루(주황)·도적(노랑)</strong>과 적록 혼동 최다 &rarr; <strong>야수 펫 동행</strong>으로 구분</td></tr>
-                    <tr><td><strong>도적</strong> (Rogue)</td><td><span class="class-color-chip"><span class="class-swatch" style="background:#FFF468;"></span>밝은 노란색</span></td><td><span class="class-hex">#FFF468</span></td><td>가죽 · 근딜</td><td><strong>사냥꾼(연두)·사제(흰)</strong>과 밝기 비슷 &rarr; 펫 없음 + 기력(노란 자원바)으로 구분</td></tr>
-                    <tr><td><strong>사제</strong> (Priest)</td><td><span class="class-color-chip"><span class="class-swatch" style="background:#FFFFFF;"></span>흰색 (무채색)</span></td><td><span class="class-hex">#FFFFFF</span></td><td>천 · 힐 / 암사</td><td>어두운 창에서 가장 밝은 흰색 &rarr; <code>신의 권능: 인내</code>·어둠의 형상 유무로 구분</td></tr>
-                    <tr><td><strong>주술사</strong> (Shaman)</td><td><span class="class-color-chip"><span class="class-swatch" style="background:#0070DD;"></span>진한 파란색</span></td><td><span class="class-hex">#0070DD</span></td><td>사슬 · 원딜 / 힐</td><td><strong>마법사(하늘)·흑마(보라)</strong>와 혼동 주의 &rarr; 훨씬 짙은 파랑 + <strong>토템</strong>으로 구분 <em>(얼라 드워프 가능)</em></td></tr>
-                    <tr><td><strong>마법사</strong> (Mage)</td><td><span class="class-color-chip"><span class="class-swatch" style="background:#3FC7EB;"></span>하늘색 (밝은 청록)</span></td><td><span class="class-hex">#3FC7EB</span></td><td>천 · 원거리 마법</td><td><strong>주술사(진파랑)</strong>보다 훨씬 밝고 옅은 하늘색 &rarr; 지능 버프·물빵으로 구분</td></tr>
-                    <tr><td><strong>흑마법사</strong> (Warlock)</td><td><span class="class-color-chip"><span class="class-swatch" style="background:#8788EE;"></span>보라색 (연보라)</span></td><td><span class="class-hex">#8788EE</span></td><td>천 · 원거리 마법</td><td><strong>주술사(진파랑)·성기사(분홍)</strong>와 혼동 주의 &rarr; 악마 소환수(임프 등)·생명석으로 구분</td></tr>
-                    <tr><td><strong>드루이드</strong> (Druid)</td><td><span class="class-color-chip"><span class="class-swatch" style="background:#FF7C0A;"></span>주황색</span></td><td><span class="class-hex">#FF7C0A</span></td><td>가죽 · 탱 / 딜 / 힐</td><td><strong>사냥꾼(연두)·전사(황갈)</strong>과 적록 혼동 최다 &rarr; 변신·<code>야생의 징표</code>로 구분</td></tr>
+                    <tr><td><strong>전사</strong></td><td><span class="class-color-chip"><span class="class-swatch" style="background:#C69B6D;"></span>황갈색 (탄색)</span></td><td><span class="class-hex">#C69B6D</span></td><td>판금 · 탱 / 근딜</td><td><strong>드루이드(주황)·사냥꾼(연두)</strong>과 혼동 주의 &rarr; 빨간 분노바·방패로 구분</td></tr>
+                    <tr><td><strong>성기사</strong></td><td><span class="class-color-chip"><span class="class-swatch" style="background:#F48CBA;"></span>분홍색 (연핑크)</span></td><td><span class="class-hex">#F48CBA</span></td><td>판금 · 탱 / 힐 / 근딜</td><td><strong>마법사(하늘)·사제(흰)</strong>과 명도 비슷 &rarr; 축복 버프·판금으로 구분 <em>(호드 언데드 가능)</em></td></tr>
+                    <tr><td><strong>사냥꾼</strong></td><td><span class="class-color-chip"><span class="class-swatch" style="background:#AAD372;"></span>연두색 (피스타치오)</span></td><td><span class="class-hex">#AAD372</span></td><td>사슬 · 원거리 물리</td><td><strong>전사(황갈)·드루(주황)·도적(노랑)</strong>과 적록 혼동 최다 &rarr; <strong>야수 펫 동행</strong>으로 구분</td></tr>
+                    <tr><td><strong>도적</strong></td><td><span class="class-color-chip"><span class="class-swatch" style="background:#FFF468;"></span>밝은 노란색</span></td><td><span class="class-hex">#FFF468</span></td><td>가죽 · 근딜</td><td><strong>사냥꾼(연두)·사제(흰)</strong>과 밝기 비슷 &rarr; 펫 없음 + 기력(노란 자원바)으로 구분</td></tr>
+                    <tr><td><strong>사제</strong></td><td><span class="class-color-chip"><span class="class-swatch" style="background:#FFFFFF;"></span>흰색 (무채색)</span></td><td><span class="class-hex">#FFFFFF</span></td><td>천 · 힐 / 암사</td><td>어두운 창에서 가장 밝은 흰색 &rarr; <code>신의 권능: 인내</code>·어둠의 형상 유무로 구분</td></tr>
+                    <tr><td><strong>주술사</strong></td><td><span class="class-color-chip"><span class="class-swatch" style="background:#0070DD;"></span>진한 파란색</span></td><td><span class="class-hex">#0070DD</span></td><td>사슬 · 원딜 / 힐</td><td><strong>마법사(하늘)·흑마(보라)</strong>와 혼동 주의 &rarr; 훨씬 짙은 파랑 + <strong>토템</strong>으로 구분 <em>(얼라 드워프 가능)</em></td></tr>
+                    <tr><td><strong>마법사</strong></td><td><span class="class-color-chip"><span class="class-swatch" style="background:#3FC7EB;"></span>하늘색 (밝은 청록)</span></td><td><span class="class-hex">#3FC7EB</span></td><td>천 · 원거리 마법</td><td><strong>주술사(진파랑)</strong>보다 훨씬 밝고 옅은 하늘색 &rarr; 지능 버프·물빵으로 구분</td></tr>
+                    <tr><td><strong>흑마법사</strong></td><td><span class="class-color-chip"><span class="class-swatch" style="background:#8788EE;"></span>보라색 (연보라)</span></td><td><span class="class-hex">#8788EE</span></td><td>천 · 원거리 마법</td><td><strong>주술사(진파랑)·성기사(분홍)</strong>와 혼동 주의 &rarr; 악마 소환수(임프 등)·생명석으로 구분</td></tr>
+                    <tr><td><strong>드루이드</strong></td><td><span class="class-color-chip"><span class="class-swatch" style="background:#FF7C0A;"></span>주황색</span></td><td><span class="class-hex">#FF7C0A</span></td><td>가죽 · 탱 / 딜 / 힐</td><td><strong>사냥꾼(연두)·전사(황갈)</strong>과 적록 혼동 최다 &rarr; 변신·<code>야생의 징표</code>로 구분</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -4150,6 +4057,52 @@
               </div>
             </div>
           </details>
+
+          <!-- 8. VERIFIED IN-GAME MECHANICS (MERGED FROM LEGACY MECHANICS TAB) -->
+          <details class="fold-card" id="rule-mech-verify">
+            <summary><span>🔬 <strong>인게임 실측 vs 외부 가이드 교차 검증표</strong> <span class="badge verified">실측 우선 ✅</span></span></summary>
+            <div class="fold-body">
+              <div class="table-wrap" style="margin-bottom:0;">
+                <table>
+                  <thead>
+                    <tr><th>검증 항목</th><th>인게임 실측 결론</th><th>외부 DB 대조 및 주의점</th><th>근거 / 출처</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>마법봉 쿨타임</strong></td>
+                      <td><strong>기본: <code>무기속도 - 0.50초</code></strong><br>가속 15% 버프 시 <code>&divide; 1.15</code> 적용</td>
+                      <td>클라이언트가 장착 마법봉 속도에서 0.5초 선딜레이를 뺀 뒤 현재 가속 버프를 반영해 표시.</td>
+                      <td><span class="badge verified">✅ 스샷 실측</span> <a href="https://wowf.io/ko/news/auto-shot-wand-cast-bug" target="_blank">WOWF.IO</a></td>
+                    </tr>
+                    <tr>
+                      <td><strong>비전 작렬 시전 시간</strong></td>
+                      <td>기본 <strong>1.5초</strong> (가속 15% 시 <strong>1.3초</strong>) &middot; 중첩당 지능 12% 전학파 주문력 &amp; 마나 +100%</td>
+                      <td>최초 적용 후 18초 지속, 최대 4중첩.</td>
+                      <td><span class="badge verified">✅ 인게임 스샷</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>화염 작렬 GCD 여부</strong></td>
+                      <td><strong>On-GCD (1.5초 글쿨 공유)</strong> — 시전 시 <code>마법봉 발사</code> 제외 모든 주문 글쿨 적용</td>
+                      <td>일부 영문 가이드의 Off-GCD 기재는 오기. 본섭 실측 기준 On-GCD.</td>
+                      <td><span class="badge verified">✅ 인게임 실측</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>진짜 Off-GCD 스킬</strong></td>
+                      <td><strong><code>마법 차단</code>, <code>냉정</code>, <code>신비의 마법 강화</code>, 마나 보석</strong> (<code>점멸</code>은 On-GCD)</td>
+                      <td><code>/stopcasting</code> + 마법 차단 칼차단 및 <code>냉정</code> 원버튼 결합 가능.</td>
+                      <td><a href="https://wowf.io/ko/macros/mage" target="_blank">WOWF.IO 매크로</a></td>
+                    </tr>
+                    <tr>
+                      <td><strong>마법봉 비대칭 GCD &amp; <code>!</code> 토글</strong></td>
+                      <td>1) <code>!마법봉 발사</code> 정상 작동<br>2) 법봉 발사 시 자체 쿨 + 모든 주문 1.5초 GCD 동시 발동<br>3) 일반 주문 시 법봉은 GCD 직후 발사</td>
+                      <td><code>1번</code> 사격 중 <code>2번(신화+!법봉)</code> 입력 시 <code>신비한 화살</code>이 기존 사격을 OFF하고 아랫줄 <code>!법봉</code>은 쿨과 겹쳐 무효화.</td>
+                      <td><span class="badge verified">✅ 인게임 실측</span> <a href="https://us.forums.blizzard.com/en/wow/t/help-with-a-castingwand-macro/2364918" target="_blank">Blizzard 포럼</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
         </div>
       </section>
 
@@ -4168,9 +4121,9 @@
 /cast !마법봉 발사</pre>
             </div>
             <div class="code-block">
-              <div class="code-head"><span>2번 주력 — 신비한 화살(5 레벨, Lv.40 최신 ✅)</span><button class="copy-btn" onclick="copyCode('m2-3', this)">복사</button></div>
-              <pre id="m2-3">#showtooltip 신비한 화살(5 레벨)
-/cast [nochanneling] 신비한 화살(5 레벨)
+              <div class="code-head"><span>2번 주력 — 신비한 화살(6 레벨, Lv.52 최신 ✅)</span><button class="copy-btn" onclick="copyCode('m2-3', this)">복사</button></div>
+              <pre id="m2-3">#showtooltip 신비한 화살(6 레벨)
+/cast [nochanneling] 신비한 화살(6 레벨)
 /cast [nochanneling] !마법봉 발사</pre>
             </div>
             <div class="code-block">
@@ -4271,19 +4224,19 @@
 /cast [@mouseover,help,nodead][help,nodead][@player] 하급 저주 해제</pre>
             </div>
             <div class="code-block">
-              <div class="code-head"><span>Lv.28 마나 마노 (우클릭 창조 / 좌클릭 사용)</span><button class="copy-btn" onclick="copyCode('m12', this)">복사</button></div>
-              <pre id="m12">#showtooltip 마나 마노
-/cast [button:2] 마나 마노 창조
-/use [nobutton:2] 마나 마노</pre>
+              <div class="code-head"><span>마나 황수정 (우클릭 창조 / 좌클릭 사용 · Lv.52 ✅)</span><button class="copy-btn" onclick="copyCode('m12', this)">복사</button></div>
+              <pre id="m12">#showtooltip 마나 황수정
+/cast [button:2] 마나 황수정 창조
+/use [nobutton:2] 마나 황수정</pre>
             </div>
             <div class="code-block">
-              <div class="code-head"><span>Lv.30 냉정 + 비전 작렬 원버튼</span><button class="copy-btn" onclick="copyCode('m13', this)">복사</button></div>
+              <div class="code-head"><span>냉정 + 비전 격노 원버튼 (즉시 폭딜 🔥)</span><button class="copy-btn" onclick="copyCode('m13', this)">복사</button></div>
               <pre id="m13">#showtooltip 냉정
 /cast [nochanneling:신비한 화살] 냉정
-/cast [nochanneling:신비한 화살] 비전 작렬</pre>
+/cast [nochanneling:신비한 화살] 비전 격노</pre>
             </div>
             <div class="code-block">
-              <div class="code-head"><span>Lv.40 신비의 마법 강화 + 장신구 폭딜</span><button class="copy-btn" onclick="copyCode('m14', this)">복사</button></div>
+              <div class="code-head"><span>신비의 마법 강화 + 장신구 폭딜 (Lv.58 복귀용)</span><button class="copy-btn" onclick="copyCode('m14', this)">복사</button></div>
               <pre id="m14">#showtooltip 신비의 마법 강화
 /cast [nochanneling:신비한 화살] 신비의 마법 강화
 /use [nochanneling:신비한 화살] 13
@@ -4322,29 +4275,29 @@
             </table>
           </div>
         </div>
-      </section>
 
-      <!-- TAB: SETTINGS -->
-      <section id="tab-settings" class="tab">
-        <div class="card">
-          <h2>인게임 필수 설정법 (<code>1.60.1</code>)</h2>
-          <div class="callout">
-            <strong><code>누르고 있어 시전</code> 핵심 제한:</strong> <code>ActionButtonUseKeyHeldSpell</code>은 <strong>마법책(P) 순정 주문에만 작동</strong>하고 매크로에서는 미작동합니다. <code>눈보라</code>·<code>불기둥</code> 마법진 유지에는 매크로 래핑 또는 <code>Grounded</code> 애드온을 활용하세요. (애드온 관리·충돌 진단은 좌측 <strong>시스템 &rarr; <a href="javascript:void(0)" onclick="openTab('tab-addons')">애드온</a></strong> 탭으로 분리되었습니다.)
+        <!-- MERGED IN-GAME SETTINGS (1.60.1) -->
+        <details class="fold-card" id="macro-ingame-settings">
+          <summary><span>⚙️ <strong>인게임 필수 설정법 (1.60.1)</strong> <span class="badge">6대 권장 설정</span></span></summary>
+          <div class="fold-body">
+            <div class="callout" style="margin-top:0;">
+              <strong><code>누르고 있어 시전</code> 핵심 제한:</strong> <code>ActionButtonUseKeyHeldSpell</code>은 <strong>마법책(P) 순정 주문에만 작동</strong>하고 매크로에서는 미작동합니다. <code>눈보라</code>·<code>불기둥</code> 마법진 유지에는 매크로 래핑을 활용하세요.
+            </div>
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table>
+                <thead><tr><th>항목</th><th>메뉴 경로</th><th>권장값</th><th>마법사 실전 이유</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>누르고 있어 시전</strong></td><td><code>설정 &rarr; 전투</code></td><td><strong>켜기</strong></td><td>마법책 순정 <code>비전 작렬</code> 연속 시전 (매크로 미적용)</td></tr>
+                  <tr><td><strong>대상의 대상 (ToT)</strong></td><td><code>게임플레이 &rarr; 전투</code></td><td><strong>켜기</strong></td><td>던전 파티 시 어그로 튐 즉시 인지</td></tr>
+                  <tr><td><strong>적 시전바 (이름표)</strong></td><td><code>게임플레이 &rarr; 전투</code></td><td><strong>켜기</strong></td><td><code>마법 차단</code> 마우스오버 칼차단</td></tr>
+                  <tr><td><strong>아군 NPC 체력바 끄기</strong></td><td><code>이름표 / 콘솔</code></td><td><code>Shift+V</code> + <code>SoftTargetNameplateInteract 0</code></td><td>상인 접근 시 체력바 방지 (상호작용키 유지)</td></tr>
+                  <tr><td><strong>자동 전리품 획득</strong></td><td><code>게임플레이 &rarr; 인터페이스</code></td><td><strong>켜기</strong></td><td>빠른 루팅 및 <strong>무두질(264)</strong> 채집 속도 향상</td></tr>
+                  <tr><td><strong>시점 최대 거리</strong></td><td><code>게임플레이 &rarr; 컨트롤</code></td><td><strong>최대</strong></td><td>35m 사거리 밖 로밍 몹 조기 파악</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-          <div class="table-wrap" style="margin-bottom:0;">
-            <table>
-              <thead><tr><th>항목</th><th>메뉴 경로</th><th>권장값</th><th>비전 마법사 실전 이유</th></tr></thead>
-              <tbody>
-                <tr><td><strong>누르고 있어 시전</strong></td><td><code>설정 &rarr; 전투</code></td><td><strong>켜기</strong></td><td>마법책 순정 <code>비전 작렬</code> 연속 시전 (매크로 미적용)</td></tr>
-                <tr><td><strong>대상의 대상 (ToT)</strong></td><td><code>게임플레이 &rarr; 전투</code></td><td><strong>켜기</strong></td><td>던전 파티 시 어그로 튐 즉시 인지</td></tr>
-                <tr><td><strong>적 시전바 (이름표)</strong></td><td><code>게임플레이 &rarr; 전투</code></td><td><strong>켜기</strong></td><td>24레벨 <code>마법 차단</code> 마우스오버 칼차단</td></tr>
-                <tr><td><strong>아군 NPC 체력바 끄기</strong></td><td><code>이름표 / 콘솔</code></td><td><code>Shift+V</code> + <code>SoftTargetNameplateInteract 0</code></td><td><code>NPC 이름 표시: 없음</code>이어도 상인 접근 시 체력바 뜨면 콘솔 <code>0</code> 입력 (상호작용키 유지)</td></tr>
-                <tr><td><strong>자동 전리품 획득</strong></td><td><code>게임플레이 &rarr; 인터페이스</code></td><td><strong>켜기</strong></td><td>빠른 루팅 및 <strong>무두질(152)</strong> 채집 속도 향상</td></tr>
-                <tr><td><strong>시점 최대 거리</strong></td><td><code>게임플레이 &rarr; 컨트롤</code></td><td><strong>최대</strong></td><td>30m 사거리 밖 로밍 몹 조기 파악</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+        </details>
       </section>
 
       <!-- TAB: ADDONS (DEDICATED SYSTEM SUB-TAB · LIVE SCANNED FROM LOCAL ADDONS DIR) -->
@@ -4563,58 +4516,12 @@
         </div>
       </section>
 
-      <!-- TAB: WORKSPACE & SOURCES -->
-      <section id="tab-agy" class="tab">
-        <div class="card">
-          <h2>로컬 지식베이스 디렉토리 구조</h2>
-          <div class="code-block">
-            <div class="code-head"><span>wow-forever-workspace/</span><button class="copy-btn" onclick="copyCode('tree-code', this)">복사</button></div>
-            <pre id="tree-code">wow-forever-workspace/
-├── AGENTS.md &amp; GEMINI.md                  # 최상위 검증·모듈화 규칙 (모든 에이전트 공통)
-├── index.html                             # GitHub Pages 진입점 (dashboard.html 리다이렉트)
-├── dashboard.html                         # 통합 대시보드 HTML 뼈대 (16개 탭 · 332KB)
-├── assets/
-│   ├── dashboard.css                      # Memphis Edition 테마 · 다크모드 · 반응형 CSS
-│   └── screenshots/                       # 인게임 실측 스샷 원본 (WearingGear_261118~261121)
-├── data/                                  # Zero-Build 모듈형 데이터 레이어 (file:// + Pages 겸용)
-│   ├── wow-db-items.js                    # 장비·재료·도안·마부·소모품 통합 DB (구 META 병합)
-│   ├── wow-db-skills.js                   # 주문·스킬·버프·전문기술 툴팁 DB
-│   ├── wow-db-talents.js                  # 마법사 특성 툴팁 DB
-│   ├── addons.js                          # 설치 애드온 27종 툴팁 DB
-│   ├── prices.js                          # 마부·재봉 재료 시세 추이 데이터
-│   ├── maps.js                            # 대륙·도시 SVG 지도 &amp; 사냥터 좌표 데이터
-│   └── talents-and-sim.js                 # 3트리 특성 · 딜 콤보 · 메뉴 N 뱃지 설정
-├── js/
-│   ├── tooltip.js                         # WOW_DB 통합 조립 · 자동 하이드레이션 · 툴팁 렌더러
-│   └── app.js                             # 내비게이션 · 검색 · 시뮬레이터 4종 · 지도/차트 엔진
-├── tools/
-│   ├── CharExport/                        # 인게임 /ce · /cea · /ceall 추출 커스텀 애드온
-│   └── verify-dashboard.py                # 모듈형 대시보드 무결성 &amp; E2E 자동 검증 스크립트
-├── .agents/
-│   ├── rules/source-verification.md       # 문서 동기화 · 모듈화 · 검증 규칙
-│   └── skills/wow-forever-guide/          # Antigravity 전용 스킬 컨텍스트
-└── docs/
-    ├── README.md                          # 전체 통합 목차
-    ├── 01-system/                         # 01~07 (메커니즘, 매크로, 설정, 스탯, 규칙, 패치, 디자인가이드, 아키텍처 PDF)
-    ├── 02-growth/                         # 01~04 (캐릭터/특성, 스킬/사이클, 사냥터/던전, 장비/BiS)
-    └── 03-adventure/                      # 01~04 (전문기술, 퀘스트, 도서관 책/연구, 지도/NPC)</pre>
-          </div>
-        </div>
-        <div class="card">
-          <h2>교차 검증 출처 레지스트리</h2>
-          <ul>
-            <li><strong>한국어:</strong> <a href="https://wowf.io/ko" target="_blank">WOWF.IO</a> · <a href="https://www.inven.co.kr/board/wow/6567" target="_blank">와우 인벤 포에버 (6567)</a> · <a href="https://www.inven.co.kr/board/wow/1896" target="_blank">와우 인벤 정보 (1896)</a> · <a href="https://forg.gg/forever/dungeons" target="_blank">forg.gg</a></li>
-            <li><strong>영문/DB:</strong> <a href="https://db.icy-veins.com/wow-forever/" target="_blank">Icy Veins Forever DB</a> · <a href="https://conquestcapped.com/guides/wow-forever/" target="_blank">ConquestCapped</a> · <a href="https://foreverguide.net/" target="_blank">ForeverGuide</a> · <a href="https://www.zockify.com/forever/" target="_blank">Zockify</a> · <a href="https://www.stillsixty.com/" target="_blank">StillSixty</a> · <a href="https://www.method.gg/wow-forever" target="_blank">Method</a> · <a href="https://mobalytics.gg/wow-forever" target="_blank">Mobalytics</a></li>
-          </ul>
-        </div>
-      </section>
-
       <!-- TAB: PATCH NOTES & HOTFIXES (KST — ALWAYS PIN CHARACTER IMPACT AT TOP) -->
       <section id="tab-patches" class="tab">
         <div class="card patch-impact-card">
           <h2><span>⚡ <span class="mark">내 캐릭터 직·간접 영향 핵심 요약</span> (최상단 고정)</span> <span class="badge verified">2026-12-02 KST 최신화</span></h2>
           <div class="callout warn" style="margin-top:0;">
-            <strong>대상 캐릭터:</strong> Lv.41 휴먼 비전 (31/0/1 · 신비의 마법 강화 1/1 마스터 · 노버프 HP 1,573 / MP 3,129 · 01:51 버프 2,053 / 3,129 · 비전 +179[일반 139+40] · 전투 MP5 101.9 · 마부 128 / 무두 225 🚨 / 요리 150 / 응급 91 / 낚시 22)
+            <strong>대상 캐릭터:</strong> Lv.52 휴먼 비화법 (27/16/0 · <code>여마력사의 첨탑</code>[<code>무기 - 계시</code>] · 노버프 1,847 HP / 3,615 MP · 전학파 +263 SP · 방어 614 · 전투 132.8 MP5 · 마부 141 / 무두 264 / 요리 150 / 응급 91 / 낚시 22)
           </div>
 
           <h3>🔴 직접 영향 (지금 플레이·전문기술·스킬 운용에 즉시 반영)</h3>
@@ -4705,18 +4612,22 @@
             </table>
           </div>
         </div>
-      </section>
 
-      <!-- TAB: FUTURE BIS -->
-      <section id="tab-bis" class="tab">
-        <div class="card">
-          <h2>고레벨 40~60레벨 &amp; 레이드 BiS 플래너 <span class="badge warn">확장 예정</span></h2>
-          <p>캐릭터가 35~40레벨 이상으로 성장하면 40레벨 탈것·<code>신비의 마법 강화</code>, 50~60레벨 Pre-BiS, 화산 심장부/오닉시아/검은날개 둥지 기준 마법부여 및 장비 목표를 확장합니다.</p>
-        </div>
+        <details class="fold-card" style="margin-bottom:0;">
+          <summary><span>🔗 <strong>교차 검증 출처 레지스트리</strong> <span class="badge db">와우 포에버 전용</span></span></summary>
+          <div class="fold-body">
+            <ul style="margin:0;">
+              <li><strong>한국어:</strong> <a href="https://wowf.io/ko" target="_blank">WOWF.IO</a> · <a href="https://www.inven.co.kr/board/wow/6567" target="_blank">와우 인벤 포에버 (6567)</a> · <a href="https://www.inven.co.kr/board/wow/1896" target="_blank">와우 인벤 정보 (1896)</a> · <a href="https://forg.gg/forever/dungeons" target="_blank">forg.gg</a></li>
+              <li><strong>영문/DB:</strong> <a href="https://db.icy-veins.com/wow-forever/" target="_blank">Icy Veins Forever DB</a> · <a href="https://conquestcapped.com/guides/wow-forever/" target="_blank">ConquestCapped</a> · <a href="https://foreverguide.net/" target="_blank">ForeverGuide</a> · <a href="https://www.zockify.com/forever/" target="_blank">Zockify</a> · <a href="https://www.stillsixty.com/" target="_blank">StillSixty</a> · <a href="https://www.method.gg/wow-forever" target="_blank">Method</a> · <a href="https://mobalytics.gg/wow-forever" target="_blank">Mobalytics</a></li>
+            </ul>
+          </div>
+        </details>
       </section>
     </main>
   </div>
 </div>
+
+<button type="button" class="scroll-top-fab" id="scrollTopFab" onclick="scrollToDashboardTop()" aria-label="맨 위로 이동" title="맨 위로 이동">↑</button>
 
 <div id="wowTooltip" role="tooltip" aria-hidden="true"></div>
 <div id="cycleTipPop" role="tooltip"></div>
