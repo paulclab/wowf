@@ -139,7 +139,7 @@
 ### A. 역할별 파일 맵
 | 파일 경로 | 담당 영역 | 언제 수정하나요? |
 | :--- | :--- | :--- |
-| `dashboard.html` | 16개 탭 HTML 뼈대 | 탭 본문·표·토글 UI 수정 |
+| `dashboard.html` | 12개 핵심 탭 HTML 뼈대 (성장 4 · 모험 4 · 시스템 4) | 탭 본문·표·토글 UI 수정 |
 | `assets/dashboard.css` | 전체 CSS (라이트·다크) | 디자인·레이아웃·다크모드(`html[data-theme="dark"]`) 수정 |
 | `data/wow-db-items.js` | `WOW_DB_ITEMS` (322키 · 장비·재료·도안·마부·소모품) | 아이템/재료 스펙·귀속·획득처·시세·제작원가 추가/갱신 |
 | `data/wow-db-skills.js` | `WOW_DB_SKILLS` (45키 · 주문·버프·전문기술) | 주문·버프·기술 설명 추가/갱신 |

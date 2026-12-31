@@ -5480,5 +5480,664 @@
     border-color: #ffd700;
   }
 
+  /* =====================================================================
+     MEMPHIS 2.0 — REFINED VISUAL HIERARCHY, UX POLISH & MOBILE HARDENING
+     (2026-12-31 Major Dashboard Overhaul)
+     ===================================================================== */
+  html, body {
+    overflow-x: clip;
+  }
+  body {
+    background-color: #f4f3ee;
+    background-image: radial-gradient(rgba(23, 24, 26, 0.045) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .app-shell,
+  .content-wrap,
+  main,
+  .tab,
+  .hero-deck,
+  .hero-top,
+  .hero-id,
+  .card,
+  .kpi,
+  .topbar,
+  .topbar-left,
+  .topbar-right {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Level 1 Surfaces: Crisp Editorial Memphis without visual noise */
+  .card {
+    border: 1.5px solid var(--rd-ink);
+    box-shadow: 3px 3px 0 rgba(23, 24, 26, 0.9);
+    padding: 20px 22px;
+    border-radius: 14px;
+  }
+  .hero-deck {
+    background: var(--rd-paper);
+    background-image: radial-gradient(rgba(109, 40, 217, 0.04) 1px, transparent 1px);
+    background-size: 20px 20px;
+    border: 2px solid var(--rd-ink);
+    box-shadow: 4px 4px 0 rgba(23, 24, 26, 0.92);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+  .hero-top {
+    margin-bottom: 14px;
+  }
+  .hero-id h2 {
+    font-size: 20.5px;
+    letter-spacing: -0.03em;
+  }
+  .hero-id p {
+    margin-top: 7px;
+    font-size: 13.8px;
+    line-height: 1.65;
+    max-width: 72ch;
+  }
+
+  /* Clean Auto-Fit Hero Quick Action Cards (2-col or 3-col symmetrically) */
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+    width: 100%;
+  }
+  .action-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    text-align: left;
+    background: var(--rd-paper-2);
+    border: 1.5px solid var(--rd-line-2);
+    box-shadow: none;
+    border-radius: 11px;
+    padding: 10px 13px;
+    font-size: 12.6px;
+    font-weight: 600;
+    color: var(--rd-ink-2);
+    transition: border-color 0.14s, background 0.14s, transform 0.12s, box-shadow 0.14s;
+  }
+  .action-chip strong {
+    font-size: 13.2px;
+    font-weight: 850;
+    color: var(--rd-ink);
+    margin-right: 0;
+  }
+  .action-chip span {
+    font-size: 12px;
+    color: var(--rd-ink-3);
+    line-height: 1.35;
+  }
+  .action-chip:hover {
+    background: #fffbeb;
+    border-color: var(--rd-ink);
+    box-shadow: 2px 2px 0 var(--rd-ink);
+    transform: translate(-1px, -1px);
+  }
+
+  /* Level 2 Inner Cards: De-boxed KPIs & Clean Elevation */
+  .kpi-grid {
+    gap: 10px;
+  }
+  .kpi {
+    background: var(--rd-paper-2);
+    border: 1.5px solid var(--rd-line-2);
+    box-shadow: none;
+    border-radius: 11px;
+    padding: 13px 14px;
+    transition: border-color 0.14s, transform 0.12s, background 0.14s;
+  }
+  .kpi:hover {
+    background: var(--rd-paper);
+    border-color: var(--rd-ink);
+    transform: translateY(-1px);
+    box-shadow: 2px 2px 0 rgba(23, 24, 26, 0.85);
+  }
+  .kpi .label {
+    font-size: 11.8px;
+    color: var(--rd-ink-3);
+    font-weight: 750;
+  }
+  .kpi .val {
+    font-size: 20px;
+    margin-top: 3px;
+    word-break: keep-all;
+  }
+  .kpi .sub {
+    font-size: 11.8px;
+    line-height: 1.42;
+  }
+
+  /* De-boxed Inner Sub-cards, Callouts, Fold Cards, Equip Footer */
+  details.fold-card {
+    border: 1.5px solid var(--rd-ink);
+    box-shadow: 2px 2px 0 rgba(23, 24, 26, 0.85);
+    border-radius: 13px;
+    margin-bottom: 14px;
+  }
+  details.fold-card > summary {
+    padding: 13px 18px;
+    font-size: 15.2px;
+  }
+  details.fold-card > summary:hover {
+    background: var(--rd-paper-2);
+  }
+  details.fold-card > summary::after {
+    border-color: var(--rd-line-2);
+    color: var(--rd-ink-2);
+    background: var(--rd-paper-2);
+    opacity: 1;
+  }
+  .callout {
+    border: 1.5px solid var(--rd-line-2);
+    box-shadow: inset 4px 0 0 var(--rd-red);
+    border-radius: 11px;
+    padding: 12px 16px 12px 18px;
+    font-size: 13.6px;
+  }
+  .callout.warn {
+    border-color: #f3d27a;
+    box-shadow: inset 4px 0 0 #eab308;
+  }
+  .callout.gold {
+    border-color: #f3d27a;
+    box-shadow: inset 4px 0 0 #eab308;
+  }
+  .callout.verified {
+    border-color: #a7f3d0;
+    background: #f4fdf7;
+    box-shadow: inset 4px 0 0 #16a34a;
+  }
+  .callout.arcane {
+    border-color: #ddd6fe;
+    background: #faf7ff;
+    box-shadow: inset 4px 0 0 #7c3aed;
+  }
+  .callout.info {
+    border-color: #bfdbfe;
+    background: #f5f9ff;
+    box-shadow: inset 4px 0 0 #2563eb;
+  }
+  .gchart-card,
+  .rev-step-card,
+  .weapon-up-box,
+  .lv60-step {
+    border: 1.5px solid var(--rd-line-2);
+    box-shadow: none;
+  }
+  .gchart-card:hover,
+  .rev-step-card:hover {
+    border-color: var(--rd-ink);
+  }
+  .code-block {
+    border: 1.5px solid var(--rd-line-2);
+    box-shadow: none;
+  }
+  .code-head {
+    border-bottom: 1.5px solid var(--rd-line-2);
+    background: #faf6e2;
+  }
+
+  /* Equip Paper-Doll Footer Bar (Replaces noisy 16-chip dump) */
+  .equip-doll-head {
+    padding-bottom: 11px;
+    border-bottom: 2px solid var(--rd-ink);
+    margin-bottom: 14px;
+  }
+  .equip-doll-head h2 {
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+    margin: 0 !important;
+  }
+  html[data-theme="dark"] .equip-doll-head {
+    border-bottom-color: rgba(148, 163, 184, 0.28);
+  }
+  .equip-slot {
+    border: 1px solid var(--rd-line-2);
+    background: var(--rd-paper-2);
+    padding: 7px 10px;
+  }
+  .equip-slot:hover, .equip-slot:focus-visible {
+    background: var(--rd-paper);
+  }
+  .equip-foot-bar {
+    margin-top: 12px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: var(--rd-paper-2);
+    border: 1px solid var(--rd-line-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12.6px;
+    color: var(--rd-ink-2);
+  }
+
+  /* Streamlined Sidebar (12 Tabs Fit Effortlessly) */
+  aside.sidebar {
+    background: #faf9f5;
+    border-right: 1.5px solid var(--rd-ink);
+  }
+  .brand {
+    padding: 15px 15px 13px;
+    border-bottom: 1.5px solid var(--rd-line-2);
+  }
+  .char-mini {
+    margin-top: 10px;
+    padding: 9px 11px;
+    border: 1.5px solid var(--rd-line-2);
+    box-shadow: none;
+    background: #f7f6f1;
+    gap: 6px 8px;
+  }
+  nav.nav-tree {
+    padding: 8px 11px 16px;
+  }
+  .nav-group {
+    margin-top: 11px;
+  }
+  .nav-group-label {
+    padding: 3px 8px 5px;
+    font-size: 11px;
+  }
+  .nav-btn {
+    padding: 7px 10px;
+    margin-bottom: 3px;
+    font-size: 13.5px;
+    border-width: 1.5px;
+  }
+  .nav-btn.active {
+    box-shadow: 2px 2px 0 var(--rd-ink);
+  }
+  .sidebar-footer {
+    padding: 10px 12px calc(16px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--rd-line-2);
+  }
+  .sidebar-footer-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .sidebar-sub-btn,
+  .sidebar-refresh-btn {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 7px 8px;
+    border-radius: 9px;
+    border: 1.5px solid var(--rd-line-2);
+    background: var(--rd-paper);
+    color: var(--rd-ink);
+    font-size: 12px;
+    font-weight: 800;
+    font-family: var(--font-ui);
+    cursor: pointer;
+    box-shadow: none;
+    transition: all 0.12s;
+    white-space: nowrap;
+  }
+  .sidebar-sub-btn:hover,
+  .sidebar-refresh-btn:hover {
+    background: var(--rd-yellow);
+    border-color: var(--rd-ink);
+    color: #17181a;
+  }
+  .sidebar-sub-btn.all-read {
+    opacity: 0.55;
+  }
+
+  /* Refined Sticky Topbar */
+  .topbar {
+    border-bottom: 1.5px solid var(--rd-ink);
+    background: rgba(255, 255, 255, 0.94);
+  }
+  .icon-btn {
+    border-width: 1.5px;
+    height: 36px;
+    font-size: 13px;
+  }
+  .top-search input {
+    border-width: 1.5px;
+    height: 36px;
+  }
+
+  /* Professions Quick-Jump Bar */
+  .prof-quick-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 10px;
+    padding: 9px 11px;
+    background: var(--rd-paper);
+    border: 1.5px solid var(--rd-line-2);
+    border-radius: 12px;
+  }
+  .pq-chip {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1.5px solid var(--rd-line-2);
+    background: var(--rd-paper-2);
+    color: var(--rd-ink);
+    font-family: var(--font-ui);
+    font-size: 12.2px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: all 0.12s;
+    white-space: nowrap;
+  }
+  .pq-chip:hover {
+    background: var(--rd-yellow);
+    border-color: var(--rd-ink);
+    transform: translateY(-1px);
+  }
+
+  /* Auction House Live Item Filter Bar */
+  .ah-filter-bar {
+    background: var(--rd-paper);
+    border: 1.5px solid var(--rd-line-2);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .ah-filter-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .ah-quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .ah-filter-status {
+    margin-left: auto;
+    font-size: 12.2px;
+    font-weight: 750;
+    color: var(--arcane);
+  }
+  .pchart-card.ah-hidden,
+  details.fold-card.ah-hidden {
+    display: none !important;
+  }
+
+  /* Floating Scroll-to-Top Button */
+  .scroll-top-fab {
+    position: fixed;
+    right: calc(20px + env(safe-area-inset-right, 0px));
+    bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1.5px solid var(--rd-ink);
+    background: var(--rd-paper);
+    color: var(--rd-ink);
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--rd-ink), 0 4px 12px rgba(23, 24, 26, 0.14);
+    z-index: 48;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.18s ease, transform 0.18s ease, background 0.12s;
+  }
+  .scroll-top-fab.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .scroll-top-fab:hover {
+    background: var(--rd-yellow);
+    color: #17181a;
+  }
+
+  /* ===== MEMPHIS 2.0 DARK MODE REFINEMENT ===== */
+  html[data-theme="dark"] body {
+    background-color: #0c1018;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  }
+  html[data-theme="dark"] aside.sidebar {
+    background: #111622;
+    border-right-color: rgba(148, 163, 184, 0.22);
+  }
+  html[data-theme="dark"] .brand {
+    background: #141a28;
+    border-bottom-color: rgba(148, 163, 184, 0.18);
+  }
+  html[data-theme="dark"] .topbar {
+    background: rgba(17, 22, 34, 0.94);
+    border-bottom-color: rgba(148, 163, 184, 0.24);
+  }
+  html[data-theme="dark"] .char-mini {
+    background: #1a2132;
+    border-color: rgba(148, 163, 184, 0.24);
+  }
+  html[data-theme="dark"] .card,
+  html[data-theme="dark"] .hero-deck,
+  html[data-theme="dark"] details.fold-card {
+    background: #151b28;
+    border-color: rgba(148, 163, 184, 0.28);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+  }
+  html[data-theme="dark"] .hero-deck {
+    background-image: radial-gradient(rgba(192, 132, 252, 0.07) 1px, transparent 1px);
+  }
+  html[data-theme="dark"] .kpi,
+  html[data-theme="dark"] .action-chip,
+  html[data-theme="dark"] .equip-slot,
+  html[data-theme="dark"] .equip-foot-bar,
+  html[data-theme="dark"] .prof-quick-jump,
+  html[data-theme="dark"] .ah-filter-bar {
+    background: #1c2333;
+    border-color: rgba(148, 163, 184, 0.24);
+    box-shadow: none;
+  }
+  html[data-theme="dark"] .kpi:hover,
+  html[data-theme="dark"] .action-chip:hover {
+    background: #232c40;
+    border-color: #ffd700;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+  html[data-theme="dark"] .action-chip strong {
+    color: #f8fafc;
+  }
+  html[data-theme="dark"] .action-chip span {
+    color: #9da6bc;
+  }
+  html[data-theme="dark"] .pq-chip,
+  html[data-theme="dark"] .sidebar-sub-btn,
+  html[data-theme="dark"] .sidebar-refresh-btn {
+    background: #1c2333;
+    border-color: rgba(148, 163, 184, 0.28);
+    color: #e2e8f0;
+    box-shadow: none;
+  }
+  html[data-theme="dark"] .pq-chip:hover,
+  html[data-theme="dark"] .sidebar-sub-btn:hover,
+  html[data-theme="dark"] .sidebar-refresh-btn:hover {
+    background: #ffd700;
+    border-color: #ffd700;
+    color: #11131a;
+  }
+  html[data-theme="dark"] details.fold-card > summary:hover {
+    background: rgba(255, 255, 255, 0.03);
+  }
+  html[data-theme="dark"] details.fold-card > summary::after {
+    background: #1c2333;
+    border-color: rgba(148, 163, 184, 0.32);
+    color: #cbd5e1;
+  }
+  html[data-theme="dark"] .callout {
+    background: #1a2132;
+    border-color: rgba(148, 163, 184, 0.25);
+  }
+  html[data-theme="dark"] .callout.verified {
+    background: rgba(34, 197, 94, 0.08);
+    border-color: rgba(74, 222, 128, 0.3);
+  }
+  html[data-theme="dark"] .callout.arcane {
+    background: rgba(168, 85, 247, 0.09);
+    border-color: rgba(192, 132, 252, 0.3);
+  }
+  html[data-theme="dark"] .callout.info {
+    background: rgba(59, 130, 246, 0.09);
+    border-color: rgba(96, 165, 250, 0.3);
+  }
+  html[data-theme="dark"] .code-block {
+    border-color: rgba(148, 163, 184, 0.25);
+  }
+  html[data-theme="dark"] .scroll-top-fab {
+    background: #1e2536;
+    color: #f8fafc;
+    border-color: rgba(148, 163, 184, 0.45);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  }
+  html[data-theme="dark"] .scroll-top-fab:hover {
+    background: #ffd700;
+    color: #11131a;
+    border-color: #ffd700;
+  }
+
+  /* ===== MOBILE & NARROW VIEWPORT OVERFLOW ELIMINATION (<= 1140px & 393px) ===== */
+  @media (max-width: 1140px) {
+    .scroll-top-fab {
+      right: calc(20px + env(safe-area-inset-right, 0px));
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      width: 44px;
+      height: 44px;
+    }
+    .sidebar-footer {
+      padding-bottom: calc(28px + env(safe-area-inset-bottom, 16px));
+    }
+  }
+  @media (max-width: 720px) {
+    .hero-actions {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .action-chip {
+      width: 100%;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      padding: 9px 12px;
+    }
+  }
+  @media (max-width: 560px) {
+    .topbar {
+      padding: 7px 10px !important;
+      padding-top: calc(7px + env(safe-area-inset-top, 0px)) !important;
+      gap: 7px;
+    }
+    .topbar-left {
+      width: 100%;
+      gap: 8px;
+    }
+    .topbar-right {
+      width: 100%;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+    .top-search {
+      flex: 1 1 0;
+      min-width: 0;
+      width: auto;
+    }
+    .top-search input {
+      height: 34px;
+      padding: 0 10px;
+      font-size: 12.6px;
+    }
+    .icon-btn {
+      height: 34px;
+      padding: 0 9px;
+      font-size: 12px;
+      gap: 4px;
+      border-radius: 9px;
+    }
+    #menuToggleBtn {
+      width: 34px;
+      padding: 0;
+      justify-content: center;
+    }
+    .quick-strip {
+      padding: 6px 10px;
+      gap: 6px;
+    }
+    .q-pill {
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+    main {
+      padding: 12px 10px 84px !important;
+    }
+    .hero-deck,
+    .card {
+      padding: 14px 13px;
+      border-radius: 13px;
+    }
+    .hero-id h2 {
+      font-size: 17.5px;
+      gap: 6px;
+    }
+    .hero-id p {
+      font-size: 13px;
+      line-height: 1.58;
+    }
+    .kpi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .kpi {
+      padding: 10px 10px;
+    }
+    .kpi .label {
+      font-size: 11px;
+    }
+    .kpi .val {
+      font-size: 15.8px;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .kpi .sub {
+      font-size: 11px;
+    }
+    .equip-foot-bar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .equip-foot-bar .sim-btn {
+      width: 100%;
+      justify-content: center;
+    }
+    details.fold-card > summary {
+      padding: 11px 13px;
+      font-size: 14px;
+    }
+    details.fold-card .fold-body {
+      padding: 12px 13px 14px;
+    }
+    .wow-ref {
+      max-width: 100%;
+      white-space: normal;
+    }
+  }
+
 
 

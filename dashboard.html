@@ -3833,8 +3833,8 @@
               <p>마법부여·계시·도핑·재봉술·무두질·상인의 호의 <strong>6개 카테고리(86개 품목)</strong> 경매가 추이를 한곳에 모았습니다.<br>아이템 명칭을 호버·탭하면 획득처와 상세 툴팁이 열리며, 전문기술·레벨링 탭 차트와 실시간 자동 연동됩니다.</p>
             </div>
             <div class="hero-actions">
-              <button type="button" class="action-chip" onclick="toggleAllAhFolds(true)"><strong>📂 카테고리 모두 펼치기</strong> 6개 카테고리 한눈에 보기</button>
-              <button type="button" class="action-chip" onclick="toggleAllAhFolds(false)"><strong>📁 카테고리 모두 접기</strong> 원하는 항목만 열어보기</button>
+              <button type="button" class="action-chip" onclick="toggleAllAhFolds(true)"><strong>📂 카테고리 모두 펼치기</strong><span>6개 카테고리 한눈에 보기</span></button>
+              <button type="button" class="action-chip" onclick="toggleAllAhFolds(false)"><strong>📁 카테고리 모두 접기</strong><span>원하는 항목만 열어보기</span></button>
             </div>
           </div>
           <div class="kpi-grid" style="margin-bottom:0;">
@@ -3848,7 +3848,7 @@
         <div class="ah-filter-bar">
           <div class="ah-filter-input-wrap">
             <span class="atlas-search-ico" aria-hidden="true">🔍</span>
-            <input type="search" id="ahFilterInput" class="atlas-search-input" placeholder="경매장 품목 빠른 필터 (예: 감청색, 방어, 오일, 키트, 가죽, 결정)" oninput="filterAhCharts(this.value)" autocomplete="off">
+            <input type="text" id="ahFilterInput" class="atlas-search-input" placeholder="경매장 품목 빠른 필터 (예: 감청색, 방어, 오일, 키트, 가죽, 결정)" oninput="filterAhCharts(this.value)" autocomplete="off">
             <button type="button" id="ahFilterClear" class="atlas-search-clear" onclick="clearAhFilter()" title="필터 초기화" hidden>&times;</button>
           </div>
           <div class="ah-quick-chips">

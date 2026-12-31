@@ -26,7 +26,15 @@ function isDrawerMode() {
 
 function openTab(id, btn, opts) {
   const silent = Boolean(opts && opts.silent);
-  if (id === 'tab-stats') id = 'tab-talent';
+  const legacyTabMap = {
+    'tab-stats': 'tab-talent',
+    'tab-books': 'tab-talent',
+    'tab-agy': 'tab-patches',
+    'tab-bis': 'tab-gear',
+    'tab-mech': 'tab-rules',
+    'tab-settings': 'tab-macro'
+  };
+  if (legacyTabMap[id]) id = legacyTabMap[id];
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.q-pill').forEach(p => p.classList.toggle('active', p.getAttribute('data-tab') === id));
@@ -232,7 +240,9 @@ function applyIntPreset(val) {
 }
 
 function updateCalc() {
-  const haste = document.getElementById('calcHaste').checked;
+  const hasteEl = document.getElementById('calcHaste');
+  if (!hasteEl) return;
+  const haste = hasteEl.checked;
   const oil = document.getElementById('calcOil').checked;
   const stacks = parseInt(document.getElementById('calcStacks').value, 10) || 0;
   const intel = parseInt(document.getElementById('calcInt').value, 10) || 0;
@@ -301,7 +311,7 @@ function filterCards(query) {
   const matchesWrap = document.getElementById('searchMatches');
   const buttons = document.querySelectorAll('.nav-btn');
 
-  document.querySelectorAll('main .card').forEach(c => c.classList.remove('search-hit'));
+  document.querySelectorAll('main .card, main details.fold-card').forEach(c => c.classList.remove('search-hit'));
 
   if (!q) {
     banner.classList.remove('show');
@@ -313,10 +323,18 @@ function filterCards(query) {
   let matchedTabs = [];
   document.querySelectorAll('main .tab').forEach(tab => {
     const cards = Array.from(tab.querySelectorAll('.card'));
+    const folds = Array.from(tab.querySelectorAll('details.fold-card'));
     let hitCount = 0;
     cards.forEach(c => {
       if (c.innerText.toLowerCase().includes(q)) {
         c.classList.add('search-hit');
+        hitCount++;
+      }
+    });
+    folds.forEach(f => {
+      if (f.innerText.toLowerCase().includes(q)) {
+        f.classList.add('search-hit');
+        f.open = true;
         hitCount++;
       }
     });
@@ -3114,6 +3132,11 @@ window.addEventListener('keydown', e => {
     e.preventDefault();
     document.getElementById('globalSearch')?.focus();
   } else if (e.key === 'Escape') {
+    const gs = document.getElementById('globalSearch');
+    if (gs && (document.activeElement === gs || gs.value)) {
+      clearSearch();
+      gs.blur();
+    }
     closeDrawer();
     hideWowTooltip();
   }
@@ -3583,9 +3606,109 @@ function isTabUpdateUnseen(tabId) {
 
 function syncMobileFabDot() {
   const fab = document.getElementById('mobileMenuFab');
-  if (!fab) return;
   const anyUnseen = Object.keys(RECENTLY_UPDATED_TABS).some(isTabUpdateUnseen);
-  fab.classList.toggle('has-unseen', anyUnseen);
+  if (fab) fab.classList.toggle('has-unseen', anyUnseen);
+  const dismissBtn = document.getElementById('dismissAllBadgesBtn');
+  if (dismissBtn) {
+    dismissBtn.classList.toggle('all-read', !anyUnseen);
+    dismissBtn.disabled = !anyUnseen;
+  }
+}
+
+function dismissAllNavUpdatedBadges() {
+  const seen = getSeenUpdateMap();
+  Object.keys(RECENTLY_UPDATED_TABS).forEach(tabId => {
+    seen[tabId] = RECENTLY_UPDATED_TABS[tabId].v;
+  });
+  safeStorageSet('wowf_seen_updates_v1', JSON.stringify(seen));
+  document.querySelectorAll('.nav-new-badge').forEach(badge => {
+    badge.classList.add('dismissing');
+    setTimeout(() => badge.remove(), 170);
+  });
+  syncMobileFabDot();
+}
+
+function jumpToProfFold(foldId) {
+  const el = document.getElementById(foldId);
+  if (!el) return;
+  el.open = true;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  el.classList.add('jump-highlight');
+  setTimeout(() => el.classList.remove('jump-highlight'), 1500);
+}
+
+function filterAhCharts(rawQuery) {
+  const q = (rawQuery || '').trim().toLowerCase();
+  const clearBtn = document.getElementById('ahFilterClear');
+  const statusEl = document.getElementById('ahFilterStatus');
+  const stack = document.getElementById('ahFoldStack');
+  if (!stack) return;
+  if (clearBtn) clearBtn.hidden = !q;
+
+  const folds = Array.from(stack.querySelectorAll(':scope > details.fold-card'));
+  if (!q) {
+    folds.forEach(f => {
+      f.classList.remove('ah-hidden');
+      f.querySelectorAll('.pchart-card').forEach(c => c.classList.remove('ah-hidden'));
+    });
+    if (statusEl) statusEl.textContent = '';
+    return;
+  }
+
+  let matchedCards = 0;
+  let matchedCats = 0;
+  folds.forEach(f => {
+    const cards = Array.from(f.querySelectorAll('.pchart-card'));
+    const sumText = (f.querySelector('summary')?.textContent || '').toLowerCase();
+    const catMatch = sumText.includes(q);
+    let foldHits = 0;
+    cards.forEach(c => {
+      const hit = catMatch || (c.textContent || '').toLowerCase().includes(q);
+      c.classList.toggle('ah-hidden', !hit);
+      if (hit) foldHits++;
+    });
+    f.classList.toggle('ah-hidden', foldHits === 0);
+    if (foldHits > 0) {
+      f.open = true;
+      matchedCards += foldHits;
+      matchedCats++;
+    }
+  });
+
+  if (statusEl) {
+    statusEl.textContent = matchedCards > 0
+      ? `${matchedCats}개 카테고리 · ${matchedCards}개 품목 일치`
+      : '일치하는 품목 없음';
+  }
+}
+
+function quickAhFilter(term) {
+  const inp = document.getElementById('ahFilterInput');
+  if (!inp) return;
+  inp.value = term;
+  filterAhCharts(term);
+  inp.focus();
+}
+
+function clearAhFilter() {
+  const inp = document.getElementById('ahFilterInput');
+  if (inp) inp.value = '';
+  filterAhCharts('');
+}
+
+function scrollToDashboardTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function initScrollTopFab() {
+  const btn = document.getElementById('scrollTopFab');
+  if (!btn || window.__wowfScrollTopBound) return;
+  window.__wowfScrollTopBound = true;
+  const onScroll = () => {
+    btn.classList.toggle('show', (window.scrollY || 0) > 320);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 }
 
 function dismissNavUpdatedBadge(tabId) {
@@ -3957,9 +4080,10 @@ function bootDashboard() {
   runSafe('renderMatPriceCharts', renderMatPriceCharts);
   runSafe('renderGrowthCharts', renderGrowthCharts);
   runSafe('initDismissibleFolds', initDismissibleFolds);
+  runSafe('initScrollTopFab', initScrollTopFab);
 
   const saved = safeStorageGet('wowf_active_tab_v2', null);
-  if (saved && document.getElementById(saved)) {
+  if (saved) {
     runSafe('openTab', () => openTab(saved, null, { silent: true }));
   }
 }
