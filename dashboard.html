@@ -737,11 +737,65 @@
             </table>
           </div>
 
-          <div class="callout" style="margin-bottom:0;">
+          <div class="callout" style="margin-bottom:14px;">
             <strong>한 줄 요약 (※ <code>무기 - 계시</code> 정확한 발동 공식 미공개 · 시뮬 +52 SP 기준 추산):</strong><br>
             &bull; <strong>오닉 버프 O:</strong> 주문 작렬 <strong>504.1 DPS / 3.71 DPM</strong> &gt; <code>무기 - 계시</code> <strong>497.2 DPS / 3.66 DPM</strong> (<strong>6.8 DPS</strong> 우세)<br>
             &bull; <strong>오닉 버프 X:</strong> 주문 작렬 <strong>424.8 DPS / 3.13 DPM</strong> &gt; <code>무기 - 계시</code> <strong>418.5~422.4 DPS / 3.08~3.11 DPM</strong> (<strong>2.4~6.3 DPS</strong> 우세)<br>
             &bull; <strong>주의:</strong> <code>신비한 화살</code> 첫 1발에 프록을 낭비하면 양쪽 모두 <strong>15 DPS 이상</strong> 손해입니다. 반드시 <code>화염 작렬</code>·불덩이 작열·<code>비전 격노</code>에 먼저 쓰세요.
+          </div>
+
+          <h3>3) 실제 <code>WoWSims</code> 포에버 시뮬레이션 실측 (2027-01-01 · 3분 · 각 4만 회)</h3>
+          <p class="prose-note" style="margin:0 0 8px; color:var(--rd-ink-2); font-size:12.5px;">
+            <strong>제약 안내:</strong> 시뮬레이터가 Lv.60 고정(타겟 Lv.63 · 적중 0% → 빗나감 ~17%)이며, 일부 녹템 접미사는 동급 주문력 옵션으로 대체(<code>계시</code> SP 298 / 주문 작렬 SP 363).<br>
+            4개 시뮬 모두 마나 고갈(OOM) 시점이 105.8~106.6초로 동일하므로, <strong>DPM 차이도 DPS 비율과 동일(+2.56% / +1.25%)</strong>합니다.
+          </p>
+          <div class="table-wrap" style="margin-bottom:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>오닉 버프</th>
+                  <th>무기 마법부여</th>
+                  <th>DPS (±오차)</th>
+                  <th>총 피해 (3분)</th>
+                  <th><code>계시</code> 발동</th>
+                  <th>차이 &amp; 시뮬 링크</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="background: rgba(124, 58, 237, 0.08);">
+                  <td><strong>있음</strong> (치명 16.7%)</td>
+                  <td><strong>주문 작렬 (+65 SP)</strong></td>
+                  <td><strong>282.13</strong></td>
+                  <td>50.8K</td>
+                  <td>—</td>
+                  <td><span class="badge verified">+7.05 DPS (+2.56%)</span> <a href="https://www.wowsims.com/forever/mage/dps/#eJztVl1sDFEUnnvn78zZqNmranortVZ/dCgzU0takl2boP66JeLBA1aViJ+Kfx5Em0ik3hDRfVM8IBIdHrSJhj4h+kBSEglCPHgQ2fJSnmRmVrdESJE+9ZuHuffcc853znfPZPeIjAoQnURIUmACz7KbopwRlcZd6aPN+0DSgR9HCc726ihBR3sYRRhoRg2epvTeJuNNASpwe4JxJYkqXL8/0bioogKXGoyrSVTgSYve24QaPFvt+V5JogaPGnJLCVr9lJcuhFGCj+0EJXjyRkcVuvrCxseFKKACXYf13qao1NjeScw7siHjPSqMCrMTo/P/S5xIBzz3towN3z+AZUcp4Tj+FXUvZRT+9LC/mu9x/Izx+R5zJIVOoqCEFEgPLbVilmPFHMu2LavGtmN2dcyKWZZj2Y5l2S+o8JZmZUPEGKpcRlEf3BU1XVoJIitxqQGEaRmqoARtQ41cy6jflz5BtY3zEbw1dA+u+mNc9+Cq4biyXFzbUGPUcOlkEEcG5LzYAh7DWawKDbMICAv1EUAJBrsNg3i1IqnBCdEQap+8fuHLGcJzb1bBy7DELAaJ4TWiogzPUzNVrqGKsmNZu/d74fA8xWbw6Rg2J4LE6BaBqyijaFvlb0kItSWHWprSB3a07GERXoqcGxhyff5+jx81X2Sv2jqBFfHCH0799O9SLMojIxydSYHGcHpjvnu2m+/ENN+ERWahJ0Kf73232/jeITcNz94zbM/pdG5gJVaxypEKeKZfp5nHc+cMeZ66ni/FRWYdKH73jkvnAmG+CI5VzqMunQYiC7u0wNNnhRBci72fAyoo2XNqyoezajzo7HXK7CQjtVvOl+FUxoMqXb+ongerUXsq5SbCqcxPEJa0EQNFOLuRe5ei5C+ltracreD1OItXBamG44NtoLG3zZP8Jtd7ep5kxVc0S7cOiV9Jqxh8OfMS7aIQdcV6WfP3J7YlwsFJYaI40+HhYXz6Nh/P4k6ruPfaZ3IstDa9Y2tkXXrf9uYDkbg59r8ZH9bdKz097fB//q+z6tf5Km79YL/aH1vyf3kFodbTt+LlrUQHKZbWF1S7d+M5DkhsJqcI6SL9jz1k4xsooZsHWkmGUB2/AUli92E=" target="_blank" rel="noopener">링크</a></td>
+                </tr>
+                <tr>
+                  <td>있음 (치명 16.7%)</td>
+                  <td><code>무기 - 계시</code></td>
+                  <td>275.08</td>
+                  <td>49.5K</td>
+                  <td>4.51회 (1.50/분)</td>
+                  <td>기준 대비 -7.05 DPS <a href="https://www.wowsims.com/forever/mage/dps/#eJztVl1sDFEUnnvn78zZqNmranortV3a6lBmppa0kezaBPW7JeLBA1aViJ+Kfx5Em0ik3hDRfVM8IBIdHrRJG/qE6EMlJZEgxIMHkS0v5UlmZnVLhBTpU795mHvPPed853z3THaPyagA0UmEJAUm8Cy7LcoZUWnYkz7edAAkHfhJlOB8r44StLeFUYTBJtTgaUrvbTTeFKACdycZ15Kows0Hk43LKipwZa1xPYkKDDTrvY2owbM1nu+1JGrweG1uKUGLn/LKpTBK8LGNoAQDb3RUobMvbLQnUEAFOo/qvY1RqaGtg5j3ZEPG+1QYE+Ymxub/lziVDnjubxsfvn8Ay45Rwgn8K+peyij86WF/Nd8T+BkT8z3uSAodREEJKZBuWmrFLMeKOZZtW1aNbcfs6pgVsyzHsh3Lsl9Q4S3NyoaIMVS5jKI+tCdqurQSRFbiUgMI0zJUQQlahxu4llG/L32CahsXInhr6Bpa/ce4rqHVI3GzcnGtww1Rw6VTQRwdkPNii3gM57AqNMwiICzURwAlGOoyDOLViqQGJ0VDqH3y+oUv5wjPvVkFn4UlZjFIDG8QFWV4npqtcg1VlB3L2nvQC4fnKTaTl2HYnAwSo9sErqKMom2VvyUh1JYeaW5MH9rVvI9FeClybmDI9fn7PX7UfJG9ausEVsQLfzj1079LsSiPjHJ0pgQaw9nN+e7ZXr4b03wLFpmFngh9vndPl/G9Q24anr17xJ7T6cLgKqxilaMV8Ey/TrOA584Z8jx1PV+Gi806UPzuHZfOB8J8ERyrnEddOgNEFnZpgafPSiG4FvsgB1RQsufVlI9k1XjQ2euU2UFGa7eCL8fpjAdVun5R3Q/XoPZUyk2EU5mfICxpJQaKcH4z9y5FyV9KbW05W8nrcQ6vClKNxAfbQGNvmyf5Ta739CLJiq9olm4fFr+SFjH4chYk2kQh6or1subvT+1IhIOTwkRxpt3Do3jZDh/P4k6LuP/GZ3IitD69a3tkQ/rAzqZDkbg5/r8ZH9bdKz097fB//q+z6tf5Km79YL/aH1vyf3kFodbTt+LlrUQHKZbWF1S7d+M5DkhsJqcI6SL9jz1k4xsooZsHWkmGUB2/AUli92E=" target="_blank" rel="noopener">링크</a></td>
+                </tr>
+                <tr style="background: rgba(124, 58, 237, 0.08);">
+                  <td><strong>없음</strong> (치명 6.7%)</td>
+                  <td><strong>주문 작렬 (+65 SP)</strong></td>
+                  <td><strong>258.11</strong></td>
+                  <td>46.5K</td>
+                  <td>—</td>
+                  <td><span class="badge verified">+3.19 DPS (+1.25%)</span> <a href="https://www.wowsims.com/forever/mage/dps/#eJztVk9sDGEUn++bf2/eRs1+qqZfpdbSVocyM7WkJdm1CUqxJeLggFUl4k/Ffw6iTSRSN0R0b4oDItHhoE001ROiB5KSSBDi4CCy5VJOMjOrWyKkSE/9zWG+733vvd97v+9Ndo/KqADRSYQkBSbwLLslyhlRadidPta0HyQd+AmU4FyPjhK0t4VRhIEm1OBpSu9pNN4UoAJ3JhhXk6jCjfsTjUsqKnB5jXEtiQo8adZ7GlGDZ6s936tJ1ODRmtxSghY/5eWLYZTgYxtBCZ680VGFzr6w8XERCqhA5xG9pzEqNbR1EPOubMjYS4VRYU5idP7/iN6tY8v3F2DZUUo4jn9F7UsZhT897K/mexw/Y3y+xxxJoYMoKCEF0k1LrZjlWDHHsm3LqrbtmF0Vs2KW5Vi2Y1n2Cyq8pVnZEDGGKpdR1Ad3R02XVoDISlxqAGFahiooQetQA9cy6velT1Bl4wIEbw1dg6v+GNc1uGo4bmYurnWoIWq4dDKIIwNyXmwhj+FsVomGWQSEhfoIoASDXYZBvFqRVOOEaAi1T16/8OUs4bk3K+czscQsBonhdaKiDM9Ts1SuoYqyY1l7Dnjh8DzFZvDpGDYngsToVoGrKKNoW2VvSQi1pYebG9MHdzbvZRFeipwbGHJ9/n6PHzVfZK/aWoEV8cIfTv3071IsyiMjHJ1JgcZwZlO+e7aH78I034xFZqEnQp/vfa/L+N4hNw3P3j1sz+l0fqAeK1nFSAU806/TzOe5c4Y8T13Hl+FisxYUv3vHpfOAMF8ExyrjUZdOA5GFXVrg6bNSCK7FPsABFZTsudVlw1k1HnT2OmV2kJHareDLcSrjQZWuX1T3g9WoPZVyE+FU5CcIS1qJgSKc28S9S1Hyl1JTU8ZW8jqczSuDVMPxwTbQ2NvmSX6T6z29QLLiK5ql24bEr6RFDL6c+Yk2UYi6Yp2s+fuT2xPh4KQwUZxp9/AwPn27j2dxp0Xcd/0zOR5al965LbI+vX9H08FI3Bz734wPa++Wnppy6D//16n/db7ymz/Yr/THlvxfXkGo8fQtf3k70U6KpQ0FVe69eI4DElvIaUI6Sf9jD9n4RkroloEWkiFUx28Jx/ZA" target="_blank" rel="noopener">링크</a></td>
+                </tr>
+                <tr>
+                  <td>없음 (치명 6.7%)</td>
+                  <td><code>무기 - 계시</code></td>
+                  <td>254.92</td>
+                  <td>45.9K</td>
+                  <td>5.09회 (1.70/분)</td>
+                  <td>기준 대비 -3.19 DPS <a href="https://www.wowsims.com/forever/mage/dps/#eJztVl1sDFEUnnvn78zZqNmranortV3a6lBmppa0kezaBPW7JeLBA1aViJ+Kfx5Em0ik3hDRfVM8IBIdHrRJG/qE6EMlJZEgxIMHkS0v5UlmZnVLhBTpU795mHvPPed853z3THaPyagA0UmEJAUm8Cy7LcoZUWnYkz7edAAkHfhJlOB8r44StLeFUYTBJtTgaUrvbTTeFKACdycZ15Kows0Hk43LKipwZa1xPYkKDDTrvY2owbM1nu+1JGrweG1uKUGLn/LKpTBK8LGNoAQDb3RUobMvbLQnUEAFOo/qvY1RqaGtg5j3ZEPG+1QYE+Ymxub/j7i/bXz5/gIsO0YJJ/CvqHspo/Cnh/3VfE/gZ0zM97gjKXQQBSWkQLppqRWzHCvmWLZtWTW2HbOrY1bMshzLdizLfkGFtzQrGyLGUOUyivrQnqjp0koQWYlLDSBMy1AFJWgdbuBaRv2+9AmqbVyI4K2ha2j1H+O6hlaPxM3KxbUON0QNl04FcXRAzost4jGcw6rQMIuAsFAfAZRgqMswiFcrkhqcFA2h9snrF76cIzz3ZhV8FpaYxSAxvEFUlOF5arbKNVRRdixr70EvHJ6n2ExehmFzMkiMbhO4ijKKtlX+loRQW3qkuTF9aFfzPhbhpci5gSHX5+/3+FHzRfaqrRNYES/84dRP/y7FojwyytGZEmgMZzfnu2d7+W5M8y1YZBZ6IvT53j1dxvcOuWl49u4Re06nC4OrsIpVjlbAM/06zQKeO2fI89T1fBkuNutA8bt3XDofCPNFcKxyHnXpDBBZ2KUFnj4rheBa7IMcUEHJnldTPpJV40Fnr1NmBxmt3Qq+HKczHlTp+kV1P1yD2lMpNxFOZX6CsKSVGCjC+c3cuxQlfym1teVsJa/HObwqSDUSH2wDjb1tnuQ3ud7TiyQrvqJZun1Y/EpaxODLWZBoE4WoK9bLmr8/tSMRDk4KE8WZdg+P4mU7fDyLOy3i/hufyYnQ+vSu7ZEN6QM7mw5F4ub4/2Z8WHev9PS0w//5v86qX+eruPWD/Wp/bMn/5RWEWk/fipd3Eu2kWNpYUO32xHMckNhKzhDSSfqfeMjGN1FCtw62kAyhOn4Dtab18A==" target="_blank" rel="noopener">링크</a></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
