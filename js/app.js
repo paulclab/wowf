@@ -3042,7 +3042,9 @@ function updateCharStatLab() {
   const tickRegen = 13 + spi / 4;
   const outCastMp5 = Math.round((tickRegen * 2.5) * 10) / 10;
   const combatKeep = Math.min(1, med + mageArmor);
-  const combatMp5 = outCastMp5 * combatKeep + 14; // 장비 고정 MP5 +14 (수도두건 8 + 데카 6)
+  const nonCombatMp5 = outCastMp5 + 14; // 비전투(5SR 외): 정신력 재생 100% + 장비 고정 MP5 +14
+  const combatMp5 = outCastMp5 * combatKeep + 14; // 전투 시전(5SR 내): (명상+마갑) + 장비 MP5 +14
+  const iceArmorMp5 = outCastMp5 * med + 14; // 얼음 갑옷 시전 중: 신비한 명상만 + 장비 MP5 +14
   const effGcd = Math.max(1.0, 1.5 / hasteMul);
   const effWand = 1.5 / hasteMul; // 마법의 샛별 마법봉 1.50초 (15% 가속 시 1.30초)
 
@@ -3051,8 +3053,8 @@ function updateCharStatLab() {
   setTxt('outStaIntSub', `체력 ${sta}${swMightHp ? ' (+스톰힘 300)' : ''} · 지능 ${intel}${intDeltaFromTalent ? ` (특성 ${intDeltaFromTalent > 0 ? '+' : ''}${intDeltaFromTalent})` : ''} · 전학파 SP +${totalArcSp}`);
   setTxt('outIntScale', `+${abStep.toFixed(1)} ~ +${(abStep*4).toFixed(1)} SP`);
   setTxt('outIntCritSub', `비작4 1중 +${abStep.toFixed(1)}(전학파) · 비격3 마나5% +${Math.round(wrathMpBonus)} SP`);
-  setTxt('outSpiRegen', `MP5 ${outCastMp5.toFixed(1)} + 장비 14`);
-  setTxt('outSpiCombat', `전투 MP5 ${combatMp5.toFixed(1)} (시전 ${Math.round(combatKeep*100)}% + 장비14)`);
+  setTxt('outSpiRegen', `비전투 ${nonCombatMp5.toFixed(1)} MP5`);
+  setTxt('outSpiCombat', `전투 시전 ${combatMp5.toFixed(1)} (시전 ${Math.round(combatKeep*100)}% · 얼갑 ${iceArmorMp5.toFixed(1)})`);
   setTxt('outHasteGcd', `GCD ${effGcd.toFixed(2)}s`);
   setTxt('outHasteCap', `샛별 법봉 ${effWand.toFixed(2)}s · 하한 1.00s`);
 
