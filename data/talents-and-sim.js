@@ -478,8 +478,8 @@ const CHARACTER_GROWTH_HISTORY = [
 
 const RECENTLY_UPDATED_TABS = {
   'tab-talent': {
-    v: '2026-12-31-v3',
-    text: '12/31 대시보드 전면 개편(Memphis 2.0) ✅ — 메뉴 17→12개 슬림화 · 모바일 깨짐 수정 · 히어로/장비/시각계층 전면 정비!'
+    v: '2027-01-01-v1',
+    text: '01/01 23:39 Lv.52 /ce 기준 [무기 - 계시] vs [주문 작렬(+65)] 정밀 비교 추가 ✅ (오닉 O 17.01% vs 오닉 X 7.01% · 비전 환산값 이유 & 손익분기점!)'
   },
   'tab-gear': {
     v: '2026-12-31-v3',
