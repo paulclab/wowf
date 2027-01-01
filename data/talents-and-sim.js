@@ -137,7 +137,7 @@ const IG_TALENT_TREES = {
     ]
   },
   frost: {
-    name: '냉기 (Frost)', pts: 0, icon: 'spell_frost_frostbolt02', bg: 'bg-frost',
+    name: '냉기 (Frost)', pts: 1, icon: 'spell_frost_frostbolt02', bg: 'bg-frost',
     arrows: [
       { r1: 3, c1: 3, r2: 5, c2: 3 }, // 얼음 창 -> 서리의 손가락
       { r1: 5, c1: 2, r2: 7, c2: 2 }  // 매서운 한파 -> 얼음 보호막
@@ -149,7 +149,7 @@ const IG_TALENT_TREES = {
       { r:1, c:2, base:0, cur:0, max:5, key:'얼음 화살 연마', icon:'spell_frost_frostbolt02', en:'Improved Frostbolt',
         steps:['시전 -0.1초','-0.2초','-0.3초','-0.4초','-0.5초'],
         fmt: r => `얼음 화살의 시전 시간을 ${(r*0.1).toFixed(1)}초 단축합니다.` },
-      { r:1, c:3, base:0, cur:0, max:3, key:'정밀함', icon:'spell_ice_magicdamage', en:'Precision',
+      { r:1, c:3, base:1, cur:1, max:3, key:'정밀함', icon:'spell_ice_magicdamage', en:'Precision',
         steps:['모든 주문 적중 +2%','+4%','+6%'],
         fmt: r => `비전·화염·냉기 모든 주문의 적중률이 ${r*2}% 증가합니다. (동렙 4% / +2렙 6% 만적중)` },
       { r:2, c:1, base:0, cur:0, max:5, key:'얼음 파편', icon:'spell_frost_iceshard', en:'Ice Shards',
@@ -210,16 +210,16 @@ const IG_TALENT_TREES = {
 const TALENT_PRESETS = {
   actual: {
     id: 'actual',
-    label: '🟣🔥 내 Lv.52 비화법 (27/16/0)',
+    label: '🟣🔥 내 Lv.53 비화법 (27/16/1)',
     focusSpec: 'arcane',
-    note: '현재 실측 Lv.52 (43pt · 27/16/0 · 비전 27 + 화염 열기/작열/화작연마 16 · 계시 마부 시너지)',
+    note: '현재 실측 Lv.53 (44pt · 27/16/1 · 정밀함 1/3 착수 ✅ · 첨탑 주문 작렬 +65 SP)',
     ranks: null // restores node.base
   },
   arcanefire60: {
     id: 'arcanefire60',
     label: '⚡ Lv.60 완성 비화법 (32/16/3)',
     focusSpec: 'arcane',
-    note: 'Lv.53~60 추천 로드맵: 정밀함 3/3(+6% 만적중) → 신비한 불안정성 3/3 + 신비의 마법 강화 1/1 → 신비한 충돌 3/3 완성!',
+    note: 'Lv.54~60 남은 7pt 로드맵: 정밀함 3/3(+2pt) → 신비한 불안정성 3/3 + 신비의 마법 강화 1/1(+3pt) → 신비한 충돌 3/3(+2pt) 완성!',
     ranks: {
       arcane: { '정신 집중 연마': 5, '신비한 미묘함': 2, '신비한 정신집중': 5, '화살 탄막': 2, '신비한 충돌': 3, '비전 작렬': 1, '신비한 명상': 3, '비전 격노': 1, '냉정': 1, '신비한 정신': 5, '신비한 불안정성': 3, '신비의 마법 강화': 1 },
       fire: { '소각': 5, '작열': 5, '불타는 영혼': 2, '불덩이 작렬': 1, '화염 작렬 연마': 2, '열기': 1 },
@@ -239,11 +239,11 @@ const TALENT_PRESETS = {
   },
   scorch52: {
     id: 'scorch52',
-    label: '🔥 스코치 메이지 Lv.52 (10/30/3)',
+    label: '🔥 스코치 메이지 Lv.53 (11/30/3)',
     focusSpec: 'fire',
-    note: 'Lv.52(43pt) 즉시 이중특성 체험: 화염 30pt 본체 + 정밀함 3/3(6% 만적중) + 정신 집중 연마 5/5 + 번뜩임 5/5',
+    note: 'Lv.53(44pt) 즉시 이중특성 체험: 화염 30pt 본체 + 정밀함 3/3(6% 만적중) + 정신 집중 연마 5/5 + 번뜩임 5/5 + 신비한 미묘함 1/2',
     ranks: {
-      arcane: { '정신 집중 연마': 5, '신비한 정신집중': 5 },
+      arcane: { '정신 집중 연마': 5, '신비한 정신집중': 5, '신비한 미묘함': 1 },
       fire: { '소각': 5, '작열': 5, '불타는 영혼': 3, '불덩이 작렬': 1, '화염 작렬 연마': 2, '불태우기 연마': 3, '열기': 1, '원소 마법의 대가': 3, '화염 결집': 3, '화염 폭풍': 1, '화염 마법 강화': 3 },
       frost: { '정밀함': 3 }
     }
@@ -253,74 +253,74 @@ const TALENT_PRESETS = {
 const SIM_SPELLS = {
   aw: {
     id: 'aw', short: '비격3', name: '비전 격노(3 레벨)', wowKey: '비전 격노', icon: 'ability_mage_arcanebarrage',
-    mana: 305, cast: 3.5, baseDmg: 720.9, coeff: 1.01, school: 'arcane',
-    note: 'Lv.48 3등급 · 전학파 SP +263 + 최대 마나 5%(+180.8 SP) × 불안정 1.01 = ~721 (계시 200% 치명 시 ~1,442 🔥)'
+    mana: 305, cast: 3.5, baseDmg: 813.9, coeff: 1.01, school: 'arcane',
+    note: 'Lv.48 3등급 · 전학파 SP +333 + 최대 마나 5%(+202.8 SP) × 불안정 1.01 = ~814 (+93↑! · 200% 치명 시 ~1,628 🔥)'
   },
   ab: {
     id: 'ab', short: '비작4', name: '비전 작렬(4 레벨)', wowKey: '비전 작렬', icon: 'spell_arcane_blast',
-    mana: 145, cast: 1.5, baseDmg: 260.3, coeff: 0.4329, school: 'arcane', stacksAB: true,
-    note: 'Lv.50 4등급 · 중첩당 전학파 +22.4 SP · 소각+충돌로 노버프 치명 18.0%!'
+    mana: 145, cast: 1.5, baseDmg: 290.6, coeff: 0.4329, school: 'arcane', stacksAB: true,
+    note: 'Lv.50 4등급 · 전학파 +333 반영 ~291 · 중첩당 전학파 +25.8 SP (4중 +103.2 SP!) · 치명 18.5%'
   },
   am: {
     id: 'am', short: '신화6', name: '신비한 화살(6 레벨)', wowKey: '신비한 화살', icon: 'spell_nature_starfall',
-    mana: 500, cast: 5.0, baseDmg: 964.6, coeff: 1.01, school: 'arcane', isMissiles: true,
-    note: 'Lv.48 6등급 · 탄막 시 마나 0 · 2.5초 385.8 DPS 🔥 (주의: 계시 프록을 신화 첫 틱에 버리지 말 것!)'
+    mana: 500, cast: 5.0, baseDmg: 1035.3, coeff: 1.01, school: 'arcane', isMissiles: true,
+    note: 'Lv.48 6등급 · 1,035 돌파 🔥 · 주문 작렬(+65 SP) 교체로 탄막 발동 즉시 2.5초 414.1 DPS 무제약 발사!'
   },
   fbl: {
     id: 'fbl', short: '화작6', name: '화염 작렬(6 레벨)', wowKey: '화염 작렬', icon: 'spell_fire_fireball',
-    mana: 280, cast: 1.5, baseDmg: 492.6, coeff: 0.4329, school: 'fire',
-    note: 'Lv.46 6등급 · 6초 쿨 · 35m! 즉시 시전 · 열기 확정 +1중 (계시 1순위 소비: 치명+작열 ~1,035 + 열기 +2중 🔥)'
+    mana: 280, cast: 1.5, baseDmg: 522.9, coeff: 0.4329, school: 'fire',
+    note: 'Lv.46 6등급 · 6초 쿨 · 35m! 즉시 시전 ~523 (348.6 DPS) · 열기 확정 +1중 (치명 시 +2중)'
   },
   pyro: {
     id: 'pyro', short: '불작6', name: '불덩이 작렬(6 레벨 · 열기3)', wowKey: '불덩이 작렬', icon: 'spell_fire_fireball02',
-    mana: 335, cast: 1.5, baseDmg: 1021.2, coeff: 1.717, school: 'fire',
-    note: 'Lv.48 6등급 · 열기 3중첩 시 6초→1.5초! 즉발 ~682 + 12초 DoT ~339 = ~1,021 (계시 치명+작열 ~1,771 🔥)'
+    mana: 335, cast: 1.5, baseDmg: 1141.4, coeff: 1.717, school: 'fire',
+    note: 'Lv.48 6등급 · 열기 3중첩 시 1.5초! 170% 계수로 주문 작렬(+65 SP) 최대 수혜(+120↑) = 즉발 ~752 + DoT ~389 = ~1,141 (761 DPS 🔥)'
   },
   sc: {
     id: 'sc', short: '불태6', name: '불태우기(6 레벨)', wowKey: '불태우기', icon: 'spell_fire_soulburn',
-    mana: 135, cast: 1.5, baseDmg: 271.4, coeff: 0.4329, school: 'fire',
-    note: 'Lv.52 6등급 · 1.5초 · 소각 치명 +10% (열기 2중 시 불작 가속 필러)'
+    mana: 135, cast: 1.5, baseDmg: 301.7, coeff: 0.4329, school: 'fire',
+    note: 'Lv.52 6등급 · 1.5초 ~302 (201.1 DPS) · 소각 치명 16.5% (열기 2중 시 불작 가속 필러)'
   },
   ffb: {
     id: 'ffb', short: '냉화1', name: '냉기화염 화살(1 레벨)', wowKey: '냉기화염 화살', icon: 'ability_mage_frostfirebolt',
-    mana: 205, cast: 3.0, baseDmg: 355.9, coeff: 0.8657, school: 'frostfire',
-    note: '35m 원거리 오프닝 · 40% 감속 + DoT (열기 치명 트리거 호환)'
+    mana: 205, cast: 3.0, baseDmg: 416.5, coeff: 0.8657, school: 'frostfire',
+    note: '35m 원거리 오프닝 ~417 (+61↑) · 40% 감속 + DoT (열기 치명 트리거 호환)'
   },
   fb1: {
     id: 'fb1', short: '얼화1', name: '얼음 화살(1 레벨)', wowKey: '얼음 화살(1 레벨)', icon: 'spell_frost_frostshock',
-    mana: 25, cast: 1.5, baseDmg: 107.4, coeff: 0.3333, school: 'frost',
-    note: '마나 25 · 1.5초 감속(-40%, 5초) · 전학파 SP +263 적용'
+    mana: 25, cast: 1.5, baseDmg: 130.7, coeff: 0.3333, school: 'frost',
+    note: '마나 25 · 1.5초 감속(-40%, 5초) · 전학파 SP +333 적용 ~131'
   },
   wd: {
     id: 'wd', short: '법봉', name: '마법의 샛별 마법봉', wowKey: '마법의 샛별 마법봉', icon: 'inv_wand_07',
     mana: 0, cast: 1.5, baseDmg: 75.0, coeff: 0, school: 'wand',
-    note: '마나 0 · 5SR 유지 · 전문화 0/2 실측 52-98 (평균 75.0 · 50.0 DPS · 기존 황천 46.7 DPS보다 +3.3↑)'
+    note: '마나 0 · 5SR 유지 · 전문화 0/2 실측 52-98 (평균 75.0 · 50.0 DPS · 전학파 주문력 +9)'
   }
 };
 
 const DEFAULT_COMBOS = [
   {
     id: 'c_boss', label: '① 비화법 핵심',
-    tipTitle: '① Lv.52 비화법(27/16/0) + 계시 정석 보스 루프 🔥',
-    tipBody: '<strong>비작4 ×2</strong>(소각 18% 치명 · 탄막 40% 노림) &rarr; <strong>화작6</strong>(6초 쿨·35m · 계시 1순위 소비 시 열기 +2중!) &rarr; <strong>신화6</strong>(탄막 무료 2.5초!) &rarr; <strong>열기 3중 불작6</strong>(1.5초 · 계시 치명+작열 ~1,771)! 바닐라 <strong>2,999 (273 DPS)</strong> / 탄막 시 <strong>353 DPS 🔥</strong>!',
+    tipTitle: '① Lv.53 비화법(27/16/1) + 주문 작렬(+65 SP) 무제약 보스 루프 🔥',
+    tipBody: '<strong>비작4 ×2</strong>(+51.6 SP 스택 · 탄막 40%) &rarr; <strong>화작6</strong>(6초 쿨·35m · 열기 공급) &rarr; <strong>탄막 신화6</strong>(<strong>1,035 · 414 DPS 즉시 발사!</strong>) &rarr; <strong>열기 3중 불작6</strong>(<strong>1,141 · 761 DPS 🔥</strong>)! 바닐라 <strong>3,281 (298 DPS)</strong> / 탄막 시 <strong>386 DPS</strong> (비작 2중첩 포함 <strong>408 DPS 🔥</strong>)!',
     seq: ['ab', 'ab', 'fbl', 'am', 'pyro'], barrage: false, clearcast: false, abStackOn: false, startStack: 0
   },
   {
     id: 'c_aw', label: '② 비격 선공',
-    tipTitle: '② 필드 원거리 폭딜 — 비격3 선공 + 화작6 · 신화6 마무리 ⭐',
-    tipBody: '30m에서 <strong>비전 격노(3)</strong>(~721 · 계시 치명 1,442!) 선공 후 <strong>비작4</strong> &rarr; <strong>화작6</strong>(35m) &rarr; <strong>신화6</strong>으로 정리합니다. 바닐라 <strong>2,438</strong> · 탄막 체크 시 <strong>287 DPS</strong>!',
+    tipTitle: '② 필드 원거리 폭딜 — 비격3(814!) 선공 + 화작6 · 신화6 마무리 ⭐',
+    tipBody: '마나 4,056(5% = +203 SP!) + SP +333으로 <strong>비전 격노(3)</strong>가 <strong>~814</strong>까지 급등했습니다! 비격3 &rarr; 비작4 &rarr; 화작6 &rarr; 신화6 바닐라 <strong>2,663</strong> · 탄막 체크 시 <strong>313 DPS 🔥</strong>!',
     seq: ['aw', 'ab', 'fbl', 'am'], barrage: false, clearcast: false, abStackOn: false, startStack: 0
   },
   {
-    id: 'c_burst', label: '③ 계시 핵폭딜',
-    tipTitle: '③ 3분 쿨 냉정 + 계시 초단기 핵폭딜 (열기 3중 → 5초 컷!)',
-    tipBody: '<strong>화작6</strong>(열기+2) &rarr; <strong>열기 불작6</strong>(1.5초) &rarr; <strong>냉정 비격3</strong>(즉시!) &rarr; <strong>탄막 신화6</strong>(2.5초). 바닐라 <strong>3,199</strong> · 계시+작열 발동 시 5~7초 만에 <strong>4,500+</strong> 폭파!',
+    id: 'c_burst', label: '③ 냉정 핵폭딜',
+    tipTitle: '③ 3분 쿨 냉정 초단기 폭딜 (열기 3중 → 5초 컷!)',
+    tipBody: '<strong>화작6</strong>(523) &rarr; <strong>열기 불작6</strong>(1,141) &rarr; <strong>냉정 비격3</strong>(814 · 즉시!) &rarr; <strong>탄막 신화6</strong>(1,035 · 2.5초). 바닐라만 <strong>3,513</strong> · 치명+작열 발동 시 5~7초 만에 <strong>4,800+</strong> 폭파!',
     seq: ['fbl', 'pyro', 'aw', 'am'], barrage: false, clearcast: false, abStackOn: false, startStack: 0
   },
   {
     id: 'c_fb1', label: '④ 필드 절약',
     tipTitle: '④ 필드 5SR 절약 + 카이팅 (얼화1 → 비작4 → 화작6 → 법봉)',
-    tipBody: '1레벨 얼음 화살(25마나) 감속 후 <strong>비작4</strong> &rarr; <strong>화작6</strong> &rarr; <strong>샛별 마법봉</strong>(50.0 DPS · 0마나) 2타로 마나 450만 쓰고 깔끔하게 마무리합니다.',
+    tipBody: '1레벨 얼음 화살(25마나) 감속 후 <strong>비작4</strong>(291) &rarr; <strong>화작6</strong>(523) &rarr; <strong>샛별 마법봉</strong>(50.0 DPS · 0마나) 2타로 마나 450만 쓰고 깔끔하게 마무리합니다.',
     seq: ['fb1', 'ab', 'fbl', 'wd', 'wd'], barrage: false, clearcast: false, abStackOn: false, startStack: 0
   }
 ];
@@ -473,25 +473,35 @@ const CHARACTER_GROWTH_HISTORY = [
     event: '비화법(27/16/0) 전환 · 첨탑[계시] · 전학파 SP +263 · 신화6/비작4/불작6/화작6 완성!',
     genSp: 263, arcSp: 263, hp: 1847, mp: 3615, sta: 73, intel: 187, spi: 138, armor: 614,
     amDmg: 965, awDmg: 721, comboDps: 273, wandDps: 50.0, pendingCe: false
+  },
+  {
+    lv: 'Lv.53', date: '01/02', spec: '27/16/1 (비화법)', weapon: '여마력사의 첨탑 [+65 SP]',
+    event: '주문 작렬(+65 SP) 교체 · 정밀함 1/3 · 장로마법사·룬매듭·꿈매듭(+5/+32) · MP 4,056 / SP +333 돌파 🔥',
+    genSp: 333, arcSp: 333, hp: 1822, mp: 4056, sta: 69, intel: 215, spi: 135, armor: 650,
+    amDmg: 1035, awDmg: 814, comboDps: 298, wandDps: 50.0, pendingCe: false
   }
 ];
 
 const RECENTLY_UPDATED_TABS = {
   'tab-talent': {
-    v: '2027-01-01-v1',
-    text: '01/01 23:39 Lv.52 /ce 기준 [무기 - 계시] vs [주문 작렬(+65)] 정밀 비교 추가 ✅ (오닉 O 17.01% vs 오닉 X 7.01% · 비전 환산값 이유 & 손익분기점!)'
+    v: '2027-01-02-v1',
+    text: '01/02 02:20 Lv.53 /ce 완전 반영 ✅ (27/16/1 정밀함 1/3 · 첨탑 주문 작렬 +65 SP · 전학파 +333 · 마나 4,056 · 방어 650 · 9대 마일스톤 그래프!)'
+  },
+  'tab-skills': {
+    v: '2027-01-02-v1',
+    text: '01/02 Lv.53 주문 작렬(+65 SP) 전환 반영 🔥 — 계시 제약 해방(탄막 신화6 즉시 414 DPS!) · 불작6 1,141 · 비격3 814 · 보스 298(탄막 386) DPS!'
   },
   'tab-gear': {
-    v: '2026-12-31-v3',
-    text: '12/31 Lv.52(16/17 슬롯 · 첨탑[계시]) 전면 최신화 + Lv.52~60 핵심 업그레이드 & Pre-BiS 로드맵 정식 통합 🔥'
+    v: '2027-01-02-v1',
+    text: '01/02 Lv.53 4곳 대격변 업글 ✅ (장로마법사 어깨보호대 · 룬매듭 소매장식 · 꿈매듭 장갑[+5/+32] · 첨탑 주문 작렬 +65 SP → +70 SP · 지 +28 · 방어 +36!)'
   },
   'tab-zones': {
-    v: '2026-12-31-v3',
-    text: '12/31 Lv.52 비화법 기준 레벨링·광사냥터 최신화 + -2레벨 최적 필드 사냥터 TOP 4 (악령의 숲·서부 역병·운고로) ✅'
+    v: '2027-01-02-v1',
+    text: '01/02 Lv.53 비화법(27/16/1 · 전학파 SP +333 · MP 4,056) 기준 레벨링·광사냥터 최신화 ✅'
   },
   'tab-prof': {
-    v: '2026-12-31-v3',
-    text: '12/31 전문기술 9종 원클릭 퀵 점프 바 신설 + 한글 타이틀 정돈 (마부 141 · 무두 264) ✅'
+    v: '2027-01-02-v1',
+    text: '01/02 Lv.53 전문·보조기술 폭풍 성장 반영 ✅ (요리 150→238/300 대가 완료! · 낚시 22→166/225 전문 완료! · 마부 142 · 무두 267)'
   },
   'tab-ah': {
     v: '2026-12-31-v3',
